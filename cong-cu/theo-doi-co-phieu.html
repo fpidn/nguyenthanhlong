@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khung theo dõi cổ phiếu chạy cùng Claude — Nguyễn Thành Long</title>
+<meta name="description" content="Tạo trang theo dõi riêng cho một mã cổ phiếu gồm giá, định giá, báo cáo tài chính, khối ngoại và nhật ký đầu tư. Bạn tải khung tôi làm sẵn rồi gửi cho Claude kèm mã.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/cong-cu.js" defer></script>
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a href="../cong-cu.html" aria-current="page">Micro-Tools</a>
+    <a href="../bai-viet.html">Bài viết</a>
+    <a href="../gioi-thieu.html">Giới thiệu</a>
+    <a href="../lien-he.html" class="nav-contact">Liên hệ</a>
+  </nav>
+</header>
+
+<main class="tool-page">
+  <a href="../cong-cu.html" class="back-link">← Tất cả Micro-Tools</a>
+
+  <section class="tool-hero">
+    <div class="tool-hero-text">
+      <p class="eyebrow">Công cụ miễn phí</p>
+      <h1>Khung theo dõi cổ phiếu chạy cùng Claude</h1>
+      <p class="tool-hero-lead">Bạn sẽ có một trang theo dõi riêng cho mã cổ phiếu mình quan tâm, gom chung giá, định giá, báo cáo tài chính, khối ngoại (nhà đầu tư nước ngoài) và nhật ký đầu tư. Tôi làm sẵn một file khung để bạn tải về rồi gửi cho Claude kèm mã muốn xem.</p>
+      <div class="actions">
+        <a href="../tai-ve/khung-theo-doi-co-phieu.html" download="khung-theo-doi-co-phieu.html" class="btn btn-dark">Tải khung về (HTML, khoảng 155 KB)</a>
+        <a href="../tai-ve/ban-mau-theo-doi-co-phieu.html" class="btn btn-light">Xem bản mẫu</a>
+        <a href="#cach-dung" class="btn btn-light">Xem cách dùng</a>
+      </div>
+      <p class="tool-hero-note">Công cụ này dùng để học và ghi chép, không phải lời khuyên đầu tư.</p>
+    </div>
+    <figure class="tool-figure">
+      <a href="../images/cong-cu/theo-doi-co-phieu/tong-quan.jpg" target="_blank" rel="noopener">
+        <img src="../images/cong-cu/theo-doi-co-phieu/tong-quan.jpg" alt="Ảnh chụp tab Tổng quan trong khung theo dõi cổ phiếu chạy cùng Claude, gồm giá, vùng mua, vùng chốt, giao dịch khối ngoại và bảng 6 điều kiện vào lệnh" width="1280" height="800">
+      </a>
+      <figcaption>Tab Tổng quan. Hình minh họa dùng tên công ty và số liệu hư cấu.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tool-section" aria-labelledby="ban-can-co">
+    <h2 id="ban-can-co">Chuẩn bị trước khi dùng</h2>
+    <ul class="tool-reqs">
+      <li class="card">Ứng dụng Claude cài trên máy tính, có tab Code (chỗ để Claude đọc file và dựng trang).</li>
+      <li class="card">Một mã cổ phiếu Việt Nam bạn muốn theo dõi.</li>
+      <li class="card">Một ít thời gian chờ, vì mỗi phần việc Claude làm có thể mất vài phút. Lượt chạy tính vào hạn mức tài khoản Claude của bạn.</li>
+    </ul>
+  </section>
+
+  <section class="tool-section" id="cach-dung" aria-labelledby="tieu-de-cach-dung">
+    <h2 id="tieu-de-cach-dung">Cách dùng từng bước</h2>
+    <ol class="tool-steps">
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Tải file khung về máy</h3>
+          <p>Bấm nút tải ở trên rồi lưu file vào chỗ dễ tìm. Lúc này nếu mở thử bằng trình duyệt, bạn sẽ chỉ thấy khung trống, như vậy là bình thường. Còn nút Chạy Claude phải đợi khung thành trang trên Claude mới bấm được.</p>
+        </div>
+      </li>
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Gửi file cho Claude</h3>
+          <p>Mở ứng dụng Claude, vào tab Code rồi đính kèm file vừa tải. Sau đó dán câu lệnh bên dưới để Claude dựng trang riêng (gọi là artifact), nhớ thay HPG bằng mã bạn muốn.</p>
+          <div class="prompt-box">
+            <p class="prompt-text" id="prompt-tao-moi">Đọc hướng dẫn ở đầu file này rồi tạo cho tôi một artifact theo dõi cổ phiếu mã HPG. Nạp sẵn giá và khối ngoại, giữ nguyên phần còn lại của khung.</p>
+            <button type="button" class="copy-btn" data-copy-target="#prompt-tao-moi">Chép</button>
+          </div>
+        </div>
+      </li>
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Mở trang của bạn</h3>
+          <p>Dựng xong, Claude sẽ gửi lại một đường dẫn để bạn mở trang. Trang này riêng tư, chỉ mình bạn xem được cho tới khi bạn tự chia sẻ.</p>
+        </div>
+      </li>
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Bấm Chạy Claude</h3>
+          <p>Vào tab Chạy Claude, kiểm tra lại mã rồi bấm chạy. Claude sẽ tìm báo cáo tài chính, tính định giá và điền vào khung, phần nào xong sẽ hiện ra ngay. Mỗi phần có thể mất vài phút.</p>
+          <figure class="tool-figure">
+            <a href="../images/cong-cu/theo-doi-co-phieu/chay-claude.jpg" target="_blank" rel="noopener">
+              <img src="../images/cong-cu/theo-doi-co-phieu/chay-claude.jpg" alt="Ảnh chụp tab Chạy Claude đang chạy đồng thời ba phần việc: báo cáo tài chính và định giá, giá và tín hiệu kỹ thuật, giao dịch khối ngoại" width="1280" height="800" loading="lazy">
+            </a>
+            <figcaption>Tab Chạy Claude khi ba phần việc đang chạy đồng thời.</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Kiểm tra lại số liệu</h3>
+          <p>Chạy xong, xem dòng nguồn dưới mỗi bảng và ghi chú thiếu dữ liệu ở tab Nhật ký. Với những con số quan trọng, bạn nên đối chiếu lại với báo cáo tài chính gốc trước khi dùng.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="tool-section" aria-labelledby="doc-trang">
+    <h2 id="doc-trang">Cách đọc trang theo dõi</h2>
+    <div class="tool-screens">
+      <figure class="tool-figure">
+        <a href="../images/cong-cu/theo-doi-co-phieu/bieu-do.jpg" target="_blank" rel="noopener">
+          <img src="../images/cong-cu/theo-doi-co-phieu/bieu-do.jpg" alt="Biểu đồ giá cổ phiếu kèm các đường trung bình, vùng mua và vùng chốt theo định giá" width="1280" height="800" loading="lazy">
+        </a>
+        <figcaption>Biểu đồ giá cùng các đường trung bình và vùng định giá.</figcaption>
+      </figure>
+      <figure class="tool-figure">
+        <a href="../images/cong-cu/theo-doi-co-phieu/co-ban.jpg" target="_blank" rel="noopener">
+          <img src="../images/cong-cu/theo-doi-co-phieu/co-ban.jpg" alt="Tab Cơ bản với bảng lợi nhuận, dòng tiền và nợ vay từng kỳ của doanh nghiệp" width="1280" height="800" loading="lazy">
+        </a>
+        <figcaption>Tab Cơ bản với bảng lợi nhuận, dòng tiền và nợ vay từng kỳ.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tool-tabs-layout">
+      <div class="card tool-table-wrap">
+        <table class="tool-table">
+          <tbody>
+            <tr>
+              <th scope="row">Tổng quan</th>
+              <td>Giá hiện tại, vùng mua, vùng chốt, giao dịch khối ngoại và bảng 6 điều kiện trước khi vào lệnh.</td>
+            </tr>
+            <tr>
+              <th scope="row">Cơ bản</th>
+              <td>Kết quả kinh doanh, dòng tiền, nợ vay và các giả định tính định giá.</td>
+            </tr>
+            <tr>
+              <th scope="row">Backtest</th>
+              <td>Kết quả chạy thử chiến lược trên dữ liệu quá khứ. Phần này để trống nếu chưa có kết quả thật.</td>
+            </tr>
+            <tr>
+              <th scope="row">Nhật ký</th>
+              <td>Luận điểm, rủi ro, mốc theo dõi, điều kiện bán và các số liệu còn thiếu.</td>
+            </tr>
+            <tr>
+              <th scope="row">Chạy Claude</th>
+              <td>Chọn mã, cập nhật số liệu và xem các quy tắc Claude làm theo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="tool-note">
+        <p class="tool-note-label">Về vùng giá</p>
+        <p>Hai vùng giá trả lời một câu hỏi: mua ở giá này thì lợi nhuận doanh nghiệp làm ra trong một năm có hơn gửi tiết kiệm đủ nhiều không. Lấy lợi nhuận một năm chia cho giá. Tỷ lệ này bằng hoặc cao hơn lãi gửi cộng phần bù rủi ro (phần lời thêm bạn đòi hỏi vì cổ phiếu rủi ro hơn gửi tiết kiệm) thì giá đang ở vùng mua, còn khi chỉ bằng hoặc thấp hơn lãi gửi thì đã sang vùng chốt. Vì không cộng tăng trưởng nên cách tính khá khắt khe, nhất là với doanh nghiệp đang lớn nhanh. Các vùng này cũng không phải dự báo giá. Bạn có thể nhờ Claude sửa lại mức lãi gửi và phần bù rủi ro.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-labelledby="cap-nhat">
+    <h2 id="cap-nhat">Cập nhật về sau</h2>
+    <div class="tool-updates">
+      <div class="card tool-update-card">
+        <h3>Khi muốn cập nhật giá mới</h3>
+        <div class="prompt-box">
+          <p class="prompt-text" id="prompt-gia-moi">Cập nhật giá và khối ngoại cho artifact theo dõi cổ phiếu của tôi, làm theo hướng dẫn ở đầu file.</p>
+          <button type="button" class="copy-btn" data-copy-target="#prompt-gia-moi">Chép</button>
+        </div>
+      </div>
+      <div class="card tool-update-card">
+        <h3>Khi có báo cáo quý mới</h3>
+        <div class="prompt-box">
+          <p class="prompt-text" id="prompt-bao-cao-moi">Cập nhật báo cáo tài chính kỳ mới nhất cho artifact theo dõi cổ phiếu của tôi, đọc từ báo cáo gốc, làm theo hướng dẫn ở đầu file.</p>
+          <button type="button" class="copy-btn" data-copy-target="#prompt-bao-cao-moi">Chép</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-labelledby="hoi-dap">
+    <h2 id="hoi-dap">Câu hỏi thường gặp</h2>
+    <div class="tool-faq">
+      <details>
+        <summary>Dùng có mất phí không?</summary>
+        <p>File khung tôi chia sẻ miễn phí. Còn khi chạy, Claude sẽ tính vào hạn mức tài khoản của bạn.</p>
+      </details>
+      <details>
+        <summary>Số liệu lấy từ đâu?</summary>
+        <p>Giá và giao dịch khối ngoại lấy từ dữ liệu công khai của VNDirect và DNSE. Báo cáo tài chính lấy từ báo cáo gốc của doanh nghiệp nếu Claude đọc được, còn lại tìm trên web. Trang ghi rõ nguồn để bạn tự đối chiếu.</p>
+      </details>
+      <details>
+        <summary>Vì sao có ô để trống?</summary>
+        <p>Nếu không tìm được số liệu, khung sẽ để trống và ghi rõ lý do, không tự đoán.</p>
+      </details>
+      <details>
+        <summary>Giá có tự cập nhật không?</summary>
+        <p>Không. Khi cần giá mới, bạn bấm lại Chạy Claude hoặc dùng câu lệnh ở trên.</p>
+      </details>
+      <details>
+        <summary>Đổi sang mã khác được không?</summary>
+        <p>Được, nhưng đổi mã thì số liệu mã cũ bị xoá. Muốn theo dõi nhiều mã, bạn tạo mỗi mã một trang riêng.</p>
+      </details>
+    </div>
+  </section>
+
+  <aside class="tool-disclaimer" aria-label="Lưu ý sử dụng">
+    <p>Khung này dùng để học và ghi chép. Các vùng giá và tín hiệu đều tính theo công thức nên có thể sai khi số liệu đầu vào sai. Tôi không phải nhà tư vấn chứng khoán được cấp phép, và đây không phải lời khuyên mua bán. Bạn tự chịu trách nhiệm với quyết định của mình.</p>
+    <a href="../lien-he.html" class="btn btn-light">Góp ý hoặc báo lỗi</a>
+  </aside>
+
+  <div id="copy-status" class="sr-only" aria-live="polite"></div>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Liên hệ</h2>
+      <p> Nhắn cho tôi vài dòng về nhu cầu của bạn và tổ chức, tôi sẽ liên hệ trong thời gian sớm nhất.</p>
+    </div>
+    <div class="actions">
+      <a href="../lien-he.html" class="btn btn-light">Gửi lời nhắn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Đà Nẵng</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

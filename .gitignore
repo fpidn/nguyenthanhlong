@@ -1,0 +1,20 @@
+# Mặc định KHÔNG đưa gì lên, chỉ mở đúng các file của web ở dưới.
+# Không mở thêm: Profile, Logo, Bai-moi, Chia-se, _sao-luu, _cong-cu, _mau, .claude, *.md
+/*
+!/.gitignore
+!/index.html
+!/bai-viet.html
+!/cong-cu.html
+!/gioi-thieu.html
+!/lien-he.html
+!/css/
+!/js/
+!/images/
+!/tai-ve/
+!/cong-cu/
+!/bai-viet/
+/bai-viet/*
+!/bai-viet/*.html
+.DS_Store
+~$*
+*.docx
