@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gọi Vốn 60 Giây — Nguyễn Thành Long</title>
+<meta name="description" content="Game vui về khởi nghiệp chạy ngay trên trình duyệt. Bạn xử lý 15 tình huống trong 60 giây để giữ tiền, sản phẩm, tinh thần và khách hàng cân bằng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/goi-von.css">
+<script src="../js/goi-von.js" defer></script>
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a href="../cong-cu.html" aria-current="page">Micro-Tools</a>
+    <a href="../bai-viet.html">Bài viết</a>
+    <a href="../tai-lieu.html">Tài liệu</a>
+    <a href="../gioi-thieu.html">Giới thiệu</a>
+    <a href="../lien-he.html" class="nav-contact">Liên hệ</a>
+  </nav>
+</header>
+
+<main class="gv-page">
+  <div class="gv-wrap">
+    <a href="../cong-cu.html#game-va-test" class="back-link">← Game và Test</a>
+
+    <div class="gv-shell" id="gv-shell">
+      <div class="gv-top-bar">
+        <div class="gv-brand-pill">
+          <span class="gv-brand-dot" aria-hidden="true"></span>
+          <span>GỌI VỐN 60 GIÂY</span>
+        </div>
+        <div class="gv-top-actions">
+          <button type="button" id="gv-btn-sound" class="gv-icon-btn" title="Bật/tắt âm thanh" aria-label="Bật hoặc tắt âm thanh" aria-pressed="true">🔊</button>
+          <button type="button" id="gv-btn-home" class="gv-icon-btn" title="Về màn hình chính" aria-label="Về màn hình chính" hidden>🏠</button>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="gv-noscript">
+          <p>Trò chơi này cần JavaScript để chạy ngay trên trình duyệt của bạn. Hãy bật JavaScript rồi tải lại trang để chơi thử.</p>
+        </div>
+      </noscript>
+
+      <!-- START SCREEN -->
+      <section id="gv-start-screen" class="gv-screen" aria-labelledby="gv-hero-title">
+        <div class="gv-start-hero">
+          <div class="gv-hero-badge">Game vui về khởi nghiệp</div>
+          <h1 class="gv-hero-title" id="gv-hero-title">Gọi Vốn 60 Giây</h1>
+          <p class="gv-hero-subtitle">Giữ 4 chỉ số không chạm <strong>0%</strong> hoặc <strong>100%</strong>, sống sót qua <strong>15 thẻ tình huống</strong> để chốt deal Series A.</p>
+        </div>
+
+        <div class="gv-rules-box">
+          <div class="gv-rules-title">4 Chỉ số sống còn (Bắt đầu ở 50%)</div>
+          <div class="gv-rules-grid">
+            <div class="gv-rule-chip">💵 Tiền mặt</div>
+            <div class="gv-rule-chip">🚀 Sản phẩm</div>
+            <div class="gv-rule-chip">❤️ Tinh thần</div>
+            <div class="gv-rule-chip">👥 Khách hàng</div>
+          </div>
+          <p class="gv-rule-note">
+            <strong>Mẹo:</strong> Kéo thẻ hoặc rê chuột vào nút để xem <strong>chấm tròn nhá hàng</strong> (chấm nhỏ = tác động nhẹ, chấm to = tác động mạnh). Quyết định sai có thể kích hoạt <strong>Sự kiện chuỗi</strong>!
+          </p>
+        </div>
+
+        <div class="gv-mode-group" role="group" aria-label="Chọn chế độ chơi">
+          <button type="button" class="gv-mode-card gv-selected" data-gv-mode="timed" aria-pressed="true">
+            <span class="gv-mode-card-title">⏱️ 60 Giây</span>
+            <span class="gv-mode-card-desc">Áp lực cao như pitching thật. Hết giờ là mất deal!</span>
+          </button>
+          <button type="button" class="gv-mode-card" data-gv-mode="relaxed" aria-pressed="false">
+            <span class="gv-mode-card-title">☕ Thư Giãn</span>
+            <span class="gv-mode-card-desc">Tắt đồng hồ, thong thả đọc kịch bản và cân não.</span>
+          </button>
+        </div>
+
+        <button type="button" id="gv-btn-start" class="gv-btn-primary">
+          Bắt đầu khởi nghiệp →
+        </button>
+      </section>
+
+      <!-- GAME SCREEN -->
+      <section id="gv-game-screen" class="gv-screen gv-game-screen" aria-label="Màn hình chơi" hidden>
+        <div class="gv-stats-grid" aria-label="Chỉ số công ty">
+          <div class="gv-stat-item" data-gv-stat="cash">
+            <div class="gv-telegraph-slot" aria-hidden="true"><span class="gv-telegraph-dot" id="gv-dot-cash"></span></div>
+            <div class="gv-stat-icon" aria-hidden="true">💵</div>
+            <div class="gv-stat-bar-track" aria-hidden="true"><div class="gv-stat-bar-fill" id="gv-bar-cash"></div></div>
+            <div class="gv-stat-label">Tiền</div>
+          </div>
+          <div class="gv-stat-item" data-gv-stat="product">
+            <div class="gv-telegraph-slot" aria-hidden="true"><span class="gv-telegraph-dot" id="gv-dot-product"></span></div>
+            <div class="gv-stat-icon" aria-hidden="true">🚀</div>
+            <div class="gv-stat-bar-track" aria-hidden="true"><div class="gv-stat-bar-fill" id="gv-bar-product"></div></div>
+            <div class="gv-stat-label">Sản phẩm</div>
+          </div>
+          <div class="gv-stat-item" data-gv-stat="morale">
+            <div class="gv-telegraph-slot" aria-hidden="true"><span class="gv-telegraph-dot" id="gv-dot-morale"></span></div>
+            <div class="gv-stat-icon" aria-hidden="true">❤️</div>
+            <div class="gv-stat-bar-track" aria-hidden="true"><div class="gv-stat-bar-fill" id="gv-bar-morale"></div></div>
+            <div class="gv-stat-label">Tinh thần</div>
+          </div>
+          <div class="gv-stat-item" data-gv-stat="users">
+            <div class="gv-telegraph-slot" aria-hidden="true"><span class="gv-telegraph-dot" id="gv-dot-users"></span></div>
+            <div class="gv-stat-icon" aria-hidden="true">👥</div>
+            <div class="gv-stat-bar-track" aria-hidden="true"><div class="gv-stat-bar-fill" id="gv-bar-users"></div></div>
+            <div class="gv-stat-label">Khách</div>
+          </div>
+        </div>
+
+        <div class="gv-meta-row">
+          <div class="gv-progress-pill" id="gv-progress-text">Thẻ 1/15</div>
+          <div class="gv-timer-pill" id="gv-timer-pill"><span aria-hidden="true">⏱️</span> <span id="gv-timer-text">60.0s</span></div>
+        </div>
+
+        <div class="gv-card-stage" id="gv-card-stage">
+          <div class="gv-card-backdrop" aria-hidden="true"></div>
+          <article class="gv-story-card" id="gv-story-card">
+            <div class="gv-swipe-banner gv-banner-left" id="gv-banner-left" aria-hidden="true"></div>
+            <div class="gv-swipe-banner gv-banner-right" id="gv-banner-right" aria-hidden="true"></div>
+
+            <div class="gv-card-header">
+              <div class="gv-avatar-box" id="gv-card-avatar" aria-hidden="true">💼</div>
+              <div class="gv-role-meta">
+                <div class="gv-role-tag" id="gv-card-tag">NHÂN VẬT</div>
+                <div class="gv-role-name" id="gv-card-role">Tên vai trò</div>
+              </div>
+            </div>
+
+            <div class="gv-card-dialogue" id="gv-card-dialogue">
+              Đang tải tình huống...
+            </div>
+
+            <div class="gv-card-hint">
+              <span class="gv-hint-desktop">Vuốt trái / phải • hoặc bấm nút / phím ← →</span>
+              <span class="gv-hint-touch">Vuốt thẻ hoặc bấm nút</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="gv-choices-row">
+          <button type="button" id="gv-btn-left" class="gv-choice-btn gv-left-btn">
+            <span id="gv-btn-left-text">Trái</span>
+            <span class="gv-choice-key" aria-hidden="true">← Phím A</span>
+          </button>
+          <button type="button" id="gv-btn-right" class="gv-choice-btn gv-right-btn">
+            <span id="gv-btn-right-text">Phải</span>
+            <span class="gv-choice-key" aria-hidden="true">Phím D →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- END SCREEN -->
+      <section id="gv-end-screen" class="gv-screen gv-end-screen" aria-labelledby="gv-end-title" hidden>
+        <div class="gv-end-hero">
+          <div class="gv-end-emoji" id="gv-end-emoji" aria-hidden="true">🦄</div>
+          <div class="gv-end-status" id="gv-end-status">KẾT QUẢ</div>
+          <h2 class="gv-end-title" id="gv-end-title" tabindex="-1">Kỳ Lân Bất Tử</h2>
+          <p class="gv-end-desc" id="gv-end-desc">Mô tả kết cục...</p>
+        </div>
+
+        <div class="gv-summary-card">
+          <div class="gv-summary-meta">
+            <div class="gv-summary-metric">
+              <div class="gv-summary-metric-label">Số thẻ vượt qua</div>
+              <div class="gv-summary-metric-val" id="gv-end-cards">15 / 15</div>
+            </div>
+            <div class="gv-summary-metric">
+              <div class="gv-summary-metric-label">Thời gian còn lại</div>
+              <div class="gv-summary-metric-val" id="gv-end-time">24.5s</div>
+            </div>
+          </div>
+          <div class="gv-final-stats-list" id="gv-end-stats-list"></div>
+        </div>
+
+        <div class="gv-end-actions">
+          <button type="button" id="gv-btn-restart" class="gv-btn-primary">🔄 Chơi lại ngay</button>
+          <button type="button" id="gv-btn-share" class="gv-btn-secondary">📋 Sao chép kết quả</button>
+        </div>
+      </section>
+
+      <div id="gv-toast" class="gv-toast" role="status" aria-live="polite"></div>
+      <div id="gv-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <p class="gv-disclaimer">Game vui, các con số chỉ để chơi, không phải lời khuyên kinh doanh hay gọi vốn.</p>
+  </div>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Liên hệ</h2>
+      <p>Nhắn cho tôi vài dòng về nhu cầu của bạn và tổ chức, tôi sẽ liên hệ trong thời gian sớm nhất.</p>
+    </div>
+    <div class="actions">
+      <a href="../lien-he.html" class="btn btn-light">Gửi lời nhắn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Đà Nẵng</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
