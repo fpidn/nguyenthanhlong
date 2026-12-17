@@ -244,61 +244,111 @@
       emoji: '💸',
       win: false,
       title: 'Kẻ Đốt Tiền Vĩ Đại',
-      desc: 'Tài khoản công ty còn đúng 12.000đ, không đủ mua ly trà đá cho cả team.'
+      desc: 'Tài khoản công ty còn đúng 12.000đ, không đủ mua ly trà đá cho cả team.',
+      lesson: {
+        concept: 'Quản trị dòng tiền',
+        text: 'Doanh nghiệp vẫn hết tiền dù có doanh thu hay lãi nếu tiền về chậm hơn tốc độ chi. Bạn cần theo dõi tiền mặt thực có để luôn biết công ty còn đủ tiền dùng mấy tháng.',
+        question: 'Khi khách lớn xin nợ sang quý sau, bạn cân nhắc điều gì trước khi đồng ý?'
+      }
     },
     cash_high: {
       emoji: '🪑',
       win: false,
       title: 'CEO Bù Nhìn',
-      desc: 'Gọi vốn quá đà, cổ phần bị pha loãng, Hội đồng quản trị biểu quyết đá bạn khỏi ghế CEO.'
+      desc: 'Gọi vốn quá đà, cổ phần bị pha loãng, Hội đồng quản trị biểu quyết đá bạn khỏi ghế CEO.',
+      lesson: {
+        concept: 'Pha loãng cổ phần',
+        text: 'Gọi vốn bằng cổ phần thường làm giảm tỷ lệ sở hữu của người sáng lập, gọi quá nhiều thì dễ mất quyền quyết định. Bạn chỉ nên gọi vừa đủ cho mục tiêu từng chặng để giữ quyền kiểm soát.',
+        question: 'Bạn sẵn sàng nhượng quyền quyết định nào khi quỹ đề nghị cử cố vấn ngồi họp chung?'
+      }
     },
     product_low: {
       emoji: '🐛',
       win: false,
       title: 'Chúa Tể Bug',
-      desc: 'App lag như mạng cá mập cắn cáp, người dùng xóa app chỉ sau 3 giây trải nghiệm.'
+      desc: 'App lag như mạng cá mập cắn cáp, người dùng xóa app chỉ sau 3 giây trải nghiệm.',
+      lesson: {
+        concept: 'Nợ kỹ thuật',
+        text: 'Ép tiến độ và bỏ qua chất lượng giúp xong việc nhanh, nhưng lỗi âm thầm tích tụ thành nợ. Dành thời gian dọn lỗi sớm giúp bạn tránh cái giá đắt khi hệ thống sập giữa lúc cao điểm.',
+        question: 'Ở dự án hiện tại, phần làm tạm nào bạn cần sửa trước khi nó gây sự cố?'
+      }
     },
     product_high: {
       emoji: '🎨',
       win: false,
       title: 'Nghệ Sĩ Code Dạo',
-      desc: 'Mải mê tối ưu hoàn hảo từng dòng code, quên bán hàng, thị trường lặng lẽ bỏ qua bạn.'
+      desc: 'Mải mê tối ưu hoàn hảo từng dòng code, quên bán hàng, thị trường lặng lẽ bỏ qua bạn.',
+      lesson: {
+        concept: 'Sản phẩm khả dụng tối thiểu (MVP)',
+        text: 'Nhiều nhóm mải hoàn thiện từng chi tiết theo ý mình trước khi cho khách hàng chạm vào sản phẩm. Đưa ra sớm một bản đơn giản đủ dùng sẽ cho bạn phản hồi thật trước khi dồn thêm công sức.',
+        question: 'Ý tưởng bạn đang làm cần bỏ bớt tính năng nào để khách thử được sớm hơn?'
+      }
     },
     morale_low: {
       emoji: '🚪',
       win: false,
       title: 'Sếp Độc Tài',
-      desc: 'Nhân sự đồng loạt nộp đơn nghỉ việc sáng thứ Hai, còn mình bạn ngồi trực fanpage.'
+      desc: 'Nhân sự đồng loạt nộp đơn nghỉ việc sáng thứ Hai, còn mình bạn ngồi trực fanpage.',
+      lesson: {
+        concept: 'Giữ chân nhân sự',
+        text: 'Làm quá sức kéo dài khiến người giỏi cũng rời đi, và tìm người thay thường tốn cả tiền lẫn thời gian. Bạn cần sắp xếp khối lượng hợp lý để giữ nhịp làm việc đủ bền cho cả nhóm.',
+        question: 'Sau đợt chạy nước rút kéo dài, bạn làm gì để nhóm hồi sức và gắn bó?'
+      }
     },
     morale_high: {
       emoji: '🧋',
       win: false,
       title: 'Chủ Tịch Công Đoàn',
-      desc: 'Công ty biến thành câu lạc bộ trà chiều, ai cũng vui vẻ nhưng không ai chịu làm việc.'
+      desc: 'Công ty biến thành câu lạc bộ trà chiều, ai cũng vui vẻ nhưng không ai chịu làm việc.',
+      lesson: {
+        concept: 'Văn hóa trách nhiệm',
+        text: 'Không khí vui vẻ là điểm cộng lớn, nhưng thiếu mục tiêu chung sẽ khiến cả nhóm dễ làm cầm chừng. Đội ngũ vừa vui vừa hiệu quả khi bạn thống nhất kết quả cần đạt và trách nhiệm từng người.',
+        question: 'Chuyển sang làm từ xa hoàn toàn, bạn đo trách nhiệm mỗi người bằng tiêu chí nào?'
+      }
     },
     users_low: {
       emoji: '👻',
       win: false,
       title: 'Startup Vô Hình',
-      desc: 'Doanh thu bằng 0, chỉ có mẹ bạn và 2 người bạn thân tải app ủng hộ.'
+      desc: 'Doanh thu bằng 0, chỉ có mẹ bạn và 2 người bạn thân tải app ủng hộ.',
+      lesson: {
+        concept: 'Kiểm chứng nhu cầu',
+        text: 'Lời khen từ người thân dễ khiến bạn tưởng có nhu cầu, dù ngoài thị trường chưa ai chịu mua. Trò chuyện trực tiếp với khách lạ và thử bán sớm sẽ cho biết nhu cầu có thật hay không.',
+        question: 'Ngoài người quen, bạn đã nói chuyện với bao nhiêu khách hàng tiềm năng trong tháng vừa qua?'
+      }
     },
     users_high: {
       emoji: '⭐',
       win: false,
       title: 'Nạn Nhân Của Sự Nổi Tiếng',
-      desc: 'Khách tăng sốc làm sập hệ thống thanh toán, cộng đồng mạng đồng loạt đánh giá 1 sao.'
+      desc: 'Khách tăng sốc làm sập hệ thống thanh toán, cộng đồng mạng đồng loạt đánh giá 1 sao.',
+      lesson: {
+        concept: 'Năng lực mở rộng',
+        text: 'Khách tăng đột biến nhờ truyền thông dễ làm hỏng trải nghiệm khi năng lực phục vụ chưa theo kịp. Muốn tăng trưởng bền, bạn cần chuẩn bị hạ tầng và nhân sự trước mỗi đợt kéo khách lớn.',
+        question: 'Giả sử khách tăng vọt sau một bài truyền thông, khâu nào bên bạn quá tải trước?'
+      }
     },
     timeout: {
       emoji: '😴',
       win: false,
       title: 'Chậm Chân Mất Deal',
-      desc: 'Hết 60 giây! Nhà đầu tư đã ngủ gật vì bạn cân nhắc quá lâu.'
+      desc: 'Hết 60 giây! Nhà đầu tư đã ngủ gật vì bạn cân nhắc quá lâu.',
+      lesson: {
+        concept: 'Tốc độ ra quyết định',
+        text: 'Kinh doanh hiếm khi đủ dữ liệu, nên chờ mọi thứ thật chắc chắn thường làm cơ hội vuột mất. Việc sửa lại được thì bạn nên chốt nhanh, chỉ quyết định khó đảo ngược mới cần chậm lại cân nhắc.',
+        question: 'Có quyết định nhỏ nào trong tuần này bạn đang chần chừ dù hoàn toàn sửa lại được?'
+      }
     },
     win: {
       emoji: '🦄',
       win: true,
       title: 'Kỳ Lân Bất Tử',
-      desc: 'Chốt thành công vòng gọi vốn Series A, startup của bạn chính thức cất cánh!'
+      desc: 'Chốt thành công vòng gọi vốn Series A, startup của bạn chính thức cất cánh!',
+      lesson: {
+        concept: 'Cân bằng nguồn lực',
+        text: 'Cân bằng tiền, sản phẩm, nhân sự và khách hàng giúp công ty đứng vững và gọi được vốn. Có vốn rồi, phần khó là dùng tiền cho đúng và đáp ứng kỳ vọng của nhà đầu tư.',
+        question: 'Trước lựa chọn ký ngay hay giữ giá ở thẻ cuối, bạn ưu tiên yếu tố nào?'
+      }
     }
   };
 
@@ -358,6 +408,10 @@
     endStatus: $('gv-end-status'),
     endTitle: $('gv-end-title'),
     endDesc: $('gv-end-desc'),
+    lessonCard: $('gv-lesson-card'),
+    lessonConcept: $('gv-lesson-concept'),
+    lessonText: $('gv-lesson-text'),
+    lessonQuestion: $('gv-lesson-question'),
     endCards: $('gv-end-cards'),
     endTime: $('gv-end-time'),
     endStatsList: $('gv-end-stats-list'),
@@ -499,6 +553,24 @@
       });
     } catch (e) {
       els.shell.scrollIntoView(true);
+    }
+  }
+
+  function ensureGameTopVisible() {
+    let topObstacle = 0;
+    const header = document.querySelector('.site-header');
+    if (header) {
+      const headerStyle = window.getComputedStyle(header);
+      if (headerStyle.position === 'sticky' || headerStyle.position === 'fixed') {
+        const headerRect = header.getBoundingClientRect();
+        if (headerRect.top <= 1 && headerRect.bottom > 0) {
+          topObstacle = headerRect.bottom;
+        }
+      }
+    }
+    const shellRect = els.shell.getBoundingClientRect();
+    if (shellRect.top < topObstacle) {
+      scrollToGame();
     }
   }
 
@@ -927,6 +999,16 @@
     els.endStatus.textContent = ending.win ? 'CHỐT DEAL THÀNH CÔNG' : 'KHỞI NGHIỆP THẤT BẠI';
     els.endTitle.textContent = ending.title;
     els.endDesc.textContent = ending.desc;
+    if (els.lessonCard) {
+      if (ending.lesson) {
+        els.lessonCard.hidden = false;
+        els.lessonConcept.textContent = ending.lesson.concept;
+        els.lessonText.textContent = ending.lesson.text;
+        els.lessonQuestion.textContent = ending.lesson.question;
+      } else {
+        els.lessonCard.hidden = true;
+      }
+    }
     els.endCards.textContent = `${cardsSurvived} / ${state.totalCards}`;
     els.endTime.textContent = timeStr;
 
@@ -956,6 +1038,7 @@
     } catch (e) {
       els.endTitle.focus();
     }
+    ensureGameTopVisible();
   }
 
   /* =====================================================================
