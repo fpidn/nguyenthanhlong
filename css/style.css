@@ -2792,3 +2792,156 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     transform: none;
   }
 }
+
+/* ---------- Mục Game và Test trên Trang chủ ---------- */
+.kt-trang-chu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kt-muc {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 22px;
+  padding: 16px 20px;
+  min-width: 0;
+  transition: border-color .15s;
+}
+
+.kt-muc:hover {
+  border-color: var(--line-2);
+}
+
+.kt-muc-anh {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--placeholder);
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.kt-muc-anh:hover {
+  border-color: var(--line-2);
+  box-shadow: var(--shadow);
+}
+
+.kt-muc-anh img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.kt-muc-noi-dung {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kt-muc-meta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent);
+}
+
+.kt-muc-noi-dung h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.kt-muc-noi-dung h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.kt-muc-noi-dung h3 a:hover {
+  color: var(--accent);
+}
+
+.kt-muc-mo-ta {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 620px;
+  overflow-wrap: break-word;
+}
+
+.kt-muc-hanh-dong {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.kt-muc-hanh-dong .btn {
+  white-space: nowrap;
+}
+
+/* Màn hình vừa: hạ nút xuống dưới phần chữ để nội dung không bị hẹp */
+@media (max-width: 760px) {
+  .kt-muc {
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px 18px;
+  }
+  .kt-muc-anh {
+    grid-row: span 2;
+    align-self: center;
+  }
+  .kt-muc-hanh-dong {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+/* Điện thoại: xếp ảnh lên trên để chữ thoáng và nút đủ rộng dễ bấm */
+@media (max-width: 640px) {
+  .kt-muc {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+  }
+  .kt-muc-anh {
+    grid-row: auto;
+    align-self: auto;
+  }
+  .kt-muc-noi-dung h3 {
+    font-size: 18px;
+  }
+  .kt-muc-mo-ta {
+    max-width: none;
+    font-size: 14px;
+  }
+  .kt-muc-hanh-dong {
+    grid-column: auto;
+    margin-top: 2px;
+  }
+  .kt-muc-hanh-dong .btn {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+/* Tôn trọng tùy chọn giảm chuyển động cho thẻ Game và Test */
+@media (prefers-reduced-motion: reduce) {
+  .kt-muc,
+  .kt-muc-anh,
+  .kt-muc-hanh-dong .btn {
+    transition: none;
+  }
+  .kt-muc-hanh-dong .btn:hover {
+    transform: none;
+  }
+}
