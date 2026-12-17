@@ -1,5 +1,6 @@
 <!doctype html>
 <!--
+  PHIÊN BẢN KHUNG: 1.0 (17/12/2026)
   HƯỚNG DẪN CHO CLAUDE (khi người dùng gửi file này và nhờ tạo artifact):
   1. Hỏi người dùng muốn theo dõi mã nào (nếu họ chưa nói). Họ chưa chọn mã cũng được, khi đó bỏ qua bước 2.
   2. Nếu bạn có công cụ truy cập mạng (chạy lệnh, curl, Python...), nạp sẵn giá từng phiên vào khối du-lieu-nhung,
@@ -47,12 +48,21 @@
   KHI NGƯỜI DÙNG NHỜ "CẬP NHẬT BÁO CÁO": đọc bản đang chạy của artifact, đọc báo cáo gốc của kỳ mới như ở bước 2, thêm kỳ mới và sửa kỳ cũ nếu
   bản soát xét hoặc kiểm toán khác số cũ, tính lại ghi chú định giá trong nhat_ky, xoá meta.bctc_web, rồi đăng lại.
   Không tự đổi lai_gui, bu_rui_ro hay cách tính vùng giá: đó là lựa chọn của người dùng.
+
+  KHI NGƯỜI DÙNG NHỜ NÂNG CẤP ARTIFACT ĐÃ CÓ LÊN PHIÊN BẢN NÀY:
+  - Đọc bản đang chạy của artifact, so số phiên bản với bản này (không có số phiên bản là bản trước 1.0).
+  - Nếu người dùng đã tự sửa khung (thêm cột, đổi nhãn, đổi cách tính...), nói rõ phần nào sẽ mất khi thay khung mới và hỏi trước, rồi làm lại phần đó trên bản mới.
+  - Dữ liệu nằm trong khối du-lieu-nhung của bản đang chạy: chép NGUYÊN khối du-lieu-nhung (gồm meta, gia_dinh, nhat_ky và các bộ dữ liệu khác) sang file mới trước khi đăng, kiểm tra JSON đọc được.
+  - Đăng đè lên CHÍNH artifact cũ (cùng đường dẫn), không tạo artifact mới.
+  - Giữ nguyên khai báo khả năng và chế độ chia sẻ của artifact cũ.
+  - Làm xong, báo rõ số phiên bản cũ và mới. Không chắc thì dừng lại hỏi.
 -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theo dõi cổ phiếu</title>
+<meta name="khung-phien-ban" content="1.0">
 <meta name="claude:search" content="Khung theo dõi một cổ phiếu Việt Nam: giá, vùng định giá mua và chốt, tín hiệu kỹ thuật, kết quả kinh doanh, nợ vay, khối ngoại, backtest và nhật ký. Người dùng nhập mã cổ phiếu và bấm nút để Claude tự tìm số liệu và điền vào. Dạng bảng điều khiển nhiều tab với thẻ chỉ số, biểu đồ và bảng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +89,11 @@ body { margin: 0; }
 @media (max-width: 640px) { #dash-root { padding: 16px 12px 40px; } :root { --cds-font-size-title: 23px; } }
 
 #dash-root .hp{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+#dash-root .hp-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
 #dash-root .hp-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+#dash-root .hp-ver{font-size:12px;color:var(--color-fg-muted);white-space:nowrap}
+#dash-root .hp-ver a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#dash-root .hp-ver a:hover{color:var(--color-fg)}
 #dash-root .hp-take{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);margin:var(--cds-gap-xs) 0 0;line-height:1.5}
 #dash-root .hp-take b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
 #dash-root .hp-tabs{display:flex;gap:var(--cds-gap-xs);border-bottom:1px solid var(--color-border-line);flex-wrap:wrap}
@@ -163,7 +177,10 @@ body { margin: 0; }
 <div id="dash-root">
 <div class="hp">
   <header>
-    <h1 class="hp-title" id="tieu-de">Theo dõi <span class="ma-cp">—</span></h1>
+    <div class="hp-title-row">
+      <h1 class="hp-title" id="tieu-de">Theo dõi <span class="ma-cp">—</span></h1>
+      <span class="hp-ver">Phiên bản 1.0 · <a href="https://ga.edu.vn/cong-cu/theo-doi-co-phieu.html#phien-ban" target="_blank" rel="noopener noreferrer">Xem bản mới</a></span>
+    </div>
     <p class="hp-take" id="takeaway">
       Giá <b data-source="chi_bao_moi_nhat" data-field="close" data-row="0">—</b>
       (phiên <span data-source="chi_bao_moi_nhat" data-field="date" data-row="0">—</span>):

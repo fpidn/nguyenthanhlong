@@ -33,7 +33,9 @@
       <h1>Khung theo dõi cổ phiếu chạy cùng Claude</h1>
       <p class="tool-hero-lead">Bạn sẽ có một trang theo dõi riêng cho mã cổ phiếu mình quan tâm, gom chung giá, định giá, báo cáo tài chính, khối ngoại (nhà đầu tư nước ngoài) và nhật ký đầu tư. Tôi làm sẵn một file khung để bạn tải về rồi gửi cho Claude kèm mã muốn xem.</p>
       <div class="actions">
-        <a href="../tai-ve/khung-theo-doi-co-phieu.html" download="khung-theo-doi-co-phieu.html" class="btn btn-dark">Tải khung về (HTML, khoảng 155 KB)</a>
+        <!-- PHIEN-BAN:theo-doi-co-phieu:nut-tai:BAT-DAU -->
+        <a href="../tai-ve/khung-theo-doi-co-phieu-v1.0.html" download="khung-theo-doi-co-phieu-v1.0.html" class="btn btn-dark">Tải khung về (v1.0)</a>
+        <!-- PHIEN-BAN:theo-doi-co-phieu:nut-tai:KET-THUC -->
         <a href="../tai-ve/ban-mau-theo-doi-co-phieu.html" class="btn btn-light">Xem bản mẫu</a>
         <a href="#cach-dung" class="btn btn-light">Xem cách dùng</a>
       </div>
@@ -171,6 +173,34 @@
           <p class="prompt-text" id="prompt-bao-cao-moi">Cập nhật báo cáo tài chính kỳ mới nhất cho artifact theo dõi cổ phiếu của tôi, ưu tiên đọc từ báo cáo gốc nếu truy cập được, làm theo hướng dẫn ở đầu file.</p>
           <button type="button" class="copy-btn" data-copy-target="#prompt-bao-cao-moi">Chép</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" id="phien-ban" aria-labelledby="tieu-de-phien-ban">
+    <h2 id="tieu-de-phien-ban">Phiên bản</h2>
+    <div class="tool-version-grid">
+      <div class="card tool-version-card">
+        <h3>Bản mới nhất</h3>
+        <!-- PHIEN-BAN:theo-doi-co-phieu:phien-ban:BAT-DAU -->
+        <div class="tool-version-head">
+          <span class="tag">v1.0</span>
+          <span class="meta">Cập nhật ngày 17/12/2026</span>
+        </div>
+        <ul class="tool-version-list">
+          <li>Bản đầu tiên có đánh số phiên bản. Trong khung có dòng cho biết đang dùng bản nào và cách nâng cấp giữ nguyên dữ liệu.</li>
+        </ul>
+        <!-- PHIEN-BAN:theo-doi-co-phieu:phien-ban:KET-THUC -->
+        <p class="tool-version-check">Để xem mình đang ở bản nào, bạn nhìn dòng chữ nhỏ ở đầu trang gần tiêu đề (nếu không thấy số phiên bản thì là bản trước 1.0).</p>
+      </div>
+      <div class="card tool-version-card">
+        <h3>Nâng cấp không mất dữ liệu</h3>
+        <p class="tool-version-note">Tải file khung bản mới ở đầu trang, gửi kèm cho Claude rồi dán câu lệnh bên dưới:</p>
+        <div class="prompt-box">
+          <p class="prompt-text" id="prompt-nang-cap">Tôi gửi kèm file khung phiên bản mới. Hãy nâng cấp artifact theo dõi cổ phiếu của tôi ở [dán đường dẫn] lên phiên bản này, làm theo hướng dẫn ở đầu file và giữ nguyên dữ liệu đã lưu.</p>
+          <button type="button" class="copy-btn" data-copy-target="#prompt-nang-cap">Chép</button>
+        </div>
+        <p class="tool-version-note">Nếu từng nhờ Claude sửa riêng khung, bạn hãy nói cho Claude biết để làm lại phần đó trên bản mới.</p>
       </div>
     </div>
   </section>

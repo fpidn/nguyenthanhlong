@@ -1520,3 +1520,100 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     padding: 0 12px 12px;
   }
 }
+
+/* ---------- Khối phiên bản và nâng cấp ở trang hướng dẫn công cụ ---------- */
+#phien-ban {
+  scroll-margin-top: 84px;
+}
+
+.tool-version-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.tool-version-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tool-version-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tool-version-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.tool-version-list {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.tool-version-list li + li {
+  margin-top: 4px;
+}
+
+/* Lịch sử các phiên bản cũ thu gọn trong thẻ details */
+.tool-version-old {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.tool-version-old summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tool-version-history {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tool-version-entry-head {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.tool-version-check,
+.tool-version-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.tool-version-check {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .tool-version-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tool-version-card {
+    padding: 16px;
+  }
+}

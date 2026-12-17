@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bản mẫu: Reading Log</title>
+<meta name="khung-phien-ban" content="1.0">
 <meta name="claude:search" content="A literature log shaped like a spreadsheet: a table of academic papers with notes, appraisal scores, tags and cross-paper findings. Each paper opens in a full view where you can edit each field in place and chat with Claude about it. Similar to a reference manager or a literature review matrix in Excel. Light and dark themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +41,9 @@ h1,h2,h3{font-family:var(--serif); font-weight:600; margin:0}
 
 .top{flex:none; display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 20px; border-bottom:1px solid var(--rule); background:var(--sheet)}
 .top h1{font-size:1.45rem; letter-spacing:.005em}
+.top .ver{font-size:.76rem; color:var(--muted); white-space:nowrap}
+.top .ver a{color:inherit; text-decoration:underline; text-underline-offset:2px}
+.top .ver a:hover{color:var(--ink)}
 .top .sp{flex:1}
 .status{font-size:.82rem; color:var(--muted)}
 .btn{border:1px solid var(--rule); background:var(--sheet); padding:7px 12px; border-radius:6px; cursor:pointer}
@@ -361,6 +365,7 @@ body.ro #impBtn, body.ro #resBtn{display:none!important}
 
 <header class="top">
   <h1>Reading Log</h1>
+  <span class="ver">v1.0 · <a href="https://ga.edu.vn/cong-cu/reading-log.html#phien-ban" target="_blank" rel="noopener noreferrer">Check for updates</a></span>
   <span class="status" id="status">Starting…</span>
   <span class="sp"></span>
   <button class="btn" id="toolsBtn" aria-expanded="true" aria-controls="viewsBar toolsBar" title="Show or hide the views and filters (shortcut: Alt+F)">Hide filters</button>
