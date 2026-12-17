@@ -1627,3 +1627,75 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
   color: var(--muted);
   max-width: 740px;
 }
+
+/* ---------- Mục Công việc trên trang Giới thiệu: nhãn Hiện tại / Trước đây ---------- */
+.timeline-wrap > div {
+  min-width: 0;
+}
+
+.timeline-wrap h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.timeline-wrap .timeline + h3 {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Đoạn tóm tắt công việc trước đây, gọn và tự xuống dòng ở màn hình nhỏ */
+.timeline-wrap p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  overflow-wrap: break-word;
+}
+
+.timeline-wrap p + p {
+  margin-top: 8px;
+}
+
+/* ---------- Chỉnh bố cục trang Giới thiệu: mốc hoạt động & khung Công việc / Học vấn ---------- */
+/* Mốc hoạt động: thu hẹp cột năm còn 48px, đưa chấm tròn vào đệm trái của từng mục để cột phải cách chữ cột trái 40px */
+.milestone-list {
+  padding-left: 0;
+  column-gap: 40px;
+}
+
+.milestone-list li {
+  grid-template-columns: 48px minmax(0, 1fr);
+  padding-left: 28px;
+}
+
+.milestone-list li::before {
+  left: 0;
+}
+
+/* Hai thẻ Công việc và Học vấn rộng bằng nhau và cao bằng nhau trên máy tính */
+.timeline-wrap {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+/* Điện thoại: giữ bố cục 1 cột và chừa chỗ cho chấm tròn để không vỡ */
+@media (max-width: 640px) {
+  .milestone-list {
+    columns: 1;
+  }
+
+  .milestone-list li {
+    grid-template-columns: 1fr;
+    padding-left: 28px;
+  }
+
+  .timeline-wrap {
+    grid-template-columns: 1fr;
+  }
+}

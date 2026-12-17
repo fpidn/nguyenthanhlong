@@ -204,7 +204,6 @@ function thuGon(khung, soHien, chu, chiDienThoai) {
   khung.insertAdjacentElement('afterend', nut);
   return moHet;
 }
-thuGon(document.querySelector('.timeline-wrap .timeline'), 4, 'công việc trước đây', true);
 thuGon(document.querySelector('.certs ul'), 3, 'chứng chỉ', true);
 
 // Trang Giới thiệu: lọc ảnh + xem ảnh lớn
