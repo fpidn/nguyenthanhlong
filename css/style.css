@@ -2945,3 +2945,205 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     transform: none;
   }
 }
+
+/* ---------- Dòng dẫn sang trang Vui là chính trên Micro-Tools ---------- */
+.kt-chuyen-trang {
+  margin: 20px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  scroll-margin-top: 84px;
+}
+
+.kt-chuyen-trang a {
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Điều chỉnh thanh menu 6 mục (thêm Vui là chính) ---------- */
+/* Máy tính: giữ tên web và 6 mục nằm gọn trên một dòng */
+.site-header {
+  flex-wrap: nowrap;
+}
+
+.brand {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.nav {
+  flex-wrap: nowrap;
+}
+
+.nav a {
+  white-space: nowrap;
+}
+
+/* Màn hình máy tính vừa (861px–980px): thu gọn nhẹ để cả thanh vẫn nằm trên một dòng */
+@media (max-width: 980px) {
+  .site-header {
+    gap: 12px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+  .nav {
+    font-size: 14px;
+    gap: 2px;
+  }
+  .nav a {
+    padding: 8px 10px;
+  }
+  .nav a.nav-contact {
+    margin-left: 4px;
+    padding: 8px 14px;
+  }
+}
+
+/* Màn hình 641px–860px: chia gọn 2 hàng, hàng trên tên web, hàng dưới đủ 6 mục trên một dòng */
+@media (max-width: 860px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .nav {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 10px;
+    line-height: 1.2;
+  }
+  .nav a.nav-contact {
+    margin-left: auto;
+    padding: 0 16px;
+  }
+}
+
+/* Điện thoại (từ 640px trở xuống): đưa nút Liên hệ lên cùng hàng tên web ở góc phải, hàng dưới 5 mục một dòng */
+@media (max-width: 640px) {
+  .site-header {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px 10px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 10px;
+    min-height: 36px;
+    max-width: calc(100% - 88px);
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .nav {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    line-height: 1.2;
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  .nav a:not(.nav-contact) {
+    padding: 0 8px;
+  }
+  .nav a.nav-contact {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    margin-left: 0;
+    padding: 0 14px;
+    min-height: 36px;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+}
+
+/* Màn hình 400px–480px (gồm 414px): giữ 5 mục gọn một dòng, cỡ chữ 13px */
+@media (max-width: 480px) {
+  .nav {
+    font-size: 13px;
+    gap: 0;
+  }
+  .nav a:not(.nav-contact) {
+    padding: 0 4px;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Màn hình 375px–399px (gồm 375px): cỡ chữ 12px, đệm vừa tay, không tràn ngang */
+@media (max-width: 399px) {
+  .nav {
+    font-size: 12px;
+    gap: 0;
+  }
+  .nav a:not(.nav-contact) {
+    padding: 0 3px;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Màn hình 360px–374px (gồm 360px): thu nhẹ đệm ngang để 5 mục đứng gọn một dòng */
+@media (max-width: 374px) {
+  .nav a:not(.nav-contact) {
+    padding: 0 2px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Màn hình dưới 360px (gồm 320px): bớt đệm hai bên thanh đầu trang, ghi đè quy tắc xuống dòng cũ */
+@media (max-width: 359px) {
+  .site-header {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 8px;
+    max-width: calc(100% - 76px);
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+  .nav {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+    font-size: 12px;
+  }
+  .nav a:not(.nav-contact) {
+    padding: 0 2px;
+    letter-spacing: -0.025em;
+  }
+  .nav a.nav-contact {
+    right: 6px;
+    padding: 0 11px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+}
