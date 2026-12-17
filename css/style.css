@@ -3147,3 +3147,145 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     letter-spacing: 0;
   }
 }
+
+/* ---------- Bố cục gọn 2 cột trên máy tính ---------- */
+/* Thu gọn chiều rộng tối đa của khung nội dung chính còn 1120px */
+.container {
+  max-width: 1120px;
+}
+
+/* Từ 861px trở lên: xếp 2 cột gọn cho mục Vui là chính trên Trang chủ và các nhóm thẻ .the-doi */
+@media (min-width: 861px) {
+  /* Trang chủ — mục #game-va-test: 2 cột bằng nhau, cao bằng nhau; thẻ lẻ vẫn giữ bề rộng 1 cột */
+  .kt-trang-chu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .kt-muc {
+    display: grid;
+    grid-template-columns: clamp(150px, 15vw, 164px) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-items: start;
+    gap: 12px 16px;
+    padding: 16px 18px;
+    height: 100%;
+  }
+
+  .kt-muc-anh {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+  }
+
+  .kt-muc-noi-dung {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .kt-muc-mo-ta {
+    max-width: none;
+  }
+
+  .kt-muc-hanh-dong {
+    grid-column: 2;
+    grid-row: 2;
+    justify-content: flex-start;
+    align-self: end;
+  }
+
+  /* Lưới 2 cột cho các thẻ .tool-feature được bọc trong .the-doi (.tool-feature ngoài .the-doi giữ nguyên) */
+  .the-doi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  /* Xếp dọc từng thẻ trong .the-doi và xóa lề trên cũ giữa hai thẻ liền nhau để hai cột thẳng hàng */
+  .the-doi > .tool-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+    margin-top: 0;
+    min-width: 0;
+  }
+
+  .the-doi > .tool-feature + .tool-feature {
+    margin-top: 0;
+  }
+
+  /* Dùng CSS order để đưa ảnh lên trên trong khi vẫn giữ tiêu đề đứng trước trong HTML */
+  .the-doi > .tool-feature > .tool-feature-media {
+    order: -1;
+    width: 100%;
+  }
+
+  /* Ảnh tỉ lệ 16/10 cho trang cong-cu.html và vui-la-chinh.html; 16/9 cắt từ đỉnh ảnh cho Trang chủ (.section) */
+  .the-doi .tool-feature-media img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .section .the-doi .tool-feature-media img {
+    aspect-ratio: 16 / 9;
+    object-position: top;
+  }
+
+  /* Phần nội dung co giãn đủ chiều cao còn lại để hàng nút hai thẻ thẳng nhau ở đáy */
+  .the-doi > .tool-feature > .tool-feature-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  /* Giữ tiêu đề 21px gọn mắt, ghi đè quy tắc cũ gồm cả .kt-nhom-cong-cu .tool-feature h3 */
+  .the-doi .tool-feature h2,
+  .the-doi .tool-feature h3,
+  .kt-nhom-cong-cu .the-doi .tool-feature h3 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+
+  .the-doi .tool-feature-desc {
+    max-width: none;
+  }
+
+  /* Đẩy hàng nút xuống đáy thẻ và giữ 3 nút gọn trên một hàng ở bề ngang khoảng 528px, tự xuống hàng khi hẹp hơn */
+  .the-doi > .tool-feature .actions {
+    margin-top: auto;
+    padding-top: 8px;
+    gap: 8px;
+  }
+
+  .the-doi > .tool-feature .actions .btn {
+    padding: 10px 14px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Tiêu đề hero Trang chủ: một dòng trên máy tính và không tách tên ---------- */
+/* Giảm cỡ chữ từ 46px còn 38px để tiêu đề nằm trọn một dòng từ 1100px trở lên (dư khoảng 45–85px khi khung rộng 1120px) */
+.hero h1 {
+  font-size: 38px;
+}
+
+/* Giữ trọn cụm tên riêng trên cùng một dòng ở mọi cỡ màn hình */
+.hero h1 .name {
+  white-space: nowrap;
+}
+
+/* Điện thoại (từ 640px trở xuống): co cỡ chữ theo chiều ngang để giữ nguyên tên mà không tràn ngang ở 320px */
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: clamp(24px, 7.8vw, 34px);
+  }
+}
