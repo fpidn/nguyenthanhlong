@@ -2057,3 +2057,58 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     padding: 7px 12px;
   }
 }
+
+/* ---------- Tài liệu tham khảo cuối bài viết ---------- */
+.prose .tham-khao {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  scroll-margin-top: 84px;
+  min-width: 0;
+}
+
+.prose .tham-khao h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.prose .tham-khao ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.prose .tham-khao li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.prose .tham-khao li + li {
+  margin-top: 10px;
+}
+
+/* Cho phép bẻ chuỗi DOI dài để không tràn ngang trên màn hình nhỏ (375px) */
+.prose .tham-khao a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-underline-offset: 3px;
+}
+
+/* Đặt liên kết "Xem tóm tắt" tách gọn dưới phần trích dẫn để dễ đọc và dễ bấm */
+.prose .tham-khao li > span {
+  display: block;
+}
+
+.prose .tham-khao .tham-khao-tom-tat {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 500;
+}
