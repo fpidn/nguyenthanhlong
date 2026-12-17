@@ -1699,3 +1699,361 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Trang Tài liệu ---------- */
+.tai-lieu-ds {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Thẻ bài nghiên cứu: 2 cột trên máy tính (trái nội dung chính, phải ô ghi chú nền nhạt) */
+.tai-lieu {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 24px 32px;
+  align-items: start;
+  padding: 26px 28px;
+  scroll-margin-top: 84px;
+  min-width: 0;
+}
+
+.tai-lieu-chinh {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tai-lieu-meta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tai-lieu h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Tên gốc tiếng Anh, nhóm tác giả và nơi công bố */
+.tai-lieu-goc {
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tai-lieu-ten-goc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink-2);
+  overflow-wrap: break-word;
+}
+
+.tai-lieu-tac-gia {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+.tai-lieu-muc h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tai-lieu-muc p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.tai-lieu-muc p + p,
+.tai-lieu-muc ul + p {
+  margin-top: 8px;
+}
+
+.tai-lieu-muc ul {
+  margin: 8px 0 0;
+  padding-left: 1.25em;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tai-lieu-muc li strong {
+  color: var(--ink);
+}
+
+/* Khối trích dẫn APA thu gọn trong thẻ details */
+.tai-lieu-apa {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  min-width: 0;
+}
+
+.tai-lieu-apa summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tai-lieu-apa summary::-webkit-details-marker {
+  display: none;
+}
+
+.tai-lieu-apa summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.tai-lieu-apa[open] summary::after {
+  content: "−";
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tai-lieu-apa .prompt-box {
+  margin: 0 12px 12px;
+  background: var(--surface);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tai-lieu-apa .prompt-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tai-lieu-apa .copy-btn {
+  align-self: flex-start;
+}
+
+.tai-lieu-hanh-dong {
+  min-width: 0;
+}
+
+.tai-lieu-hanh-dong .btn {
+  width: 100%;
+}
+
+/* Cột phải: xếp dọc ô tóm lược nhanh, trích dẫn APA và nút đọc bản gốc */
+.tai-lieu-cot-phu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Ô tóm lược nhanh: Điều đáng nhớ và Lưu ý khi đọc nằm chung ô nền nhạt */
+.tai-lieu-phu {
+  padding: 18px 20px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.tai-lieu-o + .tai-lieu-o {
+  padding-top: 16px;
+  border-top: 1px solid var(--line-2);
+}
+
+.tai-lieu-o h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tai-lieu-o-luu-y h3 {
+  color: var(--muted);
+}
+
+.tai-lieu-o p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+/* Ghi chú nối hai bài cùng nhóm nghiên cứu */
+.tai-lieu-lien-ket {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--deep);
+}
+
+.tai-lieu-lien-ket a {
+  font-weight: 600;
+  color: var(--deep);
+  text-underline-offset: 3px;
+}
+
+.tai-lieu-lien-ket a:hover {
+  color: var(--accent-hover);
+}
+
+/* Ghi chú bản quyền và dẫn sang công cụ Reading Log cuối trang */
+.tai-lieu-ghi-chu {
+  margin-top: 20px;
+  padding: 18px 22px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tai-lieu-ghi-chu p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.tai-lieu-ghi-chu a {
+  font-weight: 600;
+}
+
+/* Màn hình vừa: chuyển thẻ Tài liệu thành 1 cột */
+@media (max-width: 900px) {
+  .tai-lieu {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px;
+  }
+}
+
+/* Điện thoại: giữ thẻ gọn và dễ bấm */
+@media (max-width: 640px) {
+  .tai-lieu-ds {
+    gap: 16px;
+  }
+  .tai-lieu {
+    padding: 18px 16px;
+    gap: 16px;
+  }
+  .tai-lieu h2 {
+    font-size: 20px;
+  }
+  .tai-lieu-phu {
+    padding: 16px;
+  }
+  .tai-lieu-hanh-dong .btn {
+    width: 100%;
+  }
+  .tai-lieu-lien-ket {
+    padding: 12px 16px;
+  }
+  .tai-lieu-ghi-chu {
+    padding: 16px;
+  }
+}
+
+/* Màn hình rất nhỏ (320px): thu hẹp đệm thẻ Tài liệu để tránh tràn ngang */
+@media (max-width: 359px) {
+  .tai-lieu {
+    padding: 16px 14px;
+  }
+  .tai-lieu-phu {
+    padding: 14px;
+  }
+}
+
+/* ---------- Điều chỉnh menu 5 mục trên điện thoại ---------- */
+/* Từ 430px trở xuống (gồm 375px): giảm cỡ chữ còn 12px và thu gọn đệm ngang để 5 mục nằm gọn một dòng */
+@media (max-width: 430px) {
+  .nav {
+    flex-wrap: nowrap;
+    font-size: 12px;
+    gap: 0;
+  }
+  .nav a {
+    white-space: nowrap;
+    padding: 8px 5px;
+    letter-spacing: -0.01em;
+  }
+  .nav .nav-contact {
+    padding: 8px 9px;
+  }
+}
+
+/* Màn hình 360px: giảm nhẹ đệm ngang thêm để 5 mục vẫn đứng cùng một hàng, không tràn */
+@media (max-width: 368px) {
+  .nav a {
+    padding: 8px 4px;
+  }
+  .nav .nav-contact {
+    padding: 8px 8px;
+  }
+}
+
+/* Màn hình 320px (dưới 360px): cho phép menu xuống dòng gọn gàng, giữ cỡ chữ 12px */
+@media (max-width: 359px) {
+  .nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px 6px;
+    font-size: 12px;
+  }
+  .nav a {
+    padding: 7px 8px;
+    letter-spacing: 0;
+  }
+  .nav .nav-contact {
+    padding: 7px 12px;
+  }
+}
