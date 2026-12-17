@@ -50,7 +50,7 @@
   <section class="tool-section" aria-labelledby="ban-can-co">
     <h2 id="ban-can-co">Chuẩn bị trước khi dùng</h2>
     <ul class="tool-reqs">
-      <li class="card">Ứng dụng Claude cài trên máy tính, có tab Code (chỗ để Claude đọc file và dựng trang).</li>
+      <li class="card">Tài khoản Claude, dùng trên trang claude.ai hoặc ứng dụng Claude đều được.</li>
       <li class="card">Một mã cổ phiếu Việt Nam bạn muốn theo dõi.</li>
       <li class="card">Một ít thời gian chờ, vì mỗi phần việc Claude làm có thể mất vài phút. Lượt chạy tính vào hạn mức tài khoản Claude của bạn.</li>
     </ul>
@@ -68,11 +68,12 @@
       <li class="card">
         <div class="tool-step-body">
           <h3>Gửi file cho Claude</h3>
-          <p>Mở ứng dụng Claude, vào tab Code rồi đính kèm file vừa tải. Sau đó dán câu lệnh bên dưới để Claude dựng trang riêng (gọi là artifact), nhớ thay HPG bằng mã bạn muốn.</p>
+          <p>Mở một cuộc trò chuyện mới với Claude, đính kèm file vừa tải rồi dán câu lệnh bên dưới để Claude dựng trang riêng (gọi là artifact), nhớ thay HPG bằng mã bạn muốn.</p>
           <div class="prompt-box">
-            <p class="prompt-text" id="prompt-tao-moi">Đọc hướng dẫn ở đầu file này rồi tạo cho tôi một artifact theo dõi cổ phiếu mã HPG. Nạp sẵn giá và khối ngoại, giữ nguyên phần còn lại của khung.</p>
+            <p class="prompt-text" id="prompt-tao-moi">Đọc hướng dẫn ở đầu file này rồi tạo cho tôi một artifact theo dõi cổ phiếu mã HPG. Nạp sẵn giá và khối ngoại nếu lấy được, giữ nguyên phần còn lại của khung.</p>
             <button type="button" class="copy-btn" data-copy-target="#prompt-tao-moi">Chép</button>
           </div>
+          <p>Nếu mở trang ra mà các nút gọi Claude chưa chạy, bạn nhắn lại trong cuộc trò chuyện đó: "Hãy khai báo khả năng cho artifact theo hướng dẫn ở đầu file."</p>
         </div>
       </li>
       <li class="card">
@@ -84,7 +85,7 @@
       <li class="card">
         <div class="tool-step-body">
           <h3>Bấm Chạy Claude</h3>
-          <p>Vào tab Chạy Claude, kiểm tra lại mã rồi bấm chạy. Claude sẽ tìm báo cáo tài chính, tính định giá và điền vào khung, phần nào xong sẽ hiện ra ngay. Mỗi phần có thể mất vài phút.</p>
+          <p>Lúc tạo trang, Claude nạp sẵn được tới đâu tuỳ cuộc trò chuyện có truy cập được nguồn dữ liệu hay không. Phần còn thiếu, bạn vào tab Chạy Claude, kiểm tra lại mã rồi bấm chạy để Claude tìm bổ sung và điền vào khung. Phần nào xong sẽ hiện ra ngay, mỗi phần có thể mất vài phút.</p>
           <figure class="tool-figure">
             <a href="../images/cong-cu/theo-doi-co-phieu/chay-claude.jpg" target="_blank" rel="noopener">
               <img src="../images/cong-cu/theo-doi-co-phieu/chay-claude.jpg" alt="Ảnh chụp tab Chạy Claude đang chạy đồng thời ba phần việc: báo cáo tài chính và định giá, giá và tín hiệu kỹ thuật, giao dịch khối ngoại" width="1280" height="800" loading="lazy">
@@ -155,6 +156,7 @@
 
   <section class="tool-section" aria-labelledby="cap-nhat">
     <h2 id="cap-nhat">Cập nhật về sau</h2>
+    <p>Khi cần cập nhật, bạn mở lại cuộc trò chuyện đã tạo trang, hoặc mở cuộc mới và dán kèm đường dẫn trang của bạn rồi gửi câu lệnh bên dưới.</p>
     <div class="tool-updates">
       <div class="card tool-update-card">
         <h3>Khi muốn cập nhật giá mới</h3>
@@ -166,7 +168,7 @@
       <div class="card tool-update-card">
         <h3>Khi có báo cáo quý mới</h3>
         <div class="prompt-box">
-          <p class="prompt-text" id="prompt-bao-cao-moi">Cập nhật báo cáo tài chính kỳ mới nhất cho artifact theo dõi cổ phiếu của tôi, đọc từ báo cáo gốc, làm theo hướng dẫn ở đầu file.</p>
+          <p class="prompt-text" id="prompt-bao-cao-moi">Cập nhật báo cáo tài chính kỳ mới nhất cho artifact theo dõi cổ phiếu của tôi, ưu tiên đọc từ báo cáo gốc nếu truy cập được, làm theo hướng dẫn ở đầu file.</p>
           <button type="button" class="copy-btn" data-copy-target="#prompt-bao-cao-moi">Chép</button>
         </div>
       </div>
@@ -182,7 +184,7 @@
       </details>
       <details>
         <summary>Số liệu lấy từ đâu?</summary>
-        <p>Giá và giao dịch khối ngoại lấy từ dữ liệu công khai của VNDirect và DNSE. Báo cáo tài chính lấy từ báo cáo gốc của doanh nghiệp nếu Claude đọc được, còn lại tìm trên web. Trang ghi rõ nguồn để bạn tự đối chiếu.</p>
+        <p>Giá và giao dịch khối ngoại ưu tiên lấy từ dữ liệu công khai của VNDirect và DNSE; báo cáo tài chính ưu tiên từ báo cáo gốc của doanh nghiệp nếu Claude truy cập được, còn lại tìm trên web. Trang ghi rõ nguồn để bạn tự đối chiếu.</p>
       </details>
       <details>
         <summary>Vì sao có ô để trống?</summary>

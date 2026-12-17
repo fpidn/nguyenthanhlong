@@ -50,7 +50,7 @@
   <section class="tool-section" aria-labelledby="ban-can-co">
     <h2 id="ban-can-co">Chuẩn bị trước khi dùng</h2>
     <ul class="tool-reqs">
-      <li class="card">Ứng dụng Claude cài trên máy tính, có tab Code (chỗ để Claude đọc file khung và dựng trang riêng).</li>
+      <li class="card">Tài khoản Claude, dùng trên trang claude.ai hoặc ứng dụng Claude đều được.</li>
       <li class="card">File PDF các bài báo khoa học có lớp chữ chọn được. Bản scan dạng ảnh thì không đọc được, cần chạy OCR (nhận dạng chữ quang học) trước.</li>
       <li class="card">Một ít thời gian chờ khi nhập bài: mỗi bài có thể mất một lúc, bài dài thì lâu hơn. File khung miễn phí, còn lượt chạy tính vào hạn mức tài khoản Claude của bạn.</li>
     </ul>
@@ -68,11 +68,12 @@
       <li class="card">
         <div class="tool-step-body">
           <h3>Gửi file cho Claude để tạo trang riêng</h3>
-          <p>Mở ứng dụng Claude, vào tab Code rồi đính kèm file vừa tải. Sau đó dán câu lệnh bên dưới để Claude tạo một trang riêng cho bạn (trên Claude gọi là artifact, một trang nhỏ chạy độc lập).</p>
+          <p>Mở một cuộc trò chuyện mới với Claude, đính kèm file vừa tải rồi dán câu lệnh bên dưới để Claude tạo một trang riêng cho bạn (trên Claude gọi là artifact, một trang nhỏ chạy độc lập).</p>
           <div class="prompt-box">
             <p class="prompt-text" id="prompt-tao-moi">Đọc hướng dẫn ở đầu file này rồi tạo cho tôi một artifact Reading Log, giữ nguyên toàn bộ khung.</p>
             <button type="button" class="copy-btn" data-copy-target="#prompt-tao-moi">Chép</button>
           </div>
+          <p>Nếu mở trang ra mà các nút gọi Claude chưa chạy, bạn nhắn lại trong cuộc trò chuyện đó: "Hãy khai báo khả năng cho artifact theo hướng dẫn ở đầu file."</p>
         </div>
       </li>
       <li class="card">
@@ -173,6 +174,7 @@
 
   <section class="tool-section" aria-labelledby="cap-nhat">
     <h2 id="cap-nhat">Cập nhật về sau</h2>
+    <p>Khi cần cập nhật, bạn mở lại cuộc trò chuyện đã tạo trang, hoặc mở cuộc mới và dán kèm đường dẫn trang của bạn rồi gửi câu lệnh bên dưới.</p>
     <div class="tool-updates">
       <div class="card tool-update-card">
         <h3>Khi muốn gắn danh sách xếp hạng tạp chí</h3>

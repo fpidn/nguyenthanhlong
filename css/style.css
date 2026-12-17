@@ -1213,3 +1213,8 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     margin-top: 16px;
   }
 }
+
+/* Khoảng cách phía trên cho đoạn văn nằm ngay sau ô câu lệnh */
+.tool-step-body .prompt-box + p {
+  margin-top: 10px;
+}
