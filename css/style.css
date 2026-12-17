@@ -1432,3 +1432,91 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     padding: 8px 14px;
   }
 }
+
+/* ---------- Mục hỏi đáp công khai trên Trang chủ ---------- */
+#hoi-dap {
+  scroll-margin-top: 84px;
+}
+
+/* Bảo đảm khối hỏi đáp và các câu thu gọn luôn ẩn hoàn toàn khi có thuộc tính hidden */
+#hoi-dap[hidden],
+#hoi-dap [hidden] {
+  display: none !important;
+}
+
+/* Danh sách rộng hết khung thẻ như các phần khác, không bị giới hạn 780px như .tool-faq */
+.hoi-dap-ds {
+  max-width: none;
+  width: 100%;
+  min-width: 0;
+}
+
+.hoi-dap-muc {
+  width: 100%;
+  min-width: 0;
+  box-shadow: var(--shadow);
+}
+
+.hoi-dap-muc summary {
+  min-width: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.hoi-dap-cau-hoi {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Khối chứa câu trả lời và ngày đăng */
+.hoi-dap-noi-dung {
+  padding: 0 18px 16px;
+  min-width: 0;
+}
+
+/* Câu trả lời giữ nguyên xuống dòng và tự bẻ chuỗi dài không khoảng trắng */
+.tool-faq details p.hoi-dap-tra-loi {
+  padding: 0;
+  color: var(--ink-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.hoi-dap-ngay {
+  display: block;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hoi-dap-xem-them {
+  margin: 16px auto 0;
+}
+
+/* Điện thoại: thu gọn đệm và kéo nút xem thêm hết chiều ngang */
+@media (max-width: 640px) {
+  .hoi-dap-muc summary {
+    padding: 13px 14px;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .hoi-dap-noi-dung {
+    padding: 0 14px 14px;
+  }
+  .hoi-dap-xem-them {
+    width: 100%;
+  }
+}
+
+/* Màn hình rất nhỏ (320px): giữ đệm gọn để không tràn ngang */
+@media (max-width: 359px) {
+  .hoi-dap-muc summary {
+    padding: 12px;
+  }
+  .hoi-dap-noi-dung {
+    padding: 0 12px 12px;
+  }
+}
