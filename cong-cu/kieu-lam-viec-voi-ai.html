@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bạn làm việc với AI theo kiểu nào? — Nguyễn Thành Long</title>
+<meta name="description" content="Bài test vui 8 câu giúp bạn tự nhìn lại cách mình đang dùng AI trong công việc: Cyborg, Centaur hay Self-Automator. Dựa trên khung phân loại của Randazzo và cộng sự (2025).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/kieu-lam-viec.js" defer></script>
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a href="../cong-cu.html" aria-current="page">Micro-Tools</a>
+    <a href="../bai-viet.html">Bài viết</a>
+    <a href="../tai-lieu.html">Tài liệu</a>
+    <a href="../gioi-thieu.html">Giới thiệu</a>
+    <a href="../lien-he.html" class="nav-contact">Liên hệ</a>
+  </nav>
+</header>
+
+<main class="kt-page">
+  <div class="kt-wrap">
+    <a href="../cong-cu.html#game-va-test" class="back-link">← Game và Test</a>
+
+    <div class="card kt-card" id="kt-app">
+      <noscript>
+        <div class="kt-noscript">
+          <p>Bài test này cần JavaScript để chuyển câu và tính kết quả ngay trên trình duyệt của bạn. Hãy bật JavaScript rồi tải lại trang để làm thử.</p>
+        </div>
+      </noscript>
+
+      <section class="kt-screen kt-intro" id="kt-intro" aria-labelledby="kt-intro-title">
+        <p class="eyebrow">Test vui</p>
+        <h1 id="kt-intro-title">Bạn làm việc với AI theo kiểu nào?</h1>
+        <p class="kt-lead">Nghiên cứu của Randazzo và cộng sự (2025) trên 244 tư vấn viên trẻ ở BCG thấy có ba kiểu làm việc với AI. Đây là bài test vui tôi tự soạn để bạn xem mình gần kiểu nào.</p>
+        <div class="kt-reminder">
+          <p>Trước khi bắt đầu, hãy nghĩ tới <strong>một việc cụ thể gần đây</strong> bạn có dùng AI. Ở mỗi câu, chọn điều bạn <strong>thật sự làm</strong> trong việc đó, không phải điều bạn nghĩ mình nên làm.</p>
+        </div>
+        <div class="kt-intro-actions">
+          <button type="button" class="btn btn-dark" id="kt-start">Bắt đầu</button>
+        </div>
+        <ul class="kt-facts" aria-label="Thông tin bài test">
+          <li>8 câu</li>
+          <li>Khoảng 2 phút</li>
+          <li>Không cần đăng nhập</li>
+          <li>Câu trả lời không gửi đi đâu</li>
+        </ul>
+      </section>
+
+      <section class="kt-screen kt-quiz" id="kt-quiz" aria-label="Các câu hỏi" hidden>
+        <div class="kt-progress">
+          <div class="kt-progress-head">
+            <span class="kt-progress-text" id="kt-progress-text" data-prefix="Câu">Câu 1/8</span>
+            <span class="kt-progress-hint">Nghĩ về một việc cụ thể gần đây</span>
+          </div>
+          <div class="kt-progress-track" id="kt-progress-bar" role="progressbar" aria-label="Tiến độ bài test" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+            <div class="kt-progress-fill" id="kt-progress-fill"></div>
+          </div>
+        </div>
+
+        <form class="kt-form" id="kt-quiz-form" novalidate>
+          <fieldset class="kt-step" data-kt-step="1">
+            <legend class="kt-question" tabindex="-1">Khi mới nhận việc, bạn mở AI vào lúc nào?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q1" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tự ngồi nghĩ khung công việc trước, tới phần nào cần hỗ trợ riêng mới mở AI hỏi.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q1" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Mở AI ngay từ đầu, đưa yêu cầu công việc vào để AI làm trọn một bản luôn.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q1" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Mở AI ngay từ đầu để cùng trao đổi ý tưởng và phác ra hướng đi chung.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="2" hidden>
+            <legend class="kt-question" tabindex="-1">Làm sao bạn chốt các phần việc cần có?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q2" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tôi giữ mục tiêu chính, rồi hỏi qua lại với AI để tách các bước và xếp thứ tự làm.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q2" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tôi tự liệt kê đủ các mục cần làm, chỉ hỏi AI xem lĩnh vực đó có phương pháp nào hay dùng.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q2" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tôi mô tả bối cảnh rồi để AI tự chọn cấu trúc và quyết định luôn cần triển khai những phần nào.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="3" hidden>
+            <legend class="kt-question" tabindex="-1">Khi gặp khái niệm hay thông tin chưa rõ, bạn xử lý ra sao?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q3" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Nhờ AI tự tìm hiểu, tổng hợp rồi ghép thẳng phần nội dung đó vào bài làm luôn.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q3" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Hỏi AI giải thích, đưa thêm tài liệu tôi đang có rồi hỏi vặn tiếp tới khi thông suốt.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q3" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Nhờ AI giải thích nhanh bối cảnh chung, sau đó tôi tự đọc tài liệu gốc để chọn ý cần dùng.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="4" hidden>
+            <legend class="kt-question" tabindex="-1">Bản nháp đầu tiên của công việc đó ra đời theo cách nào?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q4" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tôi viết một phần rồi gửi AI góp ý hoặc mở rộng, cứ qua lại từng đoạn cho đến hết.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q4" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tôi viết một hai câu lệnh nêu yêu cầu chung để AI tạo trọn bản đầu trong một lượt.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q4" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tôi tự viết phần khung và ý chính trước, chỉ nhờ AI gợi ý cách diễn đạt cho vài đoạn riêng.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="5" hidden>
+            <legend class="kt-question" tabindex="-1">Lúc AI trả lời chưa đúng ý, bạn thường làm gì tiếp?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q5" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tôi tự làm lại đoạn đó theo cách của mình, không tốn thêm lượt nhắc AI sửa nữa.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q5" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tôi chỉ ra chỗ lệch, thêm bối cảnh hoặc dữ liệu rồi cùng AI làm lại cho sát ý.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q5" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Đổi câu lệnh một lần nữa để AI xuất bản mới, thấy khớp yêu cầu là lấy dùng luôn.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="6" hidden>
+            <legend class="kt-question" tabindex="-1">Bạn kiểm tra thông tin và số liệu AI đưa ra như thế nào?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q6" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Đọc nhanh một lượt từ đầu tới cuối, thấy nội dung khớp với yêu cầu thì dùng luôn.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q6" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tự đối chiếu các ý chính với nguồn gốc và kiến thức sẵn có của mình trước khi chốt.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q6" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Vừa đối chiếu với dữ liệu gốc, vừa hỏi vặn lại AI để xem còn góc nhìn nào bị sót.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="7" hidden>
+            <legend class="kt-question" tabindex="-1">Đến khâu trau chuốt câu chữ và bố cục, bạn làm thế nào?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q7" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Gửi bản đang có cho AI nhận xét, rồi tôi với AI cùng chỉnh từng đoạn cho tới lúc ưng ý.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q7" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Nhờ AI rút gọn hoặc chỉnh lại giọng văn toàn bài theo một câu lệnh, rồi giữ nguyên bản mới đó.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q7" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Tôi tự sắp xếp bố cục và sửa ý chính, chỉ nhờ AI chỉnh lỗi diễn đạt ở vài câu cụ thể.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="8" hidden>
+            <legend class="kt-question" tabindex="-1">Nhìn lại thành phẩm ngay trước khi nộp hoặc gửi đi, nó giống mô tả nào nhất?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q8" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Ý tưởng và cách làm do tôi tự dựng từ đầu, AI chỉ góp tay ở vài khâu hỗ trợ tách biệt.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q8" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Hướng chính do tôi giữ, còn nội dung hình thành qua nhiều vòng trao đổi và điều chỉnh cùng AI.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q8" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Phần lớn cấu trúc và nội dung do AI tạo ra từ yêu cầu tôi đặt, tôi rà lại rồi gửi đi.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="kt-nav">
+            <button type="button" class="btn btn-light" id="kt-prev" disabled>Quay lại</button>
+            <button type="button" class="btn btn-dark" id="kt-next" data-label-next="Tiếp" data-label-done="Xem kết quả" disabled>Tiếp</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="kt-screen kt-result" id="kt-result" aria-labelledby="kt-result-heading" hidden>
+        <p class="eyebrow">Kết quả test vui của bạn</p>
+        <h2 class="kt-result-title" id="kt-result-heading" tabindex="-1">
+          <span data-kt-heading-single hidden></span>
+          <span data-kt-heading-blend hidden>Bạn pha giữa <span data-kt-blend-a></span> và <span data-kt-blend-b></span></span>
+          <span data-kt-heading-balanced hidden>Bạn pha đều cả ba kiểu</span>
+        </h2>
+
+        <div class="kt-bars" id="kt-bars" data-unit="câu" aria-label="Tỉ lệ theo ba kiểu">
+          <div class="kt-bar-row" data-kt-bar="cyborg" data-kt-name="Cyborg" data-kt-full-name="Cyborg (làm cùng AI từng bước)">
+            <div class="kt-bar-head">
+              <span class="kt-bar-name">Cyborg (làm cùng AI từng bước)</span>
+              <span class="kt-bar-count" data-kt-bar-count>0/8 câu</span>
+            </div>
+            <div class="kt-bar-track" aria-hidden="true">
+              <div class="kt-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="kt-bar-row" data-kt-bar="centaur" data-kt-name="Centaur" data-kt-full-name="Centaur (tự cầm lái, nhờ AI vài khâu)">
+            <div class="kt-bar-head">
+              <span class="kt-bar-name">Centaur (tự cầm lái, nhờ AI vài khâu)</span>
+              <span class="kt-bar-count" data-kt-bar-count>0/8 câu</span>
+            </div>
+            <div class="kt-bar-track" aria-hidden="true">
+              <div class="kt-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="kt-bar-row" data-kt-bar="self" data-kt-name="Self-Automator" data-kt-full-name="Self-Automator (giao trọn gói cho AI)">
+            <div class="kt-bar-head">
+              <span class="kt-bar-name">Self-Automator (giao trọn gói cho AI)</span>
+              <span class="kt-bar-count" data-kt-bar-count>0/8 câu</span>
+            </div>
+            <div class="kt-bar-track" aria-hidden="true">
+              <div class="kt-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <article class="kt-profile" data-kt-full="cyborg" hidden>
+          <p class="kt-desc">Bạn giữ hướng chính của công việc, còn cách làm thì trao đổi qua lại với AI ở nhiều bước như thêm dữ liệu, hỏi vặn và kiểm tra. Trong nghiên cứu của Randazzo và cộng sự (2025), đây là kiểu đông nhất, và nhóm tác giả cho rằng người dùng kiểu này học thêm được kỹ năng dùng AI.</p>
+          <div class="kt-tips">
+            <p class="kt-tips-label">Gợi ý của tôi</p>
+            <dl class="kt-tips-list">
+              <div>
+                <dt>Điểm mạnh</dt>
+                <dd>Bạn tận dụng được tốc độ của AI mà vẫn giữ được hướng đi và sửa lệch ngay trong lúc làm.</dd>
+              </div>
+              <div>
+                <dt>Để ý</dt>
+                <dd>Trao đổi quá nhiều vòng đôi khi làm bạn khó nhận ra đâu là lập luận của mình và đâu là ý do AI dẫn.</dd>
+              </div>
+              <div>
+                <dt>Thử lần tới</dt>
+                <dd>Ở việc kế tiếp, hãy tự viết ra dàn ý chính trong 5 phút trước khi mở khung chat với AI.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="kt-profile" data-kt-full="centaur" hidden>
+          <p class="kt-desc">Bạn tự quyết cả việc cần làm lẫn cách làm, chỉ nhờ AI ở một vài khâu tách biệt như tìm hiểu lĩnh vực, hỏi phương pháp hay sửa câu chữ. Trong nghiên cứu của Randazzo và cộng sự (2025), đây là kiểu ít nhất, và nhóm tác giả cho rằng cách này giúp nâng cao chuyên môn.</p>
+          <div class="kt-tips">
+            <p class="kt-tips-label">Gợi ý của tôi</p>
+            <dl class="kt-tips-list">
+              <div>
+                <dt>Điểm mạnh</dt>
+                <dd>Bạn nắm chắc cấu trúc công việc, dễ kiểm soát chất lượng và giữ được dấu ấn nghề nghiệp riêng.</dd>
+              </div>
+              <div>
+                <dt>Để ý</dt>
+                <dd>Nếu tách AI ra quá xa ở mọi bước, bạn có thể bỏ lỡ vài cách làm nhanh hơn ở những phần lặp lại.</dd>
+              </div>
+              <div>
+                <dt>Thử lần tới</dt>
+                <dd>Ở một khâu không quá nhạy cảm, hãy thử gửi thêm dữ liệu và trao đổi hai ba vòng với AI xem có góc nhìn mới nào không.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="kt-profile" data-kt-full="self" hidden>
+          <p class="kt-desc">Bạn giao cả phần làm gì lẫn làm thế nào cho AI bằng một hai câu lệnh rồi lấy kết quả sử dụng. Trong nghiên cứu của Randazzo và cộng sự (2025), khoảng một phần tư người tham gia thuộc kiểu này, và nhóm tác giả cho rằng cách này hầu như không giúp học thêm kỹ năng mới.</p>
+          <div class="kt-tips">
+            <p class="kt-tips-label">Gợi ý của tôi</p>
+            <dl class="kt-tips-list">
+              <div>
+                <dt>Điểm mạnh</dt>
+                <dd>Cách này tiết kiệm thời gian và công sức, rất hợp với những việc nhỏ, lặp lại và rủi ro thấp.</dd>
+              </div>
+              <div>
+                <dt>Để ý</dt>
+                <dd>Với việc quan trọng hoặc thuộc chuyên môn chính, nếu ít tham gia vào quá trình làm thì bạn sẽ khó phát hiện chỗ sai và ít tích lũy kinh nghiệm.</dd>
+              </div>
+              <div>
+                <dt>Thử lần tới</dt>
+                <dd>Khi gặp một việc quan trọng hơn, hãy giữ lại bước kiểm tra số liệu gốc hoặc đặt thêm một câu hỏi vặn trước khi chốt kết quả.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="kt-blend" id="kt-result-blend" hidden>
+          <p class="kt-blend-intro" data-kt-blend-intro hidden>Trong công việc vừa rồi, bạn kết hợp hai cách làm việc khá sát nhau tùy theo từng bước. Phần gợi ý bên dưới là ý kiến cá nhân của tôi để bạn tham khảo.</p>
+          <p class="kt-blend-intro" data-kt-balanced-intro hidden>Cả ba kiểu của bạn gần như ngang nhau (3, 3 và 2 câu), cho thấy bạn đổi cách dùng AI khá linh hoạt qua từng bước. Ở việc tiếp theo, bạn có thể để ý xem bước nào nên tự cầm lái và bước nào giao gọn cho AI.</p>
+
+          <div class="kt-short-list" id="kt-short-list">
+            <article class="kt-short-card" data-kt-short="cyborg" hidden>
+              <h3>Cyborg (làm cùng AI từng bước)</h3>
+              <p>Bạn giữ hướng chính và trao đổi qua lại với AI ở nhiều bước, kiểu đông nhất trong nghiên cứu và được nhóm tác giả cho là giúp học kỹ năng dùng AI.</p>
+              <p class="kt-short-tip"><strong>Gợi ý của tôi:</strong> Tự phác hướng đi chính trước vài phút rồi mới cùng AI đào sâu để không bị trôi theo gợi ý của máy.</p>
+            </article>
+
+            <article class="kt-short-card" data-kt-short="centaur" hidden>
+              <h3>Centaur (tự cầm lái, nhờ AI vài khâu)</h3>
+              <p>Bạn tự quyết cả việc cần làm lẫn cách làm, chỉ nhờ AI ở vài khâu tách biệt, kiểu ít nhất trong nghiên cứu và được nhóm tác giả cho là giúp nâng chuyên môn.</p>
+              <p class="kt-short-tip"><strong>Gợi ý của tôi:</strong> Giữ lợi thế làm chủ chuyên môn này, nhưng có thể thử trao đổi sâu hơn với AI ở các phần tốn nhiều công sức.</p>
+            </article>
+
+            <article class="kt-short-card" data-kt-short="self" hidden>
+              <h3>Self-Automator (giao trọn gói cho AI)</h3>
+              <p>Bạn giao trọn yêu cầu qua một hai câu lệnh rồi lấy kết quả, chiếm khoảng một phần tư trong nghiên cứu và được nhóm tác giả cho là ít giúp học thêm kỹ năng.</p>
+              <p class="kt-short-tip"><strong>Gợi ý của tôi:</strong> Cách này hợp với việc nhỏ, rủi ro thấp; với việc quan trọng hơn, hãy thêm một bước hỏi vặn và kiểm tra nguồn gốc.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="kt-result-actions">
+          <button
+            type="button"
+            class="btn btn-dark"
+            id="kt-copy"
+            data-url="https://ga.edu.vn/cong-cu/kieu-lam-viec-voi-ai.html"
+            data-label-default="Chép kết quả"
+            data-label-copied="Đã chép"
+            data-tpl-single="Kết quả bài test vui cách làm việc với AI của tôi: {a} ({score}). Làm thử tại {url}"
+            data-tpl-blend="Kết quả bài test vui cách làm việc với AI của tôi: pha giữa {a} và {b} ({score}). Làm thử tại {url}"
+            data-tpl-balanced="Kết quả bài test vui cách làm việc với AI của tôi: pha đều cả ba kiểu ({score}). Làm thử tại {url}"
+            data-live-copied="Đã chép kết quả vào bộ nhớ tạm."
+          >Chép kết quả</button>
+          <button type="button" class="btn btn-light" id="kt-retry">Làm lại</button>
+        </div>
+
+        <aside class="kt-result-note" aria-label="Lưu ý về bài test và nghiên cứu">
+          <p>Đây là bài test vui do tôi tự soạn, không phải của nhóm tác giả, cũng không phải thang đo khoa học. Cách làm việc với AI có thể đổi theo từng việc.</p>
+          <p>Bài báo của Randazzo và cộng sự (2025) là bản thảo, chưa qua bình duyệt. Phần nhận định về kỹ năng là suy luận của nhóm tác giả, không có đo trước và sau; phần gợi ý ở trên là ý kiến của tôi.</p>
+          <div class="kt-note-links">
+            <a href="../tai-lieu.html#cyborg-centaur">Đọc tóm tắt nghiên cứu</a>
+            <a href="https://doi.org/10.2139/ssrn.4921696" target="_blank" rel="noopener">Bản gốc <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+      </section>
+
+      <div id="kt-live" class="sr-only" aria-live="polite"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Liên hệ</h2>
+      <p>Nhắn cho tôi vài dòng về nhu cầu của bạn và tổ chức, tôi sẽ liên hệ trong thời gian sớm nhất.</p>
+    </div>
+    <div class="actions">
+      <a href="../lien-he.html" class="btn btn-light">Gửi lời nhắn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Đà Nẵng</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

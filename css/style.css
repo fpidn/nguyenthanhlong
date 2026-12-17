@@ -2112,3 +2112,683 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
   margin-top: 6px;
   font-weight: 500;
 }
+
+/* ---------- Phân mục trên trang Micro-Tools và liên kết ở trang Tài liệu ---------- */
+.kt-muc-nhanh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.kt-muc-nhanh .chip {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.kt-nhom-cong-cu {
+  scroll-margin-top: 84px;
+}
+
+.kt-nhom-cong-cu + .kt-nhom-cong-cu {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.kt-nhom-cong-cu > h2 {
+  margin: 0 0 16px;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.kt-nhom-dan {
+  margin: -8px 0 18px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 680px;
+}
+
+/* Giữ cỡ chữ tiêu đề thẻ công cụ trên cong-cu.html giống h2 trước đây */
+.kt-nhom-cong-cu .tool-feature h3 {
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.tai-lieu-muc .kt-tai-lieu-link {
+  margin-top: 12px;
+}
+
+.kt-tai-lieu-link a {
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Bài test: Bạn làm việc với AI theo kiểu nào? ---------- */
+.kt-page {
+  padding: 24px 0 8px;
+}
+
+.kt-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.kt-wrap .back-link {
+  margin-bottom: 14px;
+}
+
+.kt-card {
+  padding: 30px 32px;
+  min-width: 0;
+  scroll-margin-top: 84px;
+}
+
+.kt-card [hidden] {
+  display: none !important;
+}
+
+.kt-noscript {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--sand);
+  border: 1px solid var(--line-2);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.kt-noscript p {
+  margin: 0;
+}
+
+/* Màn hình mở đầu */
+.kt-intro h1 {
+  margin: 0 0 14px;
+  font-size: 34px;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.kt-lead {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.kt-reminder {
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  color: var(--deep);
+}
+
+.kt-reminder p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.kt-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kt-facts {
+  list-style: none;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.kt-facts li {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--chip);
+}
+
+/* Màn hình câu hỏi: giữ chiều cao ổn định khi chuyển câu */
+.kt-quiz {
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kt-progress {
+  margin-bottom: 22px;
+}
+
+.kt-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.kt-progress-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.kt-progress-hint {
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.kt-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.kt-progress-fill {
+  width: 12.5%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width .22s ease;
+}
+
+.kt-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kt-step {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  min-inline-size: 0;
+}
+
+.kt-question {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 18px;
+  font-size: 21px;
+  line-height: 1.38;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.kt-question:focus:not(:focus-visible),
+.kt-result-title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.kt-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.kt-option {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.kt-option input[type="radio"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.kt-option-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  min-height: 56px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.55;
+  transition: border-color .15s, background-color .15s, box-shadow .15s, color .15s;
+}
+
+.kt-option:hover .kt-option-box {
+  border-color: var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.kt-option-dot {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 999px;
+  border: 2px solid var(--line-2);
+  background: var(--surface);
+  position: relative;
+  transition: border-color .15s, background-color .15s;
+}
+
+.kt-option:hover .kt-option-dot {
+  border-color: var(--ink);
+}
+
+.kt-option-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.kt-option input[type="radio"]:checked + .kt-option-box {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--deep);
+  font-weight: 500;
+}
+
+.kt-option input[type="radio"]:checked + .kt-option-box .kt-option-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.kt-option input[type="radio"]:checked + .kt-option-box .kt-option-dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.kt-option input[type="radio"]:focus-visible + .kt-option-box {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.kt-nav {
+  margin-top: auto;
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kt-card .btn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.kt-card .btn-dark:disabled:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.kt-card .btn-light:disabled:hover {
+  border-color: var(--line-2);
+}
+
+.kt-card .btn.is-copied {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Màn hình kết quả */
+.kt-result-title {
+  margin: 0 0 18px;
+  font-size: 28px;
+  line-height: 1.24;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.kt-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.kt-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kt-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.kt-bar-name {
+  color: var(--ink-2);
+  font-weight: 500;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.kt-bar-row.is-top .kt-bar-name {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.kt-bar-count {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kt-bar-row.is-top .kt-bar-count {
+  color: var(--accent);
+}
+
+.kt-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.kt-bar-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--line-2);
+  transition: width .28s ease;
+}
+
+.kt-bar-row.is-top .kt-bar-fill {
+  background: var(--accent);
+}
+
+.kt-desc {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.kt-tips {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+}
+
+.kt-tips-label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kt-tips-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kt-tips-list > div {
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+}
+
+.kt-tips-list > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.kt-tips-list dt {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kt-tips-list dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.kt-blend-intro {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.kt-short-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kt-short-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.kt-short-card h3 {
+  margin: 0 0 6px;
+  font-size: 16.5px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kt-short-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.kt-short-card .kt-short-tip {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-2);
+}
+
+.kt-short-tip strong {
+  color: var(--accent);
+}
+
+.kt-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.kt-result-note {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kt-result-note p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.kt-note-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kt-note-links a {
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .kt-nhom-cong-cu > h2 {
+    font-size: 22px;
+  }
+  .kt-nhom-cong-cu .tool-feature h3 {
+    font-size: 21px;
+  }
+  .kt-nhom-cong-cu + .kt-nhom-cong-cu {
+    margin-top: 28px;
+    padding-top: 24px;
+  }
+  .kt-page {
+    padding-top: 16px;
+  }
+  .kt-card {
+    padding: 22px 18px;
+  }
+  .kt-intro h1 {
+    font-size: 27px;
+  }
+  .kt-quiz {
+    min-height: 430px;
+  }
+  .kt-question {
+    font-size: 18.5px;
+  }
+  .kt-option-box {
+    padding: 13px 14px;
+    font-size: 15px;
+  }
+  .kt-result-title {
+    font-size: 23px;
+  }
+  .kt-bars,
+  .kt-tips,
+  .kt-short-card {
+    padding: 14px 16px;
+  }
+  .kt-intro-actions .btn {
+    width: 100%;
+  }
+  .kt-result-actions {
+    flex-direction: column;
+  }
+  .kt-result-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  .kt-card {
+    padding: 18px 14px;
+  }
+  .kt-intro h1 {
+    font-size: 24px;
+  }
+  .kt-question {
+    font-size: 17.5px;
+  }
+  .kt-option-box {
+    padding: 12px;
+    gap: 10px;
+    font-size: 14.5px;
+  }
+  .kt-nav {
+    gap: 8px;
+  }
+  .kt-nav .btn {
+    flex: 1 1 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .kt-facts {
+    gap: 6px;
+    font-size: 12.5px;
+  }
+  .kt-bar-head {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kt-progress-fill,
+  .kt-bar-fill,
+  .kt-option-box,
+  .kt-option-dot,
+  .kt-card .btn {
+    transition: none;
+  }
+  .kt-card .btn:hover {
+    transform: none;
+  }
+}
