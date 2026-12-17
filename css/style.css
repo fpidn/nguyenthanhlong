@@ -786,7 +786,8 @@ main:has(> .now:last-child) + .site-footer .footer-cta { border-top: 1px solid r
   margin: 0 0 6px; font-size: 12px; font-weight: 700;
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
 }
-.tool-note p:last-child { margin: 0; font-size: 14.5px; line-height: 1.65; }
+.tool-note p:not(.tool-note-label) { margin: 0 0 8px; font-size: 14.5px; line-height: 1.65; }
+.tool-note p:not(.tool-note-label):last-child { margin-bottom: 0; }
 
 .tool-updates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .tool-update-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -1616,4 +1617,13 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
   .tool-version-card {
     padding: 16px;
   }
+}
+
+/* Đoạn dẫn ngắn ngay dưới tiêu đề mục ở trang hướng dẫn công cụ */
+.tool-section > p {
+  margin: -6px 0 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 740px;
 }

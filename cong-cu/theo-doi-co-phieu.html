@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Khung theo dõi cổ phiếu chạy cùng Claude — Nguyễn Thành Long</title>
-<meta name="description" content="Tạo trang theo dõi riêng cho một mã cổ phiếu gồm giá, định giá, báo cáo tài chính, khối ngoại và nhật ký đầu tư. Bạn tải khung tôi làm sẵn rồi gửi cho Claude kèm mã.">
+<title>Trang theo dõi cổ phiếu — Nguyễn Thành Long</title>
+<meta name="description" content="Tạo trang riêng theo dõi một mã cổ phiếu Việt Nam cùng Claude. Gom giá, định giá, báo cáo tài chính, nhà đầu tư nước ngoài và nhật ký.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,95 +30,81 @@
   <section class="tool-hero">
     <div class="tool-hero-text">
       <p class="eyebrow">Công cụ miễn phí</p>
-      <h1>Khung theo dõi cổ phiếu chạy cùng Claude</h1>
-      <p class="tool-hero-lead">Bạn sẽ có một trang theo dõi riêng cho mã cổ phiếu mình quan tâm, gom chung giá, định giá, báo cáo tài chính, khối ngoại (nhà đầu tư nước ngoài) và nhật ký đầu tư. Tôi làm sẵn một file khung để bạn tải về rồi gửi cho Claude kèm mã muốn xem.</p>
+      <h1>Trang theo dõi cổ phiếu</h1>
+      <p class="tool-hero-lead">Tạo một trang riêng cho mã cổ phiếu Việt Nam bạn quan tâm. Trang gom giá, định giá, báo cáo tài chính, mua bán của nhà đầu tư nước ngoài và nhật ký.</p>
       <div class="actions">
         <!-- PHIEN-BAN:theo-doi-co-phieu:nut-tai:BAT-DAU -->
-        <a href="../tai-ve/khung-theo-doi-co-phieu-v1.0.html" download="khung-theo-doi-co-phieu-v1.0.html" class="btn btn-dark">Tải khung về (v1.0)</a>
+        <a href="../tai-ve/khung-theo-doi-co-phieu-v1.0.html" download="khung-theo-doi-co-phieu-v1.0.html" class="btn btn-dark">Tải file về (v1.0)</a>
         <!-- PHIEN-BAN:theo-doi-co-phieu:nut-tai:KET-THUC -->
         <a href="../tai-ve/ban-mau-theo-doi-co-phieu.html" class="btn btn-light">Xem bản mẫu</a>
         <a href="#cach-dung" class="btn btn-light">Xem cách dùng</a>
       </div>
-      <p class="tool-hero-note">Công cụ này dùng để học và ghi chép, không phải lời khuyên đầu tư.</p>
+      <p class="tool-hero-note">Công cụ dùng để học và ghi chép cá nhân, không phải lời khuyên đầu tư.</p>
     </div>
     <figure class="tool-figure">
       <a href="../images/cong-cu/theo-doi-co-phieu/tong-quan.jpg" target="_blank" rel="noopener">
-        <img src="../images/cong-cu/theo-doi-co-phieu/tong-quan.jpg" alt="Ảnh chụp tab Tổng quan trong khung theo dõi cổ phiếu chạy cùng Claude, gồm giá, vùng mua, vùng chốt, giao dịch khối ngoại và bảng 6 điều kiện vào lệnh" width="1280" height="800">
+        <img src="../images/cong-cu/theo-doi-co-phieu/tong-quan.jpg" alt="Ảnh chụp tab Tổng quan trong trang theo dõi cổ phiếu gồm giá, vùng mua, vùng chốt và bảng 6 điều kiện" width="1280" height="800">
       </a>
-      <figcaption>Tab Tổng quan. Hình minh họa dùng tên công ty và số liệu hư cấu.</figcaption>
+      <figcaption>Tab Tổng quan. Tên công ty và số liệu trong ảnh là ví dụ.</figcaption>
     </figure>
   </section>
 
-  <section class="tool-section" aria-labelledby="ban-can-co">
-    <h2 id="ban-can-co">Chuẩn bị trước khi dùng</h2>
-    <ul class="tool-reqs">
-      <li class="card">Tài khoản Claude, dùng trên trang claude.ai hoặc ứng dụng Claude đều được.</li>
-      <li class="card">Một mã cổ phiếu Việt Nam bạn muốn theo dõi.</li>
-      <li class="card">Một ít thời gian chờ, vì mỗi phần việc Claude làm có thể mất vài phút. Lượt chạy tính vào hạn mức tài khoản Claude của bạn.</li>
-    </ul>
-  </section>
-
   <section class="tool-section" id="cach-dung" aria-labelledby="tieu-de-cach-dung">
-    <h2 id="tieu-de-cach-dung">Cách dùng từng bước</h2>
+    <h2 id="tieu-de-cach-dung">Cách dùng</h2>
+    <p>File miễn phí, bạn chỉ cần tài khoản Claude và lượt chạy sẽ tính vào gói của bạn.</p>
     <ol class="tool-steps">
       <li class="card">
         <div class="tool-step-body">
-          <h3>Tải file khung về máy</h3>
-          <p>Bấm nút tải ở trên rồi lưu file vào chỗ dễ tìm. Lúc này nếu mở thử bằng trình duyệt, bạn sẽ chỉ thấy khung trống, như vậy là bình thường. Còn nút Chạy Claude phải đợi khung thành trang trên Claude mới bấm được.</p>
+          <h3>Tải file về máy</h3>
+          <p>Bấm nút <strong>Tải file về</strong> ở đầu trang rồi lưu vào chỗ dễ tìm. Nếu mở ra thấy trống, đó là chuyện bình thường.</p>
         </div>
       </li>
       <li class="card">
         <div class="tool-step-body">
           <h3>Gửi file cho Claude</h3>
-          <p>Mở một cuộc trò chuyện mới với Claude, đính kèm file vừa tải rồi dán câu lệnh bên dưới để Claude dựng trang riêng (gọi là artifact), nhớ thay HPG bằng mã bạn muốn.</p>
+          <p>Mở cuộc trò chuyện mới trên Claude, đính kèm file vừa tải rồi dán câu lệnh bên dưới. Nhớ thay HPG bằng mã của bạn.</p>
           <div class="prompt-box">
             <p class="prompt-text" id="prompt-tao-moi">Đọc hướng dẫn ở đầu file này rồi tạo cho tôi một artifact theo dõi cổ phiếu mã HPG. Nạp sẵn giá và khối ngoại nếu lấy được, giữ nguyên phần còn lại của khung.</p>
             <button type="button" class="copy-btn" data-copy-target="#prompt-tao-moi">Chép</button>
           </div>
-          <p>Nếu mở trang ra mà các nút gọi Claude chưa chạy, bạn nhắn lại trong cuộc trò chuyện đó: "Hãy khai báo khả năng cho artifact theo hướng dẫn ở đầu file."</p>
+          <p>Tạo xong, Claude sẽ gửi đường dẫn đến trang riêng của bạn, chỉ mình bạn thấy.</p>
         </div>
       </li>
       <li class="card">
         <div class="tool-step-body">
-          <h3>Mở trang của bạn</h3>
-          <p>Dựng xong, Claude sẽ gửi lại một đường dẫn để bạn mở trang. Trang này riêng tư, chỉ mình bạn xem được cho tới khi bạn tự chia sẻ.</p>
-        </div>
-      </li>
-      <li class="card">
-        <div class="tool-step-body">
-          <h3>Bấm Chạy Claude</h3>
-          <p>Lúc tạo trang, Claude nạp sẵn được tới đâu tuỳ cuộc trò chuyện có truy cập được nguồn dữ liệu hay không. Phần còn thiếu, bạn vào tab Chạy Claude, kiểm tra lại mã rồi bấm chạy để Claude tìm bổ sung và điền vào khung. Phần nào xong sẽ hiện ra ngay, mỗi phần có thể mất vài phút.</p>
+          <h3>Chạy Claude để tìm số liệu</h3>
+          <p>Mở trang của bạn rồi vào tab <strong>Chạy Claude</strong>. Kiểm tra lại mã rồi bấm chạy để Claude tìm phần số liệu còn thiếu. Phần nào xong sẽ hiện ngay, mỗi phần có thể mất vài phút.</p>
           <figure class="tool-figure">
             <a href="../images/cong-cu/theo-doi-co-phieu/chay-claude.jpg" target="_blank" rel="noopener">
-              <img src="../images/cong-cu/theo-doi-co-phieu/chay-claude.jpg" alt="Ảnh chụp tab Chạy Claude đang chạy đồng thời ba phần việc: báo cáo tài chính và định giá, giá và tín hiệu kỹ thuật, giao dịch khối ngoại" width="1280" height="800" loading="lazy">
+              <img src="../images/cong-cu/theo-doi-co-phieu/chay-claude.jpg" alt="Ảnh chụp tab Chạy Claude đang tìm số liệu báo cáo tài chính, giá và giao dịch nhà đầu tư nước ngoài" width="1280" height="800" loading="lazy">
             </a>
-            <figcaption>Tab Chạy Claude khi ba phần việc đang chạy đồng thời.</figcaption>
+            <figcaption>Tab Chạy Claude khi đang tìm số liệu còn thiếu.</figcaption>
           </figure>
         </div>
       </li>
       <li class="card">
         <div class="tool-step-body">
-          <h3>Kiểm tra lại số liệu</h3>
-          <p>Chạy xong, xem dòng nguồn dưới mỗi bảng và ghi chú thiếu dữ liệu ở tab Nhật ký. Với những con số quan trọng, bạn nên đối chiếu lại với báo cáo tài chính gốc trước khi dùng.</p>
+          <h3>Xem lại số liệu</h3>
+          <p>Chạy xong, bạn xem dòng nguồn dưới mỗi bảng và ghi chú ở tab <strong>Nhật ký</strong>. Với các con số quan trọng, hãy so lại với báo cáo tài chính gốc.</p>
         </div>
       </li>
     </ol>
   </section>
 
   <section class="tool-section" aria-labelledby="doc-trang">
-    <h2 id="doc-trang">Cách đọc trang theo dõi</h2>
+    <h2 id="doc-trang">Trong trang có gì</h2>
     <div class="tool-screens">
       <figure class="tool-figure">
         <a href="../images/cong-cu/theo-doi-co-phieu/bieu-do.jpg" target="_blank" rel="noopener">
-          <img src="../images/cong-cu/theo-doi-co-phieu/bieu-do.jpg" alt="Biểu đồ giá cổ phiếu kèm các đường trung bình, vùng mua và vùng chốt theo định giá" width="1280" height="800" loading="lazy">
+          <img src="../images/cong-cu/theo-doi-co-phieu/bieu-do.jpg" alt="Biểu đồ giá cổ phiếu kèm vùng mua và vùng chốt theo định giá" width="1280" height="800" loading="lazy">
         </a>
-        <figcaption>Biểu đồ giá cùng các đường trung bình và vùng định giá.</figcaption>
+        <figcaption>Biểu đồ giá kèm vùng mua và vùng chốt.</figcaption>
       </figure>
       <figure class="tool-figure">
         <a href="../images/cong-cu/theo-doi-co-phieu/co-ban.jpg" target="_blank" rel="noopener">
-          <img src="../images/cong-cu/theo-doi-co-phieu/co-ban.jpg" alt="Tab Cơ bản với bảng lợi nhuận, dòng tiền và nợ vay từng kỳ của doanh nghiệp" width="1280" height="800" loading="lazy">
+          <img src="../images/cong-cu/theo-doi-co-phieu/co-ban.jpg" alt="Tab Cơ bản với bảng lợi nhuận, dòng tiền và nợ vay từng kỳ" width="1280" height="800" loading="lazy">
         </a>
-        <figcaption>Tab Cơ bản với bảng lợi nhuận, dòng tiền và nợ vay từng kỳ.</figcaption>
+        <figcaption>Tab Cơ bản gồm lợi nhuận, dòng tiền và nợ vay.</figcaption>
       </figure>
     </div>
 
@@ -128,52 +114,83 @@
           <tbody>
             <tr>
               <th scope="row">Tổng quan</th>
-              <td>Giá hiện tại, vùng mua, vùng chốt, giao dịch khối ngoại và bảng 6 điều kiện trước khi vào lệnh.</td>
+              <td>Giá, vùng mua, vùng chốt, điều kiện mua và khối ngoại (nhà đầu tư nước ngoài).</td>
             </tr>
             <tr>
               <th scope="row">Cơ bản</th>
-              <td>Kết quả kinh doanh, dòng tiền, nợ vay và các giả định tính định giá.</td>
+              <td>Lợi nhuận, dòng tiền, nợ vay và số giả định để tính vùng giá.</td>
             </tr>
             <tr>
               <th scope="row">Backtest</th>
-              <td>Kết quả chạy thử chiến lược trên dữ liệu quá khứ. Phần này để trống nếu chưa có kết quả thật.</td>
+              <td>Kết quả thử chiến lược trên dữ liệu cũ, trống nếu chưa có.</td>
             </tr>
             <tr>
               <th scope="row">Nhật ký</th>
-              <td>Luận điểm, rủi ro, mốc theo dõi, điều kiện bán và các số liệu còn thiếu.</td>
+              <td>Lý do mua, rủi ro, điều kiện bán và số liệu còn thiếu.</td>
             </tr>
             <tr>
               <th scope="row">Chạy Claude</th>
-              <td>Chọn mã, cập nhật số liệu và xem các quy tắc Claude làm theo.</td>
+              <td>Chọn mã, lấy thêm số liệu và xem quy tắc Claude làm theo.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <aside class="tool-note">
-        <p class="tool-note-label">Về vùng giá</p>
-        <p>Hai vùng giá trả lời một câu hỏi: mua ở giá này thì lợi nhuận doanh nghiệp làm ra trong một năm có hơn gửi tiết kiệm đủ nhiều không. Lấy lợi nhuận một năm chia cho giá. Tỷ lệ này bằng hoặc cao hơn lãi gửi cộng phần bù rủi ro (phần lời thêm bạn đòi hỏi vì cổ phiếu rủi ro hơn gửi tiết kiệm) thì giá đang ở vùng mua, còn khi chỉ bằng hoặc thấp hơn lãi gửi thì đã sang vùng chốt. Vì không cộng tăng trưởng nên cách tính khá khắt khe, nhất là với doanh nghiệp đang lớn nhanh. Các vùng này cũng không phải dự báo giá. Bạn có thể nhờ Claude sửa lại mức lãi gửi và phần bù rủi ro.</p>
+        <p class="tool-note-label">Về vùng mua và vùng chốt</p>
+        <p>Trang lấy lợi nhuận một năm chia cho giá rồi so với lãi gửi tiết kiệm. Ví dụ cổ phiếu lời 2.000 đồng mỗi năm và lãi gửi là 5%. Vì cổ phiếu rủi ro hơn, bạn muốn lời hơn lãi gửi 5%, gọi là phần bù rủi ro.</p>
+        <p>Giá 20.000 đồng thì mức lời được 10%, là vùng mua. Giá 40.000 đồng thì chỉ còn 5%, bằng lãi gửi, là vùng chốt. Cách này chưa tính tăng trưởng và không phải dự báo giá.</p>
       </aside>
     </div>
   </section>
 
   <section class="tool-section" aria-labelledby="cap-nhat">
-    <h2 id="cap-nhat">Cập nhật về sau</h2>
-    <p>Khi cần cập nhật, bạn mở lại cuộc trò chuyện đã tạo trang, hoặc mở cuộc mới và dán kèm đường dẫn trang của bạn rồi gửi câu lệnh bên dưới.</p>
+    <h2 id="cap-nhat">Câu lệnh hay dùng</h2>
+    <p>Mở lại cuộc trò chuyện cũ rồi dán câu lệnh dưới đây. Nếu mở cuộc mới, hãy dán thêm đường dẫn trang của bạn.</p>
     <div class="tool-updates">
       <div class="card tool-update-card">
-        <h3>Khi muốn cập nhật giá mới</h3>
+        <h3>Cập nhật giá và khối ngoại</h3>
         <div class="prompt-box">
           <p class="prompt-text" id="prompt-gia-moi">Cập nhật giá và khối ngoại cho artifact theo dõi cổ phiếu của tôi, làm theo hướng dẫn ở đầu file.</p>
           <button type="button" class="copy-btn" data-copy-target="#prompt-gia-moi">Chép</button>
         </div>
       </div>
       <div class="card tool-update-card">
-        <h3>Khi có báo cáo quý mới</h3>
+        <h3>Cập nhật báo cáo quý mới</h3>
         <div class="prompt-box">
           <p class="prompt-text" id="prompt-bao-cao-moi">Cập nhật báo cáo tài chính kỳ mới nhất cho artifact theo dõi cổ phiếu của tôi, ưu tiên đọc từ báo cáo gốc nếu truy cập được, làm theo hướng dẫn ở đầu file.</p>
           <button type="button" class="copy-btn" data-copy-target="#prompt-bao-cao-moi">Chép</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-labelledby="hoi-dap">
+    <h2 id="hoi-dap">Hỏi đáp</h2>
+    <div class="tool-faq">
+      <details>
+        <summary>Nút gọi Claude trong trang chưa chạy thì làm sao?</summary>
+        <p>Nhắn lại cho Claude: "Hãy khai báo khả năng cho artifact theo hướng dẫn ở đầu file."</p>
+      </details>
+      <details>
+        <summary>Đổi mức lãi gửi và phần bù rủi ro được không?</summary>
+        <p>Được, bạn cứ nhắn Claude đổi hai mức này ngay trên trang của bạn.</p>
+      </details>
+      <details>
+        <summary>Số liệu lấy từ đâu?</summary>
+        <p>Giá và khối ngoại ưu tiên dữ liệu công khai của VNDirect và DNSE. Báo cáo tài chính ưu tiên báo cáo gốc, nếu không lấy được thì tìm trên web.</p>
+      </details>
+      <details>
+        <summary>Vì sao có ô để trống?</summary>
+        <p>Khi không tìm được số liệu, trang để trống chứ không tự đoán.</p>
+      </details>
+      <details>
+        <summary>Giá có tự cập nhật không?</summary>
+        <p>Không. Muốn cập nhật giá, bạn mở tab <strong>Chạy Claude</strong> rồi bấm chạy lại, hoặc dùng câu lệnh ở trên.</p>
+      </details>
+      <details>
+        <summary>Đổi sang mã khác được không?</summary>
+        <p>Được, nhưng đổi mã thì số liệu mã cũ bị xoá. Mỗi mã bạn nên tạo một trang riêng.</p>
+      </details>
     </div>
   </section>
 
@@ -188,51 +205,25 @@
           <span class="meta">Cập nhật ngày 17/12/2026</span>
         </div>
         <ul class="tool-version-list">
-          <li>Bản đầu tiên có đánh số phiên bản. Trong khung có dòng cho biết đang dùng bản nào và cách nâng cấp giữ nguyên dữ liệu.</li>
+          <li>Bản đầu tiên có ghi số phiên bản.</li>
         </ul>
         <!-- PHIEN-BAN:theo-doi-co-phieu:phien-ban:KET-THUC -->
-        <p class="tool-version-check">Để xem mình đang ở bản nào, bạn nhìn dòng chữ nhỏ ở đầu trang gần tiêu đề (nếu không thấy số phiên bản thì là bản trước 1.0).</p>
+        <p class="tool-version-check">Số phiên bản nằm ở dòng chữ nhỏ gần tiêu đề trang của bạn.</p>
       </div>
       <div class="card tool-version-card">
-        <h3>Nâng cấp không mất dữ liệu</h3>
-        <p class="tool-version-note">Tải file khung bản mới ở đầu trang, gửi kèm cho Claude rồi dán câu lệnh bên dưới:</p>
+        <h3>Cách lên bản mới</h3>
+        <p class="tool-version-note">Tải file bản mới ở đầu trang, gửi kèm cho Claude rồi dán câu lệnh này:</p>
         <div class="prompt-box">
           <p class="prompt-text" id="prompt-nang-cap">Tôi gửi kèm file khung phiên bản mới. Hãy nâng cấp artifact theo dõi cổ phiếu của tôi ở [dán đường dẫn] lên phiên bản này, làm theo hướng dẫn ở đầu file và giữ nguyên dữ liệu đã lưu.</p>
           <button type="button" class="copy-btn" data-copy-target="#prompt-nang-cap">Chép</button>
         </div>
-        <p class="tool-version-note">Nếu từng nhờ Claude sửa riêng khung, bạn hãy nói cho Claude biết để làm lại phần đó trên bản mới.</p>
+        <p class="tool-version-note">Nếu từng nhờ Claude sửa riêng trang của bạn, hãy nhắc Claude làm lại phần đó trên bản mới.</p>
       </div>
     </div>
   </section>
 
-  <section class="tool-section" aria-labelledby="hoi-dap">
-    <h2 id="hoi-dap">Câu hỏi thường gặp</h2>
-    <div class="tool-faq">
-      <details>
-        <summary>Dùng có mất phí không?</summary>
-        <p>File khung tôi chia sẻ miễn phí. Còn khi chạy, Claude sẽ tính vào hạn mức tài khoản của bạn.</p>
-      </details>
-      <details>
-        <summary>Số liệu lấy từ đâu?</summary>
-        <p>Giá và giao dịch khối ngoại ưu tiên lấy từ dữ liệu công khai của VNDirect và DNSE; báo cáo tài chính ưu tiên từ báo cáo gốc của doanh nghiệp nếu Claude truy cập được, còn lại tìm trên web. Trang ghi rõ nguồn để bạn tự đối chiếu.</p>
-      </details>
-      <details>
-        <summary>Vì sao có ô để trống?</summary>
-        <p>Nếu không tìm được số liệu, khung sẽ để trống và ghi rõ lý do, không tự đoán.</p>
-      </details>
-      <details>
-        <summary>Giá có tự cập nhật không?</summary>
-        <p>Không. Khi cần giá mới, bạn bấm lại Chạy Claude hoặc dùng câu lệnh ở trên.</p>
-      </details>
-      <details>
-        <summary>Đổi sang mã khác được không?</summary>
-        <p>Được, nhưng đổi mã thì số liệu mã cũ bị xoá. Muốn theo dõi nhiều mã, bạn tạo mỗi mã một trang riêng.</p>
-      </details>
-    </div>
-  </section>
-
   <aside class="tool-disclaimer" aria-label="Lưu ý sử dụng">
-    <p>Khung này dùng để học và ghi chép. Các vùng giá và tín hiệu đều tính theo công thức nên có thể sai khi số liệu đầu vào sai. Tôi không phải nhà tư vấn chứng khoán được cấp phép, và đây không phải lời khuyên mua bán. Bạn tự chịu trách nhiệm với quyết định của mình.</p>
+    <p>Các vùng giá đều tính theo công thức nên số đầu vào sai thì kết quả cũng sai. Tôi không phải nhà tư vấn chứng khoán được cấp phép và trang này không phải lời khuyên đầu tư. Bạn tự chịu trách nhiệm với quyết định của mình.</p>
     <a href="../lien-he.html" class="btn btn-light">Góp ý hoặc báo lỗi</a>
   </aside>
 
