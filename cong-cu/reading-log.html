@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Log: sổ ghi chép bài báo khoa học chạy cùng Claude — Nguyễn Thành Long</title>
+<meta name="description" content="Sổ ghi chép bài báo khoa học dạng bảng tính chạy cùng Claude, giao diện tiếng Anh, hỗ trợ đọc PDF theo quy trình phản biện, so sánh khái niệm, tìm khoảng trống và xuất trích dẫn APA 7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/cong-cu.js" defer></script>
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a href="../cong-cu.html" aria-current="page">Micro-Tools</a>
+    <a href="../bai-viet.html">Bài viết</a>
+    <a href="../gioi-thieu.html">Giới thiệu</a>
+    <a href="../lien-he.html" class="nav-contact">Liên hệ</a>
+  </nav>
+</header>
+
+<main class="tool-page">
+  <a href="../cong-cu.html" class="back-link">← Tất cả Micro-Tools</a>
+
+  <section class="tool-hero">
+    <div class="tool-hero-text">
+      <p class="eyebrow">Công cụ miễn phí</p>
+      <h1>Reading Log: sổ ghi chép bài báo khoa học chạy cùng Claude</h1>
+      <p class="tool-hero-lead">Một trang ghi lại các bài báo khoa học đã đọc theo dạng bảng tính, mỗi bài một dòng với các cột chia sẵn để bạn ghi chú, đối chiếu và trích dẫn. Công cụ hợp với người đang làm luận văn, luận án hoặc viết tổng quan tài liệu. Tôi tự làm để dùng khi làm nghiên cứu sinh rồi chia sẻ lại file khung trống.</p>
+      <div class="actions">
+        <a href="../tai-ve/khung-reading-log.html" download="khung-reading-log.html" class="btn btn-dark">Tải khung về (HTML)</a>
+        <a href="../tai-ve/ban-mau-reading-log.html" class="btn btn-light">Xem bản mẫu</a>
+        <a href="#cach-dung" class="btn btn-light">Xem cách dùng</a>
+      </div>
+      <p class="tool-hero-note">Giao diện công cụ bằng tiếng Anh. Công cụ giúp ghi chép và rà soát bài báo, không đọc hay lập luận thay người nghiên cứu.</p>
+    </div>
+    <figure class="tool-figure">
+      <a href="../images/cong-cu/reading-log/tong-quan.jpg" target="_blank" rel="noopener">
+        <img src="../images/cong-cu/reading-log/tong-quan.jpg" alt="Ảnh chụp góc nhìn Overview trong Reading Log, hiển thị danh sách các bài báo khoa học dạng bảng tính với dữ liệu hư cấu" width="1280" height="800">
+      </a>
+      <figcaption>View Overview (góc nhìn tổng quan) danh sách bài đã đọc. Hình minh họa dùng dữ liệu hư cấu.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tool-section" aria-labelledby="ban-can-co">
+    <h2 id="ban-can-co">Chuẩn bị trước khi dùng</h2>
+    <ul class="tool-reqs">
+      <li class="card">Ứng dụng Claude cài trên máy tính, có tab Code (chỗ để Claude đọc file khung và dựng trang riêng).</li>
+      <li class="card">File PDF các bài báo khoa học có lớp chữ chọn được. Bản scan dạng ảnh thì không đọc được, cần chạy OCR (nhận dạng chữ quang học) trước.</li>
+      <li class="card">Một ít thời gian chờ khi nhập bài: mỗi bài có thể mất một lúc, bài dài thì lâu hơn. File khung miễn phí, còn lượt chạy tính vào hạn mức tài khoản Claude của bạn.</li>
+    </ul>
+  </section>
+
+  <section class="tool-section" id="cach-dung" aria-labelledby="tieu-de-cach-dung">
+    <h2 id="tieu-de-cach-dung">Cách dùng từng bước</h2>
+    <ol class="tool-steps">
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Tải file khung về máy</h3>
+          <p>Bấm nút tải ở trên rồi lưu file HTML vào chỗ dễ tìm. Nếu mở thẳng file này bằng trình duyệt, bạn vẫn nhập tay từng bài được và dữ liệu nằm ngay trong trình duyệt đó, nhưng sẽ không có Claude hỗ trợ đọc bài và không lưu kèm được file PDF. Để dùng cùng Claude, bạn làm tiếp bước sau.</p>
+        </div>
+      </li>
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Gửi file cho Claude để tạo trang riêng</h3>
+          <p>Mở ứng dụng Claude, vào tab Code rồi đính kèm file vừa tải. Sau đó dán câu lệnh bên dưới để Claude tạo một trang riêng cho bạn (trên Claude gọi là artifact, một trang nhỏ chạy độc lập).</p>
+          <div class="prompt-box">
+            <p class="prompt-text" id="prompt-tao-moi">Đọc hướng dẫn ở đầu file này rồi tạo cho tôi một artifact Reading Log, giữ nguyên toàn bộ khung.</p>
+            <button type="button" class="copy-btn" data-copy-target="#prompt-tao-moi">Chép</button>
+          </div>
+        </div>
+      </li>
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Mở trang của bạn</h3>
+          <p>Tạo xong, Claude sẽ gửi một đường dẫn để bạn mở trang Reading Log của mình. Trang này riêng tư, chỉ mình bạn thấy cho tới khi bạn chủ động chia sẻ.</p>
+        </div>
+      </li>
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Điền thông tin đề tài ở My research</h3>
+          <p>Bấm nút <strong>My research</strong> rồi điền đề tài, khung lý thuyết và câu hỏi nghiên cứu của bạn. Claude sẽ dựa vào đây để phân tích xem mỗi bài báo liên quan thế nào tới nghiên cứu của bạn và nên đặt vào phần nào.</p>
+        </div>
+      </li>
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Nhập bài báo bằng Import PDF</h3>
+          <p>Bấm <strong>Import PDF</strong>, thả một hoặc nhiều file PDF vào khung (tối đa 20 MB mỗi file). Bạn có thể gõ thêm vài dòng nhận xét nhanh bằng tiếng Việt nếu muốn, rồi bấm <strong>Process with Claude</strong>. Mỗi bài có thể mất một lúc, bài dài thì lâu hơn; nếu thả nhầm bài đã có trong sổ, công cụ sẽ báo trùng. Khi đọc PDF, Claude làm theo một quy trình phản biện: soi phương pháp, đối chiếu kết luận với bảng số và rà xem có con số nào mâu thuẫn không, nhưng AI vẫn có thể đọc nhầm.</p>
+          <figure class="tool-figure">
+            <a href="../images/cong-cu/reading-log/nhap-pdf.jpg" target="_blank" rel="noopener">
+              <img src="../images/cong-cu/reading-log/nhap-pdf.jpg" alt="Hộp Import PDF trong Reading Log để chọn file PDF bài báo, ghi nhận xét nhanh và bấm Process with Claude, dữ liệu hư cấu" width="1280" height="800" loading="lazy">
+            </a>
+            <figcaption>Hộp Import PDF khi thêm bài mới và ghi nhận xét nhanh. Hình minh họa dùng dữ liệu hư cấu.</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="card">
+        <div class="tool-step-body">
+          <h3>Kiểm tra lại và bấm Checked</h3>
+          <p>Những ô do Claude điền sẽ được tô màu để nhắc bạn rà lại từng ô, không đánh dấu cả bài. Trong bảng, bạn bấm vào một ô tô màu thì nút <strong>Checked</strong> sẽ hiện ở thanh phía trên bảng; hoặc bạn mở bài ra để xem và hỏi thêm Claude, bấm <strong>Edit</strong> để sửa, rồi bấm <strong>Claude-filled · Checked</strong> ở mỗi ô Claude điền. Bấm xong, ô đó sẽ hết màu. Với những bài quan trọng hoặc số liệu sẽ trích dẫn, bạn cần đối chiếu lại với bài gốc. Khi cần viết bài, bạn có thể chép nhanh danh mục trích dẫn APA 7 dán vào Word hoặc tải toàn bộ bảng về dạng Excel.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="tool-section" aria-labelledby="doc-trang">
+    <h2 id="doc-trang">Cách đọc và chuyển các view</h2>
+    <div class="tool-screens">
+      <figure class="tool-figure">
+        <a href="../images/cong-cu/reading-log/xem-bai.jpg" target="_blank" rel="noopener">
+          <img src="../images/cong-cu/reading-log/xem-bai.jpg" alt="Cửa sổ mở đầy đủ một bài báo trong Reading Log, cho phép sửa từng ô và hỏi Claude về bài đó, dữ liệu hư cấu" width="1280" height="800" loading="lazy">
+        </a>
+        <figcaption>Một bài báo khi mở đầy đủ để sửa từng ô và hỏi thêm Claude. Hình minh họa dùng dữ liệu hư cấu.</figcaption>
+      </figure>
+      <figure class="tool-figure">
+        <a href="../images/cong-cu/reading-log/findings.jpg" target="_blank" rel="noopener">
+          <img src="../images/cong-cu/reading-log/findings.jpg" alt="View Findings trong Reading Log tổng hợp các nhận định kèm bài ủng hộ và bài trái chiều, dữ liệu hư cấu" width="1280" height="800" loading="lazy">
+        </a>
+        <figcaption>View Findings gom bài theo từng nhận định để thấy bên ủng hộ và bên trái chiều. Hình minh họa dùng dữ liệu hư cấu.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tool-tabs-layout">
+      <div class="card tool-table-wrap">
+        <table class="tool-table">
+          <tbody>
+            <tr>
+              <th scope="row">Overview</th>
+              <td>Cái nhìn chung về danh sách các bài báo đã đọc, thông tin chính và tình trạng kiểm tra.</td>
+            </tr>
+            <tr>
+              <th scope="row">Compare concepts</th>
+              <td>Đặt các khái niệm và định nghĩa của nhiều tác giả cạnh nhau để dễ đối chiếu.</td>
+            </tr>
+            <tr>
+              <th scope="row">Find gaps</th>
+              <td>Gom hạn chế của nghiên cứu trước để tìm khoảng trống cho đề tài của bạn.</td>
+            </tr>
+            <tr>
+              <th scope="row">Appraisal</th>
+              <td>Thẩm định chất lượng bài báo qua phương pháp, mẫu nghiên cứu và mức độ tin cậy.</td>
+            </tr>
+            <tr>
+              <th scope="row">Positioning</th>
+              <td>Cho thấy mỗi bài liên quan thế nào và nên dùng vào phần nào trong bài viết của bạn.</td>
+            </tr>
+            <tr>
+              <th scope="row">Frameworks</th>
+              <td>Đặt các lý thuyết và mô hình nghiên cứu cạnh nhau để so sánh cách tiếp cận.</td>
+            </tr>
+            <tr>
+              <th scope="row">Findings</th>
+              <td>Gom theo một nhận định để nhìn rõ bài nào ủng hộ, bài nào có kết quả trái chiều.</td>
+            </tr>
+            <tr>
+              <th scope="row">All columns</th>
+              <td>Hiện toàn bộ các cột của bảng tính, từ thông tin xuất bản, phương pháp đến trích dẫn APA 7.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="tool-note">
+        <p class="tool-note-label">Về các ô được tô màu</p>
+        <p>Mọi ô do Claude tự điền khi đọc PDF đều được tô màu nhạt để tách biệt với phần bạn đã kiểm tra, vì AI vẫn có thể đọc nhầm hoặc sót chi tiết. Việc đánh dấu đã kiểm tra làm cho từng ô, không phải cả bài. Trong bảng, bạn bấm vào ô tô màu thì nút <strong>Checked</strong> sẽ hiện ở thanh phía trên bảng; hoặc mở bài, bấm <strong>Edit</strong>, mỗi ô Claude điền có nút <strong>Claude-filled · Checked</strong>. Bấm xong, ô đó sẽ hết màu để bạn biết phần nào đã rà xong, phần nào còn cần đối chiếu.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-labelledby="cap-nhat">
+    <h2 id="cap-nhat">Cập nhật về sau</h2>
+    <div class="tool-updates">
+      <div class="card tool-update-card">
+        <h3>Khi muốn gắn danh sách xếp hạng tạp chí</h3>
+        <div class="prompt-box">
+          <p class="prompt-text" id="prompt-xep-hang">Tôi đính kèm file danh sách xếp hạng tạp chí tải từ trang chính thức. Hãy gắn danh sách này vào artifact Reading Log của tôi để tự tra hạng tạp chí khi nhập bài mới, giữ nguyên dữ liệu các bài tôi đã lưu.</p>
+          <button type="button" class="copy-btn" data-copy-target="#prompt-xep-hang">Chép</button>
+        </div>
+      </div>
+      <div class="card tool-update-card">
+        <h3>Khi muốn thêm hoặc đổi một cột cho hợp ngành</h3>
+        <div class="prompt-box">
+          <p class="prompt-text" id="prompt-doi-cot">Trong artifact Reading Log của tôi, hãy thêm cột [tên cột muốn thêm] (hoặc đổi cột [tên cột cũ] thành [tên cột mới]) cho hợp ngành của tôi, cập nhật luôn phần Claude tự điền khi đọc PDF và giữ nguyên dữ liệu đã có.</p>
+          <button type="button" class="copy-btn" data-copy-target="#prompt-doi-cot">Chép</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-labelledby="hoi-dap">
+    <h2 id="hoi-dap">Câu hỏi thường gặp</h2>
+    <div class="tool-faq">
+      <details>
+        <summary>Dùng có mất phí không?</summary>
+        <p>File khung tôi chia sẻ miễn phí. Khi bạn cho Claude đọc PDF hoặc hỏi thêm về bài báo, các lượt chạy đó sẽ tính vào hạn mức tài khoản Claude của bạn.</p>
+      </details>
+      <details>
+        <summary>Vì sao cột hạng tạp chí không tự điền?</summary>
+        <p>Các bảng xếp hạng tạp chí như quartile (nhóm Q1–Q4), ABDC hay AJG là dữ liệu thuộc về bên khác nên tôi không đưa sẵn vào khung. Mặc định bạn tự điền bằng tay. Nếu bạn có sẵn file danh sách tải từ trang chính thức, hãy dùng câu lệnh ở mục Cập nhật về sau để nhờ Claude gắn vào cho tự tra.</p>
+      </details>
+      <details>
+        <summary>PDF bản scan không chọn được chữ có đọc được không?</summary>
+        <p>Không. Nếu file PDF chỉ là ảnh scan không có lớp chữ, công cụ sẽ không đọc được nội dung. Bạn cần chạy nhận dạng chữ (OCR) cho file trước rồi mới tải vào <strong>Import PDF</strong>.</p>
+      </details>
+      <details>
+        <summary>Bài báo đưa vào có riêng tư không?</summary>
+        <p>Trang Reading Log của bạn giữ riêng tư cho tới khi bạn tự chia sẻ. Tuy vậy, khi bạn nhờ Claude đọc bài, nội dung file PDF được gửi sang Claude để xử lý. Bạn không nên đưa vào đây bản thảo đang phản biện kín, dữ liệu người tham gia nghiên cứu hay những tài liệu mình không có quyền dùng.</p>
+      </details>
+      <details>
+        <summary>Xuất dữ liệu ra Word hoặc Excel bằng cách nào?</summary>
+        <p>Trong trang có sẵn nút chép danh mục trích dẫn theo chuẩn APA 7 để bạn dán trực tiếp vào Word, và nút tải bảng ghi chép về dưới dạng file Excel để lưu dự phòng hoặc xử lý thêm.</p>
+      </details>
+      <details>
+        <summary>Mở thẳng file tải về bằng trình duyệt được không?</summary>
+        <p>Được. Bạn vẫn mở file HTML trên trình duyệt để nhập tay từng bài và dữ liệu sẽ nằm ngay trong trình duyệt đó, nhưng sẽ không có Claude tự đọc bài và không lưu kèm được file PDF.</p>
+      </details>
+    </div>
+  </section>
+
+  <aside class="tool-disclaimer" aria-label="Lưu ý sử dụng">
+    <p>Reading Log giúp ghi chép và rà soát bài báo, không đọc thay bạn. Kết luận, đánh giá và lập luận trong bài viết là của người nghiên cứu, và AI vẫn có thể đọc nhầm nên bài quan trọng cần đối chiếu bản gốc. Không đưa bản thảo đang phản biện kín, dữ liệu người tham gia nghiên cứu hay tài liệu không có quyền dùng lên công cụ. Khi nộp bài, bạn hãy theo quy định của trường và tạp chí về việc sử dụng AI.</p>
+    <a href="../lien-he.html" class="btn btn-light">Góp ý hoặc báo lỗi</a>
+  </aside>
+
+  <div id="copy-status" class="sr-only" aria-live="polite"></div>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Liên hệ</h2>
+      <p> Nhắn cho tôi vài dòng về nhu cầu của bạn và tổ chức, tôi sẽ liên hệ trong thời gian sớm nhất.</p>
+    </div>
+    <div class="actions">
+      <a href="../lien-he.html" class="btn btn-light">Gửi lời nhắn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Đà Nẵng</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

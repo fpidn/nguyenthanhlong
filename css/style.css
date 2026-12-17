@@ -1202,3 +1202,14 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     padding: 18px 16px;
   }
 }
+
+/* Khoảng cách giữa các thẻ công cụ khi có nhiều hơn một công cụ */
+.tool-feature + .tool-feature {
+  margin-top: 20px;
+}
+
+@media (max-width: 640px) {
+  .tool-feature + .tool-feature {
+    margin-top: 16px;
+  }
+}
