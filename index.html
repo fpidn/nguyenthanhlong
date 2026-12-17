@@ -124,6 +124,44 @@
   <p class="tools-note"><strong>Về bảo mật:</strong> Các công cụ này làm bằng vibe coding với AI, chưa qua kiểm tra bảo mật chuyên nghiệp nên có thể còn lỗi. Bạn đừng nhập mật khẩu, thông tin thẻ, tài khoản ngân hàng, dữ liệu khách hàng hay tài liệu nội bộ công ty. Trước khi dùng, nên nhờ AI của bạn đọc lại mã.</p>
 </section>
 
+<section class="section" id="gui-y-tuong">
+  <div class="card y-tuong-the">
+    <div class="y-tuong-thong-tin">
+      <p class="eyebrow">Ý tưởng và hỏi đáp</p>
+      <h2>Gửi ý tưởng hoặc đặt câu hỏi</h2>
+      <p class="y-tuong-mo-ta">Nếu có việc lặp đi lặp lại mà bạn muốn có một công cụ nhỏ hỗ trợ, hoặc có câu hỏi về AI, công cụ hay bài viết trên trang, bạn cứ gửi cho tôi tại đây. Tôi sẽ đọc và trả lời bạn qua email.</p>
+    </div>
+    <form class="contact-form y-tuong-form" id="contact-form" novalidate>
+      <fieldset class="y-tuong-loai">
+        <legend>Bạn muốn gửi gì?</legend>
+        <div class="y-tuong-nut-chon">
+          <label class="y-tuong-pill">
+            <input type="radio" name="topic" value="Ý tưởng micro-tool" checked required>
+            <span>Ý tưởng micro-tool</span>
+          </label>
+          <label class="y-tuong-pill">
+            <input type="radio" name="topic" value="Câu hỏi">
+            <span>Câu hỏi</span>
+          </label>
+        </div>
+      </fieldset>
+      <label>Nội dung<textarea name="message" rows="3" maxlength="5000" required placeholder="Ví dụ: Mỗi tuần tôi phải gom nhiều file Excel thành một bảng."></textarea></label>
+      <div class="y-tuong-hang">
+        <label>Họ và tên<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      </div>
+      <div class="contact-bay" aria-hidden="true">
+        <label>Bỏ trống ô này<input type="text" name="ghi_chu_phu" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <div class="y-tuong-cuoi">
+        <p class="form-note">Thông tin bạn gửi chỉ dùng để tôi trả lời qua email, không hiện công khai.</p>
+        <button type="submit" class="btn btn-dark">Gửi</button>
+      </div>
+      <p class="form-status" id="form-status" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
 <section class="section">
   <div class="section-head">
     <div><p class="eyebrow">Hình ảnh</p><h2>Các buổi đào tạo và hoạt động khác</h2></div>
@@ -157,5 +195,6 @@
 </footer>
 
 </div>
+<script src="js/main.js"></script>
 </body>
 </html>
