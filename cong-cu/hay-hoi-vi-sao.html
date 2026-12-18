@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hãy hỏi vì sao? — Nguyễn Thành Long</title>
+<meta name="description" content="Game nối thẻ chạy ngay trên trình duyệt để tìm cơ chế thật sự phía sau đá nổi, táo đỏ, mặt trời và trời xanh. Thích hợp dùng trong môn Phương pháp nghiên cứu khoa học.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/hay-hoi-vi-sao.css">
+<script src="../js/hay-hoi-vi-sao.js" defer></script>
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a href="../cong-cu.html">Micro-Tools</a>
+    <a href="../vui-la-chinh.html" aria-current="page">Vui là chính</a>
+    <a href="../bai-viet.html">Bài viết</a>
+    <a href="../tai-lieu.html">Tài liệu</a>
+    <a href="../gioi-thieu.html">Giới thiệu</a>
+    <a href="../lien-he.html" class="nav-contact">Liên hệ</a>
+  </nav>
+</header>
+
+<main class="hv-page">
+  <a href="../vui-la-chinh.html" class="back-link">← Vui là chính</a>
+  <p class="hv-intro">Tôi làm game nhỏ này để bạn thử đặt câu hỏi vì sao và nối đúng các thẻ giải thích phía sau vài hiện tượng quen thuộc. Game thích hợp dùng trong môn "Phương pháp nghiên cứu khoa học", giúp sinh viên hiểu những điều cơ bản về nghiên cứu khoa học.</p>
+
+  <div class="hv-game">
+<canvas id="confetti-canvas"></canvas>
+<div id="score-toast-layer" class="score-toast-layer" aria-hidden="true"></div>
+
+<div id="app-wrap" class="app-wrap">
+    <!-- 1. HEADER & 4 TABS -->
+    <header class="header">
+        <div class="header-top">
+            <h1 class="brand-title">🕵️ Hãy hỏi vì sao?</h1>
+            <div class="header-actions">
+                <span id="hud-score" class="hud-pill score-pill" title="Tổng điểm 3 hồ sơ chính">🏆 0/360</span>
+                <span id="hud-timer" class="hud-pill timer-pill paused" title="Tổng thời gian giải 3 hồ sơ chính">⏱️ 00:00</span>
+                <button id="btn-sound" class="icon-btn" onclick="toggleSound()" title="Bật/Tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+                <button class="icon-btn" onclick="openGuide()" title="Tóm tắt luật chơi" aria-label="Xem tóm tắt luật chơi">?</button>
+            </div>
+        </div>
+        <nav class="tabs-row" aria-label="Chọn màn chơi">
+            <button class="tab-btn tutorial-tab active" data-case="0" onclick="loadCase(0)">🎓 Hướng dẫn</button>
+            <button class="tab-btn" data-case="1" onclick="loadCase(1)">🍎 1. Táo Đỏ</button>
+            <button class="tab-btn" data-case="2" onclick="loadCase(2)">☀️ 2. Mặt Trời</button>
+            <button class="tab-btn" data-case="3" onclick="loadCase(3)">🌤️ 3. Trời Xanh</button>
+        </nav>
+    </header>
+
+    <!-- 2. BANNER HƯỚNG DẪN TƯƠNG TÁC (CHỈ HIỆN Ở MÀN 0) -->
+    <div id="tutorial-banner" class="tutorial-banner" role="status" aria-live="polite"></div>
+
+    <!-- 3. THANH TIẾN TRÌNH 3 BƯỚC -->
+    <section id="steps-track" class="steps-track" aria-label="3 bước cần nối"></section>
+
+    <!-- 4. BẢNG PHÁ ÁN -->
+    <div id="board-area" class="board-area">
+        <svg id="string-svg"></svg>
+
+        <!-- Thẻ Hiện Tượng -->
+        <section class="phenom-card">
+            <div id="pin-origin" class="pushpin origin-glow"></div>
+            <div id="phenom-illus" class="phenom-illus"></div>
+            <div class="phenom-content">
+                <span id="phenom-badge" class="phenom-badge">📌 Hiện tượng</span>
+                <h2 id="phenom-title" class="phenom-title"></h2>
+                <p id="phenom-desc" class="phenom-desc"></p>
+            </div>
+        </section>
+
+        <!-- 5 Thẻ Manh Mối -->
+        <section id="cards-grid" class="cards-grid"></section>
+    </div>
+
+    <!-- 5. THANH NÚT HÀNH ĐỘNG STICKY DƯỚI ĐÁY -->
+    <footer class="bottom-bar">
+        <div class="bottom-inner">
+            <button id="btn-reset" class="btn-sub" onclick="resetCurrentSelection()">↩️ Làm lại</button>
+            <button id="btn-keep" class="btn-sub btn-keep" onclick="keepCorrectCards()">✨ Giữ thẻ đúng</button>
+            <button id="btn-check" class="btn-check" onclick="checkConnections()" disabled>🔍 Kiểm tra dây nối (0/3)</button>
+        </div>
+    </footer>
+</div>
+
+<!-- MODAL TÓM TẮT LUẬT CHƠI -->
+<div id="modal-guide" class="modal-overlay" onclick="if(event.target===this) closeGuide()">
+    <div class="modal-card">
+        <div class="modal-emoji">🧶</div>
+        <h2 class="modal-title">Luật chơi nhanh (3 bước)</h2>
+        <p class="modal-subtitle">Đừng vội tin điều "hiển nhiên"! Hãy nối dây đỏ để lần ra cơ chế thật sự.</p>
+        <ul class="guide-steps">
+            <li class="guide-step">
+                <span class="guide-num">1</span>
+                <span>Đọc <strong>Hiện tượng</strong> và <strong>3 bước gợi mở</strong> ở phía trên.</span>
+            </li>
+            <li class="guide-step">
+                <span class="guide-num">2</span>
+                <span>Bấm lần lượt <strong>3 thẻ đúng</strong> để kéo dây đỏ (tránh 2 thẻ ngộ nhận). Bấm lại thẻ đã chọn để tháo dây.</span>
+            </li>
+            <li class="guide-step">
+                <span class="guide-num">3</span>
+                <span>Bấm <strong>"🔍 Kiểm tra dây nối"</strong> ở dưới đáy. Giải chuẩn ngay phát đầu được thưởng <strong>+20 điểm</strong>!</span>
+            </li>
+        </ul>
+        <button class="modal-btn" onclick="closeGuide()">Đã hiểu, chơi tiếp!</button>
+    </div>
+</div>
+
+<!-- MODAL KẾT QUẢ / CÀ KHỊA / TỔNG KẾT -->
+<div id="modal-result" class="modal-overlay">
+    <div id="modal-result-card" class="modal-card">
+        <div id="modal-result-scroll" class="modal-scroll">
+            <div id="res-emoji" class="modal-emoji">🎉</div>
+            <h2 id="res-title" class="modal-title"></h2>
+            <p id="res-subtitle" class="modal-subtitle"></p>
+            <div id="res-body"></div>
+        </div>
+        <div class="modal-footer">
+            <button id="res-btn" class="modal-btn green"></button>
+        </div>
+    </div>
+</div>
+  </div>
+
+  <aside class="ban-quyen" aria-labelledby="ban-quyen">
+    <h2 class="ban-quyen-tieu-de" id="ban-quyen">Bản quyền</h2>
+    <p>© 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.</p>
+    <p>Bạn có thể chơi và chia sẻ đường link. Khi chưa có đồng ý của tác giả, vui lòng không sao chép mã, câu chữ, hình ảnh để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại. Muốn dùng lại hay hợp tác, mời bạn liên hệ qua trang <a href="../lien-he.html">Liên hệ</a>.</p>
+  </aside>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Liên hệ</h2>
+      <p>Nhắn cho tôi vài dòng về nhu cầu của bạn và tổ chức, tôi sẽ liên hệ trong thời gian sớm nhất.</p>
+    </div>
+    <div class="actions">
+      <a href="../lien-he.html" class="btn btn-light">Gửi lời nhắn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Đà Nẵng</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

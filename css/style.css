@@ -3331,3 +3331,57 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     padding: 12px 14px;
   }
 }
+
+/* ---------- Bố cục 3 cột đều nhau khi có thêm lớp .the-ba ---------- */
+/* Từ 861px trở lên: xếp 3 cột bằng nhau, ảnh trên, chữ dưới, nút thẳng hàng ở đáy */
+@media (min-width: 861px) {
+  .the-doi.the-ba,
+  .kt-trang-chu.the-ba {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  /* Thu gọn nhẹ đệm và cỡ tiêu đề trong .the-doi.the-ba để 3 thẻ cân đối ở màn hình vừa */
+  .the-doi.the-ba > .tool-feature {
+    padding: 18px;
+  }
+
+  .the-doi.the-ba .tool-feature h2,
+  .the-doi.the-ba .tool-feature h3,
+  .kt-nhom-cong-cu .the-doi.the-ba .tool-feature h3 {
+    font-size: 19.5px;
+  }
+
+  /* Đổi thẻ .kt-muc trong .kt-trang-chu.the-ba sang xếp dọc: ảnh trên, chữ giữa, nút ở đáy */
+  .kt-trang-chu.the-ba > .kt-muc {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .kt-trang-chu.the-ba .kt-muc-anh {
+    grid-column: auto;
+    grid-row: auto;
+    align-self: auto;
+    width: 100%;
+  }
+
+  .kt-trang-chu.the-ba .kt-muc-noi-dung {
+    grid-column: auto;
+    grid-row: auto;
+    flex: 1 1 auto;
+  }
+
+  .kt-trang-chu.the-ba .kt-muc-hanh-dong {
+    grid-column: auto;
+    grid-row: auto;
+    margin-top: auto;
+    padding-top: 4px;
+    justify-content: flex-start;
+    align-self: auto;
+  }
+}
