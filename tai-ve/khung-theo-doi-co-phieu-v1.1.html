@@ -1,0 +1,2018 @@
+<!doctype html>
+<!--
+  PHIÊN BẢN KHUNG: 1.1 (18/12/2026)
+  BẢN QUYỀN: © 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền. Được dùng và sửa file khung cho việc cá nhân; không sao chép để đăng lại, đổi tên nhận là của mình, bán hay dùng thương mại khi chưa có đồng ý của tác giả. Liên hệ: https://ga.edu.vn/lien-he.html
+  HƯỚNG DẪN CHO CLAUDE (khi người dùng gửi file này và nhờ tạo artifact):
+  1. Hỏi người dùng muốn theo dõi mã nào (nếu họ chưa nói). Họ chưa chọn mã cũng được, khi đó bỏ qua bước 2.
+  2. Nếu bạn có công cụ truy cập mạng (chạy lệnh, curl, Python...), nạp sẵn giá từng phiên vào khối du-lieu-nhung,
+     vì nút trong trang chỉ tìm kiếm web được, hiếm khi lấy đủ giá cả năm:
+     - Nguồn 1: https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=MA&from=EPOCH&to=EPOCH
+     - Nguồn 2: https://services.entrade.com.vn/chart-api/v2/ohlcs/stock?resolution=1D&symbol=MA&from=EPOCH&to=EPOCH
+       (VN-Index: nguồn 1 dùng symbol=VNINDEX, nguồn 2 đổi /stock thành /index.)
+       Cả hai trả t, o, h, l, c, v; t là giây epoch (cộng 7 giờ ra ngày Việt Nam); giá tính bằng nghìn đồng, đã điều chỉnh.
+     - Lấy khoảng 14 tháng gần nhất, đối chiếu giá đóng cửa giữa hai nguồn. Lệch nhau nhiều phiên thì nói với người dùng, đừng tự chọn.
+     - datasets.gia: mỗi phiên một dòng {date, open, high, low, close, volume}; giá đổi ra ĐỒNG (nhân 1000), volume là số cổ phiếu.
+     - datasets.chi_bao_moi_nhat: một dòng {date, close, vnindex, vni_ema200}; EMA200 của VN-Index tính từ ít nhất 3 năm giá.
+       Các chỉ báo khác để trang tự tính.
+     - datasets.khoi_ngoai: https://api-finfo.vndirect.com.vn/v4/foreigns?q=code:MA~tradingDate:gte:YYYY-MM-DD&sort=tradingDate&size=400
+       Mỗi phiên một dòng {date, mua, ban, rong, so_huu}: buyVal, sellVal, netVal chia 1 tỷ (bản này là đồng);
+       so_huu (%) = giới hạn sở hữu ngoại (%) x (1 - currentRoom / totalRoom), giới hạn thường là 49, kiểm lại theo từng mã.
+       Nguồn này gồm cả giao dịch thỏa thuận. Bảng khối ngoại của CafeF có thể thiếu thỏa thuận nên tổng dễ sai cả dấu; đừng trộn hai nguồn.
+     - meta: {"ma": "MA", "ten": "tên công ty", "nguon_gia": "VNDirect, đối chiếu DNSE, đến ngày DD/MM/YYYY",
+       "nguon_khoi_ngoai": "VNDirect, gồm thỏa thuận, đến ngày DD/MM/YYYY"}.
+     - Nguồn nào chặn thì bỏ qua, không tìm cách vượt. Không lấy được thì để trống, TUYỆT ĐỐI không bịa giá.
+     ĐỌC BÁO CÁO TÀI CHÍNH GỐC (nên làm luôn ở bước này, vì nút trong trang thường chỉ tìm được số trên báo chí):
+     - Danh sách file PDF: https://cafef.vn/du-lieu/Ajax/PageNew/FileBCTC.ashx?Symbol=MA&Type=1&Year=YYYY (trường Name, Link).
+       Chọn bản HỢP NHẤT: kiểm toán năm trước, từng quý năm nay, và bán niên đã soát xét nếu có.
+     - PDF thường là bản scan: đổi trang thành ảnh đủ nét rồi đọc bảng cân đối, kết quả kinh doanh, lưu chuyển tiền tệ, ý kiến kiểm toán
+       và các thuyết minh về doanh thu tài chính, thu nhập khác, chi phí khác, lãi trên cổ phiếu, phân phối lợi nhuận, số cổ phiếu.
+     - Kiểm lại số đọc bằng mắt: cộng trừ giữa các kỳ, và so với
+       https://api-finfo.vndirect.com.vn/v4/financial_statements?q=code:MA~reportType:QUARTER~fiscalDate:gte:YYYY-MM-DD&size=1000
+     - Có bán niên soát xét thì Q2 = bán niên trừ Q1, Q3 = 9 tháng trừ bán niên. Dòng tiền trong báo cáo quý là số lũy kế, phải trừ kỳ trước.
+     - Đơn vị tỷ đồng; capex ghi số dương; vcsh là tổng vốn chủ, gồm cả lợi ích cổ đông không kiểm soát (ghi riêng ở loi_ich_cdkks).
+     - lai_mot_lan là số TRƯỚC thuế. trich_quy lấy theo tỷ lệ trích quỹ trong thuyết minh phân phối lợi nhuận.
+     - so_cp phải cùng hệ với giá đã điều chỉnh: có thưởng cổ phiếu sau ngày lập báo cáo thì nhân thêm tỷ lệ thưởng.
+     - Điền ket_qua_kinh_doanh, bang_can_doi, gia_dinh, thêm một dòng "Nguồn" trong nhat_ky, và đặt
+       meta.nguon_bctc = "BCTC hợp nhất gốc, đến kỳ QX/YYYY". Có trường này thì nút trong trang không ghi đè các kỳ đã đọc từ bản gốc.
+       Chỉ đặt khi thật sự đã đọc bản gốc.
+  3. Đăng file thành một artifact mới của người dùng. Ngoài khối du-lieu-nhung ở bước 2, giữ NGUYÊN VĂN mọi thứ
+     (không sửa, không rút gọn code, giữ nguyên các khối <script class="skill-nhung">).
+  4. Sau khi đăng, khai báo khả năng cho artifact: {"sample": {"webSearch": true}, "artifact": {}}
+     - sample + webSearch: để nút "Chạy Claude" trong trang tự tìm số liệu trên web theo các skill nhúng sẵn.
+     - artifact: để trang tự lưu số liệu vừa chạy thành phiên bản mới của chính artifact.
+  5. Gửi link cho người dùng; họ mở tab "Chạy Claude", kiểm tra mã cổ phiếu rồi bấm nút để điền phần còn lại.
+     Chạy lại cùng một mã thì trang giữ giá đã có và chỉ bổ sung; đổi sang mã khác thì trang xoá số liệu mã cũ.
+
+  KHI NGƯỜI DÙNG NHỜ "CẬP NHẬT GIÁ" (hoặc khối ngoại) cho artifact đã có: đọc bản đang chạy của artifact, làm lại bước 2 và thay TOÀN BỘ
+  datasets.gia và datasets.khoi_ngoai (giá cũ có thể đã đổi hệ điều chỉnh sau khi chia cổ tức), giữ nguyên các bộ dữ liệu khác, rồi đăng lại.
+
+  KHI NGƯỜI DÙNG NHỜ "CẬP NHẬT BÁO CÁO": đọc bản đang chạy của artifact, đọc báo cáo gốc của kỳ mới như ở bước 2, thêm kỳ mới và sửa kỳ cũ nếu
+  bản soát xét hoặc kiểm toán khác số cũ, tính lại ghi chú định giá trong nhat_ky, xoá meta.bctc_web, rồi đăng lại.
+  Không tự đổi lai_gui, bu_rui_ro hay cách tính vùng giá: đó là lựa chọn của người dùng.
+
+  KHI NGƯỜI DÙNG NHỜ NÂNG CẤP ARTIFACT ĐÃ CÓ LÊN PHIÊN BẢN NÀY:
+  - Đọc bản đang chạy của artifact, so số phiên bản với bản này (không có số phiên bản là bản trước 1.0).
+  - Nếu người dùng đã tự sửa khung (thêm cột, đổi nhãn, đổi cách tính...), nói rõ phần nào sẽ mất khi thay khung mới và hỏi trước, rồi làm lại phần đó trên bản mới.
+  - Dữ liệu nằm trong khối du-lieu-nhung của bản đang chạy: chép NGUYÊN khối du-lieu-nhung (gồm meta, gia_dinh, nhat_ky và các bộ dữ liệu khác) sang file mới trước khi đăng, kiểm tra JSON đọc được.
+  - Đăng đè lên CHÍNH artifact cũ (cùng đường dẫn), không tạo artifact mới.
+  - Giữ nguyên khai báo khả năng và chế độ chia sẻ của artifact cũ.
+  - Làm xong, báo rõ số phiên bản cũ và mới. Không chắc thì dừng lại hỏi.
+-->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theo dõi cổ phiếu</title>
+<meta name="khung-phien-ban" content="1.1">
+<meta name="copyright" content="© 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền. Chỉ dùng cho việc cá nhân; muốn dùng lại vui lòng liên hệ https://ga.edu.vn/lien-he.html.">
+<meta name="claude:search" content="Khung theo dõi một cổ phiếu Việt Nam: giá, vùng định giá mua và chốt, tín hiệu kỹ thuật, kết quả kinh doanh, nợ vay, khối ngoại, backtest và nhật ký. Người dùng nhập mã cổ phiếu và bấm nút để Claude tự tìm số liệu và điền vào. Dạng bảng điều khiển nhiều tab với thẻ chỉ số, biểu đồ và bảng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root {
+  --font-anthropic-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-anthropic-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --color-fg: #1f1d1a; --color-fg-muted: #6b6760; --color-border-line: #e7e3dc; --color-panel: #ffffff;
+  --color-ok: #15803d; --color-bad: #dc2626; --color-warn: #b45309;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 22px;
+  --cds-pad-xs: 6px; --cds-pad-sm: 10px; --cds-pad-lg: 18px;
+  --cds-font-size-title: 28px; --cds-font-size-heading: 17px; --cds-font-size-body: 15px; --cds-font-size-caption: 12.5px;
+  --cds-font-weight-medium: 600; --cds-radius: 10px; --cds-dur-slow: .3s;
+  --cds-surface-popover: #ffffff; --cds-border: #e2ded6; --cds-shadow-popover: 0 6px 20px -6px rgba(0,0,0,.18);
+  --cds-text-secondary: #6b6760; --cds-chart-grid: #efece6; --cds-chart-axis: #c9c4ba; --cds-chart-reference: #8a857c;
+}
+html { background: #faf9f6; }
+body { margin: 0; }
+#dash-root { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; box-sizing: border-box; }
+#dash-root *, #dash-root *::before, #dash-root *::after { box-sizing: border-box; }
+#dash-root .dash-skeleton { color: transparent; background: linear-gradient(90deg, #f1eee8, #f8f6f2, #f1eee8); border-radius: 6px; }
+@media (max-width: 640px) { #dash-root { padding: 16px 12px 40px; } :root { --cds-font-size-title: 23px; } }
+
+#dash-root .hp{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+#dash-root .hp-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+#dash-root .hp-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+#dash-root .hp-ver{font-size:12px;color:var(--color-fg-muted);white-space:nowrap}
+@media (max-width: 640px){#dash-root .hp-ver{white-space:normal;line-height:1.4;min-width:0;max-width:100%;overflow-wrap:break-word}}
+#dash-root .hp-ver a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#dash-root .hp-ver a:hover{color:var(--color-fg)}
+#dash-root .hp-take{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);margin:var(--cds-gap-xs) 0 0;line-height:1.5}
+#dash-root .hp-take b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+#dash-root .hp-tabs{display:flex;gap:var(--cds-gap-xs);border-bottom:1px solid var(--color-border-line);flex-wrap:wrap}
+#dash-root .hp-tab{background:none;border:0;border-bottom:2px solid transparent;padding:var(--cds-pad-xs) var(--cds-pad-sm);font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg-muted);cursor:pointer}
+#dash-root .hp-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--color-fg)}
+#dash-root .hp-pane{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+#dash-root .hp-pane[hidden]{display:none}
+#dash-root .hp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:var(--cds-gap-md)}
+#dash-root .hp-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+#dash-root .hp-k-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+#dash-root .hp-k-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0;line-height:1.15}
+#dash-root .hp-k-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.4}
+#dash-root .hp-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+#dash-root .hp-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 var(--cds-gap-md);line-height:1.45}
+#dash-root .hp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--cds-gap-md)}
+#dash-root .hp-chart{position:relative;min-height:340px}
+#dash-root .hp-bars{position:relative;min-height:240px}
+#dash-root .hp-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
+#dash-root .hp-tip .hp-tip-d{color:var(--cds-text-secondary);margin-bottom:2px}
+#dash-root .hp-legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+#dash-root .hp-sw{display:inline-block;width:.8rem;height:.2rem;border-radius:2px;vertical-align:middle;margin-right:.35rem}
+#dash-root .hp-swb{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;vertical-align:middle;margin-right:.35rem}
+#dash-root .hp-scroll{overflow-x:auto}
+#dash-root table.hp-t{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+#dash-root .hp-t th,#dash-root .hp-t td{padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap;vertical-align:top}
+#dash-root .hp-t th:first-child,#dash-root .hp-t td:first-child{text-align:left}
+#dash-root .hp-t th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+#dash-root .hp-t td.hp-wrap{white-space:normal;text-align:left;min-width:14rem;line-height:1.45}
+#dash-root .hp-t td.hp-left{text-align:left}
+#dash-root .hp-ok{color:var(--color-ok)}
+#dash-root .hp-bad{color:var(--color-bad)}
+#dash-root .hp-warn{color:var(--color-warn)}
+#dash-root .hp-dl{display:grid;grid-template-columns:1fr auto;gap:var(--cds-gap-xs) var(--cds-gap-md);font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums;margin:0}
+#dash-root .hp-dl dt{color:var(--color-fg-muted)}
+#dash-root .hp-dl dd{margin:0;text-align:right}
+#dash-root .hp-fail{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:inherit;height:100%;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+#dash-root .hp-fail i{display:inline-block;width:.375rem;height:.375rem;border-radius:50%;background:var(--color-bad)}
+#dash-root .hp-empty{display:flex;align-items:center;justify-content:center;min-height:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);border:1px dashed var(--color-border-line);border-radius:var(--cds-radius)}
+#dash-root .hp-help{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
+#dash-root .hp-x{margin-top:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.55}
+#dash-root .hp-x summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.3rem;color:var(--color-fg-muted)}
+#dash-root .hp-x summary::-webkit-details-marker{display:none}
+#dash-root .hp-x summary::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:1rem;height:1rem;border-radius:50%;border:1px solid var(--color-border-line);font-size:.65rem;line-height:1}
+#dash-root .hp-x[open] summary{color:var(--color-fg)}
+#dash-root .hp-x p{margin:var(--cds-gap-xs) 0 0}
+#dash-root .hp-x ul{margin:var(--cds-gap-xs) 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.25rem}
+#dash-root .hp-x b,#dash-root .hp-steps b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+#dash-root .hp-steps{margin:var(--cds-gap-sm) 0 0;padding-left:1.25rem;display:flex;flex-direction:column;gap:var(--cds-gap-sm);font-size:var(--cds-font-size-body);line-height:1.55}
+#dash-root .hp-steps .hp-q{display:block;color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+#dash-root .hp-steps .hp-a{color:var(--color-fg-muted)}
+#dash-root .hp-steps .hp-a strong{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+#dash-root .hp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--cds-gap-md);flex-wrap:wrap}
+#dash-root .hp-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
+#dash-root .hp-seg button{background:none;border:0;padding:var(--cds-pad-xs) var(--cds-pad-sm);font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);cursor:pointer}
+#dash-root .hp-seg button+button{border-left:1px solid var(--color-border-line)}
+#dash-root .hp-seg button[aria-pressed="true"]{background:var(--color-border-line);color:var(--color-fg)}
+#dash-root .hp-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
+#dash-root .hp-mini .hp-k-val{font-size:var(--cds-font-size-heading)}
+/* Thanh báo và tab Dữ liệu */
+#dash-root .hp-banner{display:flex;align-items:center;justify-content:space-between;gap:var(--cds-gap-md);flex-wrap:wrap;padding:var(--cds-pad-sm) var(--cds-pad-lg);background:#fff8eb;border:1px solid #f3dfb8;border-radius:var(--cds-radius);font-size:var(--cds-font-size-body)}
+#dash-root .hp-banner[hidden]{display:none}
+#dash-root .hp-btn{display:inline-flex;align-items:center;gap:.4rem;padding:8px 14px;border-radius:999px;border:1px solid var(--color-fg);background:var(--color-fg);color:#fff;font:inherit;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);cursor:pointer}
+#dash-root .hp-btn.light{background:transparent;color:var(--color-fg)}
+#dash-root .hp-btns{display:flex;gap:var(--cds-gap-sm);flex-wrap:wrap;align-items:center}
+#dash-root .hp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
+#dash-root .hp-form label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+#dash-root .hp-form input{font:inherit;font-size:var(--cds-font-size-body);padding:8px 10px;border:1px solid var(--color-border-line);border-radius:8px;color:var(--color-fg)}
+#dash-root .hp-msg{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0}
+#dash-root [hidden]{display:none!important}
+#dash-root .hp-btn:disabled{opacity:.45;cursor:not-allowed}
+#dash-root .hp-tien-do{list-style:none;margin:var(--cds-gap-md) 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-body)}
+#dash-root .hp-tien-do li{display:flex;gap:8px;align-items:baseline}
+#dash-root .hp-tien-do .dau{width:1.2rem;flex:none;text-align:center}
+#dash-root .hp-tien-do .phu{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+#dash-root .hp-nguon{margin:4px 0 0;padding-left:1.1rem;font-size:var(--cds-font-size-caption);line-height:1.6;max-height:200px;overflow:auto}
+#dash-root .hp-nguon a{color:var(--color-fg-muted);word-break:break-all}
+#dash-root .hp-t code{font-size:.95em;background:#f3f1ec;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="dash-root">
+<div class="hp">
+  <header>
+    <div class="hp-title-row">
+      <h1 class="hp-title" id="tieu-de">Theo dõi <span class="ma-cp">—</span></h1>
+      <span class="hp-ver">© 2026 Nguyễn Thành Long · Phiên bản 1.1 · <a href="https://ga.edu.vn/cong-cu/theo-doi-co-phieu.html#phien-ban" target="_blank" rel="noopener noreferrer">Xem bản mới</a></span>
+    </div>
+    <p class="hp-take" id="takeaway">
+      Giá <b data-source="chi_bao_moi_nhat" data-field="close" data-row="0">—</b>
+      (phiên <span data-source="chi_bao_moi_nhat" data-field="date" data-row="0">—</span>):
+      <b data-source="dinh_gia" data-field="vung" data-row="0">—</b>.
+      Tín hiệu kỹ thuật đạt <b data-source="tin_hieu_tong" data-field="dat" data-row="0">—</b>/<span data-source="tin_hieu_tong" data-field="tong" data-row="0">—</span> điều kiện bắt buộc.
+    </p>
+  </header>
+
+  <div class="hp-banner" id="bang-bao-trong" hidden>
+    <span id="bang-bao-chu">Khung chưa có dữ liệu. Bấm Chạy Claude để Claude tìm số liệu cho một mã.</span>
+    <button type="button" class="hp-btn" id="mo-tab-du-lieu">Chạy Claude</button>
+  </div>
+
+  <nav class="hp-tabs" role="tablist" aria-label="Các trang">
+    <button class="hp-tab" role="tab" data-tab="tong-quan" aria-selected="true">Tổng quan</button>
+    <button class="hp-tab" role="tab" data-tab="co-ban" aria-selected="false">Cơ bản</button>
+    <button class="hp-tab" role="tab" data-tab="backtest" aria-selected="false">Backtest</button>
+    <button class="hp-tab" role="tab" data-tab="nhat-ky" aria-selected="false">Nhật ký</button>
+    <button class="hp-tab" role="tab" data-tab="du-lieu" aria-selected="false">Chạy Claude</button>
+  </nav>
+
+  <!-- TỔNG QUAN -->
+  <section class="hp-pane" id="tong-quan" role="tabpanel">
+    <div class="hp-kpis" id="the-chi-so">
+      <div class="hp-card" id="the-gia">
+        <div class="hp-k-label">Giá đóng cửa</div>
+        <div class="hp-k-val dash-skeleton" data-source="chi_bao_moi_nhat" data-field="close" data-row="0">—</div>
+        <div class="hp-k-sub">52 tuần: <span data-source="chi_bao_moi_nhat" data-field="lo52" data-row="0">—</span> – <span data-source="chi_bao_moi_nhat" data-field="hi52" data-row="0">—</span></div>
+        <details class="hp-x"><summary>Là gì?</summary><p>Giá khớp cuối phiên gần nhất (đồng/cổ phiếu), đã điều chỉnh theo các lần chia cổ tức. Dòng "52 tuần" là giá thấp nhất và cao nhất trong khoảng một năm qua, cho biết giá đang ở gần đáy hay gần đỉnh.</p></details>
+      </div>
+      <div class="hp-card" id="the-ey">
+        <div class="hp-k-label">Earnings yield (thận trọng)</div>
+        <div class="hp-k-val dash-skeleton"><span data-source="dinh_gia" data-field="ey_tt" data-row="0">—</span>%</div>
+        <div class="hp-k-sub">Ngưỡng mua: <span data-source="dinh_gia" data-field="nguong_mua" data-row="0">—</span>% · lãi gửi <span data-source="dinh_gia" data-field="lai_gui" data-row="0">—</span>%</div>
+        <details class="hp-x"><summary>Là gì?</summary><p>Lợi nhuận một năm của mỗi cổ phiếu chia cho giá. Có thể hiểu như "lãi suất" doanh nghiệp làm ra trên số tiền bạn bỏ vào, nên đặt cạnh lãi gửi tiết kiệm được. Chỉ coi là rẻ khi con số này vượt <b>ngưỡng mua</b> = lãi gửi + phần bù rủi ro.</p><p>Lưu ý: đây không phải tiền về tay bạn. Chỉ phần chia cổ tức tiền mặt mới về tay; phần còn lại doanh nghiệp giữ để tái đầu tư, và lợi nhuận của bạn đến từ việc giá tăng theo.</p></details>
+      </div>
+      <div class="hp-card" id="the-pe">
+        <div class="hp-k-label">P/E năm nay (cơ sở)</div>
+        <div class="hp-k-val dash-skeleton" data-source="dinh_gia" data-field="pe_cs" data-row="0">—</div>
+        <div class="hp-k-sub">EPS cốt lõi <span data-source="dinh_gia" data-field="eps_cs" data-row="0">—</span>đ, đã bỏ lãi một lần</div>
+        <details class="hp-x"><summary>Là gì?</summary><p>Giá gấp bao nhiêu lần lợi nhuận một năm của mỗi cổ phiếu (EPS). Ví dụ P/E bằng 10 nghĩa là nếu lợi nhuận đứng yên, cần khoảng 10 năm lợi nhuận mới bằng số tiền bạn trả. P/E càng thấp càng rẻ, nhưng với cổ phiếu chu kỳ, P/E thấp đôi khi chỉ vì lợi nhuận đang ở đỉnh chu kỳ.</p></details>
+      </div>
+      <div class="hp-card" id="the-pb">
+        <div class="hp-k-label">P/B</div>
+        <div class="hp-k-val dash-skeleton" data-source="dinh_gia" data-field="pb" data-row="0">—</div>
+        <div class="hp-k-sub">BVPS <span data-source="dinh_gia" data-field="bvps" data-row="0">—</span>đ</div>
+        <details class="hp-x"><summary>Là gì?</summary><p>Giá chia cho giá trị sổ sách mỗi cổ phiếu (BVPS = vốn chủ thuộc cổ đông công ty mẹ chia số cổ phiếu). P/B quanh 1 nghĩa là bạn trả xấp xỉ giá trị tài sản ròng ghi sổ. Với doanh nghiệp có chu kỳ, P/B thấp thường là vùng giá an toàn hơn P/E.</p></details>
+      </div>
+      <div class="hp-card" id="the-tin-hieu">
+        <div class="hp-k-label">Tín hiệu kỹ thuật</div>
+        <div class="hp-k-val dash-skeleton"><span data-source="tin_hieu_tong" data-field="dat" data-row="0">—</span>/<span data-source="tin_hieu_tong" data-field="tong" data-row="0">—</span></div>
+        <div class="hp-k-sub" id="tin-hieu-ket-luan">—</div>
+        <details class="hp-x"><summary>Là gì?</summary><p>Số điều kiện bắt buộc của chiến lược kỹ thuật (bot tín hiệu) đang đạt. Chỉ khi đạt đủ tất cả, chiến lược mới mua. Từng điều kiện có ở bảng Checklist bên dưới.</p></details>
+      </div>
+    </div>
+
+    <div class="hp-card" id="doc-nhanh">
+      <h2 class="hp-h">Đọc nhanh</h2>
+      <ol class="hp-steps">
+        <li>
+          <span class="hp-q">Giá đã đủ rẻ chưa?</span>
+          <span class="hp-a">Ở giá hiện tại, cứ 100 đồng bỏ ra, doanh nghiệp làm ra khoảng <strong data-source="dinh_gia" data-field="ey_tt" data-row="0">—</strong> đồng lợi nhuận mỗi năm (kịch bản thận trọng). Khung đòi tối thiểu <strong data-source="dinh_gia" data-field="nguong_mua" data-row="0">—</strong> đồng mới mua. <span id="doc-khoang-cach">Giá cần giảm thêm khoảng <strong data-source="khoang_cach" data-field="giam_de_mua_tt" data-row="0">—</strong>% để vào vùng mua theo kịch bản thận trọng (<span data-source="khoang_cach" data-field="giam_de_mua_cs" data-row="0">—</span>% theo kịch bản cơ sở), hoặc tăng khoảng <strong data-source="khoang_cach" data-field="tang_de_chot_tt" data-row="0">—</strong>% thì tới vùng chốt.</span><span id="doc-kc-cs" hidden>Giá <strong>đã vào vùng mua theo kịch bản cơ sở</strong>. Theo kịch bản thận trọng, giá cần giảm thêm khoảng <strong data-source="khoang_cach" data-field="giam_de_mua_tt" data-row="0">—</strong>% nữa; còn cách vùng chốt khoảng <span data-source="khoang_cach" data-field="tang_de_chot_tt" data-row="0">—</span>%.</span><span id="doc-khoang-cach-khac" hidden></span></span>
+        </li>
+        <li>
+          <span class="hp-q">Xu hướng giá đang thế nào?</span>
+          <span class="hp-a" id="doc-xu-huong">—</span>
+        </li>
+        <li>
+          <span class="hp-q">Tín hiệu kỹ thuật có đáng tin trên mã này?</span>
+          <span class="hp-a" id="doc-backtest">—</span>
+        </li>
+      </ol>
+      <p class="hp-note" style="margin-bottom:0">Đây là cách đọc theo bộ quy tắc của khung theo dõi, không phải lời khuyên mua bán.</p>
+    </div>
+
+    <div class="hp-card" id="the-bieu-do-gia">
+      <h2 class="hp-h" id="bieu-do-gia">Giá và vùng định giá</h2>
+      <p class="hp-note">Vùng mua: earnings yield ≥ lãi gửi + bù rủi ro. Vùng chốt: earnings yield ≤ lãi gửi. Ranh giới đậm theo kịch bản thận trọng, nét đứt theo kịch bản cơ sở. Cách tính này chỉ nhìn lợi nhuận năm nay, không cộng phần tăng trưởng, nên khắt khe với doanh nghiệp đang lớn nhanh.</p>
+      <p class="hp-note hp-warn" id="thieu-gia" hidden></p>
+      <div class="hp-legend" id="chu-thich-gia"></div>
+      <div class="hp-chart" id="chart-gia" data-source="gia dinh_gia"></div>
+      <p class="hp-note" id="nguon-gia" hidden></p>
+      <details class="hp-x"><summary>Cách đọc biểu đồ</summary>
+        <ul>
+          <li><b>Đường đậm</b> là giá đóng cửa. Ba đường mảnh là các đường trung bình giá: <b>EMA20</b> (khoảng 1 tháng), <b>EMA50</b> (khoảng 2,5 tháng), <b>EMA89</b> (khoảng 4 tháng). EMA nghiêng về các phiên gần đây hơn.</li>
+          <li>Giá nằm <b>trên</b> các đường và các đường xếp EMA20 trên EMA50 trên EMA89 là <b>xu hướng tăng</b>. Giá nằm <b>dưới</b> và các đường xếp ngược lại là <b>xu hướng giảm</b>.</li>
+          <li><b>Dải xanh</b> phía dưới: giá đủ rẻ theo khung tích sản. <b>Dải đỏ</b> phía trên: giá đủ đắt để cân nhắc chốt lời. Khoảng giữa: đã cầm thì giữ, chưa cầm thì chưa mua mới.</li>
+          <li>Hai vùng này tự dịch chuyển khi lợi nhuận hoặc lãi gửi thay đổi. Rê chuột lên biểu đồ để xem số liệu từng phiên.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="hp-card" id="the-khoi-ngoai">
+      <div class="hp-head">
+        <div>
+          <h2 class="hp-h" id="bieu-do-khoi-ngoai">Khối ngoại: mua bán ròng và cộng dồn 20 phiên</h2>
+          <p class="hp-note">Tỷ đồng. Cột phía trên là từng phiên (xanh: mua nhiều hơn bán, đỏ: bán nhiều hơn mua). Đường phía dưới là tổng 20 phiên gần nhất, giúp đọc xu hướng thay vì nhiễu từng ngày.</p>
+        </div>
+        <div class="hp-seg" id="kn-ky" role="group" aria-label="Khoảng thời gian">
+          <button type="button" data-n="3" aria-pressed="false">3 tháng</button>
+          <button type="button" data-n="6" aria-pressed="false">6 tháng</button>
+          <button type="button" data-n="12" aria-pressed="true">12 tháng</button>
+        </div>
+      </div>
+      <div class="hp-mini">
+        <div><div class="hp-k-label">Ròng 20 phiên gần nhất</div><div class="hp-k-val"><span data-source="khoi_ngoai_tong" data-field="rong_20" data-row="0">—</span> tỷ</div><div class="hp-k-sub"><span data-source="khoi_ngoai_tong" data-field="phien_mua_20" data-row="0">—</span>/20 phiên mua ròng</div></div>
+        <div><div class="hp-k-label">Ròng từ đầu năm <span data-source="khoi_ngoai_tong" data-field="nam" data-row="0">—</span></div><div class="hp-k-val"><span data-source="khoi_ngoai_tong" data-field="rong_nam" data-row="0">—</span> tỷ</div><div class="hp-k-sub">Tổng giá trị mua trừ bán</div></div>
+        <div><div class="hp-k-label">Ròng 3 tháng</div><div class="hp-k-val"><span data-source="khoi_ngoai_tong" data-field="rong_3t" data-row="0">—</span> tỷ</div><div class="hp-k-sub">Cho thấy xu hướng gần đây</div></div>
+        <div><div class="hp-k-label">Tỷ lệ sở hữu nước ngoài</div><div class="hp-k-val"><span data-source="khoi_ngoai_tong" data-field="so_huu" data-row="0">—</span>%</div><div class="hp-k-sub">Phiên <span data-source="khoi_ngoai_tong" data-field="so_huu_ngay" data-row="0">—</span></div></div>
+      </div>
+      <p class="hp-note" id="kn-doc">—</p>
+      <p class="hp-note" id="nguon-kn" hidden></p>
+      <div class="hp-legend" id="chu-thich-kn"></div>
+      <div class="hp-chart" id="chart-khoi-ngoai" data-source="khoi_ngoai kn_cong_don"></div>
+      <details class="hp-x"><summary>Đọc biểu đồ này thế nào?</summary>
+        <ul>
+          <li><b>Cộng dồn 20 phiên</b> dương và đi lên: khối ngoại đang tích lũy dần. Âm và đi xuống: đang rút vốn có chủ đích. Quanh 0: hai chiều cân bằng. Đường cắt từ dương sang âm (hoặc ngược lại) đáng chú ý hơn mọi phiên đơn lẻ.</li>
+          <li><b>Mua ròng</b> = giá trị nhà đầu tư nước ngoài mua trừ giá trị họ bán trong phiên. Đây là một dòng tiền lớn, có xu hướng mua khi giá đang lên và bán khi giá đang xuống, nên thường khuếch đại biến động hơn là dẫn dắt.</li>
+          <li>Nhìn vào <b>tổng nhiều phiên</b> hơn là một phiên lẻ. Cột rất cao thường do giao dịch thỏa thuận hoặc quỹ ETF cơ cấu danh mục.</li>
+          <li><b>Tỷ lệ sở hữu</b> tăng dần nghĩa là khối ngoại đang tích lũy. Một cú nhảy lớn trong một phiên mà giá trị giao dịch nhỏ thường do nguồn dữ liệu tính lại theo số cổ phiếu mới, không phải mua hay bán thật.</li>
+          <li>Rê chuột lên cột để xem giá trị mua, bán và tỷ lệ sở hữu của từng phiên.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="hp-grid">
+      <div class="hp-card" id="the-checklist">
+        <h2 class="hp-h">Checklist vào lệnh</h2>
+        <p class="hp-note">Chiến lược MA Stack + Supertrend; cả 6 điều kiện bắt buộc phải đạt. VCP chỉ là điểm cộng, nến phân phối chỉ là cảnh báo.</p>
+        <div class="hp-scroll">
+          <table class="hp-t" id="bang-tin-hieu" data-source="tin_hieu" data-row-key="dieu_kien">
+            <thead><tr><th data-field="dieu_kien">Điều kiện</th><th data-field="hien_tai">Hiện tại</th><th data-field="dat">Đạt</th><th data-field="y_nghia">Ý nghĩa</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="hp-card" id="the-dinh-gia">
+        <h2 class="hp-h">Định giá</h2>
+        <p class="hp-note">Từ BCTC kỳ gần nhất; lãi một lần đã trừ sau thuế. Giả định xem ở trang Cơ bản.</p>
+        <dl class="hp-dl">
+          <dt>Số liệu thật đến hết</dt><dd data-source="dinh_gia" data-field="ky" data-row="0">—</dd>
+          <dt>LNST mẹ cốt lõi lũy kế (tỷ)</dt><dd data-source="dinh_gia" data-field="cot_loi_me" data-row="0">—</dd>
+          <dt>EPS cốt lõi lũy kế (đ)</dt><dd data-source="dinh_gia" data-field="eps_ytd" data-row="0">—</dd>
+          <dt>EPS cả năm thận trọng / cơ sở</dt><dd><span data-source="dinh_gia" data-field="eps_tt" data-row="0">—</span> / <span data-source="dinh_gia" data-field="eps_cs" data-row="0">—</span></dd>
+          <dt>P/E thận trọng / cơ sở</dt><dd><span data-source="dinh_gia" data-field="pe_tt" data-row="0">—</span> / <span data-source="dinh_gia" data-field="pe_cs" data-row="0">—</span></dd>
+          <dt>ROE cốt lõi (năm hoá, %)</dt><dd data-source="dinh_gia" data-field="roe_cot_loi" data-row="0">—</dd>
+          <dt>Vùng mua (thận trọng / cơ sở)</dt><dd>≤ <span data-source="dinh_gia" data-field="mua_tt" data-row="0">—</span> / <span data-source="dinh_gia" data-field="mua_cs" data-row="0">—</span></dd>
+          <dt>Vùng chốt (thận trọng / cơ sở)</dt><dd>≥ <span data-source="dinh_gia" data-field="chot_tt" data-row="0">—</span> / <span data-source="dinh_gia" data-field="chot_cs" data-row="0">—</span></dd>
+        </dl>
+        <details class="hp-x"><summary>Giải thích các dòng</summary>
+          <ul>
+            <li><b>LNST mẹ cốt lõi</b>: lợi nhuận sau thuế thuộc về cổ đông công ty mẹ, đã bỏ các khoản lãi chỉ có một lần (thoái vốn, bán tài sản…) để con số không bị làm đẹp.</li>
+            <li><b>EPS</b>: lợi nhuận đó chia cho số cổ phiếu, sau khi trừ phần trích quỹ khen thưởng.</li>
+            <li><b>Thận trọng / cơ sở</b>: phần lợi nhuận đã công bố được giữ nguyên; các quý còn lại trong năm giả định lãi bằng một tỷ lệ % của quý gần nhất, theo hai mức ghi ở bảng Giả định. Doanh nghiệp càng có tính chu kỳ, càng nên lấy kịch bản thận trọng làm chính.</li>
+            <li><b>ROE</b>: mỗi 100 đồng vốn chủ làm ra bao nhiêu đồng lãi một năm (lợi nhuận cốt lõi lũy kế quy ra cả năm). Khung đòi từ 15 trở lên.</li>
+            <li><b>Vùng mua</b>: mức giá mà tại đó earnings yield đạt ngưỡng mua (lãi gửi + bù rủi ro). <b>Vùng chốt</b>: mức giá mà tại đó earnings yield chỉ còn bằng lãi gửi, tức cầm cổ phiếu không còn hơn gửi tiết kiệm.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CƠ BẢN -->
+  <section class="hp-pane" id="co-ban" role="tabpanel" hidden>
+    <div class="hp-card" id="the-kqkd">
+      <h2 class="hp-h">Kết quả kinh doanh và dòng tiền</h2>
+      <p class="hp-note">Đơn vị: tỷ đồng (EPS: đồng). "Cốt lõi" là sau khi trừ lãi một lần đã tính thuế. Tiêu chí: OCF/LNST ≥ 80%, hệ số chi trả lãi &gt; 5.</p>
+      <div class="hp-scroll">
+        <table class="hp-t" id="bang-kqkd" data-source="ket_qua_kinh_doanh" data-row-key="ky">
+          <thead><tr>
+            <th data-field="ky">Kỳ</th>
+            <th data-field="doanh_thu">Doanh thu</th>
+            <th data-source="chi_so_ky" data-field="bien_gop">Biên gộp %</th>
+            <th data-field="lnst_me">LNST mẹ</th>
+            <th data-field="lai_mot_lan">Lãi một lần</th>
+            <th data-source="chi_so_ky" data-field="lnst_me_cot_loi">LNST mẹ cốt lõi</th>
+            <th data-field="ocf">OCF</th>
+            <th data-source="chi_so_ky" data-field="ocf_lnst_cot_loi">OCF/LNST cốt lõi %</th>
+            <th data-field="capex">Capex</th>
+            <th data-source="chi_so_ky" data-field="fcf">FCF</th>
+            <th data-source="chi_so_ky" data-field="he_so_lai">Chi trả lãi (lần)</th>
+            <th data-field="eps_bao_cao">EPS báo cáo</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hp-note" id="nguon-bctc" hidden></p>
+      <details class="hp-x"><summary>Giải thích các cột</summary>
+        <ul>
+          <li><b>Biên gộp</b>: trong 100 đồng doanh thu còn lại bao nhiêu đồng sau giá vốn.</li>
+          <li><b>LNST mẹ</b>: lợi nhuận sau thuế thuộc cổ đông công ty mẹ. <b>Lãi một lần</b>: khoản không lặp lại. <b>Cốt lõi</b>: lợi nhuận sau khi bỏ khoản đó (đã tính thuế).</li>
+          <li><b>OCF</b>: tiền mặt thật thu về từ hoạt động kinh doanh. <b>OCF/LNST</b>: bao nhiêu phần trăm lợi nhuận đã thành tiền; dưới 80% thì cần tìm hiểu vì sao.</li>
+          <li><b>Capex</b>: tiền chi xây nhà máy, mua máy móc. <b>FCF</b> = OCF − Capex: tiền còn lại sau khi đầu tư; âm nghĩa là phải vay thêm hoặc dùng tiền gửi.</li>
+          <li><b>Chi trả lãi</b>: lợi nhuận trước thuế và lãi vay gấp bao nhiêu lần chi phí lãi vay. Trên 5 là an toàn, dưới 3 là căng.</li>
+          <li><b>EPS báo cáo</b>: số công ty công bố, chưa tách lãi một lần, nên có thể cao hơn thực chất.</li>
+          <li>Màu chữ: <span class="hp-ok">xanh</span> là đạt tiêu chí, <span class="hp-bad">đỏ</span> là không đạt, <span class="hp-warn">cam</span> là cần chú ý.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="hp-grid">
+      <div class="hp-card" id="the-loi-nhuan-tien">
+        <h2 class="hp-h" id="bieu-do-ln-ocf">Lợi nhuận cốt lõi và tiền thật</h2>
+        <p class="hp-note">Cột OCF thấp hơn hẳn LNST là dấu hiệu lợi nhuận chưa thành tiền. Các kỳ quý, 6 tháng và cả năm có độ dài khác nhau.</p>
+        <div class="hp-legend" id="chu-thich-cot"></div>
+        <div class="hp-bars" id="chart-cot" data-source="chi_so_ky ket_qua_kinh_doanh"></div>
+      </div>
+      <div class="hp-card" id="the-no-vay">
+        <h2 class="hp-h">Nợ vay</h2>
+        <p class="hp-note">Đơn vị: tỷ đồng. VCSH mẹ đã trừ lợi ích cổ đông không kiểm soát. Tiêu chí: nợ vay/VCSH &lt; 1,0.</p>
+        <div class="hp-scroll">
+          <table class="hp-t" id="bang-no" data-source="bang_can_doi" data-row-key="ngay">
+            <thead><tr>
+              <th data-field="ngay">Ngày</th>
+              <th data-source="no_vay" data-field="no_vay">Nợ vay</th>
+              <th data-source="no_vay" data-field="tien_va_gui">Tiền + gửi</th>
+              <th data-source="no_vay" data-field="no_rong">Nợ ròng</th>
+              <th data-source="no_vay" data-field="vcsh_me">VCSH mẹ</th>
+              <th data-source="no_vay" data-field="no_vcsh">Nợ/VCSH</th>
+              <th data-source="no_vay" data-field="no_rong_vcsh">Nợ ròng/VCSH</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <details class="hp-x"><summary>Giải thích</summary>
+          <ul>
+            <li><b>Nợ ròng</b> = nợ vay − (tiền + tiền gửi). Vay nhiều nhưng cũng gửi ngân hàng nhiều thì gánh nặng thật nhỏ hơn con số nợ gộp.</li>
+            <li><b>Nợ/VCSH</b>: mỗi đồng vốn chủ đi kèm bao nhiêu đồng nợ vay. Dưới 1 là đạt tiêu chí.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="hp-card" id="the-gia-dinh">
+      <h2 class="hp-h">Giả định định giá</h2>
+      <p class="hp-note">Đổi các con số này (lãi gửi, kịch bản các quý còn lại, thuế…) trong dữ liệu <code>gia_dinh</code>; mọi vùng giá và chỉ số sẽ tính lại theo.</p>
+      <div class="hp-scroll">
+        <table class="hp-t" id="bang-gia-dinh" data-source="gia_dinh" data-row-key="ten">
+          <thead><tr><th data-field="ten">Giả định</th><th data-field="gia_tri">Giá trị</th><th data-field="ghi_chu">Ghi chú</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACKTEST -->
+  <section class="hp-pane" id="backtest" role="tabpanel" hidden>
+    <div class="hp-card" id="the-backtest">
+      <h2 class="hp-h">Backtest chiến lược tín hiệu trên <span class="ma-cp">—</span></h2>
+      <p class="hp-note">Phí và thuế khứ hồi 0,4%, vào/ra ở giá mở cửa phiên sau. "CL + gửi" là lợi nhuận năm khi ngày không cầm cổ phiếu tiền nằm gửi tiết kiệm. Luật OOS: phải thắng gửi ở giai đoạn gần đây.</p>
+      <div class="hp-scroll">
+        <table class="hp-t" id="bang-backtest" data-source="backtest" data-row-key="giai_doan">
+          <thead><tr>
+            <th data-field="giai_doan">Giai đoạn</th>
+            <th data-field="so_lenh">Số lệnh</th>
+            <th data-field="win">Win %</th>
+            <th data-field="ky_vong">Kỳ vọng/lệnh %</th>
+            <th data-field="pf">PF</th>
+            <th data-field="cl_cong_gui">CL + gửi %/năm</th>
+            <th data-field="gui">Gửi %/năm</th>
+            <th data-field="mua_giu">Mua giữ %/năm</th>
+            <th data-field="thang_gui">Thắng gửi?</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hp-note" id="bt-ket-luan" style="margin:var(--cds-gap-md) 0 0">—</p>
+      <details class="hp-x" open><summary>Giải thích các cột</summary>
+        <ul>
+          <li><b>Backtest</b>: chạy thử chiến lược trên dữ liệu giá quá khứ, như thể đã làm theo đúng tín hiệu từng ngày.</li>
+          <li><b>In-sample</b>: giai đoạn dùng để xây và chỉnh chiến lược. <b>Out-of-sample (OOS)</b>: giai đoạn chiến lược "chưa từng thấy", dùng để kiểm tra nó hiệu quả thật hay chỉ khớp với quá khứ. Giai đoạn gần đây là phép thử khó nhất.</li>
+          <li><b>Win %</b>: tỷ lệ lệnh có lãi. Chiến lược theo xu hướng thường thắng dưới một nửa số lệnh nhưng lệnh thắng lãi lớn hơn lệnh thua.</li>
+          <li><b>Kỳ vọng/lệnh</b>: lãi hoặc lỗ trung bình mỗi lệnh sau phí. <b>PF</b> (profit factor): tổng lãi chia tổng lỗ; trên 1 là có lãi, từ 1,5 trở lên mới đáng kể.</li>
+          <li><b>CL + gửi</b>: lợi nhuận mỗi năm nếu làm theo tín hiệu, lúc không cầm cổ phiếu thì để tiền gửi tiết kiệm. So với cột <b>Gửi</b> để biết có đáng công không. <b>Mua giữ</b>: mua từ đầu giai đoạn và giữ nguyên.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- NHẬT KÝ -->
+  <section class="hp-pane" id="nhat-ky" role="tabpanel" hidden>
+    <div class="hp-card" id="the-nhat-ky">
+      <h2 class="hp-h">Nhật ký và mốc theo dõi</h2>
+      <p class="hp-note">Ghi chú, sự kiện và các mốc cần kiểm tra. Thêm hoặc sửa trong dữ liệu <code>nhat_ky</code>.</p>
+      <div class="hp-scroll">
+        <table class="hp-t" id="bang-nhat-ky" data-source="nhat_ky" data-row-key="id">
+          <thead><tr>
+            <th data-field="id">Mã</th>
+            <th data-field="ngay">Ngày</th>
+            <th data-field="loai">Loại</th>
+            <th data-field="noi_dung">Nội dung</th>
+            <th data-field="trang_thai">Trạng thái</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <details class="hp-x" open><summary>Các trạng thái nghĩa là gì</summary>
+        <ul>
+          <li><span class="hp-warn">Chờ</span>: mốc sắp tới, chưa có kết quả.</li>
+          <li><span class="hp-warn">Theo dõi</span>: sự kiện đang diễn biến, có thể ảnh hưởng đến lợi nhuận hoặc quản trị.</li>
+          <li><span class="hp-bad">Canh</span>: luận điểm gãy. Nếu xảy ra thì bán theo kỷ luật, bất kể giá đang ở đâu.</li>
+          <li><span class="hp-ok">Xong</span>: đã xử lý và đã phản ánh vào số liệu. <b>Ghi chú</b>: nhận định tại một thời điểm.</li>
+        </ul>
+      </details>
+    </div>
+    <p class="hp-help">Không phải lời khuyên đầu tư.</p>
+  </section>
+
+  <!-- CHẠY CLAUDE -->
+  <section class="hp-pane" id="du-lieu" role="tabpanel" hidden>
+    <div class="hp-card" id="the-chay-claude">
+      <h2 class="hp-h">Chạy Claude để điền số liệu</h2>
+      <p class="hp-note">Bấm nút là Claude tự tìm số liệu trên web và điền thẳng vào khung, làm theo đúng 3 skill nhúng sẵn trong trang: <b>vn-co-phieu-tich-san</b> (kèm sổ tay đầu tư), <b>vn-signal-strategy</b> và <b>vn-backtest-oos</b>. Chạy bằng tài khoản Claude của người đang mở trang. Số liệu chạy xong được lưu lại vào artifact.</p>
+      <p class="hp-note">Chạy lại <b>cùng một mã</b>: giữ giá và các kỳ đã đọc từ báo cáo gốc, chỉ thêm phần mới; phần nào không tìm được thì giữ số liệu cũ. Đổi sang <b>mã khác</b>: số liệu mã cũ bị xoá.</p>
+      <div class="hp-form">
+        <label>Mã cổ phiếu<input type="text" id="nhap-ma" placeholder="VD: HPG" maxlength="10" autocomplete="off"></label>
+        <label>Tên công ty (không bắt buộc)<input type="text" id="nhap-ten" placeholder="VD: Tập đoàn Hòa Phát" autocomplete="off"></label>
+      </div>
+      <div class="hp-btns">
+        <button type="button" class="hp-btn" id="chay-claude">Chạy Claude</button>
+        <button type="button" class="hp-btn light" id="dung-claude" hidden>Dừng</button>
+        <button type="button" class="hp-btn light" id="xoa-du-lieu">Xoá dữ liệu</button>
+      </div>
+      <p class="hp-msg" id="thong-bao-claude" aria-live="polite"></p>
+      <ul class="hp-tien-do" id="tien-do" hidden></ul>
+      <div id="nguon-claude" hidden>
+        <div class="hp-k-label" style="margin-top:var(--cds-gap-md)">Nguồn Claude đã dùng</div>
+        <ul class="hp-nguon" id="ds-nguon"></ul>
+      </div>
+      <details class="hp-x" id="khung-skill"><summary>Xem các skill nhúng trong trang</summary><div id="xem-skill"></div></details>
+    </div>
+
+    <div class="hp-card" id="the-ngoai-claude" hidden>
+      <h2 class="hp-h">Trang đang mở ngoài Claude</h2>
+      <p class="hp-note" style="margin-bottom:0">Nút "Chạy Claude" chỉ hoạt động khi khung là một artifact trên Claude. Hãy gửi file này cho Claude kèm câu: <b>"Tạo artifact từ file này theo hướng dẫn ở đầu file"</b>, rồi mở artifact Claude tạo ra và bấm nút ở đó.</p>
+    </div>
+
+    <div class="hp-card" id="the-cau-truc">
+      <h2 class="hp-h">Cấu trúc dữ liệu Claude cần trả về</h2>
+      <p class="hp-note">Mỗi bộ là một bảng: dòng đầu CSV là tên cột (hoặc mảng đối tượng trong JSON). Số dùng dấu chấm thập phân. Ngày dạng <code>YYYY-MM-DD</code>. Các chỉ số như định giá, checklist, nợ ròng, cộng dồn khối ngoại được tự tính từ những bộ này.</p>
+      <div class="hp-scroll">
+        <table class="hp-t" id="bang-cau-truc">
+          <thead><tr><th>Bộ dữ liệu</th><th>Có</th><th>Cột cần có</th><th>Ghi chú</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- DỮ LIỆU NHÚNG: thay khối này để đưa dữ liệu vào file (mỗi bộ là mảng các dòng, hoặc chuỗi CSV) -->
+<script type="application/json" id="du-lieu-nhung">
+{
+  "meta": { "ma": "", "ten": "" },
+  "datasets": {
+    "gia": [],
+    "chi_bao_moi_nhat": [],
+    "ket_qua_kinh_doanh": [],
+    "bang_can_doi": [],
+    "gia_dinh": [],
+    "khoi_ngoai": [],
+    "backtest": [],
+    "nhat_ky": []
+  }
+}
+</script>
+
+
+<!-- BỘ SKILL NHÚNG: gửi kèm lệnh cho Claude (nguyên văn). -->
+<script type="text/plain" class="skill-nhung" data-ten="vn-co-phieu-tich-san" data-tep="SKILL.md">
+---
+name: vn-co-phieu-tich-san
+description: Quy trình phân tích cổ phiếu VN để tích sản dài hạn — chỉ đọc BCTC gốc, mẹo đọc PDF scan, chọn phương pháp định giá theo loại cổ phiếu. Dùng khi soi một mã để mua giữ dài hạn.
+---
+
+# Phân tích cổ phiếu tích sản
+
+## Nguyên tắc
+- Chỉ dựa vào **BCTC gốc, báo cáo thường niên, nghị quyết ĐHĐCĐ**. Không tin nguồn thứ cấp.
+- Đọc trọn tài liệu, đừng grep lọc vài dòng kẻo sót.
+- Ngưỡng hấp dẫn = lãi gửi tiết kiệm + phần bù rủi ro.
+- **Phương pháp định giá phải khớp loại cổ phiếu**: compounder (tăng trưởng đều, tái đầu tư tốt)
+  → nhìn tổng lợi nhuận/P/E; cổ trả cổ tức thấp do cổ đông lớn quyết → định giá khắt khe theo
+  dòng tiền thực về tay, và **phải có mốc bán**.
+- Tách lãi một lần (đánh giá lại tài sản, thanh lý) khỏi EPS. Neo EPS thận trọng, không neo số lạc quan.
+
+## Mẹo đọc PDF (python)
+```
+pip install pymupdf
+import fitz
+doc = fitz.open("file.pdf")
+text = doc[i].get_text(sort=True)   # sort=True vá lỗi cột bị tách
+```
+- Có lớp text (~ báo cáo thường niên) → `get_text()` ra .txt rồi đọc toàn bộ.
+- Bản scan (~50 ký tự/trang) → render ảnh: `page.get_pixmap(matrix=fitz.Matrix(200/72, 200/72)).save("p.png")` rồi đọc ảnh.
+
+## Sổ tay đầy đủ
+Đọc `so-tay-dau-tu.md` (cùng thư mục) khi cần chi tiết: tiêu chí sàng lọc, từ điển khái niệm
+(nợ ròng, OCF/LNST, earnings yield, ý kiến kiểm toán...), quy trình 12 bước đọc BCTC,
+nguyên tắc quyết định.
+
+</script>
+<script type="text/plain" class="skill-nhung" data-ten="vn-co-phieu-tich-san" data-tep="so-tay-dau-tu.md">
+# SỔ TAY ĐẦU TƯ
+
+
+
+---
+
+# PHẦN 1 — CHIẾN LƯỢC & TIÊU CHÍ SÀNG LỌC
+
+**Triết lý:** Doanh nghiệp cơ bản tốt, nền tảng bền vững, cổ tức ổn định + tăng trưởng. Mua và nắm giữ dài hạn.
+
+*Tiêu chí ban đầu là "cổ tức cao" — đã điều chỉnh, vì săn yield cao ở Việt Nam thường dẫn vào bẫy: doanh nghiệp hết đường đầu tư nên chia hết tiền, hoặc lợi nhuận đang giảm làm yield trông cao giả tạo.*
+
+| Tiêu chí | Ngưỡng |
+|---|---|
+| Tăng trưởng LNST | CAGR ≥ 10%/năm trong 5 năm, hoặc động lực mới đã chạy |
+| ROE | ≥ 15%, đều đặn, không nhờ đòn bẩy |
+| Nợ vay / VCSH | < 1,0 (trừ ngành đặc thù) |
+| **Dòng tiền HĐKD** | Dương liên tục 5 năm, và **≥ 80% LNST** bình quân |
+| Cổ tức tiền mặt | Không gián đoạn ≥ 5 năm, **bao gồm 2020–2021** |
+| Tỷ suất cổ tức | ≥ 3% ở giá mua, có khả năng tăng dần |
+| Payout | 30–70%. Dưới 30% = chưa chia đủ. Trên 70% = hết đường tăng trưởng |
+| Pha loãng | Không phát hành riêng lẻ giá thấp liên tục |
+| Free float | Đủ để vào/ra được — luôn phải kiểm tra |
+
+**Ưu tiên tốc độ tăng cổ tức hơn mức cổ tức hiện tại.** Trả 3% mà tăng 15%/năm sẽ vượt trả 7% đứng yên, sau ~8–9 năm.
+
+**Khung 5 lớp:** (1) Mô hình kinh doanh & lợi thế cạnh tranh → (2) Sức khỏe tài chính 5–10 năm → (3) Năng lực cổ tức thực → (4) Ban lãnh đạo & quản trị → (5) Định giá & vùng mua.
+
+---
+
+# PHẦN 2 — TỪ ĐIỂN KHÁI NIỆM
+
+## 2.1 Nợ và lãi suất
+
+### Nợ ròng
+> **Nợ ròng = Tổng nợ vay − Tiền và tương đương tiền − Tiền gửi có kỳ hạn**
+
+Đừng nhìn nợ gộp. Vay 1.700 tỷ nhưng gửi ngân hàng 2.200 tỷ thì thực chất là **có tiền ròng**, không phải có nợ.
+
+⚠️ *Lỗi tôi từng mắc: quên cộng khoản "Tiền và các khoản tương đương tiền", chỉ tính "Đầu tư nắm giữ đến ngày đáo hạn". Phải cộng cả hai.*
+
+### Hàng rào tự nhiên (natural hedge)
+Doanh nghiệp vừa vay vừa có tiền gửi lớn: lãi suất tăng → chi phí lãi vay tăng **nhưng** thu nhập lãi tiền gửi cũng tăng. Triệt tiêu nhau. Cấu trúc tự bảo vệ, không cần làm gì.
+
+**Cách kiểm chứng:** mở Thuyết minh "Doanh thu hoạt động tài chính", tìm dòng *"Lãi tiền gửi, tiền cho vay"*. So với *"Chi phí lãi vay"* trong Thuyết minh "Chi phí tài chính". Nếu lãi tiền gửi > lãi vay → được lợi khi lãi suất tăng.
+
+### Hệ số chi trả lãi vay
+> **= (Lợi nhuận trước thuế + Chi phí lãi vay) ÷ Chi phí lãi vay**
+
+| Kết quả | Đọc thế nào |
+|---|---|
+| < 1,5 lần | Nguy hiểm — lợi nhuận không đủ trả lãi |
+| 1,5 – 3 | Căng, phụ thuộc ngân hàng |
+| 3 – 5 | Tạm ổn |
+| > 5 | An toàn |
+| > 20 | Nợ gần như không tồn tại về mặt rủi ro |
+
+### Lãi suất vay hiệu dụng — cách tự kiểm tra
+> **= Chi phí lãi vay 6T ÷ Dư nợ bình quân × 2**
+
+Dư nợ bình quân = (số đầu kỳ + số cuối kỳ) ÷ 2.
+
+**Nếu kết quả thấp bất thường** (ví dụ 4% trong khi lãi vay thương mại 7–8%) → nghi ngờ **lãi vay đang được vốn hóa**, và chi phí lãi vay các kỳ sau sẽ tăng.
+
+### Lãi vay được vốn hóa
+Trong lúc xây dựng, lãi vay được **cộng vào giá trị tài sản** thay vì tính vào chi phí. Khi tài sản đi vào hoạt động, lãi vay mới chạy vào báo cáo lãi lỗ.
+
+→ Chi phí lãi vay đột nhiên tăng 2–3 lần **không** nhất thiết là vay thêm.
+→ Ngược lại, lãi vay thấp bất thường có thể là dấu hiệu chi phí đang bị "giấu" tạm trong tài sản.
+
+### Lãi suất cố định vs thả nổi — tìm ở đâu
+Thuyết minh **"Vay và nợ thuê tài chính"** (thường là một Phụ lục riêng). Phải tìm 3 thứ:
+1. **Bóc tách từng khoản vay** — chủ nợ, mục đích, số dư
+2. **Lãi suất** — cố định hay thả nổi
+3. **Đồng tiền vay** — VND hay ngoại tệ (quyết định có rủi ro tỷ giá không)
+
+*Báo cáo quý thường thiếu mục 2 và 3 → phải đọc BCTC năm đã kiểm toán.*
+
+## 2.2 Định giá
+
+### Earnings Yield (Tỷ suất lợi nhuận)
+> **= EPS ÷ Giá = 1 ÷ P/E**
+
+Đặt cổ phiếu và tiền gửi lên cùng bàn cân, vì cả hai đều là %/năm.
+
+| P/E | Earnings Yield |
+|---|---|
+| 5 | 20% |
+| 8 | 12,5% |
+| 10 | 10% |
+| 15 | 6,7% |
+| 20 | 5% |
+
+**BẪY:** Earnings yield **không phải tiền vào tay bạn**. P/E 8 (yield 12,5%) nhưng cổ tức 1,6% → bạn thực nhận 1,6%. Phần 10,9% doanh nghiệp giữ lại, **chỉ có giá trị nếu ROE cao**.
+- ROE 20% giữ lại tiền = tốt, đang tái đầu tư 20%/năm cho bạn
+- ROE 6% giữ lại tiền = phá hoại, tự gửi tiết kiệm còn hơn
+
+### ⚠️ EPS phải dùng "LNST của công ty mẹ", KHÔNG dùng LNST tổng
+Báo cáo hợp nhất có hai dòng lợi nhuận:
+- **Lợi nhuận sau thuế** (mã 60) — của toàn tập đoàn, gồm cả phần thuộc cổ đông khác ở các công ty con
+- **Lợi nhuận sau thuế của công ty mẹ** (mã 61) ← **DÙNG DÒNG NÀY**
+- Lợi nhuận sau thuế của cổ đông không kiểm soát (mã 62) — không thuộc về bạn
+
+> **EPS = LNST của công ty mẹ ÷ Số cổ phiếu đang lưu hành**
+
+*Doanh nghiệp cũng công bố sẵn EPS ở mã 70 "Lãi cơ bản trên cổ phiếu" — luôn đối chiếu với con số tự tính.*
+
+### ⚠️ P/B phải trừ lợi ích cổ đông không kiểm soát
+> **BVPS = (Vốn chủ sở hữu − Lợi ích cổ đông không kiểm soát) ÷ Số cổ phiếu**
+
+Mục "Lợi ích cổ đông không kiểm soát" (thường mã 429) nằm trong tổng vốn chủ nhưng **không thuộc về bạn**.
+
+*Lỗi tôi từng mắc: dùng tổng vốn chủ → P/B 1,65 thay vì 1,84. Sai 12%.*
+
+### Công thức quyết định mua hay gửi tiết kiệm
+> **Lợi nhuận kỳ vọng ≈ Tỷ suất cổ tức + Tốc độ tăng trưởng lợi nhuận bền vững**
+>
+> **Ngưỡng tối thiểu = Lãi suất tiết kiệm + Phần bù rủi ro (4–6 điểm % ở Việt Nam)**
+
+| Lãi tiết kiệm | Ngưỡng phải đòi ở cổ phiếu |
+|---|---|
+| 6,4% | ~11–12%/năm |
+| 7,8% | ~12–14%/năm |
+| 9,5% | ~14–15%/năm |
+
+Không đạt → **gửi tiết kiệm**. Buffett từng ngồi trên hàng trăm tỷ đô tiền mặt nhiều năm.
+
+### Vì sao lãi suất là kẻ thù của chứng khoán — 4 cơ chế
+1. **Cạnh tranh dòng tiền** — lãi suất 9% thì tại sao phải mạo hiểm
+2. **Chiết khấu dòng tiền tương lai** ← mạnh nhất. 1 tỷ sau 10 năm đáng 558 triệu ở lãi suất 6%, chỉ 403 triệu ở 9,5%. Giá trị hợp lý giảm ~28% mà doanh nghiệp không làm gì sai. Đánh nặng nhất vào cổ phiếu có lợi nhuận nằm xa ở tương lai.
+3. **Chi phí vay doanh nghiệp tăng** → lợi nhuận giảm (trừ doanh nghiệp nhiều tiền)
+4. **Chi phí margin tăng** → dòng tiền đầu cơ rút ra. Lý do TTCK Việt Nam phản ứng dữ dội hơn thị trường phát triển.
+
+**Ghi nhớ:** lãi suất tăng làm **giá cổ phiếu** giảm, không nhất thiết làm **giá trị doanh nghiệp** giảm. Khoảng cách đó là cơ hội cho người nắm giữ dài hạn — và là án tử cho người vay tiền mua cổ phiếu.
+
+## 2.3 Chất lượng lợi nhuận
+
+### OCF / LNST — chỉ số quan trọng nhất
+> **Lưu chuyển tiền thuần từ hoạt động kinh doanh ÷ Lợi nhuận sau thuế**
+>
+> Nằm ở **mã số 20** trên Báo cáo lưu chuyển tiền tệ.
+
+Ngưỡng ta đặt: **≥ 80%**. Dưới ngưỡng thì phải hỏi *tại sao* trước khi kết luận.
+
+**Ba nguyên nhân phổ biến, ba mức nghiêm trọng khác nhau:**
+
+| Nguyên nhân | Mức độ | Cách nhận ra |
+|---|---|---|
+| Lợi nhuận từ liên doanh liên kết (phương pháp vốn chủ) | 🔴 **Cấu trúc, lặp lại mãi** | Dòng "Lãi, lỗ từ hoạt động đầu tư, tài chính" bị trừ ra ở đầu BCLCTT |
+| Phải thu / tồn kho phình to | 🔴 **Nguy hiểm** — có thể là bán hàng ảo | Dòng "Tăng, giảm các khoản phải thu / hàng tồn kho" âm lớn |
+| Trả nợ thuế cũ, trả bớt nợ nhà cung cấp | 🟡 **Một lần, không đáng lo** | Đối chiếu Thuyết minh thuế: số đầu kỳ + phát sinh − đã trả |
+
+### ⚠️ Lợi nhuận từ liên doanh là con số kế toán, không phải tiền
+Khi doanh nghiệp nắm 20–50% (hoặc nắm nhiều hơn nhưng không kiểm soát), phần lãi được ghi theo **phương pháp vốn chủ sở hữu** — ghi vào lợi nhuận nhưng **tiền không về**.
+
+Tiền chỉ về khi liên doanh **chia cổ tức**, và khi đó nó nằm ở **hoạt động đầu tư** (dòng "Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia"), không phải hoạt động kinh doanh.
+
+**Cách kiểm tra tiền thật về bao nhiêu:** lấy dòng "Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia" **trừ đi** "Lãi tiền gửi" trong Thuyết minh doanh thu tài chính. Phần còn lại xấp xỉ là cổ tức thực nhận từ liên doanh.
+
+**Hệ quả cho nhà đầu tư cổ tức:** doanh nghiệp **không thể chia cổ tức từ lợi nhuận kế toán, chỉ chia được từ tiền thật.** Nếu một phần lớn lợi nhuận nằm ở liên doanh, cổ tức sẽ luôn thấp hơn lợi nhuận báo cáo gợi ý.
+
+### Đòn đẩy hoạt động (operating leverage)
+> **Biên lợi nhuận tăng thêm = (Doanh thu tăng thêm − Tổng chi phí tăng thêm) ÷ Doanh thu tăng thêm**
+
+Đo xem mỗi đồng doanh thu mới chảy xuống lợi nhuận bao nhiêu. Doanh nghiệp hạ tầng, phần mềm, cho thuê tài sản thường rất cao (70–90%). Doanh nghiệp thương mại, sản xuất gia công thường thấp (5–15%).
+
+**Cách kiểm tra không bị lừa:** biên gộp có thể được làm đẹp bằng cách chuyển chi phí từ "Giá vốn" sang "Chi phí quản lý doanh nghiệp". Đối chiếu với Thuyết minh **"Chi phí sản xuất kinh doanh theo yếu tố"** — tổng ở đó phải bằng Giá vốn + Chi phí bán hàng + Chi phí QLDN. Nếu khớp, cải thiện biên là thật.
+
+## 2.4 Ý kiến kiểm toán
+
+### CHECK ĐẦU TIÊN, TRƯỚC MỌI CON SỐ
+Mở BCTC → lật đến trang **"Báo cáo kiểm toán độc lập"** → tìm dòng ý kiến.
+
+| Loại | Nghĩa | Mức độ |
+|---|---|---|
+| Chấp nhận toàn phần | "Trung thực và hợp lý" | Bình thường, phải có |
+| **Ngoại trừ** | "Trung thực, **trừ** khoản này tôi không xác nhận được" | ⚠️ Đọc kỹ nội dung |
+| Không chấp nhận | "Báo cáo này không trung thực" | 🚨 Rất xấu |
+| Từ chối đưa ý kiến | "Không đủ cơ sở để nói gì" | 🚨 Rất xấu |
+
+*BCTC quý KHÔNG được kiểm toán. BCTC bán niên được soát xét. Chỉ BCTC năm mới có kiểm toán đầy đủ.*
+
+### ⚠️ SỬA LẠI — Ngoại trừ KHÔNG đồng nghĩa với gian lận
+Bài học quan trọng, học được khi đọc BCTC gốc:
+
+> Ý kiến ngoại trừ nói *"tôi không xác nhận được khoản này"*. Nó **không** đồng nghĩa với *"doanh nghiệp gian lận"* hay *"lợi nhuận bị thổi"*. Phải đọc **NỘI DUNG** ngoại trừ để biết nghiêng về hướng nào.
+
+**Hai loại ngoại trừ khác nhau về bản chất:**
+
+| Loại A — Dấu hiệu che giấu | Loại B — Bế tắc ngoài tầm doanh nghiệp |
+|---|---|
+| Không xác nhận được phải thu / tồn kho | Vướng cơ chế pháp lý nhà nước chưa ban hành |
+| Không đủ bằng chứng về doanh thu | Tranh chấp quyền sở hữu tài sản từ cổ phần hóa |
+| Không tiếp cận được sổ sách công ty con | Chờ quyết định liên bộ |
+| Kèm dòng tiền yếu, phải thu phình | Doanh nghiệp đã ghi nhận thận trọng, công bố đầy đủ |
+| 🚨 **Tránh xa** | ⚠️ **Định lượng rồi quyết định** |
+
+**Cách định lượng rủi ro ngoại trừ:**
+1. Tìm trong thuyết minh tất cả khoản mục liên quan (nợ vay, chi phí trích trước, phải thu treo, tài sản thuế hoãn lại)
+2. Cộng phần bất lợi, trừ phần có thể thu hồi
+3. Chia cho số cổ phiếu → so với thị giá
+
+Nếu ra dưới 5% thị giá → rủi ro có kiểm soát được. Nếu 20–30% → nghiêm túc cân nhắc.
+
+### Hậu quả thực tế của ngoại trừ kéo dài
+- **3 năm liên tiếp** → HNX/HOSE **hủy niêm yết bắt buộc**, cổ phiếu rơi xuống UPCoM
+- Ngoại trừ tiếp → **diện cảnh báo**
+- UPCoM = tiêu chuẩn công bố thông tin thấp hơn, thanh khoản mỏng hơn
+
+## 2.5 Ba bài học tổng quát
+
+> **1. Khi thấy doanh nghiệp trông quá rẻ so với chất lượng — đừng mừng, hãy đi tìm lý do.**
+> Thường thì có lý do. Đôi khi lý do đó chấp nhận được và đó là cơ hội thật. Nhưng phải **tìm thấy nó trước**, không phải phát hiện sau khi đã mua.
+
+> **2. Tin báo chí cho bạn CON SỐ. Thuyết minh cho bạn ĐIỀU KIỆN của con số đó.**
+> Cùng một khoản "vay 383 tỷ": báo chí nói "chưa ghi nhận chi phí". Thuyết minh cho thấy đã ghi vào nợ vay, đã trích trước 245 tỷ lãi, đã tạm nộp 194 tỷ khấu hao. Câu chuyện hoàn toàn khác.
+
+> **3. Đổi chuẩn mực kế toán làm số liệu hai năm không so sánh được.**
+> Thông tư 99/2025/TT-BTC hiệu lực 01/01/2026 → "Bảng cân đối kế toán" đổi tên thành "Báo cáo tình hình tài chính", nhiều khoản mục được phân loại lại. Luôn đọc phần "Chuẩn mực và chế độ kế toán áp dụng" ở đầu thuyết minh.
+
+---
+
+# PHẦN 3 — QUY TRÌNH ĐỌC MỘT BCTC
+
+Thứ tự này áp dụng cho mọi doanh nghiệp:
+
+| # | Đọc gì | Tìm gì |
+|---|---|---|
+| 1 | **Báo cáo kiểm toán độc lập** | Ý kiến gì? Nếu ngoại trừ → đọc nội dung trước mọi thứ khác |
+| 2 | **Thuyết minh I — Đặc điểm hoạt động** | Bao nhiêu công ty con, liên doanh? Có cái nào ngừng hoạt động? |
+| 3 | **Thuyết minh III — Chuẩn mực kế toán** | Có đổi chuẩn mực không? Số đầu kỳ có bị điều chỉnh lại không? |
+| 4 | **Kết quả kinh doanh** | Doanh thu, giá vốn, biên gộp. **Dùng mã 61 (LNST công ty mẹ)** để tính EPS |
+| 5 | **Báo cáo lưu chuyển tiền tệ, mã 20** | OCF / LNST. Nếu < 80% → truy nguyên nhân ngay tại đó |
+| 6 | **Thuyết minh Vay và nợ thuê tài chính** | Bóc tách từng khoản, lãi suất, đồng tiền vay |
+| 7 | **Thuyết minh Doanh thu / Chi phí tài chính** | Lãi tiền gửi vs lãi vay. Tỷ giá có phải khoản lớn không? |
+| 8 | **Thuyết minh Chi phí SXKD theo yếu tố** | Đối chiếu tổng chi phí — phát hiện chuyển chi phí giữa các mục |
+| 9 | **Bảng biến động vốn chủ sở hữu** | Tiền đi đâu: quỹ đầu tư phát triển, quỹ khen thưởng, hay cổ tức? |
+| 10 | **Thuyết minh giao dịch bên liên quan** | Có giao dịch bất thường với công ty mẹ / bên liên quan không? |
+| 11 | **Thuyết minh thù lao HĐQT, TGĐ** | Thay đổi nhân sự. **Còn thành viên độc lập không?** |
+| 12 | **Ghi chú cuối thuyết minh** | Chỗ doanh nghiệp giải thích các vấn đề đặc biệt — thường là phần giá trị nhất |
+
+---
+
+# PHẦN 4 — NGUYÊN TẮC QUYẾT ĐỊNH
+
+## 4.1 Ba câu hỏi chỉ mình trả lời được
+1. **Cần dùng tiền này khi nào?** Trong 1–3 năm → gửi tiết kiệm, không tranh luận. Cổ phiếu cần tối thiểu 5 năm.
+2. **Chịu được mức lỗ nào — thật, không phải lý thuyết?** Nếu 100 triệu xuống 65 triệu mà sẽ bán tháo → đừng mua cổ phiếu. Bán ở đáy là cách chắc chắn biến lỗ tạm thời thành lỗ vĩnh viễn.
+3. **Đã hiểu doanh nghiệp chưa, hay đang tin người khác hiểu?**
+
+## 4.2 Cấu trúc gợi ý
+- **Phần lớn tiền → gửi tiết kiệm, chia THANG KỲ HẠN 3/6/12 tháng.** Cứ vài tháng có một phần đáo hạn → được quyền chọn lại. Không mắc kẹt nếu cơ hội xuất hiện ở tháng thứ 4.
+- **Phần nhỏ → mua ngay, chia nhiều đợt (BÌNH QUÂN GIÁ).** Xóa bỏ hoàn toàn nhu cầu đoán đúng thời điểm.
+- Phần cổ phiếu nên **nhỏ hơn mức mình nghĩ là hợp lý** — vì chưa từng thấy mình phản ứng thế nào khi lỗ.
+
+## 4.3 Điều kiện mua (thay cho mốc thời gian tùy tiện)
+
+Đừng chờ theo **thời gian**. Chờ theo **điều kiện**:
+
+> **(a)** Tự đọc được BCTC của doanh nghiệp đó mà không cần ai giải thích
+> **(b)** Tự viết được 3 dòng lý do mua và 3 rủi ro chính
+> **(c)** Giá cho earnings yield cao hơn lãi tiền gửi ít nhất 5 điểm %
+
+(a) và (b) nằm hoàn toàn trong tầm kiểm soát của mình — khác với chờ thị trường.
+
+## 4.4 Nhắc nhở thường trực
+
+- Claude **không phải chuyên gia tư vấn được cấp phép**, có thể sai, không chịu hậu quả nếu lỗ. Dùng để **hiểu** doanh nghiệp, không phải để ra quyết định.
+- Người làm nội dung đầu tư có động cơ riêng: kênh cần view, có người bán khóa học, có người đang giữ sẵn cổ phiếu họ nói tới.
+- Với người mới, phần lớn tiền nên ở chỗ đơn giản trước: tiền gửi, hoặc ETF/quỹ mở chỉ số (VN30, VNDiamond). **Không hấp dẫn, nhưng không cần mình giỏi.**
+- Cổ phiếu riêng lẻ: bắt đầu bằng phần nhỏ mà mất hết cũng không ảnh hưởng cuộc sống. Coi là học phí.
+- Mọi con số quan trọng phải **tự đối chiếu lại trong file gốc**.
+
+---
+
+</script>
+<script type="text/plain" class="skill-nhung" data-ten="vn-signal-strategy" data-tep="SKILL.md">
+---
+name: vn-signal-strategy
+description: Chiến lược tín hiệu cổ phiếu VN (MA Stack + Supertrend + VCP), thoát lệnh Pure Trail ATR 1.5x, sizing Half Kelly. Dùng khi chạy/sửa bot tín hiệu, tư vấn điểm vào/ra, hoặc tính khối lượng mua cổ phiếu VN.
+---
+
+# Chiến lược tín hiệu cổ phiếu VN
+
+
+## Điểm vào (tất cả phải đúng)
+- MA Stack: giá > EMA20 > EMA34 > EMA50 > EMA89
+- Supertrend(10, 3) đang tăng
+- VNINDEX > EMA200
+- Lọc thanh khoản: vol tuần ≥ 100.000
+- Lọc cơ bản: ROE ≥ 15%, Nợ/VCSH ≤ 1,5
+
+## Thoát lệnh — Pure Trail ATR 1.5x
+- Mỗi ngày: `Trail Stop = đỉnh cao nhất từ ngày mua − 1.5 × ATR(10)`
+- Giá đóng cửa ≤ Trail Stop → bán 100% phiên hôm sau
+- Không chốt lời từng phần
+
+## Xếp hạng tín hiệu + VCP (backtest 8 năm 2018–2026, 111 mã)
+- `score = stack_margin*0.5 + chg5d*0.5 + (3.0 nếu VCP-confirm)`
+- **Stack margin là thước xếp hạng tốt nhất**: top 25% kỳ vọng 8,74%/lệnh vs bottom 25% là 1,82%.
+- Raw vol_ratio trong điểm là vô dụng/hơi hại (spearman −0,048) → đã bỏ.
+- VCP-confirm = nền cạn vol (TB vol 20 nến < 0,95× 20 nến trước) rồi vol hôm nay > 1,5× nền.
+  Nhóm có VCP: kỳ vọng 5,87% vs 4,53%, PF 2,48 vs 2,15 (446 lệnh vs 1404). Dùng làm **điểm cộng**, không lọc bỏ.
+- Nến phân phối (vol > 2× TB20 + giá giảm + đóng < mở) → chỉ **cảnh báo**, không bán cứng
+  (bán cứng làm kỳ vọng giảm 5,87 → 3,65%).
+
+## Bài học quan trọng
+Backtest trên dữ liệu 2 năm (toàn sóng tăng) cho kết luận **ngược hẳn** với 8 năm (có gấu 2022).
+→ Luôn backtest trên dữ liệu dài có cả thị trường gấu.
+
+</script>
+<script type="text/plain" class="skill-nhung" data-ten="vn-backtest-oos" data-tep="SKILL.md">
+---
+name: vn-backtest-oos
+description: Luật bắt buộc trước khi thêm bất kỳ tinh chỉnh chiến lược trading nào — backtest + tách out-of-sample, báo số thật, so với gửi tiết kiệm. Dùng khi có ý tưởng chỉnh bot, thêm bộ lọc, đổi điểm vào/ra.
+---
+
+# Backtest OOS trước khi tích hợp
+
+Không bao giờ thêm một tinh chỉnh chỉ vì nghe hợp lý.
+
+1. **Đề xuất mới → backtest + tách out-of-sample** (ví dụ train nửa đầu, kiểm nửa sau).
+2. Báo đủ: win rate, kỳ vọng/lệnh, profit factor, số lệnh, và **có giữ được ở nửa gần đây (khó hơn) không**.
+3. **Dữ liệu dài, có thị trường gấu.** Dữ liệu ngắn toàn sóng tăng có thể cho kết luận ngược hoàn toàn.
+4. **Thẳng thắn khi không có edge.** Kết quả âm trung thực có giá trị hơn kết quả đẹp do chọn mẫu.
+5. Chuẩn so sánh: phải thắng **gửi tiết kiệm** (lãi suất thật hiện tại) sau chi phí, qua nhiều giai đoạn thị trường.
+6. Không bịa số. Chưa chạy thì chưa có số; cần minh hoạ thì dùng `<WR>`, `<avg>`.
+
+
+</script>
+
+<script>
+/* ---------- Lớp dữ liệu thay cho nền tảng dashboard: dash.data / onData / calc ---------- */
+(() => {
+  const EL = document.getElementById('du-lieu-nhung');
+  const init = JSON.parse(EL.textContent || '{}');
+  const state = { meta: init.meta || {}, raw: {} };
+  const calcs = {};
+  const listeners = [];
+  let cache = {};
+  let ready = false;
+
+  const parse = (v) => {
+    if (typeof v === 'string') {
+      const t = v.trim();
+      if (!t) return [];
+      const first = t.split('\n')[0];
+      const delim = (first.match(/\t/g) || []).length > (first.match(/,/g) || []).length ? '\t' : ((first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',');
+      // Giữ ngày dạng chuỗi YYYY-MM-DD; chỉ đổi số và true/false
+      const conv = (s) => {
+        const x = s == null ? '' : String(s).trim();
+        if (x === '') return null;
+        if (x === 'true' || x === 'false') return x === 'true';
+        if (/^-?\d+(\.\d+)?(e-?\d+)?$/i.test(x)) return Number(x);
+        return x;
+      };
+      return Array.from(d3.dsvFormat(delim).parse(t, (r) => { const o = {}; Object.keys(r).forEach((k) => { o[k.trim()] = conv(r[k]); }); return o; }));
+    }
+    return Array.isArray(v) ? v : v ? [v] : [];
+  };
+  Object.entries(init.datasets || {}).forEach(([k, v]) => { state.raw[k] = parse(v); });
+
+  const compute = (id, seen = new Set()) => {
+    if (cache[id]) return cache[id];
+    let res;
+    if (calcs[id]) {
+      if (seen.has(id)) return { status: 'error', data: null, message: 'vòng lặp' };
+      seen.add(id);
+      const ins = calcs[id].inputs.map((i) => compute(i, seen));
+      if (ins.some((x) => x.status === 'error')) res = { status: 'error', data: null };
+      else if (ins.some((x) => x.status !== 'ok')) res = { status: 'missing', data: null };
+      else {
+        try { res = { status: 'ok', data: calcs[id].fn(...ins.map((x) => x.data)) }; }
+        catch (e) { console.warn('Không tính được ' + id + ':', e); res = { status: 'error', data: null, message: String(e) }; }
+      }
+    } else {
+      const rows = state.raw[id];
+      res = rows && rows.length ? { status: 'ok', data: rows } : { status: 'missing', data: [] };
+    }
+    res.columns = res.status === 'ok' && Array.isArray(res.data) && res.data[0] ? Object.keys(res.data[0]) : [];
+    res.refreshing = false; res.truncated = false; res.meta = null;
+    cache[id] = res;
+    return res;
+  };
+
+  const notify = () => { cache = {}; if (ready) listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); };
+
+  window.dash = {
+    data: (id) => compute(id),
+    onData: (fn) => { listeners.push(fn); if (ready) fn(); },
+    calc: (id, def) => { calcs[id] = def; },
+    loader: () => {},
+    colors: ['#1d4ed8', '#d97706', '#7c3aed', '#0f766e', '#db2777', '#4d7c0f'],
+    setLink: (name) => { try { history.replaceState(null, '', '#' + name); } catch (e) {} },
+    params: () => ({}), setParams: () => {}, resetParams: () => {}, refresh: () => {},
+  };
+
+  /* Dùng cho tab Dữ liệu */
+  window.khungDuLieu = {
+    state,
+    set(id, v) { state.raw[id] = parse(v); },
+    clear() { Object.keys(state.raw).forEach((k) => { state.raw[k] = []; }); },
+    notify,
+    rowsOf: (id) => (state.raw[id] || []).length,
+  };
+
+  let lastW = 0;
+  window.addEventListener('resize', () => {
+    const w = document.getElementById('dash-root').clientWidth;
+    if (Math.abs(w - lastW) > 4) { lastW = w; notify(); }
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    lastW = document.getElementById('dash-root').clientWidth;
+    ready = true; cache = {};
+    listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
+  });
+})();
+</script>
+
+<script>
+/* ---------- Các chỉ số tự tính ---------- */
+/* Ô trống là THIẾU, không phải số 0: so() trả NaN khi thiếu, lam() trả null khi kết quả không tính được. */
+const so = (x) => (x === null || x === undefined || x === '' || typeof x === 'boolean' ? NaN : Number(x));
+const lam = (x, d = 0) => (Number.isFinite(x) ? +x.toFixed(d) : null);
+/* Phần đuôi dài nhất của chuỗi ngày có đủ gần hết các phiên (bỏ cuối tuần, chừa chỗ cho ngày lễ). Trả về vị trí bắt đầu. */
+const ngayLamViec = (a, b) => { let n = 0; const d = new Date(a + 'T00:00:00Z'), e = new Date(b + 'T00:00:00Z'); for (; d <= e; d.setUTCDate(d.getUTCDate() + 1)) { const w = d.getUTCDay(); if (w && w !== 6) n++; } return n; };
+const dauDoanDay = (ngay) => { const cuoi = ngay.at(-1); for (let i = 0; i < ngay.length; i++) if ((ngay.length - i) / Math.max(1, ngayLamViec(ngay[i], cuoi)) >= 0.85) return i; return Math.max(0, ngay.length - 1); };
+dash.calc('dinh_gia', {
+  inputs: ['ket_qua_kinh_doanh', 'bang_can_doi', 'gia_dinh', 'chi_bao_moi_nhat'],
+  fn: (ket_qua_kinh_doanh, bang_can_doi, gia_dinh, chi_bao_moi_nhat) => {
+    const g = Object.fromEntries(gia_dinh.map((r) => [r.khoa, so(r.gia_tri)]));
+    const thieu_quy = !Number.isFinite(g.trich_quy);
+    if (thieu_quy) g.trich_quy = 0;
+    const nam = Math.max(...ket_qua_kinh_doanh.map((r) => Number(r.nam)));
+    const ky = ket_qua_kinh_doanh.filter((r) => Number(r.nam) === nam && r.loai !== 'Năm');
+    const thang = { 'Quý': 3, '6 tháng': 6, '9 tháng': 9 };
+    const cotLoi = (r) => (so(r.lai_mot_lan) === 0 ? so(r.lnst_me) : so(r.lnst_me) - so(r.lai_mot_lan) * (1 - g.thue_lai_mot_lan / 100));
+    const soThang = ky.reduce((s, r) => s + thang[r.loai], 0);
+    const luyKe = ky.reduce((s, r) => s + cotLoi(r), 0);
+    const cuoi = ky.at(-1);
+    const quyGanNhat = cotLoi(cuoi) / (thang[cuoi.loai] / 3);
+    const quyConLai = (12 - soThang) / 3;
+    const eps = (ln) => ln * 1e9 * (1 - g.trich_quy / 100) / g.so_cp;
+    const gia = so(chi_bao_moi_nhat[0].close);
+    const ln_tt = luyKe + quyConLai * quyGanNhat * g.q4_than_trong / 100;
+    const ln_cs = luyKe + quyConLai * quyGanNhat * g.q4_co_so / 100;
+    const eps_tt = eps(ln_tt), eps_cs = eps(ln_cs);
+    const b = bang_can_doi.at(-1), b0 = bang_can_doi.find((r) => String(r.ngay) === (nam - 1) + '-12-31') || bang_can_doi[0];
+    const vcsh_me = so(b.vcsh) - so(b.loi_ich_cdkks), vcsh_me0 = so(b0.vcsh) - so(b0.loi_ich_cdkks);
+    const bvps = vcsh_me * 1e9 / g.so_cp;
+    const nguong_mua = g.lai_gui + g.bu_rui_ro;
+    const mua_tt = eps_tt / (nguong_mua / 100), mua_cs = eps_cs / (nguong_mua / 100);
+    const chot_tt = eps_tt / (g.lai_gui / 100), chot_cs = eps_cs / (g.lai_gui / 100);
+    const vung = !Number.isFinite(mua_tt) ? null : gia <= mua_tt ? 'Vùng mua (đạt cả kịch bản thận trọng)' : gia <= mua_cs ? 'Vùng mua theo kịch bản cơ sở, chưa đạt kịch bản thận trọng' : gia >= chot_tt ? 'Vùng chốt' : 'Giữ, chưa mua mới';
+    return [{
+      ky: soThang + ' tháng ' + nam, gia: lam(gia), cot_loi_me: lam(luyKe), eps_ytd: lam(eps(luyKe)),
+      eps_tt: lam(eps_tt), eps_cs: lam(eps_cs),
+      pe_tt: lam(gia / eps_tt, 1), pe_cs: lam(gia / eps_cs, 1),
+      ey_tt: lam(100 * eps_tt / gia, 1), ey_cs: lam(100 * eps_cs / gia, 1),
+      nguong_mua: lam(nguong_mua, 2), lai_gui: lam(g.lai_gui, 2), bvps: lam(bvps), pb: lam(gia / bvps, 2),
+      roe_cot_loi: lam(100 * luyKe * (12 / soThang) / ((vcsh_me + vcsh_me0) / 2), 1),
+      mua_tt: lam(mua_tt), mua_cs: lam(mua_cs), chot_tt: lam(chot_tt), chot_cs: lam(chot_cs), vung, thieu_quy,
+    }];
+  },
+});
+
+dash.calc('chi_so_ky', {
+  inputs: ['ket_qua_kinh_doanh', 'gia_dinh'],
+  fn: (ket_qua_kinh_doanh, gia_dinh) => {
+    const thue = so((gia_dinh.find((r) => r.khoa === 'thue_lai_mot_lan') || {}).gia_tri) / 100;
+    return ket_qua_kinh_doanh.map((r) => {
+      const mot_lan = so(r.lai_mot_lan) === 0 ? 0 : so(r.lai_mot_lan) * (1 - thue);
+      return {
+        ky: r.ky,
+        bien_gop: lam(100 * so(r.ln_gop) / so(r.doanh_thu), 1),
+        lnst_me_cot_loi: lam(so(r.lnst_me) - mot_lan),
+        ocf_lnst_cot_loi: lam(100 * so(r.ocf) / (so(r.lnst) - mot_lan)),
+        fcf: lam(so(r.ocf) - so(r.capex)),
+        he_so_lai: lam((so(r.lntt) - so(r.lai_mot_lan) + so(r.cp_lai_vay)) / so(r.cp_lai_vay), 1),
+      };
+    });
+  },
+});
+
+dash.calc('no_vay', {
+  inputs: ['bang_can_doi'],
+  fn: (bang_can_doi) => bang_can_doi.map((r) => {
+    const vay = so(r.vay_ngan_han) + so(r.vay_dai_han);
+    const tien = so(r.tien) + so(r.tien_gui_ngan_han) + (so(r.tien_gui_dai_han) || 0);
+    const vcsh_me = so(r.vcsh) - so(r.loi_ich_cdkks);
+    return {
+      ngay: r.ngay, no_vay: lam(vay), tien_va_gui: lam(tien), no_rong: lam(vay - tien),
+      vcsh_me: lam(vcsh_me), no_vcsh: lam(vay / vcsh_me, 2), no_rong_vcsh: lam((vay - tien) / vcsh_me, 2),
+    };
+  }),
+});
+
+dash.calc('tin_hieu', {
+  inputs: ['chi_bao_moi_nhat', 'dinh_gia', 'no_vay'],
+  fn: (chi_bao_moi_nhat, dinh_gia, no_vay) => {
+    const c = chi_bao_moi_nhat[0];
+    const n = (k) => so(c[k]);
+    const f = (x) => (Number.isFinite(x) ? x.toLocaleString('vi-VN') : '—');
+    const roe = so(dinh_gia[0].roe_cot_loi), de = so((no_vay.filter((r) => r.no_vcsh !== null).at(-1) || {}).no_vcsh);
+    // Thiếu bất kỳ số nào thì điều kiện là "chưa có dữ liệu" (null), không tính là đạt hay chưa đạt
+    const xet = (cac, dung) => (cac.every(Number.isFinite) ? dung : null);
+    const co = (cac, chu) => (cac.some(Number.isFinite) ? chu : '—');
+    const es = ['close', 'ema20', 'ema34', 'ema50', 'ema89'].map(n);
+    return [
+      { dieu_kien: 'Giá > EMA20 > EMA34 > EMA50 > EMA89', y_nghia: 'Xu hướng tăng rõ: giá nằm trên các đường trung bình, đường ngắn hạn nằm trên đường dài hạn.', hien_tai: es.map(f).join(' / '), dat: xet(es, es.every((e, i) => i === 0 || es[i - 1] > e)), bat_buoc: true },
+      { dieu_kien: 'Supertrend (10, 3) đang tăng', y_nghia: 'Chỉ báo xu hướng dựa trên độ dao động; chuyển sang tăng khi giá vượt lên trên dải của nó.', hien_tai: co([n('st_dir')], (n('st_dir') === 1 ? 'Tăng' : 'Giảm') + ', đường ' + f(n('supertrend'))), dat: xet([n('st_dir')], n('st_dir') === 1), bat_buoc: true },
+      { dieu_kien: 'VN-Index > EMA200', y_nghia: 'Thị trường chung đang khỏe. Tránh mua khi cả thị trường trong xu hướng giảm dài.', hien_tai: f(n('vnindex')) + ' / ' + f(n('vni_ema200')), dat: xet([n('vnindex'), n('vni_ema200')], n('vnindex') > n('vni_ema200')), bat_buoc: true },
+      { dieu_kien: 'Khối lượng 5 phiên ≥ 100.000 cp', y_nghia: 'Đủ thanh khoản để mua bán dễ dàng.', hien_tai: co([n('vol5_k')], f(n('vol5_k')) + ' nghìn cp'), dat: xet([n('vol5_k')], n('vol5_k') * 1000 >= 100000), bat_buoc: true },
+      { dieu_kien: 'ROE ≥ 15%', y_nghia: 'Doanh nghiệp sinh lời tốt trên vốn chủ.', hien_tai: co([roe], f(roe) + '% (cốt lõi, năm hoá)'), dat: xet([roe], roe >= 15), bat_buoc: true },
+      { dieu_kien: 'Nợ vay / VCSH ≤ 1,5', y_nghia: 'Không vay quá nhiều so với vốn chủ.', hien_tai: f(de), dat: xet([de], de <= 1.5), bat_buoc: true },
+      { dieu_kien: 'VCP xác nhận (điểm cộng)', y_nghia: 'Khối lượng cạn dần rồi bùng lên, thường là dấu hiệu dòng tiền lớn quay lại. Không bắt buộc.', hien_tai: co([n('vol20_k'), n('vol20_prev_k')], 'KL TB20 ' + f(n('vol20_k')) + ' vs ' + f(n('vol20_prev_k')) + ' nghìn'), dat: xet([n('vcp')], n('vcp') === 1), bat_buoc: false },
+      { dieu_kien: 'Không có nến phân phối (cảnh báo)', y_nghia: 'Nến phân phối là phiên giảm với khối lượng rất lớn, dấu hiệu đang bị bán ra. Chỉ cảnh báo, không tự bán.', hien_tai: co([n('dist')], n('dist') === 1 ? 'Có nến phân phối' : 'Không'), dat: xet([n('dist')], n('dist') !== 1), bat_buoc: false },
+    ];
+  },
+});
+
+dash.calc('khoang_cach', {
+  inputs: ['dinh_gia'],
+  fn: (dinh_gia) => {
+    const g = dinh_gia[0];
+    const giam = (muc) => (so(muc) > 0 && so(g.gia) > 0 ? Math.max(0, lam(100 * (1 - muc / g.gia), 1)) : null);
+    return [{ giam_de_mua_tt: giam(g.mua_tt), giam_de_mua_cs: giam(g.mua_cs), tang_de_chot_tt: so(g.chot_tt) > 0 && so(g.gia) > 0 ? Math.max(0, lam(100 * (g.chot_tt / g.gia - 1), 1)) : null }];
+  },
+});
+
+dash.calc('tin_hieu_tong', {
+  inputs: ['tin_hieu'],
+  fn: (tin_hieu) => {
+    const bb = tin_hieu.filter((r) => r.bat_buoc);
+    return [{ dat: bb.filter((r) => r.dat === true).length, tong: bb.length, thieu: bb.filter((r) => r.dat === null).length, truot: bb.filter((r) => r.dat === false).length }];
+  },
+});
+
+dash.calc('kn_cong_don', {
+  inputs: ['khoi_ngoai'],
+  fn: (kn) => {
+    const rows = kn.filter((r) => Number.isFinite(so(r.rong))).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const v = rows.map((r) => Number(r.rong));
+    // Chỉ cộng dồn khi 20 dòng đó thật sự là 20 phiên gần như liền nhau
+    return rows.slice(19).map((r, j) => ({ date: String(r.date), cong_don_20: ngayLamViec(String(rows[j].date).slice(0, 10), String(r.date).slice(0, 10)) <= 28 ? lam(v.slice(j, j + 20).reduce((a, b) => a + b, 0), 1) : null })).filter((r) => r.cong_don_20 !== null);
+  },
+});
+
+dash.calc('khoi_ngoai_tong', {
+  inputs: ['khoi_ngoai'],
+  fn: (kn) => {
+    const rows = kn.filter((r) => Number.isFinite(so(r.rong))).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const sum = (rs) => +rs.reduce((a, r) => a + Number(r.rong), 0).toFixed(1);
+    if (!rows.length) return [{}];
+    const last = String(rows.at(-1).date).slice(0, 10);
+    const nam = last.slice(0, 4);
+    const d = new Date(last + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 3);
+    const tu3t = d.toISOString().slice(0, 10);
+    const r20 = rows.slice(-20);
+    // Tổng của một khoảng chỉ có nghĩa khi có gần đủ các phiên trong khoảng đó
+    const du = (rs, tu) => rs.length > 0 && rs.length / Math.max(1, ngayLamViec(tu, last)) >= 0.85;
+    const du20 = r20.length === 20 && ngayLamViec(String(r20[0].date).slice(0, 10), last) <= 28;
+    const rNam = rows.filter((r) => String(r.date).startsWith(nam)), r3t = rows.filter((r) => String(r.date) > tu3t);
+    const sh = rows.filter((r) => r.so_huu !== null && r.so_huu !== '' && Number(r.so_huu) > 0).at(-1);
+    let so_huu = null, so_huu_ngay = null;
+    if (sh) { const [y, m, dd] = String(sh.date).split('-'); so_huu = Number(sh.so_huu); so_huu_ngay = `${dd}/${m}/${y}`; }
+    return [{
+      so_phien: rows.length,
+      rong_20: du20 ? sum(r20) : null,
+      phien_mua_20: du20 ? r20.filter((r) => Number(r.rong) > 0).length : null,
+      nam: String(nam),
+      rong_nam: du(rNam, nam + '-01-01') ? sum(rNam) : null,
+      rong_3t: du(r3t, tu3t) ? sum(r3t) : null,
+      so_huu, so_huu_ngay,
+    }];
+  },
+});
+</script>
+
+<script>
+/* ---------- Vẽ trang ---------- */
+(() => {
+  const root = document.getElementById('dash-root');
+  const nf = new Intl.NumberFormat('vi-VN');
+  const fmt = (v) => (v === null || v === undefined || v === '' || Number.isNaN(v) ? '—' : typeof v === 'number' ? nf.format(v) : v instanceof Date ? d3.utcFormat('%d/%m/%Y')(v) : String(v));
+  const MA = () => (window.khungDuLieu.state.meta.ma || '').trim().toUpperCase();
+
+  /* ---------- tabs ---------- */
+  const tabs = [...root.querySelectorAll('.hp-tab')];
+  const panes = [...root.querySelectorAll('.hp-pane')];
+  let current = 'tong-quan';
+  const show = (name, link) => {
+    if (!panes.some((p) => p.id === name)) return;
+    current = name;
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+    panes.forEach((p) => { p.hidden = p.id !== name; });
+    if (link) dash.setLink(name);
+    draw();
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab, true)));
+  document.getElementById('mo-tab-du-lieu').addEventListener('click', () => show('du-lieu', true));
+
+  /* ---------- tên mã ---------- */
+  const fillMeta = () => {
+    const ma = MA(), ten = (window.khungDuLieu.state.meta.ten || '').trim();
+    root.querySelectorAll('.ma-cp').forEach((el) => { el.textContent = ma || '—'; });
+    document.title = ma ? `Theo dõi ${ma}${ten ? ' – ' + ten : ''}` : 'Theo dõi cổ phiếu';
+    const coDuLieu = ['gia', 'chi_bao_moi_nhat', 'ket_qua_kinh_doanh'].some((id) => window.khungDuLieu.rowsOf(id));
+    const mt = window.khungDuLieu.state.meta, ng = document.getElementById('nguon-gia');
+    const cau = [mt.nguon_gia ? `Nguồn giá: ${mt.nguon_gia}.` : '', mt.gia_web_tu ? `Các phiên Claude tìm thêm trên web: từ ${String(mt.gia_web_tu).split('-').reverse().join('/')}.` : ''].filter(Boolean).join(' ');
+    ng.textContent = cau; ng.hidden = !cau || !window.khungDuLieu.rowsOf('gia');
+    const nb = document.getElementById('nguon-bctc'), web = Array.isArray(mt.bctc_web) ? mt.bctc_web : [];
+    nb.textContent = mt.nguon_bctc ? `Nguồn: ${mt.nguon_bctc}.` + (web.length ? ` Kỳ Claude tìm thêm trên web, chưa đối chiếu bản gốc: ${web.join(', ')}.` : '') : 'Số liệu do Claude tìm trên web, chưa đối chiếu báo cáo tài chính gốc.';
+    nb.hidden = !window.khungDuLieu.rowsOf('ket_qua_kinh_doanh');
+    const nk = document.getElementById('nguon-kn');
+    nk.textContent = `Nguồn khối ngoại: ${mt.nguon_khoi_ngoai}.`; nk.hidden = !mt.nguon_khoi_ngoai || !window.khungDuLieu.rowsOf('khoi_ngoai');
+    const banner = document.getElementById('bang-bao-trong');
+    banner.hidden = coDuLieu || current === 'du-lieu';
+  };
+
+  /* ---------- simple marks ---------- */
+  const fillMarks = () => {
+    root.querySelectorAll('[data-source][data-field][data-row]').forEach((el) => {
+      if (el.closest('table')) return;
+      const d = dash.data(el.dataset.source);
+      const box = el.closest('.dash-skeleton') || (el.classList.contains('dash-skeleton') ? el : null);
+      if (d.status === 'ok') {
+        const row = (d.data || [])[Number(el.dataset.row)];
+        el.textContent = row ? fmt(row[el.dataset.field]) : '—';
+      } else el.textContent = '—';
+      if (box) box.classList.remove('dash-skeleton');
+    });
+    const th = dash.data('tin_hieu_tong');
+    const kl = document.getElementById('tin-hieu-ket-luan');
+    if (th.status === 'ok' && th.data[0]) {
+      const r = th.data[0];
+      kl.textContent = r.dat === r.tong ? 'Đủ điều kiện vào lệnh' : r.thieu && !r.truot ? `Chưa kết luận: thiếu số liệu ${r.thieu} điều kiện` : 'Chưa có tín hiệu mua';
+      kl.className = 'hp-k-sub ' + (r.dat === r.tong ? 'hp-ok' : '');
+    } else { kl.textContent = '—'; kl.className = 'hp-k-sub'; }
+  };
+
+  /* ---------- generic table ---------- */
+  const fail = (el) => { el.querySelector('svg')?.remove(); el.querySelector('.hp-empty')?.remove(); if (el.querySelector('.hp-fail')) return; const d = document.createElement('div'); d.className = 'hp-fail'; d.append(document.createElement('i'), document.createTextNode('Dữ liệu chưa đúng cấu trúc, không vẽ được')); el.append(d); };
+  const empty = (el) => { el.querySelector('svg')?.remove(); el.querySelector('.hp-fail')?.remove(); if (el.querySelector('.hp-empty')) return; const d = document.createElement('div'); d.className = 'hp-empty'; d.textContent = 'Chưa có dữ liệu'; el.append(d); };
+  const table = (id, src, key, cols, opts = {}) => {
+    const t = document.getElementById(id);
+    const body = t.tBodies[0];
+    const d = dash.data(src);
+    if (d.status !== 'ok') { body.replaceChildren(); return; }
+    let rows = [...d.data];
+    if (opts.sort) rows.sort(opts.sort);
+    const extra = {};
+    cols.filter((c) => c.calc).forEach((c) => {
+      const cd = dash.data(c.calc);
+      extra[c.calc] = cd.status === 'ok' ? new Map(cd.data.map((r) => [String(r[key]), r])) : new Map();
+    });
+    body.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      cols.forEach((c) => {
+        const td = document.createElement('td');
+        const v = c.calc ? (extra[c.calc].get(String(r[key])) || {})[c.f] : r[c.f];
+        td.textContent = c.show ? c.show(v, r) : fmt(v);
+        if (c.cls && v !== null && v !== undefined && v !== '') { const k = c.cls(v, r); if (k) td.className = k; }
+        if (c.wrap) td.classList.add('hp-wrap');
+        if (c.left) td.classList.add('hp-left');
+        tr.append(td);
+      });
+      return tr;
+    }));
+  };
+
+  /* ---------- price chart ---------- */
+  const tip = (box) => {
+    let el = box.querySelector('.hp-tip');
+    if (!el) { el = document.createElement('div'); el.className = 'hp-tip'; el.hidden = true; box.append(el); }
+    return el;
+  };
+  const drawPrice = () => {
+    const box = document.getElementById('chart-gia');
+    const legend = document.getElementById('chu-thich-gia');
+    const p = dash.data('gia'), v = dash.data('dinh_gia');
+    const tieuDe = document.getElementById('bieu-do-gia'), canh = document.getElementById('thieu-gia');
+    tieuDe.textContent = 'Giá và vùng định giá'; canh.hidden = true;
+    if (p.status === 'error') { legend.replaceChildren(); fail(box); return; }
+    if (p.status !== 'ok' || !box.clientWidth) { legend.replaceChildren(); empty(box); return; }
+    box.querySelector('.hp-fail')?.remove(); box.querySelector('.hp-empty')?.remove();
+    const rows = p.data.map((r) => ({ d: new Date(r.date), c: so(r.close), e20: so(r.ema20), e50: so(r.ema50), e89: so(r.ema89), st: so(r.supertrend), sd: so(r.st_dir) })).filter((r) => Number.isFinite(r.c) && !Number.isNaN(+r.d));
+    if (!rows.length) { legend.replaceChildren(); empty(box); return; }
+    const g = (v.status === 'ok' && v.data[0]) || {};
+    const coVung = ['mua_tt', 'mua_cs', 'chot_tt', 'chot_cs'].every((k) => so(g[k]) > 0);
+    const ngay = rows.map((r) => r.d.toISOString().slice(0, 10));
+    const lienTuc = rows.length - dauDoanDay(ngay);
+    const theoPhien = lienTuc === rows.length;
+    tieuDe.textContent = `Giá ${rows.length} ${theoPhien ? 'phiên' : 'mốc'} và vùng định giá`;
+    const loi = [];
+    const thieuE = [['e20', 'EMA20'], ['e50', 'EMA50'], ['e89', 'EMA89']].filter(([k]) => !rows.some((r) => Number.isFinite(r[k]))).map((z) => z[1]);
+    if (thieuE.length) loi.push(`Mới có ${rows.length} ${theoPhien ? 'phiên' : 'mốc'} giá${theoPhien ? '' : lienTuc > 1 ? `, trong đó ${lienTuc} phiên cuối liền nhau` : ' rời nhau, không phải từng phiên'}, nên chưa tính ${thieuE.join(', ')} (mỗi đường cần ít nhất số phiên liên tục bằng con số trong tên).`);
+    if (!rows.some((r) => Number.isFinite(r.st))) loi.push('Chưa tính Supertrend vì cần ít nhất 30 phiên liên tục có cả giá cao nhất và thấp nhất.');
+    if (!coVung) loi.push('Chưa vẽ vùng mua và vùng chốt vì thiếu số liệu định giá.');
+    else if (g.thieu_quy) loi.push('Vùng định giá là tạm tính: chưa trừ quỹ khen thưởng vì chưa có tỷ lệ trích.');
+    canh.textContent = loi.join(' '); canh.hidden = !loi.length;
+    const series = [
+      { k: 'c', name: 'Giá đóng cửa', color: dash.colors[0], w: 2 },
+      { k: 'e20', name: 'EMA20', color: dash.colors[1], w: 1.25 },
+      { k: 'e50', name: 'EMA50', color: dash.colors[2], w: 1.25 },
+      { k: 'e89', name: 'EMA89', color: dash.colors[3], w: 1.25 },
+    ].filter((s) => rows.some((r) => Number.isFinite(r[s.k])));
+    legend.replaceChildren(...series.map((s) => { const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'hp-sw'; sw.style.background = s.color; sp.append(sw, s.name); return sp; }),
+      ...(coVung ? [['Vùng mua', 'var(--color-ok)'], ['Vùng chốt', 'var(--color-bad)']] : []).map(([n, c]) => { const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'hp-swb'; sw.style.background = c; sw.style.opacity = '.25'; sp.append(sw, n); return sp; }));
+
+    const W = box.clientWidth, H = 340;
+    box.querySelector('svg')?.remove();
+    const svg = d3.select(box).insert('svg', ':first-child').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', `Biểu đồ giá ${MA()} với vùng mua và vùng chốt`);
+    const muc = rows.flatMap((r) => series.map((s) => r[s.k])).filter(Number.isFinite).concat(coVung ? [g.mua_tt, g.chot_tt] : []);
+    const lo = d3.min(muc), hi = d3.max(muc);
+    const pad = (hi - lo) * 0.08 || hi * 0.02;
+    const y = d3.scaleLinear([lo - pad, hi + pad], [H - 26, 8]).nice();
+    const ticks = y.ticks(5);
+    const meas = svg.append('g').style('font-size', 'var(--cds-font-size-caption)');
+    let mw = 0; ticks.forEach((t) => { const tx = meas.append('text').text(nf.format(t)); mw = Math.max(mw, tx.node().getComputedTextLength()); });
+    meas.remove();
+    const endLabel = nf.format(rows.at(-1).c);
+    const m = { l: Math.ceil(mw) + 10, r: 8 + endLabel.length * 7.5 + 8, t: 8, b: 26 };
+    const x = d3.scaleUtc(d3.extent(rows, (r) => r.d), [m.l, W - m.r]);
+    const [y0, y1] = y.domain();
+    const zone = (a, b, color) => svg.append('rect').attr('x', m.l).attr('width', W - m.r - m.l).attr('y', y(b)).attr('height', Math.max(0, y(a) - y(b))).style('fill', color).style('opacity', .09);
+    if (coVung) { zone(y0, Math.min(g.mua_cs, y1), 'var(--color-ok)'); zone(Math.max(g.chot_tt, y0), y1, 'var(--color-bad)'); }
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
+    const ref = (val, dash_, label, anchorTop) => {
+      if (val < y0 || val > y1) return;
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(val)).attr('y2', y(val)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1).attr('stroke-dasharray', dash_ ? '4 3' : null);
+      if (label) svg.append('text').attr('x', m.l + 6).attr('y', y(val) + (anchorTop ? 13 : -5)).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text(label);
+    };
+    if (coVung) {
+      // Nét đứt (cơ sở) luôn nằm trên nét liền (thận trọng), nên nhãn đặt dưới nét liền để không bị gạch ngang
+      ref(g.mua_cs, true, null);
+      ref(g.mua_tt, false, 'Mua ≤ ' + nf.format(g.mua_tt) + ' (thận trọng)', true);
+      ref(g.chot_cs, true, null);
+      ref(g.chot_tt, false, 'Chốt ≥ ' + nf.format(g.chot_tt) + ' (thận trọng)', true);
+    }
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text((t) => nf.format(t));
+    const nx = Math.max(2, Math.min(6, Math.floor((W - m.l - m.r) / 90)));
+    // Khoảng ngắn thì ghi ngày/tháng, để trục không lặp lại cùng một tháng
+    const soNgay = (rows.at(-1).d - rows[0].d) / 864e5;
+    const trucX = d3.axisBottom(x).tickFormat(d3.utcFormat(soNgay < 120 ? '%d/%m' : '%m/%Y')).tickSizeOuter(0);
+    if (rows.length <= nx) trucX.tickValues(rows.map((r) => r.d)); else if (soNgay < nx) trucX.ticks(d3.utcDay.every(1)); else trucX.ticks(nx);
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(trucX);
+    xa.attr('font-size', null).attr('font-family', null);
+    xa.select('.domain').style('stroke', 'var(--cds-chart-axis)');
+    xa.selectAll('line').style('stroke', 'var(--cds-chart-axis)');
+    xa.selectAll('text').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)');
+    [...series].reverse().forEach((s) => {
+      svg.append('path').datum(rows).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', s.w).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('opacity', s.k === 'c' ? 1 : .8)
+        .attr('d', d3.line().defined((r) => Number.isFinite(r[s.k])).x((r) => x(r.d)).y((r) => y(r[s.k])));
+    });
+    if (rows.length < 40) svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r.c)).attr('r', 2.5).style('fill', dash.colors[0]);
+    const last = rows.at(-1);
+    svg.append('circle').attr('cx', x(last.d)).attr('cy', y(last.c)).attr('r', 3).style('fill', dash.colors[0]);
+    svg.append('text').attr('x', x(last.d) + 6).attr('y', y(last.c)).attr('dy', '0.32em').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg)').text(endLabel);
+    const t = tip(box);
+    const dot = svg.append('circle').attr('r', 3.5).style('fill', dash.colors[0]).style('display', 'none');
+    const rule = svg.append('line').style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+    const bis = d3.bisector((r) => r.d).center;
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const r = rows[bis(rows, x.invert(px))];
+        dot.style('display', null).attr('cx', x(r.d)).attr('cy', y(r.c));
+        rule.style('display', null).attr('x1', x(r.d)).attr('x2', x(r.d)).attr('y1', m.t).attr('y2', H - m.b);
+        t.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'hp-tip-d'; hd.textContent = d3.utcFormat('%d/%m/%Y')(r.d); t.append(hd);
+        series.forEach((s) => { const ln = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'hp-sw'; sw.style.background = s.color; ln.append(sw, `${s.name}: ${Number.isFinite(r[s.k]) ? nf.format(r[s.k]) : 'chưa đủ phiên'}`); t.append(ln); });
+        if (Number.isFinite(r.st)) { const st = document.createElement('div'); st.textContent = `Supertrend: ${r.sd === 1 ? 'tăng' : 'giảm'} (${nf.format(r.st)})`; t.append(st); }
+        t.hidden = false;
+        const bw = t.offsetWidth, bh = t.offsetHeight, sx = box.clientWidth / W;
+        let left = x(r.d) * sx + 12; if (left + bw > box.clientWidth) left = x(r.d) * sx - bw - 12;
+        t.style.left = Math.max(0, left) + 'px'; t.style.top = Math.max(0, Math.min(y(r.c) * sx - bh / 2, box.clientHeight - bh)) + 'px';
+      })
+      .on('pointerleave', () => { t.hidden = true; dot.style('display', 'none'); rule.style('display', 'none'); });
+  };
+
+  /* ---------- profit vs cash bars ---------- */
+  const drawBars = () => {
+    const box = document.getElementById('chart-cot');
+    const legend = document.getElementById('chu-thich-cot');
+    const a = dash.data('chi_so_ky'), k = dash.data('ket_qua_kinh_doanh');
+    if (a.status === 'error' || k.status === 'error') { legend.replaceChildren(); fail(box); return; }
+    if (a.status !== 'ok' || k.status !== 'ok' || !box.clientWidth) { legend.replaceChildren(); empty(box); return; }
+    box.querySelector('.hp-fail')?.remove(); box.querySelector('.hp-empty')?.remove();
+    const ocf = new Map(k.data.map((r) => [r.ky, r.ocf]));
+    const rows = a.data.map((r) => ({ ky: r.ky, ln: so(r.lnst_me_cot_loi), ocf: so(ocf.get(r.ky)) }));
+    const gt = rows.flatMap((r) => [r.ln, r.ocf]).filter(Number.isFinite);
+    if (!gt.length) { legend.replaceChildren(); empty(box); return; }
+    const ser = [{ k: 'ln', name: 'LNST mẹ cốt lõi', color: dash.colors[0] }, { k: 'ocf', name: 'OCF', color: dash.colors[1] }];
+    legend.replaceChildren(...ser.map((s) => { const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'hp-swb'; sw.style.background = s.color; sp.append(sw, s.name); return sp; }));
+    const W = box.clientWidth, H = 240;
+    box.querySelector('svg')?.remove();
+    const svg = d3.select(box).insert('svg', ':first-child').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', 'LNST mẹ cốt lõi và OCF theo kỳ');
+    const y = d3.scaleLinear([Math.min(0, d3.min(gt)), Math.max(0, d3.max(gt)) * 1.12], [H - 24, 16]).nice();
+    const ticks = y.ticks(4);
+    const meas = svg.append('g'); let mw = 0; ticks.forEach((t) => { const tx = meas.append('text').style('font-size', 'var(--cds-font-size-caption)').text(nf.format(t)); mw = Math.max(mw, tx.node().getComputedTextLength()); }); meas.remove();
+    const m = { l: Math.ceil(mw) + 10, r: 4, b: 24 };
+    const x0 = d3.scaleBand(rows.map((r) => r.ky), [m.l, W - m.r]).padding(0.28);
+    const x1 = d3.scaleBand(ser.map((s) => s.k), [0, x0.bandwidth()]).padding(0.12);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', (t) => (t === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)'));
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text((t) => nf.format(t));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x0(r.ky) + x0.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text((r) => r.ky);
+    const bw = Math.min(32, x1.bandwidth());
+    const t = tip(box);
+    rows.forEach((r) => ser.forEach((s) => {
+      const bx = x0(r.ky) + x1(s.k) + (x1.bandwidth() - bw) / 2;
+      const v = r[s.k] || 0;
+      svg.append('rect').attr('x', bx).attr('width', bw).attr('y', y(Math.max(0, v))).attr('height', Math.max(0, Math.abs(y(0) - y(v)))).attr('rx', 4).style('fill', s.color)
+        .on('pointerenter', () => {
+          t.replaceChildren();
+          const hd = document.createElement('div'); hd.className = 'hp-tip-d'; hd.textContent = r.ky; t.append(hd);
+          ser.forEach((q) => { const ln = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'hp-swb'; sw.style.background = q.color; ln.append(sw, `${q.name}: ${Number.isFinite(r[q.k]) ? nf.format(r[q.k]) + ' tỷ' : 'chưa có số liệu'}`); t.append(ln); });
+          t.hidden = false;
+          const sx = box.clientWidth / W; let left = (bx + bw) * sx + 8; if (left + t.offsetWidth > box.clientWidth) left = bx * sx - t.offsetWidth - 8;
+          t.style.left = Math.max(0, left) + 'px'; t.style.top = Math.max(0, y(Math.max(0, v)) * sx - 10) + 'px';
+        })
+        .on('pointerleave', () => { t.hidden = true; });
+    }));
+  };
+
+  /* ---------- foreign flow bars ---------- */
+  let knThang = 12;
+  root.querySelectorAll('#kn-ky button').forEach((b) => b.addEventListener('click', () => {
+    knThang = Number(b.dataset.n);
+    root.querySelectorAll('#kn-ky button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    drawForeign();
+  }));
+  const dstr = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v));
+  const drawForeign = () => {
+    const box = document.getElementById('chart-khoi-ngoai');
+    const legend = document.getElementById('chu-thich-kn');
+    const doc = document.getElementById('kn-doc');
+    const k = dash.data('khoi_ngoai'), c = dash.data('kn_cong_don');
+    if (c.status === 'ok' && c.data.length > 11) {
+      const c20 = c.data.at(-1).cong_don_20, prev = c.data.at(-11).cong_don_20;
+      let msg = Math.abs(c20) < 20 ? 'Trong 20 phiên gần nhất, khối ngoại mua và bán gần như cân bằng.' : c20 > 0 ? 'Trong 20 phiên gần nhất, khối ngoại đang mua ròng: xu hướng tích lũy.' : 'Trong 20 phiên gần nhất, khối ngoại đang bán ròng: xu hướng rút vốn.';
+      msg += c20 > prev ? ' So với 10 phiên trước, dòng tiền ngoại đang cải thiện (đường cộng dồn đi lên).' : ' So với 10 phiên trước, dòng tiền ngoại đang yếu đi (đường cộng dồn đi xuống).';
+      doc.textContent = msg;
+    } else {
+      const kt = dash.data('khoi_ngoai_tong');
+      const sp = (kt.status === 'ok' && kt.data[0].so_phien) || 0;
+      doc.textContent = sp ? `Mới có số của ${sp} phiên, chưa đủ để cộng dồn và đọc xu hướng. Các ô tổng để trống khi thiếu phiên.` : '—';
+    }
+    if (k.status === 'error' || c.status === 'error') { legend.replaceChildren(); fail(box); return; }
+    if (k.status !== 'ok' || c.status !== 'ok' || !box.clientWidth || !k.data.length) { legend.replaceChildren(); empty(box); return; }
+    box.querySelector('.hp-fail')?.remove(); box.querySelector('.hp-empty')?.remove();
+    const cm = new Map(c.data.map((r) => [r.date, r.cong_don_20]));
+    const all = k.data.filter((r) => Number.isFinite(so(r.rong))).map((r) => { const ds = dstr(r.date); return { ds, d: new Date(ds + 'T00:00:00Z'), mua: so(r.mua), ban: so(r.ban), v: Number(r.rong), sh: r.so_huu === null || r.so_huu === '' ? null : Number(r.so_huu), cd: cm.has(ds) ? cm.get(ds) : null }; })
+      .sort((a, b) => a.d - b.d);
+    if (!all.length) { legend.replaceChildren(); empty(box); return; }
+    const from = new Date(all.at(-1).d); from.setUTCMonth(from.getUTCMonth() - knThang);
+    const rows = all.filter((r) => r.d > from);
+    const cUp = 'var(--color-ok)', cDn = 'var(--color-bad)', cLine = dash.colors[0];
+    legend.replaceChildren(
+      ...[['Mua ròng trong phiên', cUp], ['Bán ròng trong phiên', cDn]].map(([n, col]) => { const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'hp-swb'; sw.style.background = col; sp.append(sw, n); return sp; }),
+      (() => { const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'hp-sw'; sw.style.background = cLine; sp.append(sw, 'Cộng dồn 20 phiên'); return sp; })());
+    const W = box.clientWidth, H = 350, gap = 32, h1 = 130;
+    box.querySelector('svg')?.remove();
+    const svg = d3.select(box).insert('svg', ':first-child').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', `Mua bán ròng của khối ngoại trên ${MA()} từng phiên và cộng dồn 20 phiên, ${knThang} tháng gần nhất`);
+    const ext1 = d3.max(rows, (r) => Math.abs(r.v)) || 1;
+    const cds = rows.filter((r) => r.cd !== null);
+    const lo2 = Math.min(0, d3.min(cds, (r) => r.cd) ?? 0), hi2 = Math.max(0, d3.max(cds, (r) => r.cd) ?? 0);
+    const m = { t: 6, b: 24, r: 8 };
+    const y1 = d3.scaleLinear([-ext1, ext1], [m.t + h1, m.t]).nice();
+    const y2 = d3.scaleLinear([lo2, hi2], [H - m.b, m.t + h1 + gap]).nice();
+    const meas = svg.append('g'); let mw = 0;
+    [...y1.ticks(3), ...y2.ticks(4)].forEach((t) => { const tx = meas.append('text').style('font-size', 'var(--cds-font-size-caption)').text(nf.format(t)); mw = Math.max(mw, tx.node().getComputedTextLength()); }); meas.remove();
+    m.l = Math.ceil(mw) + 10;
+    const x = d3.scaleBand(rows.map((r) => r.ds), [m.l, W - m.r]).padding(rows.length > 120 ? 0.1 : 0.2);
+    const bw = x.bandwidth();
+    const cx = (r) => x(r.ds) + bw / 2;
+    const grid = (y, ticks) => {
+      svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', (t) => (t === 0 ? 'var(--color-border-line)' : 'var(--cds-chart-grid)'));
+      svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text((t) => nf.format(t));
+    };
+    grid(y1, y1.ticks(3)); if (cds.length) grid(y2, y2.ticks(4));
+    else svg.append('text').attr('x', m.l).attr('y', m.t + h1 + gap + 20).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text('Chưa đủ 20 phiên liên tục để vẽ đường cộng dồn');
+    const bars = svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.ds)).attr('width', bw)
+      .attr('y', (r) => y1(Math.max(0, r.v))).attr('height', (r) => Math.max(0.5, Math.abs(y1(r.v) - y1(0))))
+      .attr('rx', Math.min(2, bw / 3)).style('fill', (r) => (r.v >= 0 ? cUp : cDn));
+    svg.append('path').datum(cds).attr('fill', 'none').style('stroke', cLine).attr('stroke-width', 2).attr('d', d3.line().x(cx).y((r) => y2(r.cd)));
+    const dot = svg.append('circle').attr('r', 3.5).style('fill', cLine).style('display', 'none');
+    const firsts = rows.filter((r, i) => i === 0 || r.ds.slice(0, 7) !== rows[i - 1].ds.slice(0, 7));
+    // Chọn nhãn tháng từ phải sang trái, cách nhau đủ rộng để không đè lên nhau
+    let canPhai = W + 4;
+    const nhanThang = [...firsts].reverse().filter((r) => { if (x(r.ds) + 56 > canPhai) return false; canPhai = x(r.ds); return true; });
+    svg.append('g').selectAll('text').data(nhanThang).join('text').attr('x', (r) => x(r.ds)).attr('y', H - 6).attr('text-anchor', 'start').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text((r) => d3.utcFormat('%m/%Y')(r.d));
+    const t = tip(box);
+    const rule = svg.append('line').style('stroke', 'var(--color-border-line)').style('display', 'none');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (e) => {
+        const [px] = d3.pointer(e);
+        const i = Math.max(0, Math.min(rows.length - 1, Math.floor((px - m.l) / x.step())));
+        const r = rows[i];
+        bars.style('opacity', (q) => (q === r ? 1 : 0.45));
+        rule.style('display', null).attr('x1', cx(r)).attr('x2', cx(r)).attr('y1', m.t).attr('y2', H - m.b);
+        if (r.cd !== null) dot.style('display', null).attr('cx', cx(r)).attr('cy', y2(r.cd)); else dot.style('display', 'none');
+        t.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'hp-tip-d'; hd.textContent = d3.utcFormat('%d/%m/%Y')(r.d); t.append(hd);
+        [['Mua', r.mua], ['Bán', r.ban]].forEach(([n, v]) => { const ln = document.createElement('div'); ln.textContent = `${n}: ${Number.isFinite(v) ? nf.format(v) + ' tỷ' : 'chưa có số liệu'}`; t.append(ln); });
+        const ln = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'hp-swb'; sw.style.background = r.v >= 0 ? cUp : cDn; ln.append(sw, `Ròng: ${nf.format(r.v)} tỷ`); t.append(ln);
+        if (r.cd !== null) { const l2 = document.createElement('div'); const s2 = document.createElement('i'); s2.className = 'hp-sw'; s2.style.background = cLine; l2.append(s2, `Cộng dồn 20 phiên: ${nf.format(r.cd)} tỷ`); t.append(l2); }
+        if (r.sh) { const s3 = document.createElement('div'); s3.textContent = `Sở hữu: ${nf.format(r.sh)}%`; t.append(s3); }
+        t.hidden = false;
+        const sx = box.clientWidth / W;
+        let left = cx(r) * sx + 12; if (left + t.offsetWidth > box.clientWidth) left = cx(r) * sx - t.offsetWidth - 12;
+        t.style.left = Math.max(0, left) + 'px'; t.style.top = Math.max(0, Math.min(20, box.clientHeight - t.offsetHeight)) + 'px';
+      })
+      .on('pointerleave', () => { t.hidden = true; bars.style('opacity', 1); rule.style('display', 'none'); dot.style('display', 'none'); });
+  };
+
+  /* ---------- tables ---------- */
+  const yes = (v) => (v === null || v === undefined ? 'Chưa có dữ liệu' : v ? '✓ Đạt' : '✗ Chưa');
+  const tron = (v) => fmt(lam(so(v)));
+  const drawTables = () => {
+    table('bang-tin-hieu', 'tin_hieu', 'dieu_kien', [
+      { f: 'dieu_kien', left: true },
+      { f: 'hien_tai' },
+      { f: 'dat', show: (v) => yes(v), cls: (v) => (v ? 'hp-ok' : 'hp-bad') },
+      { f: 'y_nghia', wrap: true },
+    ]);
+    table('bang-kqkd', 'ket_qua_kinh_doanh', 'ky', [
+      { f: 'ky' }, { f: 'doanh_thu', show: tron },
+      { f: 'bien_gop', calc: 'chi_so_ky' },
+      { f: 'lnst_me', show: tron },
+      { f: 'lai_mot_lan', show: tron },
+      { f: 'lnst_me_cot_loi', calc: 'chi_so_ky' },
+      { f: 'ocf', show: tron },
+      { f: 'ocf_lnst_cot_loi', calc: 'chi_so_ky', cls: (v) => (v >= 80 ? 'hp-ok' : 'hp-bad') },
+      { f: 'capex', show: tron },
+      { f: 'fcf', calc: 'chi_so_ky', cls: (v) => (v < 0 ? 'hp-warn' : '') },
+      { f: 'he_so_lai', calc: 'chi_so_ky', cls: (v) => (v > 5 ? 'hp-ok' : v < 3 ? 'hp-bad' : 'hp-warn') },
+      { f: 'eps_bao_cao' },
+    ]);
+    table('bang-no', 'bang_can_doi', 'ngay', [
+      { f: 'ngay' },
+      { f: 'no_vay', calc: 'no_vay' }, { f: 'tien_va_gui', calc: 'no_vay' }, { f: 'no_rong', calc: 'no_vay' }, { f: 'vcsh_me', calc: 'no_vay' },
+      { f: 'no_vcsh', calc: 'no_vay', cls: (v) => (v < 1 ? 'hp-ok' : 'hp-bad') },
+      { f: 'no_rong_vcsh', calc: 'no_vay' },
+    ]);
+    table('bang-gia-dinh', 'gia_dinh', 'ten', [{ f: 'ten' }, { f: 'gia_tri' }, { f: 'ghi_chu', wrap: true }]);
+    table('bang-backtest', 'backtest', 'giai_doan', [
+      { f: 'giai_doan' }, { f: 'so_lenh' }, { f: 'win' }, { f: 'ky_vong' }, { f: 'pf' },
+      { f: 'cl_cong_gui', cls: (v, r) => (v >= r.gui ? 'hp-ok' : 'hp-bad') }, { f: 'gui' }, { f: 'mua_giu' },
+      { f: 'thang_gui', show: (v) => (v === true || v === 1 || v === 'true' ? 'Có' : 'Không'), cls: (v) => (v === true || v === 1 || v === 'true' ? 'hp-ok' : 'hp-bad') },
+    ]);
+    table('bang-nhat-ky', 'nhat_ky', 'id', [
+      { f: 'id', left: true }, { f: 'ngay', left: true }, { f: 'loai', left: true }, { f: 'noi_dung', wrap: true },
+      { f: 'trang_thai', left: true, cls: (v) => ({ 'Chờ': 'hp-warn', 'Theo dõi': 'hp-warn', 'Canh': 'hp-bad', 'Xong': 'hp-ok' }[v] || '') },
+    ], { sort: (a, b) => (!a.ngay ? 1 : !b.ngay ? -1 : String(b.ngay).localeCompare(String(a.ngay))) });
+  };
+
+  const readers = () => {
+    const c = dash.data('chi_bao_moi_nhat'), th = dash.data('tin_hieu_tong'), bt = dash.data('backtest'), kc = dash.data('khoang_cach');
+    const xh = document.getElementById('doc-xu-huong');
+    if (c.status === 'ok' && c.data[0] && th.status === 'ok' && th.data[0]) {
+      const r = c.data[0], n = (k) => so(r[k]), co = (...k) => k.every((z) => Number.isFinite(n(z)));
+      const emas = ['ema20', 'ema34', 'ema50', 'ema89'].map(n);
+      const parts = [];
+      if (!emas.every(Number.isFinite)) parts.push('Chưa đủ phiên giá liên tục để tính các đường trung bình, nên chưa đọc được xu hướng.');
+      else if (emas.every((e) => n('close') > e) && emas.every((e, i) => i === 0 || emas[i - 1] > e)) parts.push('Giá đang nằm trên cả 4 đường trung bình và các đường xếp đúng thứ tự tăng: xu hướng tăng rõ.');
+      else if (emas.every((e) => n('close') < e)) parts.push('Giá đang nằm dưới cả 4 đường trung bình (EMA20/34/50/89): xu hướng ngắn và trung hạn đều đang giảm.');
+      else parts.push('Giá đang đan xen với các đường trung bình: chưa có xu hướng rõ.');
+      if (co('st_dir')) parts.push(n('st_dir') === 1 ? 'Supertrend đang báo tăng.' : 'Supertrend đang báo giảm.');
+      if (co('vnindex', 'vni_ema200')) parts.push(n('vnindex') > n('vni_ema200') ? 'Thị trường chung (VN-Index) đang trên đường EMA200, tức vẫn khỏe.' : 'Thị trường chung (VN-Index) đang dưới đường EMA200, tức đang yếu.');
+      const t = th.data[0];
+      parts.push(t.dat === t.tong ? 'Đủ điều kiện: chiến lược sẽ mua ở phiên kế tiếp.' : t.thieu && !t.truot ? `Còn thiếu số liệu cho ${t.thieu}/${t.tong} điều kiện, nên chưa kết luận được tín hiệu.` : 'Chưa đủ điều kiện, nên chiến lược đứng ngoài và chờ.');
+      xh.textContent = parts.join(' ');
+    } else xh.textContent = '—';
+
+    const btEl = document.getElementById('doc-backtest'), btK = document.getElementById('bt-ket-luan');
+    if (bt.status === 'ok' && bt.data.length) {
+      const recent = bt.data.at(-1);
+      const win = recent.thang_gui === true || recent.thang_gui === 1 || recent.thang_gui === 'true';
+      const ma = MA() || 'mã này';
+      const msg = win
+        ? `Có. Ở giai đoạn gần đây nhất trong bảng Backtest, làm theo tín hiệu trên ${ma} vẫn thắng gửi tiết kiệm.`
+        : `Chưa nhiều. Ở giai đoạn gần đây nhất trong bảng Backtest, làm theo tín hiệu trên riêng ${ma} còn thua gửi tiết kiệm. Điểm mạnh chính của nó là giúp đứng ngoài khi cả thị trường giảm mạnh. Nên xem tín hiệu trên mã này như thông tin tham khảo.`;
+      btEl.textContent = msg;
+      btK.textContent = 'Kết luận: ' + msg.charAt(0).toLowerCase() + msg.slice(1);
+    } else { btEl.textContent = '—'; btK.textContent = '—'; }
+
+    const main = document.getElementById('doc-khoang-cach'), alt = document.getElementById('doc-khoang-cach-khac'), cs = document.getElementById('doc-kc-cs');
+    if (kc.status === 'ok' && kc.data[0]) {
+      const k = kc.data[0];
+      cs.hidden = true;
+      if (k.giam_de_mua_tt === null) { main.hidden = true; alt.hidden = false; alt.textContent = 'Chưa đủ số liệu để tính vùng mua và vùng chốt.'; }
+      else if (k.giam_de_mua_tt === 0) { main.hidden = true; alt.hidden = false; alt.textContent = 'Giá đã nằm trong vùng mua, kể cả theo kịch bản thận trọng.'; }
+      else if (k.tang_de_chot_tt === 0) { main.hidden = true; alt.hidden = false; alt.textContent = `Giá đã vào vùng chốt: theo tiêu chuẩn này, cầm cổ phiếu không còn hơn gửi tiết kiệm. Giá phải giảm khoảng ${Math.round(k.giam_de_mua_tt)}% mới tới vùng mua. Đây là so với mức lợi nhuận bạn đòi hỏi, không phải dự báo giá sẽ giảm.`; }
+      else if (k.giam_de_mua_cs === 0) { main.hidden = true; alt.hidden = true; cs.hidden = false; }
+      else { main.hidden = false; alt.hidden = true; }
+    } else { main.hidden = false; alt.hidden = true; cs.hidden = true; }
+  };
+
+  /* ---------- tab Dữ liệu ---------- */
+  const SCHEMA = [
+    ['gia', 'date, close, high, low, open, volume', 'Giá đóng cửa theo phiên (khoảng 12 tháng), đã điều chỉnh cổ tức và chia tách. Trang tự tính EMA20/50/89 khi đủ số phiên liên tục; Supertrend cần thêm high, low. Có open và volume (số cổ phiếu) thì trang tự tính cả khối lượng, VCP và nến phân phối.'],
+    ['chi_bao_moi_nhat', 'date, close, vnindex, vni_ema200, vol5_k, vol20_k, vol20_prev_k, vcp, dist, hi52, lo52', 'Một dòng cho phiên gần nhất. Khối lượng tính bằng nghìn cổ phiếu. vcp, dist: 1 = có, 0 = không. hi52, lo52: đỉnh/đáy 52 tuần. EMA, Supertrend trang tự tính từ bộ gia.'],
+    ['ket_qua_kinh_doanh', 'ky, nam, loai, doanh_thu, ln_gop, lntt, lnst, lnst_me, lai_mot_lan, cp_lai_vay, ocf, capex, eps_bao_cao', 'Tỷ đồng, mỗi kỳ một dòng theo thứ tự thời gian. loai là "Năm", "Quý", "6 tháng" hoặc "9 tháng". Kỳ của năm gần nhất không nên chồng nhau.'],
+    ['bang_can_doi', 'ngay, vay_ngan_han, vay_dai_han, tien, tien_gui_ngan_han, tien_gui_dai_han, vcsh, loi_ich_cdkks', 'Tỷ đồng, theo thứ tự thời gian; nên có dòng ngày 31/12 năm trước.'],
+    ['gia_dinh', 'khoa, ten, gia_tri, ghi_chu', 'Các khoa cần có: lai_gui, bu_rui_ro, thue_lai_mot_lan, q4_than_trong, q4_co_so (% của quý gần nhất), trich_quy (%), so_cp (số cổ phiếu).'],
+    ['khoi_ngoai', 'date, mua, ban, rong, so_huu', 'Tỷ đồng mỗi phiên, khoảng 12 tháng. so_huu là % sở hữu nước ngoài (để trống nếu không có).'],
+    ['backtest', 'giai_doan, so_lenh, win, ky_vong, pf, cl_cong_gui, gui, mua_giu, thang_gui', 'Mỗi giai đoạn một dòng, giai đoạn gần nhất để cuối. thang_gui: true/false.'],
+    ['nhat_ky', 'id, ngay, loai, noi_dung, trang_thai', 'trang_thai: Chờ, Theo dõi, Canh, Xong hoặc Ghi chú.'],
+  ];
+  const drawSchema = () => {
+    const body = document.querySelector('#bang-cau-truc tbody');
+    body.replaceChildren(...SCHEMA.map(([id, cot, note]) => {
+      const tr = document.createElement('tr');
+      const a = document.createElement('td'); const code = document.createElement('code'); code.textContent = id; a.append(code); a.className = 'hp-left';
+      const n = window.khungDuLieu.rowsOf(id);
+      const b = document.createElement('td'); b.textContent = n ? n + ' dòng' : 'Chưa'; b.className = n ? 'hp-ok' : 'hp-warn';
+      const c = document.createElement('td'); c.textContent = cot; c.className = 'hp-wrap';
+      const d = document.createElement('td'); d.textContent = note; d.className = 'hp-wrap';
+      tr.append(a, b, c, d); return tr;
+    }));
+    const st = window.khungDuLieu.state.meta;
+    const im = document.getElementById('nhap-ma'), it = document.getElementById('nhap-ten');
+    if (document.activeElement !== im) im.value = st.ma || '';
+    if (document.activeElement !== it) it.value = st.ten || '';
+  };
+  const known = new Set(SCHEMA.map((s) => s[0]));
+  const msg = document.getElementById('thong-bao-claude');
+  document.getElementById('nhap-ma').addEventListener('input', (e) => { window.khungDuLieu.state.meta.ma = e.target.value; fillMeta(); msg.textContent = ''; });
+  document.getElementById('nhap-ten').addEventListener('input', (e) => { window.khungDuLieu.state.meta.ten = e.target.value; fillMeta(); });
+
+  /* ---------- Skill nhúng ---------- */
+  const SKILLS = [...document.querySelectorAll('script.skill-nhung')].map((el) => ({ ten: el.dataset.ten, tep: el.dataset.tep, nd: el.textContent.trim() }));
+  const skillText = (names) => SKILLS.filter((k) => names.includes(k.ten))
+    .map((k) => `----- SKILL ${k.ten} / ${k.tep} -----\n${k.nd}\n----- HẾT ${k.ten} / ${k.tep} -----`).join('\n\n');
+  document.getElementById('khung-skill').addEventListener('toggle', (e) => {
+    const box = document.getElementById('xem-skill');
+    if (!e.target.open || box.childElementCount) return;
+    SKILLS.forEach((k) => {
+      const d = document.createElement('details'); d.className = 'hp-x';
+      const sm = document.createElement('summary'); sm.textContent = `${k.ten} / ${k.tep} (${Math.round(k.nd.length / 1000)} nghìn ký tự)`;
+      const pre = document.createElement('pre'); pre.style.cssText = 'white-space:pre-wrap;font:inherit;max-height:320px;overflow:auto;margin:4px 0 0'; pre.textContent = k.nd;
+      d.append(sm, pre); box.append(d);
+    });
+  });
+
+  /* ---------- Khả năng của artifact (chỉ có khi khung chạy trên Claude) ---------- */
+  const capability = (name) => (window.claude && typeof window.claude.use === 'function' ? window.claude.use(name).catch(() => null) : Promise.resolve(null));
+  const sampleP = capability('sample');
+  const artifactP = capability('artifact');
+  if (!(window.claude && typeof window.claude.use === 'function')) {
+    document.getElementById('the-ngoai-claude').hidden = false;
+    document.getElementById('chay-claude').disabled = true;
+  }
+
+  /* ---------- Ba phần việc gửi cho Claude ---------- */
+  const cols = (id) => SCHEMA.find((x) => x[0] === id);
+  const moTa = (ids) => ids.map((id) => { const [k, c, n] = cols(id); return `- ${k}: cột ${c}. ${n}`; }).join('\n');
+  const PHAN = [
+    {
+      id: 'co_ban', ten: 'Báo cáo tài chính, định giá, nhật ký',
+      skills: ['vn-co-phieu-tich-san'],
+      sets: ['ket_qua_kinh_doanh', 'bang_can_doi', 'gia_dinh', 'nhat_ky'],
+      viec: 'Phân tích cơ bản theo skill vn-co-phieu-tich-san và sổ tay đầu tư: kết quả kinh doanh từng kỳ (năm gần nhất và các quý/6 tháng/9 tháng của năm nay, không chồng kỳ), bảng cân đối các mốc (có ngày 31/12 năm trước và kỳ gần nhất), các giả định định giá (lãi gửi tham chiếu, phần bù rủi ro theo loại cổ phiếu, mức lãi các quý còn lại thận trọng/cơ sở, số cổ phiếu lưu hành...), và nhật ký gồm luận điểm, rủi ro chính, các mốc cần theo dõi và điều kiện bán khi luận điểm gãy. Tách lãi một lần vào cột lai_mot_lan; đã kiểm tra và không có thì ghi 0, chưa rõ thì để null (trang coi null là thiếu, không phải 0). Cố tìm đủ vay ngắn hạn, vay dài hạn và lợi ích cổ đông không kiểm soát ở kỳ gần nhất, vì thiếu thì không tính được P/B, ROE và tỷ lệ nợ. Ưu tiên số trong BCTC gốc/báo cáo thường niên/nghị quyết ĐHĐCĐ; nêu rõ nguồn trong nhat_ky nếu chỉ tìm được nguồn thứ cấp. Có báo cáo bán niên đã soát xét thì dùng số soát xét (Q2 = bán niên trừ Q1, Q3 = 9 tháng trừ bán niên); dòng tiền trong báo cáo quý là lũy kế, phải trừ kỳ trước. lai_mot_lan là số trước thuế, capex ghi số dương, vcsh là tổng vốn chủ gồm cả lợi ích cổ đông không kiểm soát. trich_quy là tỷ lệ % lợi nhuận trích quỹ khen thưởng, phúc lợi và thưởng HĐQT theo nghị quyết ĐHĐCĐ. so_cp phải cùng hệ điều chỉnh với giá hiện tại, kể cả khi vừa thưởng cổ phiếu.',
+      them: 'Thêm vào "meta" trường "ten" (tên công ty đầy đủ).',
+    },
+    {
+      id: 'ky_thuat', ten: 'Giá và tín hiệu kỹ thuật, backtest',
+      skills: ['vn-signal-strategy', 'vn-backtest-oos'],
+      sets: ['gia', 'chi_bao_moi_nhat', 'backtest'],
+      viec: 'Lấy giá đóng cửa (đã điều chỉnh) các phiên trong khoảng 12 tháng gần nhất; nếu không đủ từng phiên thì lấy giá cuối mỗi tuần. Bộ "gia" cần cột date, close, và high, low, open, volume (số cổ phiếu khớp lệnh) nếu có; trang chỉ tính EMA khi đủ số phiên liên tục và chỉ tính Supertrend khi có high, low, nên càng đủ từng phiên càng tốt. Mọi giá phải cùng một hệ điều chỉnh: không trộn giá trước và sau ngày chia cổ phiếu/cổ tức nếu chưa điều chỉnh. Bộ "chi_bao_moi_nhat" một dòng: date, close, vnindex, vni_ema200, vol5_k, vol20_k, vol20_prev_k, vcp, dist, hi52, lo52 (đỉnh/đáy 52 tuần lấy từ nguồn, cùng hệ điều chỉnh với giá). Không điền EMA hay Supertrend, trang tự tính. Bộ "backtest": CHỈ điền khi có kết quả backtest thật làm đúng skill vn-backtest-oos (dữ liệu dài có thị trường gấu, tách out-of-sample, so với gửi tiết kiệm); tìm kiếm web không chạy được backtest thì trả mảng rỗng và ghi lý do.',
+      them: '',
+    },
+    {
+      id: 'khoi_ngoai', ten: 'Giao dịch khối ngoại',
+      skills: [],
+      sets: ['khoi_ngoai'],
+      viec: 'Lấy giá trị mua, bán, mua bán ròng của nhà đầu tư nước ngoài theo từng phiên trong khoảng 12 tháng gần nhất (ít nhất 3 tháng gần nhất nếu không đủ), và tỷ lệ sở hữu nước ngoài nếu có. Giá trị phải gồm cả giao dịch thỏa thuận; nguồn chỉ tính khớp lệnh thì ghi rõ trong ghi_chu_thieu.',
+      them: '',
+    },
+  ];
+  const ngayVN = (d) => String(d).slice(0, 10).split('-').reverse().join('/');
+  // Nói cho Claude biết trang đã có gì, để chỉ tìm phần còn thiếu
+  const daCo = (ph) => {
+    const raw = window.khungDuLieu.state.raw;
+    if (ph.id === 'ky_thuat') {
+      const g = raw.gia || [];
+      if (g.length < 30) return '';
+      const c = g.at(-1), cb = (raw.chi_bao_moi_nhat || [])[0] || {};
+      return `TRANG ĐÃ CÓ ${g.length} phiên giá từ ${g[0].date} đến ${c.date}; phiên ${c.date} đóng cửa ${c.close} đồng. Bộ "gia" CHỈ cần các phiên sau ngày ${c.date}, kèm lại phiên ${c.date} để đối chiếu hệ điều chỉnh. Không có phiên mới thì trả mảng rỗng. Không ghi thiếu các phiên cũ vào ghi_chu_thieu.` + (Number.isFinite(so(cb.vni_ema200)) ? ` EMA200 của VN-Index ngày ${cb.date} là ${cb.vni_ema200} (chỉ để tham khảo).` : '');
+    }
+    if (ph.id === 'co_ban' && window.khungDuLieu.state.meta.nguon_bctc) {
+      const kq = (raw.ket_qua_kinh_doanh || []).map((r) => r.ky), cd = (raw.bang_can_doi || []).map((r) => String(r.ngay).slice(0, 10));
+      return `TRANG ĐÃ CÓ số đọc từ báo cáo tài chính gốc: kết quả kinh doanh các kỳ ${kq.join(', ')}; bảng cân đối các ngày ${cd.join(', ')}. CHỈ trả các kỳ mới hơn (theo từng quý, hoặc cả năm), không trả lại kỳ đã có. Chưa có kỳ mới thì cả bốn bộ trả mảng rỗng. Không ghi thiếu các kỳ cũ vào ghi_chu_thieu.`;
+    }
+    if (ph.id === 'khoi_ngoai') {
+      const k = theoNgay(raw.khoi_ngoai).filter((r) => Number.isFinite(so(r.rong))).map((r) => r.date);
+      if (!k.length) return '';
+      const day = k.length >= 30 && dauDoanDay(k) === 0;
+      return day ? `TRANG ĐÃ CÓ đủ các phiên từ ${k[0]} đến ${k.at(-1)}. Chỉ cần tìm các phiên sau ngày ${k.at(-1)}, không ghi thiếu các phiên cũ.` : `TRANG ĐÃ CÓ số của các phiên: ${k.join(', ')}. Chỉ cần tìm các phiên khác.`;
+    }
+    return '';
+  };
+  const promptFor = (ph, ma, ten) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const skills = skillText(ph.skills);
+    return [
+      `Bạn là Claude chạy bên trong khung theo dõi cổ phiếu ${ma}${ten ? ' (' + ten + ')' : ''}. Hôm nay là ${today}.`,
+      `Phần việc: ${ph.ten}.`,
+      ph.viec,
+      daCo(ph),
+      '',
+      'Luật chung:',
+      '- Dùng tìm kiếm web để lấy số liệu thật, mới nhất.',
+      '- Tuyệt đối không bịa số. Không tìm được thì để null hoặc mảng rỗng, và ghi lý do vào "ghi_chu_thieu".',
+      '- Số dùng dấu chấm thập phân, không dấu phân cách hàng nghìn. Ngày dạng YYYY-MM-DD. Tiền tính bằng tỷ đồng, giá tính bằng đồng.',
+      skills ? '- Làm đúng theo skill đính kèm nguyên văn ở cuối (đọc hết trước khi làm).' : '',
+      '',
+      'Các bộ dữ liệu cần trả (mỗi bộ là một mảng các dòng):',
+      moTa(ph.sets),
+      '',
+      'TRẢ VỀ DUY NHẤT một khối JSON, không kèm lời giải thích, đúng dạng:',
+      `{"meta": {"ma": "${ma}"}, "datasets": {${ph.sets.map((x) => `"${x}": [...]`).join(', ')}}, "ghi_chu_thieu": ["..."]}`,
+      ph.them,
+      skills ? '\n========== SKILL ĐÍNH KÈM ==========\n\n' + skills : '',
+    ].filter((x) => x !== '').join('\n');
+  };
+
+  /* ---------- Bổ sung chỉ báo tự tính từ giá ---------- */
+  // Chỉ tính trên đoạn cuối có các phiên gần như liền nhau. Chưa đủ phiên thì để null, không tính bừa.
+  const emaArr = (v, n) => { const a = 2 / (n + 1); let e = null; return v.map((x, i) => { if (i < n - 1) return null; e = e === null ? v.slice(0, n).reduce((p, q) => p + q, 0) / n : a * x + (1 - a) * e; return Math.round(e); }); };
+  const supertrend = (rows) => {
+    const trong = rows.map(() => ({ v: null, d: null }));
+    const hl = rows.map((r) => ({ h: so(r.high), l: so(r.low) }));
+    const coHL = hl.map((q) => q.h >= q.l && q.l > 0);
+    if (rows.length < 30 || coHL.filter(Boolean).length / rows.length < 0.9) return trong;
+    const pc = (i) => (i ? rows[i - 1].close : rows[i].close);
+    const H = rows.map((r, i) => (coHL[i] ? hl[i].h : Math.max(r.close, pc(i)))), L = rows.map((r, i) => (coHL[i] ? hl[i].l : Math.min(r.close, pc(i))));
+    const tr = rows.map((r, i) => Math.max(H[i] - L[i], Math.abs(H[i] - pc(i)), Math.abs(L[i] - pc(i))));
+    let atr = null, up = null, dn = null, dir = 1;
+    return rows.map((r, i) => {
+      if (i < 9) return trong[i];
+      atr = atr === null ? tr.slice(0, 10).reduce((p, q) => p + q, 0) / 10 : (atr * 9 + tr[i]) / 10;
+      const mid = (H[i] + L[i]) / 2, bu = mid + 3 * atr, bl = mid - 3 * atr;
+      up = up === null || bu < up || pc(i) > up ? bu : up;
+      dn = dn === null || bl > dn || pc(i) < dn ? bl : dn;
+      if (dir === 1 && r.close < dn) dir = -1; else if (dir === -1 && r.close > up) dir = 1;
+      return { v: Math.round(dir === 1 ? dn : up), d: dir };
+    });
+  };
+  /* ---------- Gộp số liệu mới vào số liệu đã có (cùng mã) ---------- */
+  const coSo = (x) => x !== null && x !== undefined && x !== '';
+  const phuLen = (cu, moi) => { const o = { ...cu }; Object.entries(moi).forEach(([k, v]) => { if (coSo(v)) o[k] = v; }); return o; };
+  const theoNgay = (rows) => [...new Map((rows || []).filter((r) => r && r.date).map((r) => [String(r.date).slice(0, 10), { ...r, date: String(r.date).slice(0, 10) }])).values()].sort((a, b) => a.date.localeCompare(b.date));
+  // Trả về { rows, them: ngày đầu tiên được thêm, thay: đã thay hẳn, ghi: lý do bỏ qua số mới }
+  const gopGia = (cuRaw, moiRaw) => {
+    const ok = (r) => so(r.close) > 0;
+    const cu = theoNgay(cuRaw).filter(ok), moi = theoNgay(moiRaw).filter(ok);
+    if (!moi.length) return { rows: cu };
+    if (!cu.length) return { rows: moi, them: moi[0].date };
+    const M = new Map(cu.map((r) => [r.date, r]));
+    const chung = moi.filter((r) => M.has(r.date));
+    const lech = chung.filter((r) => Math.abs(so(r.close) / so(M.get(r.date).close) - 1) > 0.005);
+    if (lech.length * 2 > chung.length) {
+      if (moi.length >= cu.length) return { rows: moi, them: moi[0].date, thay: true };
+      const d = lech.at(-1);
+      return { rows: cu, ghi: `Giá mới tìm được lệch với giá đã lưu ở cùng phiên (${ngayVN(d.date)}: ${d.close} so với ${M.get(d.date).close}), có thể do vừa chia cổ tức hoặc nguồn sai. Trang giữ giá cũ. Cần nhờ Claude "cập nhật giá" để nạp lại toàn bộ.` };
+    }
+    // Giá không thể nhảy quá biên độ ±7% mỗi phiên (chừa thêm cho UPCoM/HNX) so với phiên đã có gần nhất
+    const bo = [], them = [];
+    moi.filter((r) => !M.has(r.date)).forEach((r) => {
+      const gan = cu.reduce((p, q) => (Math.abs(new Date(q.date) - new Date(r.date)) < Math.abs(new Date(p.date) - new Date(r.date)) ? q : p));
+      const [x, y] = [gan.date, r.date].sort();
+      const n = Math.max(1, ngayLamViec(x, y) - 1);
+      (Math.abs(so(r.close) / so(gan.close) - 1) <= Math.min(0.4, 0.15 * n) ? them : bo).push(r);
+    });
+    const rows = theoNgay([...cu.map((r) => { const m = moi.find((q) => q.date === r.date); return m ? phuLen(m, r) : r; }), ...them]);
+    return { rows, them: them.length ? them[0].date : null, ghi: bo.length ? `Bỏ ${bo.length} phiên giá mới vì lệch quá xa giá đã có (${bo.map((r) => ngayVN(r.date)).join(', ')}), có thể do chia cổ tức hoặc nguồn sai.` : null };
+  };
+  // Số đọc từ báo cáo gốc: kỳ đã có thì giữ, chỉ lấp ô trống; kỳ mới phải là quý hoặc cả năm để không chồng kỳ
+  const khoaKy = (r) => { const n = String(r.nam), q = r.loai === 'Quý' ? (String(r.ky).replace(n, '').match(/[1-4]/) || ['?'])[0] : ''; return `${n}|${r.loai}|${q}`; };
+  const gopTheo = (cu, moi, khoa, nhan) => {
+    const M = new Map(cu.map((r) => [khoa(r), r])), them = [];
+    moi.forEach((r) => { const k = khoa(r); if (M.has(k)) M.set(k, phuLen(r, M.get(k))); else if (nhan(r)) { M.set(k, r); them.push(r); } });
+    return { rows: [...M.values()], them };
+  };
+  // Ghi kết quả của một phần vào khung; trả về các ghi chú phát sinh
+  const nhanKetQua = (datasets, sets) => {
+    const K = window.khungDuLieu, raw = K.state.raw, meta = K.state.meta, got = [], ghi = [];
+    const cb = (raw.chi_bao_moi_nhat || [])[0];
+    const goc = !!meta.nguon_bctc; let kyMoi = [];
+    sets.forEach((k) => {
+      const cu = raw[k] || [];
+      const v = datasets && datasets[k];
+      if (!coSo(v)) return;
+      K.set(k, v);
+      const moi = raw[k];
+      if (!moi.length) { raw[k] = cu; return; } // không tìm được gì thì giữ số cũ
+      got.push(k);
+      if (k === 'gia') {
+        const g = gopGia(cu, moi);
+        raw.gia = g.rows;
+        if (g.thay) { delete meta.nguon_gia; delete meta.gia_web_tu; }
+        if (g.them && (!meta.gia_web_tu || g.them < meta.gia_web_tu)) meta.gia_web_tu = g.them;
+        if (g.ghi) ghi.push(g.ghi);
+      } else if (k === 'khoi_ngoai') {
+        const M = new Map(theoNgay(cu).map((r) => [r.date, r]));
+        theoNgay(moi).forEach((r) => M.set(r.date, M.has(r.date) ? phuLen(r, M.get(r.date)) : r));
+        raw.khoi_ngoai = theoNgay([...M.values()]);
+      } else if (goc && k === 'ket_qua_kinh_doanh') {
+        const namCuoi = Math.max(...cu.map((r) => Number(r.nam)));
+        const thu = (r) => Number(r.nam) * 10 + (r.loai === 'Quý' ? Number(khoaKy(r).slice(-1)) : 5);
+        const moiNhat = Math.max(...cu.map(thu));
+        const g = gopTheo(cu, moi, khoaKy, (r) => (r.loai === 'Quý' || r.loai === 'Năm') && Number(r.nam) >= namCuoi && thu(r) > moiNhat);
+        raw[k] = g.rows; kyMoi = g.them.map((r) => r.ky);
+        if (kyMoi.length) meta.bctc_web = [...new Set([...(meta.bctc_web || []), ...kyMoi])];
+      } else if (goc && k === 'bang_can_doi') {
+        const ngay = (r) => String(r.ngay).slice(0, 10), cuoi = cu.map(ngay).sort().at(-1) || '';
+        raw[k] = gopTheo(cu, moi, ngay, (r) => ngay(r) > cuoi).rows.sort((a, b) => ngay(a).localeCompare(ngay(b)));
+      } else if (goc && k === 'gia_dinh') {
+        // Lãi gửi, phần bù rủi ro... là lựa chọn của người dùng; chỉ đổi kịch bản và số cổ phiếu khi có kỳ mới
+        const doi = kyMoi.length ? ['q4_than_trong', 'q4_co_so', 'so_cp'] : [];
+        raw[k] = gopTheo(cu.map((r) => { const m = doi.includes(r.khoa) && moi.find((q) => q.khoa === r.khoa); return m ? phuLen(r, m) : r; }), moi, (r) => r.khoa, () => true).rows;
+      } else if (goc && k === 'nhat_ky') {
+        const so0 = Math.max(0, ...cu.map((r) => Number(r.id)).filter(Number.isFinite));
+        raw[k] = cu.concat(kyMoi.length ? moi.filter((r) => r.loai !== 'Thiếu dữ liệu').map((r, i) => ({ ...r, id: so0 + i + 1 })) : []);
+      } else if (k === 'nhat_ky') {
+        raw.nhat_ky = moi.concat(cu.filter((r) => r.loai === 'Thiếu dữ liệu'));
+      }
+    });
+    // Dòng chỉ báo phải cùng ngày với phiên giá cuối: số của ngày khác thì không dùng, trừ đỉnh/đáy 52 tuần
+    if (sets.includes('chi_bao_moi_nhat')) {
+      const cuoi = raw.gia && raw.gia.length ? theoNgay(raw.gia).at(-1).date : null;
+      const m = got.includes('chi_bao_moi_nhat') ? raw.chi_bao_moi_nhat[0] : null;
+      const cung = (r) => r && (!cuoi || String(r.date).slice(0, 10) === cuoi);
+      const goc = { hi52: null, lo52: null };
+      [cb, m].forEach((r) => { if (r) Object.assign(goc, phuLen(goc, { hi52: r.hi52, lo52: r.lo52 })); });
+      const row = [cb, m].filter(cung).reduce((o, r) => phuLen(o, r), goc);
+      raw.chi_bao_moi_nhat = cb || m ? [{ ...row, date: cuoi || (m || cb).date }] : [];
+    }
+    return { got, ghi };
+  };
+  const boSungGia = () => {
+    const K = window.khungDuLieu;
+    const rows = (K.state.raw.gia || []).filter((r) => r && r.date && so(r.close) > 0)
+      .map((r) => ({ ...r, date: String(r.date).slice(0, 10), close: so(r.close) }))
+      .sort((x, y) => x.date.localeCompare(y.date))
+      .filter((r, i, a) => i === a.length - 1 || a[i + 1].date !== r.date);
+    if (!rows.length) return;
+    const dau = dauDoanDay(rows.map((r) => r.date)), doan = rows.slice(dau), c = doan.map((r) => r.close);
+    const e = Object.fromEntries([20, 34, 50, 89].map((n) => [n, emaArr(c, n)])), st = supertrend(doan);
+    K.state.raw.gia = rows.map((r, j) => {
+      const i = j - dau, co = i >= 0;
+      return { ...r, ema20: co ? e[20][i] : null, ema50: co ? e[50][i] : null, ema89: co ? e[89][i] : null, supertrend: co ? st[i].v : null, st_dir: co ? st[i].d : null };
+    });
+    const last = K.state.raw.gia.at(-1);
+    const row = { ...((K.state.raw.chi_bao_moi_nhat || [])[0] || {}), date: last.date, close: last.close, ema20: last.ema20, ema34: e[34].at(-1), ema50: last.ema50, ema89: last.ema89, supertrend: last.supertrend, st_dir: last.st_dir };
+    // Đỉnh/đáy 52 tuần: tự tính khi có gần đủ một năm từng phiên, không thì dùng số Claude tìm được (nếu có)
+    if (doan.length >= 235) { const n = doan.slice(-250); row.lo52 = Math.min(...n.map((r) => so(r.low) || r.close)); row.hi52 = Math.max(...n.map((r) => so(r.high) || r.close)); }
+    else { row.lo52 = row.lo52 ?? null; row.hi52 = row.hi52 ?? null; }
+    // Khối lượng, VCP, nến phân phối theo skill vn-signal-strategy: nền là 20 phiên trước phiên cuối, so với 20 phiên trước đó nữa
+    const v = doan.slice(-41).map((r) => so(r.volume));
+    if (v.length === 41 && v.every((x) => x >= 0)) {
+      const tb = (a) => a.reduce((p, q) => p + q, 0) / a.length;
+      const nen = tb(v.slice(20, 40)), truoc = tb(v.slice(0, 20)), nay = v[40];
+      row.vol5_k = lam(tb(v.slice(-5)) / 1000, 1); row.vol20_k = lam(nen / 1000, 1); row.vol20_prev_k = lam(truoc / 1000, 1);
+      row.vcp = nen < 0.95 * truoc && nay > 1.5 * nen ? 1 : 0;
+      const mo = so(doan.at(-1).open);
+      if (Number.isFinite(mo)) row.dist = nay > 2 * nen && c.at(-1) < c.at(-2) && c.at(-1) < mo ? 1 : 0;
+    }
+    K.state.raw.chi_bao_moi_nhat = [row];
+  };
+
+  /* ---------- Đọc JSON trong câu trả lời ---------- */
+  const extractJson = (text) => {
+    const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    const body = fence && fence[1].includes('{') ? fence[1] : text;
+    const i = body.indexOf('{'), j = body.lastIndexOf('}');
+    if (i < 0 || j <= i) throw new Error('Claude không trả về dữ liệu');
+    return JSON.parse(body.slice(i, j + 1));
+  };
+
+  /* ---------- Lưu thành phiên bản mới của artifact ---------- */
+  const buildHtml = () => {
+    const st = window.khungDuLieu.state;
+    const datasets = {};
+    Object.entries(st.raw).forEach(([k, rows]) => { datasets[k] = rows.map((r) => { const o = {}; Object.entries(r).forEach(([kk, vv]) => { o[kk] = vv instanceof Date ? vv.toISOString().slice(0, 10) : vv; }); return o; }); });
+    const json = JSON.stringify({ meta: st.meta, datasets }, null, 1).replace(/</g, '\\u003c');
+    const doc = new DOMParser().parseFromString(window.__KHUNG_GOC__, 'text/html');
+    doc.getElementById('du-lieu-nhung').textContent = '\n' + json + '\n';
+    const ma = (st.meta.ma || '').trim().toUpperCase();
+    doc.title = ma ? `Theo dõi ${ma}` : 'Theo dõi cổ phiếu';
+    const head = window.__KHUNG_GOC__.slice(0, window.__KHUNG_GOC__.indexOf('<html'));
+    return head + doc.documentElement.outerHTML;
+  };
+  const luu = async () => {
+    const art = await artifactP;
+    if (!art) return 'Chưa lưu được vào artifact (artifact chưa được cấp quyền tự lưu), số liệu chỉ hiện đến khi tải lại trang.';
+    try { await art.publish(buildHtml()); return 'Đã lưu số liệu vào artifact.'; }
+    catch (e) {
+      if (e && (e.code === 'not_granted' || e.code === 'not_writer')) return 'Bạn chỉ có quyền xem artifact này nên số liệu không được lưu lại.';
+      if (e && e.code === 'conflict') return 'Có người khác vừa lưu cùng lúc, trang sẽ tải lại theo bản của họ.';
+      return 'Chưa lưu được vào artifact (' + ((e && e.message) || 'lỗi') + ').';
+    }
+  };
+
+  /* ---------- Chạy ---------- */
+  const btnRun = document.getElementById('chay-claude'), btnStop = document.getElementById('dung-claude');
+  const list = document.getElementById('tien-do');
+  let ctrl = null;
+  const metaGoc = window.khungDuLieu.state.meta;
+  let maDuLieu = (metaGoc.ma || '').trim().toUpperCase(), tenDuLieu = (metaGoc.ten || '').trim(); // mã của số liệu đang có
+  const setStep = (li, dau, chu, phu) => {
+    li.replaceChildren();
+    const a = document.createElement('span'); a.className = 'dau'; a.textContent = dau;
+    const b = document.createElement('span'); b.textContent = chu;
+    li.append(a, b);
+    if (phu) { const c = document.createElement('span'); c.className = 'phu'; c.textContent = phu; li.append(c); }
+  };
+  const addSources = (src) => {
+    const ul = document.getElementById('ds-nguon');
+    const seen = new Set([...ul.querySelectorAll('a')].map((x) => x.href));
+    (src || []).forEach((s) => {
+      if (!s || typeof s.url !== 'string' || !/^https?:\/\//i.test(s.url) || seen.has(s.url)) return;
+      seen.add(s.url);
+      const li = document.createElement('li'); const a = document.createElement('a');
+      a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = s.title || s.url;
+      li.append(a); ul.append(li);
+    });
+    document.getElementById('nguon-claude').hidden = !ul.childElementCount;
+  };
+
+  btnRun.addEventListener('click', async () => {
+    const st = window.khungDuLieu.state.meta;
+    const ma = (st.ma || '').trim().toUpperCase();
+    if (!ma) { msg.textContent = 'Nhập mã cổ phiếu trước đã.'; document.getElementById('nhap-ma').focus(); return; }
+    msg.textContent = 'Đang kết nối với Claude…';
+    const sample = await sampleP;
+    if (!sample) { msg.textContent = 'Artifact này chưa được cấp quyền gọi Claude. Nhờ Claude khai báo khả năng {"sample": {"webSearch": true}, "artifact": {}} cho artifact (xem hướng dẫn ở đầu file).'; return; }
+    let web = false;
+    try { web = !!(await sample.limits()).webSearch; } catch (e) {}
+    const cungMa = maDuLieu === ma;
+    if (!cungMa) {
+      window.khungDuLieu.clear();
+      delete st.nguon_gia; delete st.gia_web_tu; delete st.nguon_khoi_ngoai; delete st.nguon_bctc; delete st.bctc_web;
+      if ((st.ten || '').trim() === tenDuLieu) st.ten = '';
+    }
+    const ten = (st.ten || '').trim();
+    maDuLieu = ma; st.ma = ma;
+    window.khungDuLieu.notify();
+    document.getElementById('ds-nguon').replaceChildren(); document.getElementById('nguon-claude').hidden = true;
+    ctrl = new AbortController();
+    btnRun.disabled = true; btnStop.hidden = false; list.hidden = false;
+    list.replaceChildren(...PHAN.map(() => document.createElement('li')));
+    PHAN.forEach((ph, i) => setStep(list.children[i], '…', ph.ten, 'đang chờ'));
+    msg.textContent = web
+      ? `Claude đang tìm số liệu ${ma} trên web theo các skill. Mỗi phần có thể mất vài phút; phần nào xong sẽ hiện ngay lên khung.`
+      : `Tài khoản này không bật được tìm kiếm web, Claude sẽ trả lời theo hiểu biết sẵn có (có thể cũ). Đang chạy…`;
+    const xong = [], hong = []; // ghi chú thiếu của phần chạy xong, và của phần không chạy được
+    let ok = 0;
+    await Promise.all(PHAN.map(async (ph, i) => {
+      const li = list.children[i];
+      setStep(li, '…', ph.ten, 'Claude đang làm');
+      try {
+        const res = await sample(promptFor(ph, ma, ten), { webSearch: web, modelTier: 'complex', signal: ctrl.signal, cache: false });
+        const j = extractJson(res.text || '');
+        const { got, ghi } = nhanKetQua(j.datasets, ph.sets);
+        if (j.meta && j.meta.ten && !st.ten) st.ten = String(j.meta.ten);
+        xong.push({ ten: ph.ten, ghi: (Array.isArray(j.ghi_chu_thieu) ? j.ghi_chu_thieu : []).filter(Boolean).concat(ghi) });
+        if (ph.id === 'ky_thuat') boSungGia();
+        addSources(res.sources);
+        ok++;
+        setStep(li, '✓', ph.ten, got.length ? `có ${got.join(', ')}` : cungMa ? 'không có số mới, giữ số liệu cũ' : 'không tìm được số liệu');
+        window.khungDuLieu.notify();
+      } catch (e) {
+        const lyDo = e && e.name === 'AbortError' ? 'đã dừng' : e && e.code === 'rate_limited' ? 'đã chạm giới hạn sử dụng, thử lại sau' : e && e.code === 'not_granted' ? 'chưa được cho phép gọi Claude' : (e && e.message) || 'lỗi';
+        setStep(li, '✗', ph.ten, lyDo + (cungMa ? ', giữ số liệu cũ' : ''));
+        hong.push(`${ph.ten}: không chạy xong (${lyDo})`);
+      }
+    }));
+    {
+      // Phần vừa chạy xong thì thay ghi chú thiếu cũ của phần đó; phần không chạy được thì giữ ghi chú cũ
+      const raw = window.khungDuLieu.state.raw, today = new Date().toISOString().slice(0, 10);
+      const laThieu = (r) => r.loai === 'Thiếu dữ liệu';
+      const nk = raw.nhat_ky || [];
+      const cuGiu = nk.filter((r) => laThieu(r) && !xong.some((x) => String(r.noi_dung).startsWith(x.ten + ':')) && !String(r.noi_dung).includes(': không chạy xong ('));
+      const moi = xong.flatMap((x) => x.ghi.map((g) => `${x.ten}: ${g}`)).concat(hong).map((g) => ({ ngay: today, loai: 'Thiếu dữ liệu', noi_dung: g, trang_thai: 'Ghi chú' }));
+      raw.nhat_ky = nk.filter((r) => !laThieu(r)).concat([...cuGiu, ...moi].map((r, k) => ({ ...r, id: 'THIEU-' + (k + 1) })));
+    }
+    st.cap_nhat = new Date().toISOString().slice(0, 10);
+    window.khungDuLieu.notify();
+    btnRun.disabled = false; btnStop.hidden = true;
+    tenDuLieu = (st.ten || '').trim();
+    if (!ok) { msg.textContent = 'Claude chưa trả về được phần nào' + (cungMa ? ', số liệu cũ vẫn giữ nguyên' : '') + '. Xem lý do ở danh sách trên.'; return; }
+    msg.textContent = `Xong ${ok}/${PHAN.length} phần. ` + (await luu()) + ' Xem kết quả ở tab Tổng quan.';
+  });
+  btnStop.addEventListener('click', () => { if (ctrl) ctrl.abort(); });
+  document.getElementById('xoa-du-lieu').addEventListener('click', async () => {
+    window.khungDuLieu.clear();
+    window.khungDuLieu.state.meta = { ma: '', ten: '' }; maDuLieu = ''; tenDuLieu = '';
+    list.hidden = true; document.getElementById('nguon-claude').hidden = true;
+    window.khungDuLieu.notify();
+    msg.textContent = 'Đã xoá dữ liệu. ' + (await luu());
+  });
+
+  function draw() {
+    fillMeta();
+    fillMarks();
+    readers();
+    drawTables();
+    drawSchema();
+    if (current === 'tong-quan') { drawPrice(); drawForeign(); }
+    if (current === 'co-ban') drawBars();
+  }
+
+  boSungGia(); // tính lại từ giá đã lưu, kể cả số liệu do bản cũ của khung lưu
+  dash.onData(draw);
+  const named = location.hash.slice(1);
+  if (named && panes.some((p) => p.id === named)) document.addEventListener('DOMContentLoaded', () => show(named, false));
+})();
+</script>
+<script>
+/* Giữ bản khung gốc (trước khi vẽ) để lưu lại artifact kèm dữ liệu mới */
+window.__KHUNG_GOC__ = [...document.childNodes].map((n) => (n.nodeType === 10 ? '<!doctype html>' : n.nodeType === 8 ? '<!--' + n.data + '-->' : n.nodeType === 1 ? n.outerHTML : '')).filter(Boolean).join('\n');
+</script>
+</body>
+</html>

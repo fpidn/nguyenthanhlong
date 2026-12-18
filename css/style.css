@@ -3289,3 +3289,45 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     font-size: clamp(24px, 7.8vw, 34px);
   }
 }
+
+/* ---------- Khối bản quyền cuối trang công cụ, game và bài test ---------- */
+.ban-quyen {
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.ban-quyen-tieu-de {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.ban-quyen p {
+  margin: 0;
+}
+.ban-quyen p + p {
+  margin-top: 4px;
+}
+.ban-quyen a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ban-quyen a:hover {
+  color: var(--accent);
+}
+/* Màn hình nhỏ (từ 480px trở xuống, gồm cả 320px) */
+@media (max-width: 480px) {
+  .ban-quyen {
+    margin-top: 20px;
+    padding: 12px 14px;
+  }
+}
