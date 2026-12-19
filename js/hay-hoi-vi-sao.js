@@ -53,8 +53,8 @@ const CASES = [
                 roast: 'Cục đá nổi không phải vì nước ấm dâng lên. Ngay cả trong nước lạnh ngang cục đá, đá vẫn nổi nhờ khối lượng riêng nhỏ hơn.'
             }
         ],
-        twist: 'Hầu hết các chất khi đông đặc đều co lại rồi chìm xuống. Nước lại khác, nó là ngoại lệ hiếm hoi nở ra và nổi lên. Nhờ vậy, nhiều hồ xứ lạnh không đóng băng từ đáy, nên cá vẫn sống sót qua mùa đông.',
-        spirit: '<b class="cau-chot">Ngoại lệ thường là manh mối đáng dừng lại nhất.</b> Nhờ thắc mắc vì sao nước lại khác số đông, người ta mới hiểu ra cấu trúc đặc biệt của nó. Cả lớp điểm thấp trừ một bạn cũng vậy. Đừng vội bảo do may mắn, cứ xem cách bạn ấy học đã.'
+        twist: 'Nước là ngoại lệ hiếm hoi vì nước đá nổi lên thay vì chìm xuống. Hầu hết các chất khi đông đặc đều co lại rồi chìm xuống; riêng nước nở ra nên có khối lượng riêng nhỏ hơn nước lỏng. Nhờ vậy, nhiều hồ ở xứ lạnh không đóng băng từ đáy, giúp cá sống sót qua mùa đông.',
+        spirit: '<b class="cau-chot">Ngoại lệ thường là manh mối đáng dừng lại nhất.</b> Nhờ thắc mắc vì sao nước khác số đông, người ta mới hiểu ra cấu trúc đặc biệt của nước. Trong lớp học, khi cả lớp bị điểm thấp nhưng chỉ một bạn đạt điểm cao, đó là ngoại lệ đáng chú ý. Thay vì vội cho là may mắn, ta hãy tìm hiểu cách bạn ấy học.'
     },
     {
         id: 1,
@@ -98,8 +98,8 @@ const CASES = [
                 roast: 'Mắt người chỉ nhận ánh sáng từ bên ngoài chứ không phát tia đi quét vật thể. Nếu mắt tự phát tia được, ta đã nhìn rõ mọi thứ trong bóng tối.'
             }
         ],
-        twist: 'Nghe thì hơi lạ, nhưng màu đỏ không nằm sẵn trên vỏ táo. Ánh sáng dội vào mắt, rồi não bạn mới tạo ra cảm nhận đó. Rọi quả táo ấy dưới đèn chỉ có tia xanh lá, nó sẽ trông gần như đen sẫm.',
-        spirit: '<b class="cau-chot">"Sự thật" sẽ thay đổi khi góc nhìn của bạn thay đổi.</b> Cùng quả táo đó, nhà vật lý đo ánh sáng dội ra, còn người mù màu lại thấy khác bạn. Vậy nên cứ nói rõ mình đang nhìn từ góc nào. Một tiết học "hay" với giảng viên có thể khác hẳn sinh viên.'
+        twist: 'Màu đỏ không nằm sẵn trên vỏ quả táo. Bạn thấy màu đỏ vì ánh sáng dội từ vỏ táo vào mắt, rồi não mới tạo ra cảm nhận đó. Do đó, nếu bạn rọi quả táo dưới đèn chỉ có tia xanh lá, quả táo sẽ trông gần như đen sẫm.',
+        spirit: '<b class="cau-chot">"Sự thật" sẽ thay đổi khi góc nhìn của bạn thay đổi.</b> Cùng quả táo đó, nhà vật lý đo ánh sáng dội ra, còn người mù màu lại thấy màu khác bạn. Vì vậy, bạn cần nói rõ mình đang nhìn từ góc nào. Chẳng hạn, tiết học mà giảng viên thấy "hay" có thể được sinh viên cảm nhận khác hẳn do hai bên ở vị trí khác nhau.'
     },
     {
         id: 2,
@@ -147,8 +147,8 @@ const CASES = [
                 roast: 'Ngoài vũ trụ là môi trường chân không nên không có khí để Mặt Trời ma sát. Ánh sáng của nó sinh ra từ sâu bên trong lõi.'
             }
         ],
-        twist: 'Mặt Trời KHÔNG cháy như ngọn lửa bếp gas. Nó là một khối khí cực nóng, hoạt động giống lò phản ứng nhiệt hạch tự nhiên. Không cần đến oxy, nó vẫn tỏa ra năng lượng lớn hơn kiểu đốt cháy thông thường rất nhiều.',
-        spirit: '<b class="cau-chot">Kinh nghiệm đúng ở chỗ này không tự động đúng ở chỗ khác.</b> Quy tắc "cháy cần oxy" đúng với bếp gas, nhưng vào lõi Mặt Trời thì điều kiện đã đổi hẳn. Thử nghĩ xem, một mô hình kinh doanh thành công ở nước ngoài vẫn dễ thất bại nếu bê nguyên sang thị trường khác.'
+        twist: 'Mặt Trời không cháy như ngọn lửa bếp gas. Ngôi sao này phát sáng vì nó là một khối khí cực nóng, hoạt động giống lò phản ứng nhiệt hạch tự nhiên. Nhờ phản ứng đó, Mặt Trời không cần oxy nhưng vẫn tỏa ra năng lượng lớn hơn kiểu đốt cháy thông thường rất nhiều.',
+        spirit: '<b class="cau-chot">Kinh nghiệm đúng ở chỗ này không tự động đúng ở chỗ khác.</b> Quy tắc "cháy cần oxy" đúng với bếp gas, nhưng vào lõi Mặt Trời thì điều kiện đã đổi hẳn. Tương tự, một mô hình kinh doanh thành công ở nước ngoài vẫn dễ thất bại nếu doanh nghiệp bê nguyên sang thị trường khác. Nguyên nhân là khách hàng và hoàn cảnh ở mỗi nơi đều khác.'
     },
     {
         id: 3,
@@ -191,8 +191,8 @@ const CASES = [
                 roast: 'Ở điều kiện thường, khí oxy hoàn toàn không màu. Nếu không khí vốn mang màu xanh sẵn, căn phòng quanh bạn lúc này đã có màu xanh rồi.'
             }
         ],
-        twist: 'Không khí gần như trong suốt, chẳng hề có màu xanh. Trời xanh là vì ánh sáng xanh lam dễ bị khí quyển tản ra khắp nơi hơn nhiều màu khác. Trên Mặt Trăng gần như không có khí quyển, nên bầu trời đen kịt ngay cả giữa ban ngày!',
-        spirit: '<b class="cau-chot">Hai thứ xuất hiện cùng nhau chưa chắc cái này gây ra cái kia.</b> Nhiều người tưởng biển làm trời xanh, thật ra biển xanh một phần là nhờ phản chiếu bầu trời. Sinh viên ngồi bàn đầu thường điểm cao hơn, hay là vì thường người chăm mới chọn ngồi bàn đầu?'
+        twist: 'Không khí gần như trong suốt và không có màu xanh. Bầu trời trông xanh vì ánh sáng xanh lam dễ bị khí quyển tản ra khắp nơi hơn nhiều màu khác. Ngược lại, Mặt Trăng gần như không có khí quyển nên bầu trời ở đó đen kịt ngay cả giữa ban ngày.',
+        spirit: '<b class="cau-chot">Hai thứ xuất hiện cùng nhau chưa chắc cái này gây ra cái kia.</b> Nhiều người tưởng biển làm trời xanh, nhưng biển xanh một phần nhờ phản chiếu bầu trời. Ở giảng đường, khi thấy sinh viên ngồi bàn đầu thường có điểm cao hơn, bạn chưa thể kết luận ngồi bàn đầu giúp điểm cao. Liệu có phải sinh viên chăm học mới thường chọn ngồi bàn đầu?'
     }
 ];
 
@@ -356,24 +356,24 @@ function getResearcherRank(score) {
     if (score >= 330) {
         return {
             title: '🏆 Giáo Sư "Khoan Đã!"',
-            desc: 'Không gì qua mắt được, sẵn sàng đi phản biện tạp chí.'
+            desc: 'Không điều gì qua mắt được bạn, và bạn đã sẵn sàng đi phản biện tạp chí.'
         };
     }
     if (score >= 250) {
         return {
             title: '🔎 Thám Tử Khoa Học',
-            desc: 'Tư duy sắc bén, chỉ hơi xước nhẹ vài cú lừa.'
+            desc: 'Bạn có tư duy sắc bén, chỉ hơi xước nhẹ trước vài cú lừa.'
         };
     }
     if (score >= 150) {
         return {
             title: '🧪 Thực Tập Sinh Phản Biện',
-            desc: 'Đã biết nghi ngờ, nhưng thỉnh thoảng vẫn tin lời đồn.'
+            desc: 'Bạn đã biết nghi ngờ nhưng thỉnh thoảng vẫn tin theo lời đồn.'
         };
     }
     return {
         title: '🤡 Chuyên Gia "Nghe Đồn"',
-        desc: 'Rất nhiệt tình bấm thử, đề nghị đọc kỹ đề trước khi ký tên!'
+        desc: 'Bạn rất nhiệt tình bấm thử, nhưng lần sau nên đọc kỹ đề trước khi ký tên.'
     };
 }
 
