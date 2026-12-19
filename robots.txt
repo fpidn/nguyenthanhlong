@@ -1,0 +1,16 @@
+# Cho phép mọi công cụ tìm kiếm và trình thu thập AI đọc toàn bộ nội dung trang web.
+
+User-agent: *
+Allow: /
+
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://ga.edu.vn/sitemap.xml
