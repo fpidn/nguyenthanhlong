@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hãy hỏi vì sao? — Nguyễn Thành Long</title>
-<meta name="description" content="Game nối thẻ chạy ngay trên trình duyệt để tìm cơ chế thật sự phía sau đá nổi, táo đỏ, mặt trời và trời xanh. Thích hợp dùng trong môn Phương pháp nghiên cứu khoa học.">
+<meta name="description" content="Game cho môn Phương pháp nghiên cứu khoa học: nối các thẻ để giải thích vì sao nước đá lại nổi, vì sao táo có màu đỏ, mặt trời phát sáng và trời có màu xanh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 
 <main class="hv-page">
   <a href="../vui-la-chinh.html" class="back-link">← Vui là chính</a>
-  <p class="hv-intro">Tôi làm game nhỏ này để bạn thử đặt câu hỏi vì sao và nối đúng các thẻ giải thích phía sau vài hiện tượng quen thuộc. Game thích hợp dùng trong môn "Phương pháp nghiên cứu khoa học", giúp sinh viên hiểu những điều cơ bản về nghiên cứu khoa học.</p>
+  <p class="hv-intro">Game được thiết kế để giúp sinh viên hiểu nguyên tắc đặt câu hỏi vì sao trong nghiên cứu khoa học. Cách chơi: Dựa trên 3 bước đưa sẵn để nối đúng các thẻ giải thích hiện tượng ở bên dưới.</p>
 
   <div class="hv-game">
 <canvas id="confetti-canvas"></canvas>
@@ -94,20 +94,20 @@
 <div id="modal-guide" class="modal-overlay" onclick="if(event.target===this) closeGuide()">
     <div class="modal-card">
         <div class="modal-emoji">🧶</div>
-        <h2 class="modal-title">Luật chơi nhanh (3 bước)</h2>
-        <p class="modal-subtitle">Đừng vội tin điều "hiển nhiên"! Hãy nối dây đỏ để lần ra cơ chế thật sự.</p>
+        <h2 class="modal-title">Cách chơi (3 bước)</h2>
+        <p class="modal-subtitle">Nối dây đỏ để tìm cơ chế thật sự phía sau những điều tưởng như hiển nhiên.</p>
         <ul class="guide-steps">
             <li class="guide-step">
                 <span class="guide-num">1</span>
-                <span>Đọc <strong>Hiện tượng</strong> và <strong>3 bước gợi mở</strong> ở phía trên.</span>
+                <span>Đọc <strong>Hiện tượng</strong>, rồi đọc ba ô <strong>Bước 1, Bước 2, Bước 3</strong> ở phía trên các thẻ. Mỗi ô là một gợi ý cho một thẻ.</span>
             </li>
             <li class="guide-step">
                 <span class="guide-num">2</span>
-                <span>Bấm lần lượt <strong>3 thẻ đúng</strong> để kéo dây đỏ (tránh 2 thẻ ngộ nhận). Bấm lại thẻ đã chọn để tháo dây.</span>
+                <span>Với mỗi ô, bấm <strong>thẻ giải thích đúng gợi ý</strong> của ô đó theo thứ tự từ Bước 1 đến Bước 3. Có <strong>2 thẻ ngộ nhận</strong> cần tránh. Bấm lại thẻ để tháo dây.</span>
             </li>
             <li class="guide-step">
                 <span class="guide-num">3</span>
-                <span>Bấm <strong>"🔍 Kiểm tra dây nối"</strong> ở dưới đáy. Giải chuẩn ngay phát đầu được thưởng <strong>+20 điểm</strong>!</span>
+                <span>Bấm nút <strong>"🔍 Kiểm tra dây nối"</strong> ở phía dưới. Nối đúng ngay lần đầu được thưởng <strong>+20 điểm</strong>.</span>
             </li>
         </ul>
         <button class="modal-btn" onclick="closeGuide()">Đã hiểu, chơi tiếp!</button>

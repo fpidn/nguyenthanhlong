@@ -17,7 +17,7 @@ const CASES = [
         tabLabel: '🎓 Hướng dẫn',
         badge: '🎓 Màn tập chơi (Không tính điểm)',
         title: 'Vì sao cục đá lại nổi trên mặt nước?',
-        phenomenon: 'Bỏ cục đá vào ly trà đá thấy nó nổi phềnh lên — ai cũng bảo "tại cục đá nhẹ chứ sao!"',
+        phenomenon: 'Khi thả vào ly nước, cục đá nổi lên trên. Nhiều người cho rằng đá nhẹ hơn nước, nhưng đá vốn làm từ nước thì vì sao lại nhẹ hơn?',
         illus: `<svg viewBox="0 0 64 64" width="52" height="52">
             <path d="M16 14 L20 56 L44 56 L48 14 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
             <path d="M18 28 L20 54 L44 54 L46 28 Z" fill="#38bdf8" opacity="0.65"/>
@@ -25,32 +25,32 @@ const CASES = [
             <rect x="33" y="23" width="11" height="10" rx="2" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8" transform="rotate(14 38 28)"/>
         </svg>`,
         stepLabels: [
-            'Bước 1: Khi nước đóng băng',
-            'Bước 2: Thể tích thay đổi',
-            'Bước 3: Kết quả nổi lên'
+            'Bước 1: Nước biến đổi khi đóng băng',
+            'Bước 2: So sánh cục đá với nước lỏng',
+            'Bước 3: Vì sao đá nổi lên'
         ],
         cards: [
             {
                 id: 't_1', step: 0, isTrap: false,
-                text: 'Khi nước đóng băng, các phân tử nước xếp thành khung rỗng có nhiều khoảng trống hơn lúc lỏng.'
+                text: 'Khi nước đóng băng, các phân tử nước sắp xếp thành khung rỗng có nhiều khoảng trống hơn lúc ở thể lỏng.'
             },
             {
                 id: 't_2', step: 1, isTrap: false,
-                text: 'Vì có nhiều khoảng trống nên cùng một lượng nước, cục đá phồng to ra và loãng (nhẹ) hơn nước lỏng.'
+                text: 'Vì chứa nhiều khoảng trống đó, nước khi thành đá sẽ nở to ra nên có khối lượng riêng nhỏ hơn nước lỏng.'
             },
             {
                 id: 't_3', step: 2, isTrap: false,
-                text: 'Vật nhẹ hơn (khối lượng riêng nhỏ hơn) nước thì sẽ bị lực đẩy của nước nâng nổi lên trên.'
+                text: 'Khi một vật có khối lượng riêng nhỏ hơn nước lỏng, lực đẩy của nước sẽ nâng vật đó nổi lên trên mặt nước.'
             },
             {
                 id: 't_x1', step: -1, isTrap: true,
-                text: 'Vì trong tủ lạnh có quạt thổi nhiều không khí vào trong cục đá.',
-                roast: 'Ngộ nhận! Cục đá nổi do cấu trúc phân tử nước tự giãn ra, không phải do tủ lạnh bơm hơi vào đâu.'
+                text: 'Trong quá trình làm đông, quạt gió trong tủ lạnh thổi nhiều bọt khí kẹt lại bên trong khiến cục đá nhẹ và nổi lên.',
+                roast: 'Cục đá không cần quạt tủ lạnh thổi khí vào mới nổi. Ngay cả đá trong suốt không bọt khí vẫn nổi vì cấu trúc phân tử nước tự giãn rộng ra.'
             },
             {
                 id: 't_x2', step: -1, isTrap: true,
-                text: 'Vì cục đá lạnh quá nên nước ấm ở dưới đẩy nó lên cho đỡ rét.',
-                roast: 'Ngộ nhận! Nước không biết lạnh hay rét đâu, nó đẩy cục đá lên chỉ vì cục đá nhẹ hơn nước thôi.'
+                text: 'Vì nước trong ly ấm hơn cục đá nên lớp nước ấm ở dưới dâng lên, kéo theo cục đá nổi trên mặt nước.',
+                roast: 'Cục đá nổi không phải vì nước ấm dâng lên. Ngay cả trong nước lạnh ngang cục đá, đá vẫn nổi nhờ khối lượng riêng nhỏ hơn.'
             }
         ],
         twist: 'Hầu hết các chất khi đông đặc đều co lại rồi chìm xuống. Nước lại khác, nó là ngoại lệ hiếm hoi nở ra và nổi lên. Nhờ vậy, nhiều hồ xứ lạnh không đóng băng từ đáy, nên cá vẫn sống sót qua mùa đông.',
@@ -62,7 +62,7 @@ const CASES = [
         tabLabel: '🍎 1. Táo Đỏ',
         badge: '📌 Hồ sơ #1',
         title: 'Vì sao ta thấy quả táo màu đỏ?',
-        phenomenon: 'Ai cũng bảo "thì tại quả táo có sẵn màu đỏ chứ sao!" — khoan đã, có thật vậy không?',
+        phenomenon: 'Khi nhìn quả táo chín, ta thấy màu đỏ. Nhiều người nghĩ màu đỏ nằm sẵn trên vỏ táo, nhưng màu sắc có thật sự thuộc về vỏ táo không?',
         illus: `<svg viewBox="0 0 64 64" width="52" height="52">
             <path d="M32 16 C32 9 38 7 41 8" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
             <path d="M33 13 C38 8 46 10 46 15 C41 18 35 16 33 13 Z" fill="#22c55e"/>
@@ -70,32 +70,32 @@ const CASES = [
             <ellipse cx="23" cy="29" rx="4" ry="7" fill="#fca5a5" opacity="0.6" transform="rotate(-18 23 29)"/>
         </svg>`,
         stepLabels: [
-            'Bước 1: Ánh sáng chạm táo',
-            'Bước 2: Cơ chế trong mắt',
-            'Bước 3: Sự thật bất ngờ'
+            'Bước 1: Khi ánh sáng chiếu vào táo',
+            'Bước 2: Điều xảy ra ở mắt',
+            'Bước 3: Cách ta cảm nhận màu đỏ'
         ],
         cards: [
             {
                 id: 'c1_1', step: 0, isTrap: false,
-                text: 'Ánh sáng chiếu vào quả táo: vỏ táo hút phần lớn các màu khác, hắt lại chủ yếu ánh sáng đỏ vào mắt ta.'
+                text: 'Khi ánh sáng chiếu vào quả táo, vỏ táo hấp thụ phần lớn các màu khác và phản xạ chủ yếu ánh sáng đỏ tới mắt.'
             },
             {
                 id: 'c1_2', step: 1, isTrap: false,
-                text: 'Tế bào trong mắt nhận tia sáng đỏ đó rồi đổi thành tín hiệu điện chạy thẳng lên não.'
+                text: 'Các tế bào trong mắt nhận ánh sáng đỏ đó rồi chuyển thành tín hiệu điện truyền thẳng lên bộ não.'
             },
             {
                 id: 'c1_3', step: 2, isTrap: false,
-                text: 'Bộ não nhận tín hiệu điện rồi tự "tô màu đỏ" trong đầu để ta phân biệt quả táo với vật khác.'
+                text: 'Bộ não xử lý tín hiệu điện đó rồi tạo ra cảm nhận màu đỏ, giúp ta phân biệt quả táo với vật xung quanh.'
             },
             {
                 id: 'c1_x1', step: -1, isTrap: true,
-                text: 'Màu đỏ dính sẵn trên vỏ táo, tắt đèn tối om nó vẫn tự phát màu đỏ.',
-                roast: 'Ngộ nhận! Tắt đèn tối om thì quả táo thành màu đen thui — không có ánh sáng thì không có màu!'
+                text: 'Màu đỏ nằm sẵn trên vỏ táo, nên ngay cả trong phòng tối không có ánh sáng, quả táo vẫn tự phát ra màu đỏ.',
+                roast: 'Quả táo không tự phát sáng. Khi tắt hết đèn, không có ánh sáng chiếu vào để phản xạ tới mắt nên quả táo chỉ trông tối đen.'
             },
             {
                 id: 'c1_x2', step: -1, isTrap: true,
-                text: 'Vì mắt người tự bắn tia laser đỏ chiếu thẳng vào quả táo.',
-                roast: 'Ngộ nhận! Mắt người không phải Siêu nhân đâu, mắt chỉ nhận ánh sáng chứ không bắn tia ra ngoài.'
+                text: 'Mắt người phát ra các tia nhìn vô hình chiếu thẳng tới quả táo để quét bề mặt và đọc màu đỏ của nó.',
+                roast: 'Mắt người chỉ nhận ánh sáng từ bên ngoài chứ không phát tia đi quét vật thể. Nếu mắt tự phát tia được, ta đã nhìn rõ mọi thứ trong bóng tối.'
             }
         ],
         twist: 'Nghe thì hơi lạ, nhưng màu đỏ không nằm sẵn trên vỏ táo. Ánh sáng dội vào mắt, rồi não bạn mới tạo ra cảm nhận đó. Rọi quả táo ấy dưới đèn chỉ có tia xanh lá, nó sẽ trông gần như đen sẫm.',
@@ -107,7 +107,7 @@ const CASES = [
         tabLabel: '☀️ 2. Mặt Trời',
         badge: '📌 Hồ sơ #2',
         title: 'Vì sao mặt trời lại phát sáng?',
-        phenomenon: 'Ai cũng tưởng "Mặt trời là một quả cầu lửa khổng lồ đang cháy!" — nhưng ngoài vũ trụ làm gì có Oxy?',
+        phenomenon: 'Mặt Trời tỏa sáng và nóng rực mỗi ngày. Nhiều người tưởng đó là quả cầu lửa đang cháy, nhưng ngoài vũ trụ không có oxy thì nó cháy ra sao?',
         illus: `<svg viewBox="0 0 64 64" width="52" height="52">
             <circle cx="32" cy="32" r="15" fill="#f59e0b"/>
             <circle cx="32" cy="32" r="10" fill="#fde047"/>
@@ -119,32 +119,32 @@ const CASES = [
             </g>
         </svg>`,
         stepLabels: [
-            'Bước 1: Lực ép ở tâm',
-            'Bước 2: Phản ứng xảy ra',
-            'Bước 3: Ánh sáng tỏa ra'
+            'Bước 1: Điều kiện ở lõi Mặt Trời',
+            'Bước 2: Quá trình tạo năng lượng',
+            'Bước 3: Ánh sáng và nhiệt tỏa ra'
         ],
         cards: [
             {
                 id: 'c2_1', step: 0, isTrap: false,
-                text: 'Mặt trời siêu nặng nên lực hút cực mạnh, ép chặt khí Hydro ở tâm nóng tới 15 triệu độ C.'
+                text: 'Mặt Trời có khối lượng rất lớn nên lực hấp dẫn ép chặt khí hydro ở lõi, làm nhiệt độ lên tới 15 triệu độ C.'
             },
             {
                 id: 'c2_2', step: 1, isTrap: false,
-                text: 'Bị ép quá mạnh, các hạt Hydro dính gộp vào nhau thành Heli (phản ứng nhiệt hạch), không cần Oxy.'
+                text: 'Dưới áp suất và nhiệt độ cực cao đó, các hạt nhân hydro kết hợp thành heli qua phản ứng nhiệt hạch mà không cần oxy.'
             },
             {
                 id: 'c2_3', step: 2, isTrap: false,
-                text: 'Mỗi lần gộp hạt như vậy sẽ giải phóng năng lượng khổng lồ, tỏa ra thành ánh sáng và sức nóng.'
+                text: 'Phản ứng nhiệt hạch đó giải phóng nguồn năng lượng khổng lồ, tỏa ra không gian thành ánh sáng và sức nóng.'
             },
             {
                 id: 'c2_x1', step: -1, isTrap: true,
-                text: 'Mặt trời chứa hàng tỷ tấn than đá và khí gas đang cháy hừng hực.',
-                roast: 'Ngộ nhận! Nếu đốt bằng than đá thì Mặt trời đã tắt ngóm từ hàng tỷ năm trước rồi.'
+                text: 'Bên trong Mặt Trời chứa hàng tỷ tấn than đá và khí đốt đang cháy liên tục, tạo ra ánh sáng và sức nóng lớn.',
+                roast: 'Đốt cháy thông thường cần có oxy, còn vũ trụ lại không có. Nếu Mặt Trời chỉ đốt than đá và khí đốt, nó đã tắt từ rất lâu rồi.'
             },
             {
                 id: 'c2_x2', step: -1, isTrap: true,
-                text: 'Vì Mặt trời xoay quá nhanh nên cọ xát với không khí ngoài vũ trụ tạo ra lửa.',
-                roast: 'Ngộ nhận! Ngoài vũ trụ là chân không, làm gì có không khí đâu mà cọ xát!'
+                text: 'Mặt Trời tự quay rất nhanh nên bề mặt ma sát mạnh với không khí ngoài vũ trụ, tạo ra nhiệt độ cao và ánh sáng.',
+                roast: 'Ngoài vũ trụ là môi trường chân không nên không có khí để Mặt Trời ma sát. Ánh sáng của nó sinh ra từ sâu bên trong lõi.'
             }
         ],
         twist: 'Mặt Trời KHÔNG cháy như ngọn lửa bếp gas. Nó là một khối khí cực nóng, hoạt động giống lò phản ứng nhiệt hạch tự nhiên. Không cần đến oxy, nó vẫn tỏa ra năng lượng lớn hơn kiểu đốt cháy thông thường rất nhiều.',
@@ -156,39 +156,39 @@ const CASES = [
         tabLabel: '🌤️ 3. Trời Xanh',
         badge: '📌 Hồ sơ #3',
         title: 'Vì sao bầu trời lại có màu xanh?',
-        phenomenon: 'Nhiều người hay bảo "chắc bầu trời phản chiếu màu xanh của nước biển" — nghe hợp lý đấy, nhưng có đúng không?',
+        phenomenon: 'Vào ngày quang mây, bầu trời có màu xanh. Nhiều người tin rằng bầu trời phản chiếu màu của nước biển, nhưng nước biển có thật sự làm bầu trời xanh không?',
         illus: `<svg viewBox="0 0 64 64" width="52" height="52">
             <rect x="6" y="10" width="52" height="44" rx="10" fill="#38bdf8"/>
             <circle cx="44" cy="22" r="7" fill="#fde047"/>
             <path d="M16 42 C12 42 10 38 13 35 C14 31 19 29 23 31 C26 27 33 28 35 33 C39 33 41 37 39 40 C38 42 36 42 34 42 Z" fill="#ffffff"/>
         </svg>`,
         stepLabels: [
-            'Bước 1: Ánh nắng đi tới',
-            'Bước 2: Va vào khí quyển',
-            'Bước 3: Màu mắt ta thấy'
+            'Bước 1: Ánh sáng từ Mặt Trời',
+            'Bước 2: Ánh sáng đi qua khí quyển',
+            'Bước 3: Vì sao ta thấy trời xanh'
         ],
         cards: [
             {
                 id: 'c3_1', step: 0, isTrap: false,
-                text: 'Ánh nắng mặt trời trông màu trắng nhưng thật ra là trộn chung của 7 màu cầu vồng (đỏ, cam, vàng, lục, lam...).'
+                text: 'Ánh nắng Mặt Trời trông có màu trắng nhưng thật ra là sự pha trộn của nhiều màu sắc giống như cầu vồng.'
             },
             {
                 id: 'c3_2', step: 1, isTrap: false,
-                text: 'Khi chiếu qua bầu khí quyển, tia màu xanh dương có bước sóng ngắn nên dễ va vào phân tử khí và văng tung tóe khắp nơi.'
+                text: 'Khi ánh sáng đó đi qua khí quyển, tia xanh dương có bước sóng ngắn nên dễ gặp phân tử khí và tản ra khắp nơi.'
             },
             {
                 id: 'c3_3', step: 2, isTrap: false,
-                text: 'Tia xanh dương văng khắp bầu trời rồi chiếu vào mắt ta, nên ngước lên đâu ta cũng thấy nền trời xanh.'
+                text: 'Tia xanh dương tản ra khắp bầu trời rồi đi tới mắt ta, nên nhìn lên hướng nào ta đều thấy nền trời xanh.'
             },
             {
                 id: 'c3_x1', step: -1, isTrap: true,
-                text: 'Vì mặt biển màu xanh nên hắt ngược lên làm bầu trời xanh theo.',
-                roast: 'Ngộ nhận! Ngược lại mới đúng — biển xanh một phần là do phản chiếu bầu trời, chứ giữa sa mạc không có biển trời vẫn xanh!'
+                text: 'Biển chiếm phần lớn bề mặt Trái Đất nên màu xanh của nước biển phản chiếu ngược lên khí quyển, khiến bầu trời có màu xanh.',
+                roast: 'Chính bầu trời làm biển có màu xanh một phần, chứ biển không làm trời xanh. Ở giữa sa mạc không có biển, bầu trời vẫn xanh.'
             },
             {
                 id: 'c3_x2', step: -1, isTrap: true,
-                text: 'Vì khí Oxy trong không khí vốn có màu xanh dương sẵn.',
-                roast: 'Ngộ nhận! Nếu không khí có màu xanh sẵn thì căn phòng bạn đang ngồi cũng phải xanh lè rồi.'
+                text: 'Khí oxy trong bầu khí quyển vốn có màu xanh dương sẵn, nên khi nhìn xuyên qua lớp không khí bên trên ta thấy bầu trời xanh.',
+                roast: 'Ở điều kiện thường, khí oxy hoàn toàn không màu. Nếu không khí vốn mang màu xanh sẵn, căn phòng quanh bạn lúc này đã có màu xanh rồi.'
             }
         ],
         twist: 'Không khí gần như trong suốt, chẳng hề có màu xanh. Trời xanh là vì ánh sáng xanh lam dễ bị khí quyển tản ra khắp nơi hơn nhiều màu khác. Trên Mặt Trăng gần như không có khí quyển, nên bầu trời đen kịt ngay cả giữa ban ngày!',
@@ -506,32 +506,35 @@ function updateTutorialGuidance() {
 
     banner.classList.add('show');
     if (isWon) {
-        banner.textContent = '🎉 Tuyệt vời! Bạn đã nắm vững cách chơi. Hãy chuyển sang Hồ sơ 1: Táo Đỏ nhé!';
+        banner.textContent = '🎉 Bạn đã nắm vững cách chơi. Ở các hồ sơ sau, thẻ sẽ không còn nhấp nháy. Khi đó, bạn dựa vào gợi ý ở ba ô Bước để chọn thẻ. Bạn hãy chuyển sang Hồ sơ 1: Táo Đỏ.';
         return;
     }
 
     const target = getTutorialTargetCardId();
     const nextSlot = getFirstEmptySlot();
+    const stepHint = nextSlot >= 0 && CASES[0].stepLabels[nextSlot]
+        ? CASES[0].stepLabels[nextSlot].replace(/^Bước\s*\d+:\s*/, '')
+        : '';
     if (target === 'DEVIATED') {
-        banner.textContent = "💡 Bạn vừa thử nối 1 thẻ khác! Cứ bấm thử 'Kiểm tra dây nối' để xem chuyện gì xảy ra, hoặc bấm lại thẻ đó để tháo dây nhé.";
+        banner.textContent = "💡 Bạn vừa nối một thẻ khác. Bạn hãy so thẻ đó với gợi ý ở ô Bước ngay bên dưới. Sau đó, bạn bấm lại thẻ để tháo dây, hoặc bấm 'Kiểm tra dây nối' để xem kết quả.";
         if (getSelectedCount() === 3) btnCheck.classList.add('tutorial-ready');
     } else if (target === 'READY') {
-        banner.textContent = "✅ Đủ 3 dây rồi! Giờ bấm nút '🔍 Kiểm tra dây nối' đang sáng ở dưới để phá án nào!";
+        banner.textContent = "✅ Đã nối đủ 3 dây. Bấm nút '🔍 Kiểm tra dây nối' đang sáng ở dưới để xem kết quả.";
         btnCheck.classList.add('tutorial-ready');
     } else if (nextSlot === 0) {
-        banner.textContent = '👋 Màn tập chơi: Hãy bấm vào thẻ đang nhấp nháy viền vàng bên dưới để kéo sợi dây đỏ đầu tiên (Bước 1)!';
+        banner.textContent = `👋 Ba ô Bước ngay bên dưới là gợi ý để chọn thẻ. Bạn đọc gợi ý Bước 1: "${stepHint}". Sau đó, bạn bấm thẻ đang nhấp nháy giải thích đúng ý đó.`;
         if (target) {
             const el = document.querySelector(`.clue-card[data-id="${target}"]`);
             if (el) el.classList.add('tutorial-hint');
         }
     } else if (nextSlot === 1) {
-        banner.textContent = '👏 Chuẩn rồi! Sợi dây đỏ đã nối xong Bước 1. Giờ bấm tiếp thẻ đang nhấp nháy để nối Bước 2 nhé!';
+        banner.textContent = `👏 Bước 1 đã xong. Bạn đọc tiếp gợi ý ở ô Bước 2: "${stepHint}". Sau đó, bạn bấm thẻ đang nhấp nháy giải thích đúng ý đó.`;
         if (target) {
             const el = document.querySelector(`.clue-card[data-id="${target}"]`);
             if (el) el.classList.add('tutorial-hint');
         }
     } else if (nextSlot === 2) {
-        banner.textContent = '🔥 Quá mượt! Còn 1 thẻ cuối cùng đang sáng — bấm vào để hoàn thành Bước 3!';
+        banner.textContent = `🔥 Bước 2 đã xong, chỉ còn ô Bước 3. Bạn đọc gợi ý: "${stepHint}". Sau đó, bạn bấm thẻ đang nhấp nháy giải thích đúng ý đó.`;
         if (target) {
             const el = document.querySelector(`.clue-card[data-id="${target}"]`);
             if (el) el.classList.add('tutorial-hint');
@@ -956,7 +959,7 @@ async function checkConnections() {
             spawnSnapSparks(i);
             issues.push({
                 type: 'trap',
-                text: `<strong>Thẻ #${i + 1} (NGỘ NHẬN! ${isScoredCase ? '-20đ' : ''}):</strong> ${card.roast}`
+                text: `<strong>Thẻ số ${i + 1} (Ngộ nhận${isScoredCase ? ', -20 điểm' : ''}):</strong> ${card.roast}`
             });
         } else if (card.step === i) {
             cardStatus[cid] = 'correct';
@@ -968,7 +971,7 @@ async function checkConnections() {
             sfxWarn();
             issues.push({
                 type: 'warn',
-                text: `<strong>Thẻ #${i + 1} (Sai thứ tự ${isScoredCase ? '-10đ' : ''}):</strong> Ý này đúng nhưng đang nối nhầm bước. Hãy xếp lại cho đúng mạch nhé!`
+                text: `<strong>Thẻ số ${i + 1} (Sai thứ tự${isScoredCase ? ', -10 điểm' : ''}):</strong> Ý này đúng nhưng đang nối nhầm bước. Hãy xếp lại cho đúng mạch.`
             });
         }
 
@@ -989,7 +992,7 @@ async function checkConnections() {
             firstTryBonus = caseAttempts[currentCaseIdx] === 1;
             earnedNow = casePotential[currentCaseIdx] + (firstTryBonus ? 20 : 0);
             caseScores[currentCaseIdx] = earnedNow;
-            showScoreToast(firstTryBonus ? `+${earnedNow}đ (Phát đầu!)` : `+${earnedNow}đ`, true);
+            showScoreToast(firstTryBonus ? `+${earnedNow} điểm (lần đầu)` : `+${earnedNow} điểm`, true);
         }
 
         solvedCases[currentCaseIdx] = true;
@@ -1005,7 +1008,7 @@ async function checkConnections() {
 
     if (isScoredCase && roundPenalty > 0) {
         casePotential[currentCaseIdx] = Math.max(20, casePotential[currentCaseIdx] - roundPenalty);
-        showScoreToast(`-${roundPenalty}đ`, false);
+        showScoreToast(`-${roundPenalty} điểm`, false);
     }
 
     if (hitTrap) {
@@ -1032,8 +1035,8 @@ function showRoastModal(issues) {
     const card = document.getElementById('modal-result-card');
     card.className = 'modal-card roast';
     document.getElementById('res-emoji').textContent = '💥';
-    document.getElementById('res-title').textContent = 'Đứt dây rồi!';
-    document.getElementById('res-subtitle').textContent = 'Xem chỗ bị hở logic bên dưới để nối lại nhé:';
+    document.getElementById('res-title').textContent = 'Dây nối chưa đúng';
+    document.getElementById('res-subtitle').textContent = 'Xem chỗ hở logic bên dưới để nối lại:';
 
     let html = '<ul class="roast-list">';
     issues.forEach(it => {
@@ -1066,7 +1069,7 @@ function showWinModal(earnedNow = null, firstTryBonus = false) {
     if (c.isTutorial) {
         card.className = 'modal-card win';
         document.getElementById('res-emoji').textContent = '🧊🎉';
-        document.getElementById('res-title').textContent = 'Hoàn thành Màn Hướng Dẫn!';
+        document.getElementById('res-title').textContent = 'Hoàn thành màn hướng dẫn';
         document.getElementById('res-subtitle').textContent = c.title;
         bodyHtml = `
             <div class="info-box">
@@ -1081,11 +1084,11 @@ function showWinModal(earnedNow = null, firstTryBonus = false) {
     } else {
         card.className = 'modal-card win';
         document.getElementById('res-emoji').textContent = '🎉';
-        document.getElementById('res-title').textContent = 'Phá án chuẩn xác!';
+        document.getElementById('res-title').textContent = 'Phá án chính xác';
         document.getElementById('res-subtitle').textContent = c.title;
 
         const scoreText = earnedNow !== null
-            ? (firstTryBonus ? `🏆 +${earnedNow} điểm (Thưởng +20đ phát đầu!)` : `🏆 +${earnedNow} điểm`)
+            ? (firstTryBonus ? `🏆 +${earnedNow} điểm (thưởng +20 điểm lần đầu)` : `🏆 +${earnedNow} điểm`)
             : `🏆 Đã lưu: ${caseScores[currentCaseIdx] || 0} điểm`;
 
         bodyHtml = `
@@ -1109,7 +1112,7 @@ function showWinModal(earnedNow = null, firstTryBonus = false) {
     btn.className = 'modal-btn green';
 
     if (c.isTutorial) {
-        btn.textContent = '🚀 Vào Vụ Án 1: Táo Đỏ →';
+        btn.textContent = '🚀 Vào Hồ sơ 1: Táo Đỏ →';
         btn.onclick = () => loadCase(1);
     } else if (mainAllDone) {
         btn.textContent = '🎓 Nhận Thẻ Nhà Nghiên Cứu →';
@@ -1119,7 +1122,7 @@ function showWinModal(earnedNow = null, firstTryBonus = false) {
         for (let k = 1; k <= 3; k++) {
             if (!solvedCases[k]) { nextIdx = k; break; }
         }
-        btn.textContent = `Sang hồ sơ tiếp theo → (${CASES[nextIdx].tabLabel})`;
+        btn.textContent = `Hồ sơ tiếp theo: ${CASES[nextIdx].tabLabel} →`;
         btn.onclick = () => loadCase(nextIdx);
     }
 
@@ -1136,7 +1139,7 @@ function showGrandModal() {
     card.className = 'modal-card grand';
     document.getElementById('res-emoji').textContent = '🎓🏆';
     document.getElementById('res-title').textContent = 'THẺ NHÀ NGHIÊN CỨU';
-    document.getElementById('res-subtitle').textContent = 'Chụp màn hình thẻ này để khoe điểm đua top trên lớp nhé!';
+    document.getElementById('res-subtitle').textContent = 'Chụp màn hình thẻ này để chia sẻ điểm số cùng lớp.';
 
     document.getElementById('res-body').innerHTML = `
         <div class="researcher-card">
@@ -1161,15 +1164,15 @@ function showGrandModal() {
             <div class="rc-breakdown">
                 <div class="rc-mini">
                     <div class="rc-mini-name">🍎 Táo Đỏ</div>
-                    <div class="rc-mini-score">${caseScores[1] || 0}đ</div>
+                    <div class="rc-mini-score">${caseScores[1] || 0} điểm</div>
                 </div>
                 <div class="rc-mini">
                     <div class="rc-mini-name">☀️ Mặt Trời</div>
-                    <div class="rc-mini-score">${caseScores[2] || 0}đ</div>
+                    <div class="rc-mini-score">${caseScores[2] || 0} điểm</div>
                 </div>
                 <div class="rc-mini">
                     <div class="rc-mini-name">🌤️ Trời Xanh</div>
-                    <div class="rc-mini-score">${caseScores[3] || 0}đ</div>
+                    <div class="rc-mini-score">${caseScores[3] || 0} điểm</div>
                 </div>
             </div>
         </div>
@@ -1181,7 +1184,7 @@ function showGrandModal() {
 
     const btn = document.getElementById('res-btn');
     btn.className = 'modal-btn green';
-    btn.textContent = '🔄 Chơi lại từ đầu (Reset điểm & giờ)';
+    btn.textContent = '🔄 Chơi lại từ đầu';
     btn.onclick = () => resetAllProgress();
 
     document.getElementById('modal-result').classList.add('show');
