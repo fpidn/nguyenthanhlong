@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bí ẩn dòng sông bạc — Nguyễn Thành Long</title>
+<meta name="description" content="Game cho môn Phương pháp nghiên cứu khoa học: thu thập bằng chứng thực địa trong Rừng Lam để giải thích vì sao nước sông chuyển màu bạc và cá chết.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/bi-an-dong-song-bac.css">
+<script src="../js/bi-an-dong-song-bac.js" defer></script>
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a href="../cong-cu.html">Micro-Tools</a>
+    <a href="../vui-la-chinh.html" aria-current="page">Vui là chính</a>
+    <a href="../bai-viet.html">Bài viết</a>
+    <a href="../tai-lieu.html">Tài liệu</a>
+    <a href="../gioi-thieu.html">Giới thiệu</a>
+    <a href="../lien-he.html" class="nav-contact">Liên hệ</a>
+  </nav>
+</header>
+
+<main class="sb-page">
+  <a href="../vui-la-chinh.html" class="back-link">← Vui là chính</a>
+  <h1 class="sb-title">Bí ẩn dòng sông bạc</h1>
+  <p class="sb-intro">Game được thiết kế để giúp sinh viên môn Phương pháp nghiên cứu khoa học hiểu cách dùng bằng chứng để rút ra kết luận. Cách chơi: Bạn xem manh mối ở mỗi màn, lưu vào Sổ Tay và chọn câu trả lời phù hợp với bằng chứng.</p>
+
+  <div class="sb-game" id="sb-game">
+    <canvas id="game-canvas" aria-label="Bản đồ trò chơi Bí ẩn dòng sông bạc"></canvas>
+
+    <!-- 1. Màn hình mở đầu -->
+    <div id="title-overlay" class="sb-overlay sb-overlay--top" role="dialog" aria-modal="true" aria-labelledby="sb-title-heading">
+      <div class="sb-panel sb-panel--split sb-panel--title sb-animate">
+        <div class="sb-panel-body sb-scroll">
+          <div class="sb-badge">
+            <span aria-hidden="true">🧭</span>
+            <span>Điều tra khoa học · 5 màn chơi</span>
+          </div>
+          <h2 id="sb-title-heading" class="sb-panel-title">Bí ẩn dòng sông bạc</h2>
+
+          <div class="sb-story">
+            <p>Một tháng nay, nước sông từ <strong>Rừng Lam</strong> chảy về làng có màu bạc đục và cá chết nhiều. Dân làng cho rằng <strong>Rêu Phát Sáng</strong> gây độc và định đốt rêu.</p>
+            <p><strong>Tiến sĩ Minh</strong>, thầy của bạn, đã vào rừng tìm nguyên nhân và mất liên lạc 5 ngày nay. Bạn mang theo <strong>100 Lương thực</strong> để tìm thầy và tìm ra nguyên nhân bằng bằng chứng thực địa.</p>
+          </div>
+
+          <p class="sb-controls">Cách điều khiển: Bạn bấm vào bản đồ để đi và xem đồ vật. Trên máy tính, bạn có thể dùng thêm phím mũi tên hoặc phím WASD để di chuyển, phím E để xem đồ vật và phím N để mở Sổ Tay.</p>
+
+          <p class="sb-disclaimer">Câu chuyện, địa danh và loài Rêu Phát Sáng trong game là hư cấu.</p>
+        </div>
+        <div class="sb-panel-footer">
+          <button id="btn-start-game" type="button" class="sb-btn">
+            <span aria-hidden="true">🏮</span>
+            <span>Bắt đầu điều tra</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Thanh thông tin trên cùng -->
+    <div id="hud-overlay" class="sb-hud-overlay sb-an">
+      <div class="sb-hud-box sb-hud-status">
+        <div class="sb-hud-top">
+          <div id="hud-stage-title" class="sb-hud-stage">Màn 1/5: Trại cũ bìa rừng</div>
+          <div class="sb-hud-stamina" title="Lương thực hiện có">
+            <span aria-hidden="true">🎒</span>
+            <span id="hud-stamina-text" class="sb-mono">100/100</span>
+          </div>
+        </div>
+        <div class="sb-stamina-track" aria-hidden="true">
+          <div id="hud-stamina-bar" class="sb-stamina-bar" style="width: 100%;"></div>
+        </div>
+        <div id="hud-objective" class="sb-hud-objective">Bạn thu thập hồ sơ quanh trại để chọn đúng lối đi vào thượng nguồn.</div>
+      </div>
+
+      <div class="sb-hud-actions">
+        <button id="btn-camp" type="button" class="sb-hud-btn sb-btn-camp sb-an" title="Nghỉ cắm trại hồi thêm 25 Lương thực">
+          <span aria-hidden="true">🔥</span>
+          <span>Cắm trại (+25)</span>
+        </button>
+        <div id="hud-timer" class="sb-hud-box sb-hud-timer" title="Thời gian điều tra">
+          <span aria-hidden="true">⏱️</span>
+          <span id="hud-timer-text" class="sb-mono">00:00</span>
+        </div>
+        <button id="btn-pause" type="button" class="sb-hud-btn sb-hud-icon-btn" title="Tạm dừng hoặc tiếp tục" aria-label="Tạm dừng hoặc tiếp tục">
+          <span id="pause-icon" aria-hidden="true">⏸️</span>
+        </button>
+        <button id="btn-notebook" type="button" class="sb-hud-btn sb-btn-notebook" title="Mở Sổ Tay" aria-label="Mở Sổ Tay">
+          <span aria-hidden="true">📓</span>
+          <span class="sb-hud-label">Sổ Tay</span>
+          <span id="clue-count-badge" class="sb-count-badge">0</span>
+        </button>
+        <button id="btn-sound" type="button" class="sb-hud-btn sb-hud-icon-btn" title="Bật hoặc tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Hộp thoại dưới cùng -->
+    <div id="dialogue-overlay" class="sb-dialogue-overlay sb-an" role="dialog" aria-labelledby="dlg-speaker">
+      <div class="sb-panel sb-dialogue-panel sb-scroll sb-animate">
+        <div class="sb-dialogue-layout">
+          <div id="dlg-icon" class="sb-dlg-icon" aria-hidden="true">📜</div>
+          <div class="sb-dlg-header">
+            <h2 id="dlg-speaker" class="sb-dlg-speaker">Thông tin</h2>
+            <span id="dlg-saved-badge" class="sb-saved-badge sb-an">✓ Đã lưu vào Sổ Tay</span>
+          </div>
+          <div class="sb-dlg-body">
+            <div id="dlg-text" class="sb-dlg-text" aria-live="polite"></div>
+            <div id="dlg-choices" class="sb-dlg-choices"></div>
+            <div id="dlg-quick-footer" class="sb-dlg-footer sb-an">
+              <span class="sb-dlg-hint">Bạn bấm ra bản đồ hoặc nhấn phím Space để tiếp tục.</span>
+              <button id="dlg-continue" type="button" class="sb-btn-secondary sb-btn-compact">Tiếp tục</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Thông báo nổi dưới HUD -->
+    <div id="toast-box" class="sb-toast sb-an" role="status" aria-live="polite"></div>
+
+    <!-- 5. Màn hình tạm dừng -->
+    <div id="pause-overlay" class="sb-overlay sb-overlay--mid sb-an" role="dialog" aria-modal="true" aria-labelledby="sb-pause-heading">
+      <div class="sb-panel sb-panel--narrow sb-scroll sb-animate">
+        <div class="sb-pause-icon" aria-hidden="true">⏸️</div>
+        <h2 id="sb-pause-heading" class="sb-panel-title">Tạm dừng điều tra</h2>
+        <p class="sb-panel-desc">Đồng hồ đã tạm dừng. Bạn có thể nghỉ một lát trước khi tiếp tục hành trình trong Rừng Lam.</p>
+        <div class="sb-pause-time">
+          <span><span aria-hidden="true">⏱️</span> Thời gian hiện tại:</span>
+          <span id="pause-time-text" class="sb-mono sb-pause-time-val">00:00</span>
+        </div>
+        <div class="sb-pause-actions">
+          <button id="btn-resume" type="button" class="sb-btn">
+            <span aria-hidden="true">▶️</span>
+            <span>Tiếp tục điều tra</span>
+          </button>
+          <button id="btn-restart-pause" type="button" class="sb-btn-secondary">
+            <span aria-hidden="true">🔄</span>
+            <span>Chơi lại từ đầu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Sổ Tay manh mối -->
+    <div id="notebook-overlay" class="sb-overlay sb-overlay--mid sb-an" role="dialog" aria-modal="true" aria-labelledby="sb-notebook-heading">
+      <div class="sb-panel sb-panel--split sb-panel--notebook sb-animate">
+        <div class="sb-notebook-header">
+          <div class="sb-notebook-heading">
+            <span aria-hidden="true">📓</span>
+            <h2 id="sb-notebook-heading" class="sb-panel-title-sm">Sổ Tay</h2>
+          </div>
+          <button id="btn-close-notebook" type="button" class="sb-btn-close" aria-label="Đóng Sổ Tay">
+            <span>Đóng</span>
+            <span aria-hidden="true">✕</span>
+          </button>
+        </div>
+        <div id="notebook-list" class="sb-notebook-list sb-scroll"></div>
+      </div>
+    </div>
+
+    <!-- 7. Màn hình hoàn thành màn chơi -->
+    <div id="stage-complete-overlay" class="sb-overlay sb-overlay--top sb-an" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+      <div class="sb-panel sb-panel--split sb-panel--stage sb-animate">
+        <div class="sb-panel-body sb-scroll">
+          <div class="sb-badge sb-badge--green">
+            <span aria-hidden="true">🗺️</span>
+            <span>Tiến độ điều tra</span>
+          </div>
+          <h2 id="sc-title" class="sb-panel-title"></h2>
+          <p id="sc-desc" class="sb-panel-desc"></p>
+
+          <div class="sb-stats-grid">
+            <div class="sb-stat-card">
+              <span class="sb-stat-label"><span aria-hidden="true">⏱️</span> Màn này</span>
+              <span id="sc-stage-time" class="sb-stat-val sb-stat-val--green sb-mono">00:00</span>
+            </div>
+            <div class="sb-stat-card">
+              <span class="sb-stat-label"><span aria-hidden="true">🕒</span> Tổng thời gian</span>
+              <span id="sc-total-time" class="sb-stat-val sb-stat-val--gold sb-mono">00:00</span>
+            </div>
+            <div class="sb-stat-card">
+              <span class="sb-stat-label"><span aria-hidden="true">🎒</span> Lương thực</span>
+              <span id="sc-stamina" class="sb-stat-val sb-mono">100/100</span>
+            </div>
+          </div>
+
+          <div class="sb-section-box">
+            <h3 class="sb-box-heading">
+              <span aria-hidden="true">🔍</span>
+              <span>Chuỗi suy luận: Vì sao đáp án này đúng?</span>
+            </h3>
+            <div id="sc-reasoning-list" class="sb-reasoning-list"></div>
+          </div>
+
+          <div class="sb-lesson-box">
+            <div id="sc-lesson-title" class="sb-lesson-title"></div>
+            <p id="sc-lesson-text" class="sb-lesson-text"></p>
+          </div>
+        </div>
+        <div class="sb-panel-footer">
+          <button id="sc-next-btn" type="button" class="sb-btn">Tiếp tục hành trình</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Màn hình kết thúc -->
+    <div id="ending-overlay" class="sb-overlay sb-overlay--top sb-an" role="dialog" aria-modal="true" aria-labelledby="end-rank">
+      <div class="sb-panel sb-panel--split sb-panel--ending sb-animate">
+        <div class="sb-panel-body sb-scroll">
+          <div class="sb-end-head">
+            <div class="sb-badge sb-badge--green">
+              <span aria-hidden="true">🏆</span>
+              <span>Hoàn thành điều tra · Bí ẩn dòng sông bạc</span>
+            </div>
+            <h2 id="end-rank" class="sb-panel-title sb-panel-title--gold"></h2>
+            <p id="end-stats" class="sb-panel-desc"></p>
+            <div class="sb-end-time-wrap">
+              <span class="sb-time-chip">
+                <span aria-hidden="true">⏱️</span>
+                <span>Tổng thời gian:</span>
+                <span id="end-total-time" class="sb-mono">00:00</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="sb-map-box">
+            <svg viewBox="0 0 540 110" class="sb-journey-svg" role="img" aria-label="Bản đồ hành trình năm chặng: Trại cũ, Ghềnh Đá, Đầm lầy, Hang Đá Đỏ và Hội đồng">
+              <path d="M48 64 Q125 26, 162 58 T270 54 T378 62 T490 44" fill="none" stroke="#c9a45c" stroke-width="3" stroke-dasharray="6 5"/>
+              <g font-family="inherit" font-size="11" fill="#fdf4dc" text-anchor="middle" font-weight="600">
+                <circle cx="48" cy="64" r="10" fill="#2e7d32" stroke="#f0c975" stroke-width="2"/>
+                <text x="48" y="92">1. Trại cũ</text>
+                <circle cx="160" cy="58" r="10" fill="#2e7d32" stroke="#f0c975" stroke-width="2"/>
+                <text x="160" y="92">2. Ghềnh Đá</text>
+                <circle cx="270" cy="54" r="10" fill="#2e7d32" stroke="#f0c975" stroke-width="2"/>
+                <text x="270" y="92">3. Đầm lầy</text>
+                <circle cx="380" cy="62" r="10" fill="#2e7d32" stroke="#f0c975" stroke-width="2"/>
+                <text x="380" y="92">4. Hang Đá Đỏ</text>
+                <circle cx="490" cy="44" r="12" fill="#b45309" stroke="#fef08a" stroke-width="2.5"/>
+                <text x="490" y="92">5. Hội đồng</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sb-outcome">
+            <p><strong>Kết cục:</strong> Dân làng dừng việc đốt Rêu Phát Sáng. Đội kỹ thuật tiến vào Hang Đá Đỏ để xử lý hầm thải bị rò rỉ. Tiến sĩ Minh hồi phục sức khỏe và tiếp tục khảo sát các nhánh suối còn lại.</p>
+          </div>
+
+          <div class="sb-section-box">
+            <h3 class="sb-box-heading sb-box-heading--green">
+              <span aria-hidden="true">⏱️</span>
+              <span>Thời gian từng màn</span>
+            </h3>
+            <div id="end-time-breakdown" class="sb-time-breakdown"></div>
+          </div>
+
+          <div class="sb-section-box">
+            <h3 class="sb-box-heading">
+              <span aria-hidden="true">💡</span>
+              <span>5 nguyên tắc nghiên cứu khoa học</span>
+            </h3>
+            <div id="end-lessons" class="sb-end-lessons"></div>
+          </div>
+        </div>
+        <div class="sb-panel-footer">
+          <button id="btn-restart-end" type="button" class="sb-btn">
+            <span aria-hidden="true">🔄</span>
+            <span>Chơi lại từ đầu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="ban-quyen" aria-labelledby="ban-quyen">
+    <h2 class="ban-quyen-tieu-de" id="ban-quyen">Bản quyền</h2>
+    <p>© 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.</p>
+    <p>Bạn có thể chơi và chia sẻ đường link. Khi chưa có đồng ý của tác giả, vui lòng không sao chép mã, câu chữ, hình ảnh để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại. Muốn dùng lại hay hợp tác, mời bạn liên hệ qua trang <a href="../lien-he.html">Liên hệ</a>.</p>
+  </aside>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Liên hệ</h2>
+      <p>Nhắn cho tôi vài dòng về nhu cầu của bạn và tổ chức, tôi sẽ liên hệ trong thời gian sớm nhất.</p>
+    </div>
+    <div class="actions">
+      <a href="../lien-he.html" class="btn btn-light">Gửi lời nhắn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Đà Nẵng</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
