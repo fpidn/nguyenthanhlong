@@ -5,6 +5,45 @@ const SUPABASE_KEY = 'sb_publishable_2VrQzpWZFjDe9PDhj5xcbA_wmIf5p2-';
 (function () {
   'use strict';
 
+  const CHUOI = {
+    vi: {
+      thanhCong: 'Tôi đã nhận bình luận của bạn. Bình luận sẽ hiện trên trang sau khi tôi duyệt.',
+      dangTai: 'Đang tải bình luận...',
+      trong: 'Chưa có bình luận nào. Bạn có thể chia sẻ trước.',
+      loiTai: 'Chưa tải được bình luận lúc này. Bạn vẫn có thể gửi bình luận bên dưới.',
+      thieuTen: 'Bạn vui lòng nhập tên trước khi gửi.',
+      tenQuaDai: 'Tên không vượt quá 60 ký tự.',
+      noiDungQuaNgan: 'Nội dung bình luận cần có ít nhất 2 ký tự.',
+      noiDungQuaDai: 'Nội dung bình luận không vượt quá 2000 ký tự.',
+      nutDangGui: 'Đang gửi...',
+      dangGui: 'Đang gửi bình luận của bạn...',
+      loiQuaNhieu: 'Hiện có khá nhiều bình luận được gửi trong thời gian ngắn. Nội dung bạn viết vẫn còn nguyên, bạn thử gửi lại sau ít phút.',
+      loiGui: 'Không gửi được bình luận lúc này. Nội dung bạn viết vẫn còn nguyên, bạn thử gửi lại sau ít phút.',
+      loiHetHan: 'Hết thời gian chờ phản hồi từ máy chủ. Nội dung bạn viết vẫn còn nguyên, bạn thử gửi lại sau ít phút.',
+      loiMang: 'Không kết nối được tới máy chủ lúc này. Nội dung bạn viết vẫn còn nguyên, bạn kiểm tra mạng rồi thử lại.'
+    },
+    en: {
+      thanhCong: 'Thank you. Your comment will appear on this page once I have approved it.',
+      dangTai: 'Loading comments...',
+      trong: 'No comments yet. You can be the first.',
+      loiTai: 'Could not load comments at the moment. You can still leave a comment below.',
+      thieuTen: 'Please enter your name before sending.',
+      tenQuaDai: 'Your name must be 60 characters or fewer.',
+      noiDungQuaNgan: 'Your comment must be at least 2 characters long.',
+      noiDungQuaDai: 'Your comment must be 2000 characters or fewer.',
+      nutDangGui: 'Sending...',
+      dangGui: 'Sending your comment...',
+      loiQuaNhieu: 'Too many comments have been sent in a short time. What you wrote is still here, so please try again in a few minutes.',
+      loiGui: 'Could not send your comment at the moment. What you wrote is still here, so please try again in a few minutes.',
+      loiHetHan: 'The server took too long to respond. What you wrote is still here, so please try again in a few minutes.',
+      loiMang: 'Could not connect to the server at the moment. What you wrote is still here, so please check your connection and try again.'
+    }
+  };
+  const THANG_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  const laTiengAnh = /^en(?:-|$)/i.test((document.documentElement.lang || '').trim());
+  const tb = laTiengAnh ? CHUOI.en : CHUOI.vi;
+
   // Tìm đúng khối bình luận gắn với slug bài viết; không có thì dừng ngay
   const khung = document.querySelector('section.binh-luan#binh-luan[data-bai]');
   if (!khung) return;
@@ -32,17 +71,19 @@ const SUPABASE_KEY = 'sb_publishable_2VrQzpWZFjDe9PDhj5xcbA_wmIf5p2-';
   const THOI_HAN_MS = 15000;
   const TOI_DA_BINH_LUAN = 200;
   const NHAN_NUT_GOC = nutGui.textContent;
-  const TB_THANH_CONG = 'Tôi đã nhận bình luận của bạn. Bình luận sẽ hiện trên trang sau khi tôi duyệt.';
 
   let dangGui = false;
 
-  // Định dạng mốc thời gian ISO sang DD/MM/YYYY
+  // Định dạng mốc thời gian ISO sang DD/MM/YYYY (hoặc "22 Dec 2026" khi là tiếng Anh)
   function dinhDangNgay(chuoiIso) {
     const ngay = new Date(chuoiIso);
     if (Number.isNaN(ngay.getTime())) return '';
+    const yyyy = ngay.getFullYear();
+    if (laTiengAnh) {
+      return ngay.getDate() + ' ' + THANG_EN[ngay.getMonth()] + ' ' + yyyy;
+    }
     const dd = String(ngay.getDate()).padStart(2, '0');
     const mm = String(ngay.getMonth() + 1).padStart(2, '0');
-    const yyyy = ngay.getFullYear();
     return dd + '/' + mm + '/' + yyyy;
   }
 
@@ -105,7 +146,7 @@ const SUPABASE_KEY = 'sb_publishable_2VrQzpWZFjDe9PDhj5xcbA_wmIf5p2-';
 
   // Tải tối đa 200 bình luận đã duyệt của bài, xếp cũ trước mới sau
   async function taiBinhLuan() {
-    hienThongBaoDanhSach('Đang tải bình luận...', false);
+    hienThongBaoDanhSach(tb.dangTai, false);
 
     const url = endpoint
       + '?select=id,ten,noi_dung,tao_luc'
@@ -132,7 +173,7 @@ const SUPABASE_KEY = 'sb_publishable_2VrQzpWZFjDe9PDhj5xcbA_wmIf5p2-';
       }
 
       if (danhSach.length === 0) {
-        hienThongBaoDanhSach('Chưa có bình luận nào. Bạn có thể chia sẻ trước.', false);
+        hienThongBaoDanhSach(tb.trong, false);
         return;
       }
 
@@ -146,7 +187,7 @@ const SUPABASE_KEY = 'sb_publishable_2VrQzpWZFjDe9PDhj5xcbA_wmIf5p2-';
       ol.appendChild(manh);
       khungDanhSach.replaceChildren(ol);
     } catch (_) {
-      hienThongBaoDanhSach('Chưa tải được bình luận lúc này. Bạn vẫn có thể gửi bình luận bên dưới.', true);
+      hienThongBaoDanhSach(tb.loiTai, true);
     }
   }
 
@@ -158,7 +199,7 @@ const SUPABASE_KEY = 'sb_publishable_2VrQzpWZFjDe9PDhj5xcbA_wmIf5p2-';
     // Ô bẫy máy gửi rác: nếu có chữ thì báo như thành công nhưng không gửi đi
     if (oBay && oBay.value !== '') {
       oNoiDung.value = '';
-      datTrangThai(TB_THANH_CONG, 'ok');
+      datTrangThai(tb.thanhCong, 'ok');
       return;
     }
 
@@ -166,30 +207,30 @@ const SUPABASE_KEY = 'sb_publishable_2VrQzpWZFjDe9PDhj5xcbA_wmIf5p2-';
     const noiDung = oNoiDung.value.trim();
 
     if (ten.length < 1) {
-      datTrangThai('Bạn vui lòng nhập tên trước khi gửi.', 'loi');
+      datTrangThai(tb.thieuTen, 'loi');
       oTen.focus();
       return;
     }
     if (ten.length > 60) {
-      datTrangThai('Tên không vượt quá 60 ký tự.', 'loi');
+      datTrangThai(tb.tenQuaDai, 'loi');
       oTen.focus();
       return;
     }
     if (noiDung.length < 2) {
-      datTrangThai('Nội dung bình luận cần có ít nhất 2 ký tự.', 'loi');
+      datTrangThai(tb.noiDungQuaNgan, 'loi');
       oNoiDung.focus();
       return;
     }
     if (noiDung.length > 2000) {
-      datTrangThai('Nội dung bình luận không vượt quá 2000 ký tự.', 'loi');
+      datTrangThai(tb.noiDungQuaDai, 'loi');
       oNoiDung.focus();
       return;
     }
 
     dangGui = true;
     nutGui.disabled = true;
-    nutGui.textContent = 'Đang gửi...';
-    datTrangThai('Đang gửi bình luận của bạn...', '');
+    nutGui.textContent = tb.nutDangGui;
+    datTrangThai(tb.dangGui, '');
 
     try {
       const phanHoi = await goiCoThoiHan(endpoint, {
@@ -208,7 +249,7 @@ const SUPABASE_KEY = 'sb_publishable_2VrQzpWZFjDe9PDhj5xcbA_wmIf5p2-';
 
       if (phanHoi.ok) {
         oNoiDung.value = '';
-        datTrangThai(TB_THANH_CONG, 'ok');
+        datTrangThai(tb.thanhCong, 'ok');
         return;
       }
 
@@ -224,27 +265,15 @@ const SUPABASE_KEY = 'sb_publishable_2VrQzpWZFjDe9PDhj5xcbA_wmIf5p2-';
       }
 
       if (thongDiepLoi.indexOf('qua-nhieu') !== -1) {
-        datTrangThai(
-          'Hiện có khá nhiều bình luận được gửi trong thời gian ngắn. Nội dung bạn viết vẫn còn nguyên, bạn thử gửi lại sau ít phút.',
-          'loi'
-        );
+        datTrangThai(tb.loiQuaNhieu, 'loi');
       } else {
-        datTrangThai(
-          'Không gửi được bình luận lúc này. Nội dung bạn viết vẫn còn nguyên, bạn thử gửi lại sau ít phút.',
-          'loi'
-        );
+        datTrangThai(tb.loiGui, 'loi');
       }
     } catch (loi) {
       if (loi && loi.name === 'AbortError') {
-        datTrangThai(
-          'Hết thời gian chờ phản hồi từ máy chủ. Nội dung bạn viết vẫn còn nguyên, bạn thử gửi lại sau ít phút.',
-          'loi'
-        );
+        datTrangThai(tb.loiHetHan, 'loi');
       } else {
-        datTrangThai(
-          'Không kết nối được tới máy chủ lúc này. Nội dung bạn viết vẫn còn nguyên, bạn kiểm tra mạng rồi thử lại.',
-          'loi'
-        );
+        datTrangThai(tb.loiMang, 'loi');
       }
     } finally {
       dangGui = false;
