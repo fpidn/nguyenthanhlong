@@ -1,3 +1,8 @@
+// Kiểm tra trang hiện tại có phải bản tiếng Anh hay không.
+function laTrangTiengAnh() {
+  return (document.documentElement.lang || '').trim().toLowerCase().split('-')[0] === 'en';
+}
+
 // Form liên hệ: gửi lời nhắn tới Supabase, kèm liên kết email và Zalo dự phòng khi lỗi.
 (function () {
   // Trang Liên hệ
@@ -18,8 +23,63 @@
   var ENDPOINT = SUPABASE_URL + '/rest/v1/lien_he';
   var THOI_HAN_MS = 15000;
   var NHAN_NUT_GOC = nutGui.textContent;
-  var TB_THANH_CONG = 'Tôi đã nhận lời nhắn của bạn và sẽ trả lời qua email sớm.';
   var dangGui = false;
+
+  // Chuỗi thông báo theo ngôn ngữ trang (Việt / Anh)
+  function chuoiForm() {
+    if (laTrangTiengAnh()) {
+      return {
+        thanhCong: 'Thank you. Your message has been received and I will reply by email soon.',
+        moEmail: 'open a pre-filled email',
+        hoacZalo: ' or message ',
+        thieuThongTin: 'Please fill in your name, a valid email address, and your message.',
+        tenQuaDai: 'Name must be 100 characters or fewer.',
+        emailSai: 'Please enter a valid email address.',
+        thieuChuDe: 'Please choose a topic.',
+        noiDungNgan: 'Message must be at least 2 characters.',
+        noiDungDai: 'Message must be 5000 characters or fewer.',
+        nutDangGui: 'Sending...',
+        dangGui: 'Sending your message...',
+        quaNhieu: 'Too many messages have been sent recently, so yours could not be sent right now. Your text is still here. Please try again in a few minutes, or ',
+        loiChung: 'Could not send your message right now. Your text is still here. Please try again in a few minutes, or ',
+        hetGio: 'The request timed out, so your message may not have gone through. Your text is still here. Please try again, or ',
+        loiMang: 'Could not send your message due to a network error. Your text is still here. Please check your connection and try again, or '
+      };
+    }
+    return {
+      thanhCong: 'Tôi đã nhận lời nhắn của bạn và sẽ trả lời qua email sớm.',
+      moEmail: 'mở email điền sẵn',
+      hoacZalo: ' hay nhắn ',
+      thieuThongTin: 'Bạn điền giúp họ tên, email hợp lệ và nội dung nhé.',
+      tenQuaDai: 'Họ và tên không vượt quá 100 ký tự.',
+      emailSai: 'Email chưa đúng định dạng, bạn kiểm tra lại giúp tôi.',
+      thieuChuDe: 'Bạn chọn giúp chủ đề trao đổi.',
+      noiDungNgan: 'Nội dung cần có ít nhất 2 ký tự.',
+      noiDungDai: 'Nội dung không vượt quá 5000 ký tự.',
+      nutDangGui: 'Đang gửi...',
+      dangGui: 'Đang gửi lời nhắn của bạn...',
+      quaNhieu: 'Hiện có khá nhiều lời nhắn được gửi trong thời gian ngắn nên lời nhắn của bạn chưa gửi được. Nội dung bạn gõ vẫn còn nguyên, bạn có thể thử lại sau ít phút, hoặc ',
+      loiChung: 'Chưa gửi được lời nhắn lúc này. Nội dung bạn gõ vẫn còn nguyên, bạn có thể thử lại sau ít phút, hoặc ',
+      hetGio: 'Chờ quá lâu chưa có phản hồi nên chưa chắc lời nhắn đã tới. Nội dung vẫn còn nguyên, bạn có thể thử lại, hoặc ',
+      loiMang: 'Chưa gửi được lời nhắn lúc này do lỗi kết nối. Nội dung bạn gõ vẫn còn nguyên, bạn kiểm tra mạng rồi thử lại, hoặc '
+    };
+  }
+
+  // Lấy chữ hiển thị của lựa chọn chủ đề (dùng cho tiêu đề email dự phòng ở bản Anh)
+  function layNhanChuDe(macDinh) {
+    if (oChuDe.tagName === 'SELECT') {
+      var opt = oChuDe.options && oChuDe.selectedIndex >= 0 ? oChuDe.options[oChuDe.selectedIndex] : null;
+      var txt = opt ? (opt.textContent || '').trim() : '';
+      return txt || macDinh;
+    }
+    var radio = form.querySelector('input[name="topic"]:checked');
+    if (radio) {
+      var nhanEl = (radio.labels && radio.labels[0]) || (radio.closest ? radio.closest('label') : null);
+      var nhan = nhanEl ? (nhanEl.textContent || '').trim() : '';
+      return nhan || macDinh;
+    }
+    return macDinh;
+  }
 
   function xoaTrangThai() {
     while (status.firstChild) status.removeChild(status.firstChild);
@@ -38,14 +98,14 @@
     return 'mailto:longntswin@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
-  function hienLoiKemDuPhong(moDau, linkMailto) {
+  function hienLoiKemDuPhong(moDau, linkMailto, tb) {
     status.hidden = false;
     status.className = 'form-status la-loi';
     xoaTrangThai();
 
     var aMail = document.createElement('a');
     aMail.href = linkMailto;
-    aMail.textContent = 'mở email điền sẵn';
+    aMail.textContent = tb.moEmail;
 
     var aZalo = document.createElement('a');
     aZalo.href = 'https://zalo.me/0905112095';
@@ -55,7 +115,7 @@
 
     status.appendChild(document.createTextNode(moDau));
     status.appendChild(aMail);
-    status.appendChild(document.createTextNode(' hay nhắn '));
+    status.appendChild(document.createTextNode(tb.hoacZalo));
     status.appendChild(aZalo);
     status.appendChild(document.createTextNode('.'));
   }
@@ -63,11 +123,12 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (dangGui) return;
+    var tb = chuoiForm();
 
     // Ô bẫy máy gửi rác: nếu có chữ thì báo như thành công nhưng không gửi đi
     if (oBay && oBay.value !== '') {
       oNoiDung.value = '';
-      datTrangThai(TB_THANH_CONG, 'ok');
+      datTrangThai(tb.thanhCong, 'ok');
       return;
     }
 
@@ -77,7 +138,7 @@
     var noiDung = (oNoiDung.value || '').trim();
 
     if (!form.checkValidity() || !hoTen || !email || !noiDung) {
-      datTrangThai('Bạn điền giúp họ tên, email hợp lệ và nội dung nhé.', 'loi');
+      datTrangThai(tb.thieuThongTin, 'loi');
       var dauLoi = form.querySelector(':invalid');
       if (dauLoi) dauLoi.focus();
       else if (!hoTen) oTen.focus();
@@ -86,36 +147,37 @@
       return;
     }
     if (hoTen.length > 100) {
-      datTrangThai('Họ và tên không vượt quá 100 ký tự.', 'loi');
+      datTrangThai(tb.tenQuaDai, 'loi');
       oTen.focus();
       return;
     }
     if (email.length < 3 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      datTrangThai('Email chưa đúng định dạng, bạn kiểm tra lại giúp tôi.', 'loi');
+      datTrangThai(tb.emailSai, 'loi');
       oEmail.focus();
       return;
     }
     if (chuDe.length < 1 || chuDe.length > 100) {
-      datTrangThai('Bạn chọn giúp chủ đề trao đổi.', 'loi');
-      oChuDe.focus();
+      datTrangThai(tb.thieuChuDe, 'loi');
+      if (oChuDe.focus) oChuDe.focus();
       return;
     }
     if (noiDung.length < 2) {
-      datTrangThai('Nội dung cần có ít nhất 2 ký tự.', 'loi');
+      datTrangThai(tb.noiDungNgan, 'loi');
       oNoiDung.focus();
       return;
     }
     if (noiDung.length > 5000) {
-      datTrangThai('Nội dung không vượt quá 5000 ký tự.', 'loi');
+      datTrangThai(tb.noiDungDai, 'loi');
       oNoiDung.focus();
       return;
     }
 
-    var linkMailto = taoLinkMailto(chuDe, hoTen, email, noiDung);
+    var chuDeEmail = laTrangTiengAnh() ? layNhanChuDe(chuDe) : chuDe;
+    var linkMailto = taoLinkMailto(chuDeEmail, hoTen, email, noiDung);
     dangGui = true;
     nutGui.disabled = true;
-    nutGui.textContent = 'Đang gửi...';
-    datTrangThai('Đang gửi lời nhắn của bạn...', '');
+    nutGui.textContent = tb.nutDangGui;
+    datTrangThai(tb.dangGui, '');
 
     var boHuy = typeof AbortController === 'function' ? new AbortController() : null;
     var henGio = boHuy ? window.setTimeout(function () { boHuy.abort(); }, THOI_HAN_MS) : null;
@@ -139,35 +201,23 @@
       .then(function (phanHoi) {
         if (phanHoi.ok) {
           oNoiDung.value = '';
-          datTrangThai(TB_THANH_CONG, 'ok');
+          datTrangThai(tb.thanhCong, 'ok');
           return;
         }
         return phanHoi.json().catch(function () { return null; }).then(function (duLieuLoi) {
           var thongDiepLoi = duLieuLoi && typeof duLieuLoi.message === 'string' ? duLieuLoi.message : '';
           if (thongDiepLoi.indexOf('qua-nhieu') !== -1) {
-            hienLoiKemDuPhong(
-              'Hiện có khá nhiều lời nhắn được gửi trong thời gian ngắn nên lời nhắn của bạn chưa gửi được. Nội dung bạn gõ vẫn còn nguyên, bạn có thể thử lại sau ít phút, hoặc ',
-              linkMailto
-            );
+            hienLoiKemDuPhong(tb.quaNhieu, linkMailto, tb);
           } else {
-            hienLoiKemDuPhong(
-              'Chưa gửi được lời nhắn lúc này. Nội dung bạn gõ vẫn còn nguyên, bạn có thể thử lại sau ít phút, hoặc ',
-              linkMailto
-            );
+            hienLoiKemDuPhong(tb.loiChung, linkMailto, tb);
           }
         });
       })
       .catch(function (loi) {
         if (loi && loi.name === 'AbortError') {
-          hienLoiKemDuPhong(
-            'Chờ quá lâu chưa có phản hồi nên chưa chắc lời nhắn đã tới. Nội dung vẫn còn nguyên, bạn có thể thử lại, hoặc ',
-            linkMailto
-          );
+          hienLoiKemDuPhong(tb.hetGio, linkMailto, tb);
         } else {
-          hienLoiKemDuPhong(
-            'Chưa gửi được lời nhắn lúc này do lỗi kết nối. Nội dung bạn gõ vẫn còn nguyên, bạn kiểm tra mạng rồi thử lại, hoặc ',
-            linkMailto
-          );
+          hienLoiKemDuPhong(tb.loiMang, linkMailto, tb);
         }
       })
       .then(function () {
@@ -181,7 +231,7 @@
 
 // Trang Giới thiệu: thu gọn danh sách dài, bấm nút để xem hết.
 // soHien: số mục hiện sẵn; chiDienThoai: chỉ thu gọn ở màn hình nhỏ.
-function thuGon(khung, soHien, chu, chiDienThoai) {
+function thuGon(khung, soHien, chu, chiDienThoai, chuAnh) {
   if (!khung) return;
   var an = Array.prototype.slice.call(khung.children, soHien);
   if (!an.length) return;
@@ -190,7 +240,12 @@ function thuGon(khung, soHien, chu, chiDienThoai) {
   var nut = document.createElement('button');
   nut.type = 'button';
   nut.className = 'btn btn-light nut-xem-them' + (chiDienThoai ? ' chi-dt' : '');
-  nut.textContent = 'Xem thêm ' + an.length + ' ' + chu;
+  if (laTrangTiengAnh() && chuAnh) {
+    var danhTu = an.length === 1 ? chuAnh[0] : chuAnh[1];
+    nut.textContent = 'Show ' + an.length + ' more ' + danhTu;
+  } else {
+    nut.textContent = 'Xem thêm ' + an.length + ' ' + chu;
+  }
   function moHet(dua) {
     an.forEach(function (el) { el.classList.remove(lop); });
     nut.remove();
@@ -204,7 +259,7 @@ function thuGon(khung, soHien, chu, chiDienThoai) {
   khung.insertAdjacentElement('afterend', nut);
   return moHet;
 }
-thuGon(document.querySelector('.certs ul'), 3, 'chứng chỉ', true);
+thuGon(document.querySelector('.certs ul'), 3, 'chứng chỉ', true, ['certificate', 'certificates']);
 
 // Trang Giới thiệu: lọc ảnh + xem ảnh lớn
 (function () {
@@ -213,7 +268,7 @@ thuGon(document.querySelector('.certs ul'), 3, 'chứng chỉ', true);
   var figures = Array.prototype.slice.call(gallery.querySelectorAll('figure'));
   var filter = document.querySelector('[data-filter="gallery"]');
   var chips = filter.querySelectorAll('.chip');
-  var moHetAnh = thuGon(gallery, 7, 'ảnh', false);
+  var moHetAnh = thuGon(gallery, 7, 'ảnh', false, ['photo', 'photos']);
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
@@ -245,15 +300,16 @@ thuGon(document.querySelector('.certs ul'), 3, 'chứng chỉ', true);
     else if (e.key === 'ArrowLeft') show(idx - 1);
   }
   function open(fig) {
+    var laAnh = laTrangTiengAnh();
     box = document.createElement('div');
     box.className = 'lightbox';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', 'Xem ảnh');
+    box.setAttribute('aria-label', laAnh ? 'View photo' : 'Xem ảnh');
     box.innerHTML = '<img alt=""><p></p>' +
-      '<button type="button" class="lb-close" aria-label="Đóng">×</button>' +
-      '<button type="button" class="lb-prev" aria-label="Ảnh trước">‹</button>' +
-      '<button type="button" class="lb-next" aria-label="Ảnh sau">›</button>';
+      '<button type="button" class="lb-close" aria-label="' + (laAnh ? 'Close' : 'Đóng') + '">×</button>' +
+      '<button type="button" class="lb-prev" aria-label="' + (laAnh ? 'Previous photo' : 'Ảnh trước') + '">‹</button>' +
+      '<button type="button" class="lb-next" aria-label="' + (laAnh ? 'Next photo' : 'Ảnh sau') + '">›</button>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) { if (e.target === box) close(); });
     box.querySelector('.lb-close').addEventListener('click', close);

@@ -3,6 +3,10 @@
   var buttons = document.querySelectorAll('[data-copy-target]');
   if (!buttons.length) return;
 
+  function laTrangTiengAnh() {
+    return (document.documentElement.lang || '').trim().toLowerCase().split('-')[0] === 'en';
+  }
+
   var live = document.getElementById('copy-status');
   if (!live) {
     live = document.createElement('div');
@@ -48,9 +52,9 @@
     if (btn._copyTimer) {
       window.clearTimeout(btn._copyTimer);
     }
-    btn.textContent = 'Đã chép';
+    btn.textContent = laTrangTiengAnh() ? 'Copied' : 'Đã chép';
     btn.classList.add('is-copied');
-    announce('Đã chép câu lệnh.');
+    announce(laTrangTiengAnh() ? 'Prompt copied.' : 'Đã chép câu lệnh.');
     btn._copyTimer = window.setTimeout(function () {
       btn.textContent = btn.dataset.originalLabel;
       btn.classList.remove('is-copied');
@@ -69,7 +73,11 @@
 
   function handleFailure(el) {
     selectText(el);
-    announce('Không chép được tự động, câu lệnh đã được bôi đen để bạn chép thủ công.');
+    announce(
+      laTrangTiengAnh()
+        ? 'Could not copy automatically. The prompt is selected so you can copy it manually.'
+        : 'Không chép được tự động, câu lệnh đã được bôi đen để bạn chép thủ công.'
+    );
   }
 
   buttons.forEach(function (btn) {
