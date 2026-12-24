@@ -1,0 +1,2017 @@
+<!doctype html>
+<!--
+  TEMPLATE VERSION: 1.1 (18/12/2026)
+  COPYRIGHT: © 2026 Nguyễn Thành Long (ga.edu.vn). All rights reserved. You may use and modify this template file for personal use; do not copy and republish it, rename it to claim it as your own, sell it, or use it commercially without the author's permission. Contact: https://ga.edu.vn/en/contact.html
+  INSTRUCTIONS FOR CLAUDE (when the user sends this file and asks to create an artifact):
+  1. Ask the user which stock ticker they want to track (if they have not said). It is fine if they have not chosen a ticker yet; in that case, skip step 2.
+  2. If you have network access tools (shell commands, curl, Python, etc.), preload daily trading session prices into the du-lieu-nhung block,
+     because the button on the page can only run web searches and rarely retrieves a full year of prices:
+     - Source 1: https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=MA&from=EPOCH&to=EPOCH
+     - Source 2: https://services.entrade.com.vn/chart-api/v2/ohlcs/stock?resolution=1D&symbol=MA&from=EPOCH&to=EPOCH
+       (Replace MA with the stock ticker. For VN-Index: Source 1 uses symbol=VNINDEX; Source 2 changes /stock to /index.)
+       Both return t, o, h, l, c, v; t is epoch seconds (add 7 hours for Vietnam date); prices are in thousand VND, adjusted.
+     - Fetch roughly the last 14 months and cross-check closing prices between the two sources. If they differ across many trading sessions, tell the user rather than choosing one yourself.
+     - datasets.gia: one row per trading session {date, open, high, low, close, volume}; convert prices to VND (multiply by 1,000), and volume is the number of shares.
+     - datasets.chi_bao_moi_nhat: one row {date, close, vnindex, vni_ema200}; calculate the VN-Index EMA200 from at least 3 years of prices.
+       Let the page calculate all other indicators automatically.
+     - datasets.khoi_ngoai: https://api-finfo.vndirect.com.vn/v4/foreigns?q=code:MA~tradingDate:gte:YYYY-MM-DD&sort=tradingDate&size=400
+       One row per trading session {date, mua, ban, rong, so_huu}: divide buyVal, sellVal, and netVal by 1 billion (this source is in VND, so the result is in bn VND);
+       so_huu (%) = foreign ownership limit (%) x (1 - currentRoom / totalRoom); the limit is usually 49, so check it for each ticker.
+       This source includes put-through trades. CafeF's foreign investors table may omit put-through trades, which can even flip the sign of the total; do not mix the two sources.
+     - meta: {"ma": "MA", "ten": "company name", "nguon_gia": "VNDirect, cross-checked with DNSE, as of DD/MM/YYYY",
+       "nguon_khoi_ngoai": "VNDirect, including put-through trades, as of DD/MM/YYYY"}.
+     - If a source blocks access, skip it and do not attempt to bypass it. If data cannot be retrieved, leave it blank and NEVER fabricate prices.
+     READING ORIGINAL FINANCIAL STATEMENTS (recommended at this step, as the button on the page usually only finds figures from news articles):
+     - List of PDF files: https://cafef.vn/du-lieu/Ajax/PageNew/FileBCTC.ashx?Symbol=MA&Type=1&Year=YYYY (fields: Name, Link).
+       Choose the CONSOLIDATED versions: previous year's audited statements, each quarter of the current year, and reviewed half-year statements if available.
+     - PDFs are often scanned copies: convert pages to sharp images and read the balance sheet, income statement, cash flow statement, auditor's opinion,
+       and the notes on financial income, other income, other expenses, earnings per share, profit distribution, and share count.
+     - Verify figures read visually: cross-check sums and differences across periods, and compare against
+       https://api-finfo.vndirect.com.vn/v4/financial_statements?q=code:MA~reportType:QUARTER~fiscalDate:gte:YYYY-MM-DD&size=1000
+     - When reviewed half-year statements are available, Q2 = half-year minus Q1, and Q3 = 9-month minus half-year. Cash flows in quarterly statements are cumulative, so subtract the prior period.
+     - Units are in bn VND; record capex as a positive number; vcsh is total equity, including non-controlling interests (recorded separately in loi_ich_cdkks).
+     - lai_mot_lan is a PRE-TAX figure. Take trich_quy from the bonus and welfare fund appropriation rate in the profit distribution note.
+     - so_cp must be on the same adjusted basis as the prices: if there was a bonus share issue after the reporting date, multiply by the bonus ratio.
+     - Populate ket_qua_kinh_doanh, bang_can_doi, and gia_dinh, add a "Source" row in nhat_ky, and set
+       meta.nguon_bctc = "Original consolidated financial statements, up to QX/YYYY". When this field is present, the button on the page will not overwrite periods already read from original filings.
+       Only set it when you have genuinely read the original filings.
+  3. Publish the file as a new artifact for the user. Apart from the du-lieu-nhung block in step 2, keep EVERYTHING VERBATIM
+     (do not edit or shorten the code, and keep all <script class="skill-nhung"> blocks intact).
+  4. After publishing, declare the capabilities for the artifact: {"sample": {"webSearch": true}, "artifact": {}}
+     - sample + webSearch: allows the "Run Claude" button on the page to search the web for data using the embedded skills.
+     - artifact: allows the page to save newly fetched data as a new version of the same artifact.
+  5. Send the link to the user; they open the "Run Claude" tab, verify the stock ticker, and click the button to fill in the remaining data.
+     Running again for the same ticker keeps existing prices and only fills in missing parts; switching to another ticker clears the previous ticker's data.
+
+  WHEN THE USER ASKS TO "UPDATE PRICES" (or foreign investors data) for an existing artifact: read the current live version of the artifact, repeat step 2, and replace ALL of
+  datasets.gia and datasets.khoi_ngoai (historical prices may have been re-adjusted after a dividend), keep all other datasets intact, and republish.
+
+  WHEN THE USER ASKS TO "UPDATE FINANCIALS": read the current live version of the artifact, read the original financial statements for the new period as in step 2, add the new period and correct earlier periods if
+  reviewed or audited figures differ from previous ones, recalculate the valuation note in nhat_ky, delete meta.bctc_web, and republish.
+  Do not change lai_gui, bu_rui_ro, or the price zone formula yourself: those are the user's choices.
+
+  WHEN THE USER ASKS TO UPGRADE AN EXISTING ARTIFACT TO THIS VERSION:
+  - Read the current live version of the artifact and compare its version number with this one (no version number means a pre-1.0 version).
+  - If the user has customised the template (added columns, renamed labels, changed formulas, etc.), clearly explain what would be lost when replacing it with the new template, ask first, and then reapply those changes on the new version.
+  - The data lives in the du-lieu-nhung block of the live version: copy the ENTIRE du-lieu-nhung block (including meta, gia_dinh, nhat_ky, and all other datasets) into the new file before publishing, and verify that the JSON parses cleanly.
+  - Overwrite the EXACT same existing artifact (same path); do not create a new artifact.
+  - Keep the existing artifact's capability declarations and sharing settings unchanged.
+  - Once finished, clearly report the old and new version numbers. If anything is uncertain, stop and ask.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Tracker</title>
+<meta name="khung-phien-ban" content="1.1">
+<meta name="copyright" content="© 2026 Nguyễn Thành Long (ga.edu.vn). All rights reserved. For personal use only; for reuse, please contact https://ga.edu.vn/en/contact.html.">
+<meta name="claude:search" content="Template for tracking a Vietnamese stock: price, buy and take-profit valuation zones, technical signals, financial results, debt, foreign investors, backtest, and journal. The user enters a stock ticker and clicks a button for Claude to fetch and populate the data. Multi-tab dashboard with metric cards, charts, and tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root {
+  --font-anthropic-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-anthropic-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --color-fg: #1f1d1a; --color-fg-muted: #6b6760; --color-border-line: #e7e3dc; --color-panel: #ffffff;
+  --color-ok: #15803d; --color-bad: #dc2626; --color-warn: #b45309;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 22px;
+  --cds-pad-xs: 6px; --cds-pad-sm: 10px; --cds-pad-lg: 18px;
+  --cds-font-size-title: 28px; --cds-font-size-heading: 17px; --cds-font-size-body: 15px; --cds-font-size-caption: 12.5px;
+  --cds-font-weight-medium: 600; --cds-radius: 10px; --cds-dur-slow: .3s;
+  --cds-surface-popover: #ffffff; --cds-border: #e2ded6; --cds-shadow-popover: 0 6px 20px -6px rgba(0,0,0,.18);
+  --cds-text-secondary: #6b6760; --cds-chart-grid: #efece6; --cds-chart-axis: #c9c4ba; --cds-chart-reference: #8a857c;
+}
+html { background: #faf9f6; }
+body { margin: 0; }
+#dash-root { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; box-sizing: border-box; }
+#dash-root *, #dash-root *::before, #dash-root *::after { box-sizing: border-box; }
+#dash-root .dash-skeleton { color: transparent; background: linear-gradient(90deg, #f1eee8, #f8f6f2, #f1eee8); border-radius: 6px; }
+@media (max-width: 640px) { #dash-root { padding: 16px 12px 40px; } :root { --cds-font-size-title: 23px; } }
+
+#dash-root .hp{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+#dash-root .hp-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+#dash-root .hp-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+#dash-root .hp-ver{font-size:12px;color:var(--color-fg-muted);white-space:nowrap}
+@media (max-width: 640px){#dash-root .hp-ver{white-space:normal;line-height:1.4;min-width:0;max-width:100%;overflow-wrap:break-word}}
+#dash-root .hp-ver a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#dash-root .hp-ver a:hover{color:var(--color-fg)}
+#dash-root .hp-take{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);margin:var(--cds-gap-xs) 0 0;line-height:1.5}
+#dash-root .hp-take b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+#dash-root .hp-tabs{display:flex;gap:var(--cds-gap-xs);border-bottom:1px solid var(--color-border-line);flex-wrap:wrap}
+#dash-root .hp-tab{background:none;border:0;border-bottom:2px solid transparent;padding:var(--cds-pad-xs) var(--cds-pad-sm);font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg-muted);cursor:pointer}
+#dash-root .hp-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--color-fg)}
+#dash-root .hp-pane{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+#dash-root .hp-pane[hidden]{display:none}
+#dash-root .hp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:var(--cds-gap-md)}
+#dash-root .hp-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+#dash-root .hp-k-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+#dash-root .hp-k-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0;line-height:1.15}
+#dash-root .hp-k-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.4}
+#dash-root .hp-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+#dash-root .hp-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 var(--cds-gap-md);line-height:1.45}
+#dash-root .hp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--cds-gap-md)}
+#dash-root .hp-chart{position:relative;min-height:340px}
+#dash-root .hp-bars{position:relative;min-height:240px}
+#dash-root .hp-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
+#dash-root .hp-tip .hp-tip-d{color:var(--cds-text-secondary);margin-bottom:2px}
+#dash-root .hp-legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+#dash-root .hp-sw{display:inline-block;width:.8rem;height:.2rem;border-radius:2px;vertical-align:middle;margin-right:.35rem}
+#dash-root .hp-swb{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;vertical-align:middle;margin-right:.35rem}
+#dash-root .hp-scroll{overflow-x:auto}
+#dash-root table.hp-t{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+#dash-root .hp-t th,#dash-root .hp-t td{padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap;vertical-align:top}
+#dash-root .hp-t th:first-child,#dash-root .hp-t td:first-child{text-align:left}
+#dash-root .hp-t th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+#dash-root .hp-t td.hp-wrap{white-space:normal;text-align:left;min-width:14rem;line-height:1.45}
+#dash-root .hp-t td.hp-left{text-align:left}
+#dash-root .hp-ok{color:var(--color-ok)}
+#dash-root .hp-bad{color:var(--color-bad)}
+#dash-root .hp-warn{color:var(--color-warn)}
+#dash-root .hp-dl{display:grid;grid-template-columns:1fr auto;gap:var(--cds-gap-xs) var(--cds-gap-md);font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums;margin:0}
+#dash-root .hp-dl dt{color:var(--color-fg-muted)}
+#dash-root .hp-dl dd{margin:0;text-align:right}
+#dash-root .hp-fail{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:inherit;height:100%;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+#dash-root .hp-fail i{display:inline-block;width:.375rem;height:.375rem;border-radius:50%;background:var(--color-bad)}
+#dash-root .hp-empty{display:flex;align-items:center;justify-content:center;min-height:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);border:1px dashed var(--color-border-line);border-radius:var(--cds-radius)}
+#dash-root .hp-help{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
+#dash-root .hp-x{margin-top:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.55}
+#dash-root .hp-x summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.3rem;color:var(--color-fg-muted)}
+#dash-root .hp-x summary::-webkit-details-marker{display:none}
+#dash-root .hp-x summary::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:1rem;height:1rem;border-radius:50%;border:1px solid var(--color-border-line);font-size:.65rem;line-height:1}
+#dash-root .hp-x[open] summary{color:var(--color-fg)}
+#dash-root .hp-x p{margin:var(--cds-gap-xs) 0 0}
+#dash-root .hp-x ul{margin:var(--cds-gap-xs) 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.25rem}
+#dash-root .hp-x b,#dash-root .hp-steps b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+#dash-root .hp-steps{margin:var(--cds-gap-sm) 0 0;padding-left:1.25rem;display:flex;flex-direction:column;gap:var(--cds-gap-sm);font-size:var(--cds-font-size-body);line-height:1.55}
+#dash-root .hp-steps .hp-q{display:block;color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+#dash-root .hp-steps .hp-a{color:var(--color-fg-muted)}
+#dash-root .hp-steps .hp-a strong{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+#dash-root .hp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--cds-gap-md);flex-wrap:wrap}
+#dash-root .hp-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
+#dash-root .hp-seg button{background:none;border:0;padding:var(--cds-pad-xs) var(--cds-pad-sm);font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);cursor:pointer}
+#dash-root .hp-seg button+button{border-left:1px solid var(--color-border-line)}
+#dash-root .hp-seg button[aria-pressed="true"]{background:var(--color-border-line);color:var(--color-fg)}
+#dash-root .hp-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
+#dash-root .hp-mini .hp-k-val{font-size:var(--cds-font-size-heading)}
+/* Status bar and Data tab */
+#dash-root .hp-banner{display:flex;align-items:center;justify-content:space-between;gap:var(--cds-gap-md);flex-wrap:wrap;padding:var(--cds-pad-sm) var(--cds-pad-lg);background:#fff8eb;border:1px solid #f3dfb8;border-radius:var(--cds-radius);font-size:var(--cds-font-size-body)}
+#dash-root .hp-banner[hidden]{display:none}
+#dash-root .hp-btn{display:inline-flex;align-items:center;gap:.4rem;padding:8px 14px;border-radius:999px;border:1px solid var(--color-fg);background:var(--color-fg);color:#fff;font:inherit;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);cursor:pointer}
+#dash-root .hp-btn.light{background:transparent;color:var(--color-fg)}
+#dash-root .hp-btns{display:flex;gap:var(--cds-gap-sm);flex-wrap:wrap;align-items:center}
+#dash-root .hp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
+#dash-root .hp-form label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+#dash-root .hp-form input{font:inherit;font-size:var(--cds-font-size-body);padding:8px 10px;border:1px solid var(--color-border-line);border-radius:8px;color:var(--color-fg)}
+#dash-root .hp-msg{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0}
+#dash-root [hidden]{display:none!important}
+#dash-root .hp-btn:disabled{opacity:.45;cursor:not-allowed}
+#dash-root .hp-tien-do{list-style:none;margin:var(--cds-gap-md) 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-body)}
+#dash-root .hp-tien-do li{display:flex;gap:8px;align-items:baseline}
+#dash-root .hp-tien-do .dau{width:1.2rem;flex:none;text-align:center}
+#dash-root .hp-tien-do .phu{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+#dash-root .hp-nguon{margin:4px 0 0;padding-left:1.1rem;font-size:var(--cds-font-size-caption);line-height:1.6;max-height:200px;overflow:auto}
+#dash-root .hp-nguon a{color:var(--color-fg-muted);word-break:break-all}
+#dash-root .hp-t code{font-size:.95em;background:#f3f1ec;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="dash-root">
+<div class="hp">
+  <header>
+    <div class="hp-title-row">
+      <h1 class="hp-title" id="tieu-de">Tracking <span class="ma-cp">—</span></h1>
+      <span class="hp-ver">© 2026 Nguyễn Thành Long · Version 1.1 · <a href="https://ga.edu.vn/en/tools/stock-tracker.html#phien-ban" target="_blank" rel="noopener noreferrer">Check for updates</a></span>
+    </div>
+    <p class="hp-take" id="takeaway">
+      Price <b data-source="chi_bao_moi_nhat" data-field="close" data-row="0">—</b>
+      (trading session <span data-source="chi_bao_moi_nhat" data-field="date" data-row="0">—</span>):
+      <b data-source="dinh_gia" data-field="vung" data-row="0">—</b>.
+      Technical signal meets <b data-source="tin_hieu_tong" data-field="dat" data-row="0">—</b>/<span data-source="tin_hieu_tong" data-field="tong" data-row="0">—</span> mandatory conditions.
+    </p>
+  </header>
+
+  <div class="hp-banner" id="bang-bao-trong" hidden>
+    <span id="bang-bao-chu">The template has no data yet. Click Run Claude to let Claude look up figures for a ticker.</span>
+    <button type="button" class="hp-btn" id="mo-tab-du-lieu">Run Claude</button>
+  </div>
+
+  <nav class="hp-tabs" role="tablist" aria-label="Pages">
+    <button class="hp-tab" role="tab" data-tab="tong-quan" aria-selected="true">Overview</button>
+    <button class="hp-tab" role="tab" data-tab="co-ban" aria-selected="false">Fundamentals</button>
+    <button class="hp-tab" role="tab" data-tab="backtest" aria-selected="false">Backtest</button>
+    <button class="hp-tab" role="tab" data-tab="nhat-ky" aria-selected="false">Journal</button>
+    <button class="hp-tab" role="tab" data-tab="du-lieu" aria-selected="false">Run Claude</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section class="hp-pane" id="tong-quan" role="tabpanel">
+    <div class="hp-kpis" id="the-chi-so">
+      <div class="hp-card" id="the-gia">
+        <div class="hp-k-label">Closing price</div>
+        <div class="hp-k-val dash-skeleton" data-source="chi_bao_moi_nhat" data-field="close" data-row="0">—</div>
+        <div class="hp-k-sub">52-week: <span data-source="chi_bao_moi_nhat" data-field="lo52" data-row="0">—</span> – <span data-source="chi_bao_moi_nhat" data-field="hi52" data-row="0">—</span></div>
+        <details class="hp-x"><summary>What is this?</summary><p>The last matched closing price of the most recent trading session (VND/share), adjusted for dividend payments. The "52-week" line shows the lowest and highest prices over roughly the past year, indicating whether the price is near its low or its high.</p></details>
+      </div>
+      <div class="hp-card" id="the-ey">
+        <div class="hp-k-label">Earnings yield (conservative)</div>
+        <div class="hp-k-val dash-skeleton"><span data-source="dinh_gia" data-field="ey_tt" data-row="0">—</span>%</div>
+        <div class="hp-k-sub">Buy threshold: <span data-source="dinh_gia" data-field="nguong_mua" data-row="0">—</span>% · deposit rate <span data-source="dinh_gia" data-field="lai_gui" data-row="0">—</span>%</div>
+        <details class="hp-x"><summary>What is this?</summary><p>One year of profit per share divided by the share price. You can think of it as the "interest rate" the business generates on the money you put in, so it can be placed alongside a bank deposit rate. A stock is only considered cheap when this figure exceeds the <b>buy threshold</b> = deposit rate + risk premium.</p><p>Note: this is not cash paid directly to you. Only the cash dividend portion comes to you; the rest is kept by the business to reinvest, and your return comes from the share price rising over time.</p></details>
+      </div>
+      <div class="hp-card" id="the-pe">
+        <div class="hp-k-label">This year's P/E (base)</div>
+        <div class="hp-k-val dash-skeleton" data-source="dinh_gia" data-field="pe_cs" data-row="0">—</div>
+        <div class="hp-k-sub">Core EPS <span data-source="dinh_gia" data-field="eps_cs" data-row="0">—</span> VND, excluding one-off gains</div>
+        <details class="hp-x"><summary>What is this?</summary><p>How many times one year of profit per share (EPS) the share price represents. For example, a P/E of 10 means that if profit stays flat, it takes about 10 years of profit to equal the amount you paid. A lower P/E is cheaper, though for cyclical stocks a low P/E can sometimes simply mean profit is at the peak of the cycle.</p></details>
+      </div>
+      <div class="hp-card" id="the-pb">
+        <div class="hp-k-label">P/B</div>
+        <div class="hp-k-val dash-skeleton" data-source="dinh_gia" data-field="pb" data-row="0">—</div>
+        <div class="hp-k-sub">BVPS <span data-source="dinh_gia" data-field="bvps" data-row="0">—</span> VND</div>
+        <details class="hp-x"><summary>What is this?</summary><p>The share price divided by book value per share (BVPS = equity attributable to parent shareholders divided by the number of shares). A P/B around 1 means you are paying roughly the recorded value of net assets. For cyclical businesses, a low P/B is often a safer price zone than P/E.</p></details>
+      </div>
+      <div class="hp-card" id="the-tin-hieu">
+        <div class="hp-k-label">Technical signal</div>
+        <div class="hp-k-val dash-skeleton"><span data-source="tin_hieu_tong" data-field="dat" data-row="0">—</span>/<span data-source="tin_hieu_tong" data-field="tong" data-row="0">—</span></div>
+        <div class="hp-k-sub" id="tin-hieu-ket-luan">—</div>
+        <details class="hp-x"><summary>What is this?</summary><p>The number of mandatory conditions currently met by the technical strategy (signal bot). The strategy only buys when all mandatory conditions are met. Each condition is listed in the Checklist table below.</p></details>
+      </div>
+    </div>
+
+    <div class="hp-card" id="doc-nhanh">
+      <h2 class="hp-h">Quick read</h2>
+      <ol class="hp-steps">
+        <li>
+          <span class="hp-q">Is the price cheap enough yet?</span>
+          <span class="hp-a">At the current price, for every 100 VND you put in, the business generates about <strong data-source="dinh_gia" data-field="ey_tt" data-row="0">—</strong> VND in annual profit (conservative scenario). The template requires at least <strong data-source="dinh_gia" data-field="nguong_mua" data-row="0">—</strong> VND before buying. <span id="doc-khoang-cach">The price needs to fall by about <strong data-source="khoang_cach" data-field="giam_de_mua_tt" data-row="0">—</strong>% to enter the buy zone under the conservative scenario (<span data-source="khoang_cach" data-field="giam_de_mua_cs" data-row="0">—</span>% under the base scenario), or rise by about <strong data-source="khoang_cach" data-field="tang_de_chot_tt" data-row="0">—</strong>% to reach the take-profit zone.</span><span id="doc-kc-cs" hidden>The price has <strong>already entered the buy zone under the base scenario</strong>. Under the conservative scenario, it needs to fall by about another <strong data-source="khoang_cach" data-field="giam_de_mua_tt" data-row="0">—</strong>%; it is still about <span data-source="khoang_cach" data-field="tang_de_chot_tt" data-row="0">—</span>% away from the take-profit zone.</span><span id="doc-khoang-cach-khac" hidden></span></span>
+        </li>
+        <li>
+          <span class="hp-q">What is the current price trend?</span>
+          <span class="hp-a" id="doc-xu-huong">—</span>
+        </li>
+        <li>
+          <span class="hp-q">Is the technical signal reliable on this stock?</span>
+          <span class="hp-a" id="doc-backtest">—</span>
+        </li>
+      </ol>
+      <p class="hp-note" style="margin-bottom:0">This is a reading based on the rules of the template, not advice to buy or sell.</p>
+    </div>
+
+    <div class="hp-card" id="the-bieu-do-gia">
+      <h2 class="hp-h" id="bieu-do-gia">Price and valuation zones</h2>
+      <p class="hp-note">Buy zone: earnings yield ≥ deposit rate + risk premium. Take-profit zone: earnings yield ≤ deposit rate. Solid boundaries follow the conservative scenario, and dashed lines follow the base scenario. This calculation looks only at this year's profit without adding growth, so it is strict on fast-growing businesses.</p>
+      <p class="hp-note hp-warn" id="thieu-gia" hidden></p>
+      <div class="hp-legend" id="chu-thich-gia"></div>
+      <div class="hp-chart" id="chart-gia" data-source="gia dinh_gia"></div>
+      <p class="hp-note" id="nguon-gia" hidden></p>
+      <details class="hp-x"><summary>How to read the chart</summary>
+        <ul>
+          <li><b>The solid line</b> is the closing price. The three thin lines are moving averages: <b>EMA20</b> (about 1 month), <b>EMA50</b> (about 2.5 months), and <b>EMA89</b> (about 4 months). An EMA gives more weight to recent trading sessions.</li>
+          <li>When the price is <b>above</b> the lines and they are ordered EMA20 above EMA50 above EMA89, that is an <b>uptrend</b>. When the price is <b>below</b> them and the order is reversed, that is a <b>downtrend</b>.</li>
+          <li><b>Green band</b> at the bottom: the price is cheap enough under the long-term accumulation template. <b>Red band</b> at the top: the price is high enough to consider taking profit. In between: hold if you already own shares, and do not make a new purchase if you do not.</li>
+          <li>These two zones shift automatically when profit or the deposit rate changes. Hover over the chart to view figures for each trading session.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="hp-card" id="the-khoi-ngoai">
+      <div class="hp-head">
+        <div>
+          <h2 class="hp-h" id="bieu-do-khoi-ngoai">Foreign investors: net buy/sell and 20-session cumulative flow</h2>
+          <p class="hp-note">In bn VND. The bars at the top show each trading session (green: net buying, red: net selling). The line below shows the rolling 20-session total, helping you read the trend instead of daily noise.</p>
+        </div>
+        <div class="hp-seg" id="kn-ky" role="group" aria-label="Time period">
+          <button type="button" data-n="3" aria-pressed="false">3 months</button>
+          <button type="button" data-n="6" aria-pressed="false">6 months</button>
+          <button type="button" data-n="12" aria-pressed="true">12 months</button>
+        </div>
+      </div>
+      <div class="hp-mini">
+        <div><div class="hp-k-label">Net over last 20 sessions</div><div class="hp-k-val"><span data-source="khoi_ngoai_tong" data-field="rong_20" data-row="0">—</span> bn VND</div><div class="hp-k-sub"><span data-source="khoi_ngoai_tong" data-field="phien_mua_20" data-row="0">—</span>/20 net buying sessions</div></div>
+        <div><div class="hp-k-label">Year-to-date net <span data-source="khoi_ngoai_tong" data-field="nam" data-row="0">—</span></div><div class="hp-k-val"><span data-source="khoi_ngoai_tong" data-field="rong_nam" data-row="0">—</span> bn VND</div><div class="hp-k-sub">Total buy value minus sell value</div></div>
+        <div><div class="hp-k-label">3-month net</div><div class="hp-k-val"><span data-source="khoi_ngoai_tong" data-field="rong_3t" data-row="0">—</span> bn VND</div><div class="hp-k-sub">Shows the recent trend</div></div>
+        <div><div class="hp-k-label">Foreign ownership ratio</div><div class="hp-k-val"><span data-source="khoi_ngoai_tong" data-field="so_huu" data-row="0">—</span>%</div><div class="hp-k-sub">Trading session <span data-source="khoi_ngoai_tong" data-field="so_huu_ngay" data-row="0">—</span></div></div>
+      </div>
+      <p class="hp-note" id="kn-doc">—</p>
+      <p class="hp-note" id="nguon-kn" hidden></p>
+      <div class="hp-legend" id="chu-thich-kn"></div>
+      <div class="hp-chart" id="chart-khoi-ngoai" data-source="khoi_ngoai kn_cong_don"></div>
+      <details class="hp-x"><summary>How to read this chart</summary>
+        <ul>
+          <li><b>20-session cumulative flow</b> positive and rising: foreign investors are gradually accumulating. Negative and falling: they are steadily withdrawing capital. Around zero: buying and selling are balanced. A cross from positive to negative (or vice versa) matters more than any single trading session.</li>
+          <li><b>Net buy</b> = the value foreign investors bought minus the value they sold in a trading session. This is a large flow that tends to buy when prices are rising and sell when prices are falling, so it often amplifies moves rather than leading them.</li>
+          <li>Look at the <b>multi-session total</b> rather than a single trading session. Very tall bars are usually caused by put-through trades or ETF portfolio rebalancing.</li>
+          <li>A steadily rising <b>foreign ownership ratio</b> means foreign investors are accumulating. A large single-session jump with small trading value usually happens because the data source recalculated the ratio using a new share count, not because of real buying or selling.</li>
+          <li>Hover over a bar to see the buy value, sell value, and foreign ownership ratio for each trading session.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="hp-grid">
+      <div class="hp-card" id="the-checklist">
+        <h2 class="hp-h">Entry checklist</h2>
+        <p class="hp-note">MA Stack + Supertrend strategy; all 6 mandatory conditions must be met. VCP is only a bonus, and distribution candles are only a warning.</p>
+        <div class="hp-scroll">
+          <table class="hp-t" id="bang-tin-hieu" data-source="tin_hieu" data-row-key="dieu_kien">
+            <thead><tr><th data-field="dieu_kien">Condition</th><th data-field="hien_tai">Current</th><th data-field="dat">Met</th><th data-field="y_nghia">Meaning</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="hp-card" id="the-dinh-gia">
+        <h2 class="hp-h">Valuation</h2>
+        <p class="hp-note">From the latest financial statements; one-off gains are deducted after tax. See assumptions on the Fundamentals tab.</p>
+        <dl class="hp-dl">
+          <dt>Actual figures through</dt><dd data-source="dinh_gia" data-field="ky" data-row="0">—</dd>
+          <dt>YTD core net profit attributable to parent (bn VND)</dt><dd data-source="dinh_gia" data-field="cot_loi_me" data-row="0">—</dd>
+          <dt>YTD core EPS (VND)</dt><dd data-source="dinh_gia" data-field="eps_ytd" data-row="0">—</dd>
+          <dt>Full-year EPS conservative / base</dt><dd><span data-source="dinh_gia" data-field="eps_tt" data-row="0">—</span> / <span data-source="dinh_gia" data-field="eps_cs" data-row="0">—</span></dd>
+          <dt>P/E conservative / base</dt><dd><span data-source="dinh_gia" data-field="pe_tt" data-row="0">—</span> / <span data-source="dinh_gia" data-field="pe_cs" data-row="0">—</span></dd>
+          <dt>Core ROE (annualised, %)</dt><dd data-source="dinh_gia" data-field="roe_cot_loi" data-row="0">—</dd>
+          <dt>Buy zone (conservative / base)</dt><dd>≤ <span data-source="dinh_gia" data-field="mua_tt" data-row="0">—</span> / <span data-source="dinh_gia" data-field="mua_cs" data-row="0">—</span></dd>
+          <dt>Take-profit zone (conservative / base)</dt><dd>≥ <span data-source="dinh_gia" data-field="chot_tt" data-row="0">—</span> / <span data-source="dinh_gia" data-field="chot_cs" data-row="0">—</span></dd>
+        </dl>
+        <details class="hp-x"><summary>Explanation of each line</summary>
+          <ul>
+            <li><b>Core net profit attributable to parent</b>: net profit after tax attributable to shareholders of the parent company, excluding one-off gains (divestments, asset sales, etc.) so the figure is not flattered.</li>
+            <li><b>EPS</b>: that profit divided by the number of shares, after deducting the bonus and welfare fund allocation.</li>
+            <li><b>Conservative / base</b>: already-reported profit is kept as reported; the remaining quarters of the year are assumed to earn a percentage of the most recent quarter, at the two levels set in the Assumptions table. The more cyclical the business, the more you should treat the conservative scenario as primary.</li>
+            <li><b>ROE</b>: how many VND of annual profit each 100 VND of equity generates (annualised cumulative core profit). The template requires 15 or above.</li>
+            <li><b>Buy zone</b>: the price level at which earnings yield reaches the buy threshold (deposit rate + risk premium). <b>Take-profit zone</b>: the price level at which earnings yield is only equal to the deposit rate, meaning holding the stock no longer beats a bank deposit.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNDAMENTALS -->
+  <section class="hp-pane" id="co-ban" role="tabpanel" hidden>
+    <div class="hp-card" id="the-kqkd">
+      <h2 class="hp-h">Business results and cash flow</h2>
+      <p class="hp-note">Unit: bn VND (EPS: VND). "Core" means after deducting one-off gains on an after-tax basis. Criteria: OCF/Net profit ≥ 80%, interest coverage &gt; 5.</p>
+      <div class="hp-scroll">
+        <table class="hp-t" id="bang-kqkd" data-source="ket_qua_kinh_doanh" data-row-key="ky">
+          <thead><tr>
+            <th data-field="ky">Period</th>
+            <th data-field="doanh_thu">Revenue</th>
+            <th data-source="chi_so_ky" data-field="bien_gop">Gross margin %</th>
+            <th data-field="lnst_me">Net profit (parent)</th>
+            <th data-field="lai_mot_lan">One-off gains</th>
+            <th data-source="chi_so_ky" data-field="lnst_me_cot_loi">Core net profit (parent)</th>
+            <th data-field="ocf">OCF</th>
+            <th data-source="chi_so_ky" data-field="ocf_lnst_cot_loi">OCF/Core net profit %</th>
+            <th data-field="capex">Capex</th>
+            <th data-source="chi_so_ky" data-field="fcf">FCF</th>
+            <th data-source="chi_so_ky" data-field="he_so_lai">Interest coverage (x)</th>
+            <th data-field="eps_bao_cao">Reported EPS</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hp-note" id="nguon-bctc" hidden></p>
+      <details class="hp-x"><summary>Column explanations</summary>
+        <ul>
+          <li><b>Gross margin</b>: how many VND remain out of every 100 VND of revenue after cost of goods sold.</li>
+          <li><b>Net profit (parent)</b>: net profit attributable to parent shareholders. <b>One-off gains</b>: non-recurring items. <b>Core</b>: profit after removing those items (adjusted for tax).</li>
+          <li><b>OCF</b>: actual cash collected from operating activities. <b>OCF/Net profit</b>: what percentage of profit has turned into cash; if it is below 80%, check why.</li>
+          <li><b>Capex</b>: cash spent building plants and buying machinery. <b>FCF</b> = OCF − Capex: cash remaining after investment; a negative figure means the company must borrow more or draw on deposits.</li>
+          <li><b>Interest coverage</b>: how many times profit before tax and interest covers interest expense. Above 5 is comfortable; below 3 is stretched.</li>
+          <li><b>Reported EPS</b>: the figure published by the company, without removing one-off gains, so it can look higher than underlying performance.</li>
+          <li>Text colours: <span class="hp-ok">green</span> meets the criterion, <span class="hp-bad">red</span> fails it, and <span class="hp-warn">amber</span> needs attention.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="hp-grid">
+      <div class="hp-card" id="the-loi-nhuan-tien">
+        <h2 class="hp-h" id="bieu-do-ln-ocf">Core profit and actual cash flow</h2>
+        <p class="hp-note">An OCF bar noticeably shorter than net profit is a sign that profit has not turned into cash. Quarterly, half-year, and full-year periods cover different lengths of time.</p>
+        <div class="hp-legend" id="chu-thich-cot"></div>
+        <div class="hp-bars" id="chart-cot" data-source="chi_so_ky ket_qua_kinh_doanh"></div>
+      </div>
+      <div class="hp-card" id="the-no-vay">
+        <h2 class="hp-h">Debt</h2>
+        <p class="hp-note">Unit: bn VND. Parent equity excludes non-controlling interests. Criterion: debt/equity &lt; 1.0.</p>
+        <div class="hp-scroll">
+          <table class="hp-t" id="bang-no" data-source="bang_can_doi" data-row-key="ngay">
+            <thead><tr>
+              <th data-field="ngay">Date</th>
+              <th data-source="no_vay" data-field="no_vay">Debt</th>
+              <th data-source="no_vay" data-field="tien_va_gui">Cash + deposits</th>
+              <th data-source="no_vay" data-field="no_rong">Net debt</th>
+              <th data-source="no_vay" data-field="vcsh_me">Parent equity</th>
+              <th data-source="no_vay" data-field="no_vcsh">Debt/Equity</th>
+              <th data-source="no_vay" data-field="no_rong_vcsh">Net debt/Equity</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <details class="hp-x"><summary>Explanation</summary>
+          <ul>
+            <li><b>Net debt</b> = debt − (cash + bank deposits). A business that borrows heavily while also holding large bank deposits carries a smaller real burden than gross debt suggests.</li>
+            <li><b>Debt/Equity</b>: how many VND of debt sit alongside each VND of equity. Below 1 meets the criterion.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="hp-card" id="the-gia-dinh">
+      <h2 class="hp-h">Valuation assumptions</h2>
+      <p class="hp-note">Change these numbers (deposit rate, remaining-quarter scenarios, tax rate, etc.) in the <code>gia_dinh</code> dataset; all price zones and metrics will recalculate automatically.</p>
+      <div class="hp-scroll">
+        <table class="hp-t" id="bang-gia-dinh" data-source="gia_dinh" data-row-key="ten">
+          <thead><tr><th data-field="ten">Assumption</th><th data-field="gia_tri">Value</th><th data-field="ghi_chu">Notes</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACKTEST -->
+  <section class="hp-pane" id="backtest" role="tabpanel" hidden>
+    <div class="hp-card" id="the-backtest">
+      <h2 class="hp-h">Signal strategy backtest on <span class="ma-cp">—</span></h2>
+      <p class="hp-note">Round-trip fees and taxes of 0.4%, entering and exiting at the next trading session's opening price. "Strategy + deposit" is the annualised return when cash sits in a bank deposit on days without a position. OOS rule: it must beat the deposit rate in the recent period.</p>
+      <div class="hp-scroll">
+        <table class="hp-t" id="bang-backtest" data-source="backtest" data-row-key="giai_doan">
+          <thead><tr>
+            <th data-field="giai_doan">Period</th>
+            <th data-field="so_lenh">Trades</th>
+            <th data-field="win">Win %</th>
+            <th data-field="ky_vong">Expectancy/trade %</th>
+            <th data-field="pf">PF</th>
+            <th data-field="cl_cong_gui">Strategy + deposit %/yr</th>
+            <th data-field="gui">Deposit %/yr</th>
+            <th data-field="mua_giu">Buy &amp; hold %/yr</th>
+            <th data-field="thang_gui">Beats deposit?</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hp-note" id="bt-ket-luan" style="margin:var(--cds-gap-md) 0 0">—</p>
+      <details class="hp-x" open><summary>Column explanations</summary>
+        <ul>
+          <li><b>Backtest</b>: running the strategy on historical price data, as if you had followed every daily signal strictly.</li>
+          <li><b>In-sample</b>: the period used to build and tune the strategy. <b>Out-of-sample (OOS)</b>: periods the strategy has "never seen", used to test whether it genuinely works rather than only fitting the past. The recent period is the toughest test.</li>
+          <li><b>Win %</b>: the percentage of profitable trades. Trend-following strategies typically win fewer than half of their trades, but winning trades earn more than losing ones lose.</li>
+          <li><b>Expectancy/trade</b>: average profit or loss per trade after fees. <b>PF</b> (profit factor): total gross profit divided by total gross loss; above 1 is profitable, and 1.5 or above is meaningful.</li>
+          <li><b>Strategy + deposit</b>: annualised return if you follow the signals and keep cash in a bank deposit whenever you hold no shares. Compare it with the <b>Deposit</b> column to see whether it is worth the effort. <b>Buy &amp; hold</b>: buying at the start of the period and holding throughout.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="hp-pane" id="nhat-ky" role="tabpanel" hidden>
+    <div class="hp-card" id="the-nhat-ky">
+      <h2 class="hp-h">Journal and tracking milestones</h2>
+      <p class="hp-note">Notes, events, and milestones to check. Add or edit entries in the <code>nhat_ky</code> dataset.</p>
+      <div class="hp-scroll">
+        <table class="hp-t" id="bang-nhat-ky" data-source="nhat_ky" data-row-key="id">
+          <thead><tr>
+            <th data-field="id">ID</th>
+            <th data-field="ngay">Date</th>
+            <th data-field="loai">Type</th>
+            <th data-field="noi_dung">Content</th>
+            <th data-field="trang_thai">Status</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <details class="hp-x" open><summary>What the statuses mean</summary>
+        <ul>
+          <li><span class="hp-warn">Waiting</span>: an upcoming milestone with no result yet.</li>
+          <li><span class="hp-warn">Watching</span>: an unfolding event that could affect earnings or governance.</li>
+          <li><span class="hp-bad">Alert</span>: a broken thesis trigger. If it happens, sell with discipline, regardless of where the price is.</li>
+          <li><span class="hp-ok">Done</span>: resolved and already reflected in the figures. <b>Note</b>: an observation made at a point in time.</li>
+        </ul>
+      </details>
+    </div>
+    <p class="hp-help">Not investment advice.</p>
+  </section>
+
+  <!-- RUN CLAUDE -->
+  <section class="hp-pane" id="du-lieu" role="tabpanel" hidden>
+    <div class="hp-card" id="the-chay-claude">
+      <h2 class="hp-h">Run Claude to fill in the figures</h2>
+      <p class="hp-note">Click the button and Claude searches the web for figures and fills them straight into the template, following the 3 skills embedded in this page: <b>vn-co-phieu-tich-san</b> (with the investment handbook), <b>vn-signal-strategy</b>, and <b>vn-backtest-oos</b>. It runs using the Claude account of the person opening the page. Finished figures are saved back to the artifact.</p>
+      <p class="hp-note">Running again on <b>the same ticker</b> keeps existing prices and periods already read from original filings, adding only new data; if anything cannot be found, the previous figures are kept. Switching to <b>another ticker</b> clears the previous ticker's data.</p>
+      <div class="hp-form">
+        <label>Stock ticker<input type="text" id="nhap-ma" placeholder="e.g. HPG" maxlength="10" autocomplete="off"></label>
+        <label>Company name (optional)<input type="text" id="nhap-ten" placeholder="e.g. Hoa Phat Group" autocomplete="off"></label>
+      </div>
+      <div class="hp-btns">
+        <button type="button" class="hp-btn" id="chay-claude">Run Claude</button>
+        <button type="button" class="hp-btn light" id="dung-claude" hidden>Stop</button>
+        <button type="button" class="hp-btn light" id="xoa-du-lieu">Clear data</button>
+      </div>
+      <p class="hp-msg" id="thong-bao-claude" aria-live="polite"></p>
+      <ul class="hp-tien-do" id="tien-do" hidden></ul>
+      <div id="nguon-claude" hidden>
+        <div class="hp-k-label" style="margin-top:var(--cds-gap-md)">Sources used by Claude</div>
+        <ul class="hp-nguon" id="ds-nguon"></ul>
+      </div>
+      <details class="hp-x" id="khung-skill"><summary>View the skills embedded in this page</summary><div id="xem-skill"></div></details>
+    </div>
+
+    <div class="hp-card" id="the-ngoai-claude" hidden>
+      <h2 class="hp-h">This page is open outside Claude</h2>
+      <p class="hp-note" style="margin-bottom:0">The "Run Claude" button only works when the template is an artifact on Claude. Send this file to Claude with the message: <b>"Create an artifact from this file, following the instructions at the top of the file"</b>, then open the artifact Claude creates and click the button there.</p>
+    </div>
+
+    <div class="hp-card" id="the-cau-truc">
+      <h2 class="hp-h">Data structure Claude needs to return</h2>
+      <p class="hp-note">Each dataset is a table: the first line of CSV contains the column names (or an array of objects in JSON). Numbers use a decimal point. Dates use the <code>YYYY-MM-DD</code> format. Metrics such as valuation, checklist, net debt, and foreign investor cumulative flow are calculated automatically from these datasets.</p>
+      <div class="hp-scroll">
+        <table class="hp-t" id="bang-cau-truc">
+          <thead><tr><th>Dataset</th><th>Present</th><th>Required columns</th><th>Notes</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- EMBEDDED DATA: replace this block to inject data into the file (each dataset is an array of rows or a CSV string) -->
+<script type="application/json" id="du-lieu-nhung">
+{
+  "meta": { "ma": "", "ten": "" },
+  "datasets": {
+    "gia": [],
+    "chi_bao_moi_nhat": [],
+    "ket_qua_kinh_doanh": [],
+    "bang_can_doi": [],
+    "gia_dinh": [],
+    "khoi_ngoai": [],
+    "backtest": [],
+    "nhat_ky": []
+  }
+}
+</script>
+
+
+<!-- EMBEDDED SKILLS: sent verbatim alongside prompts to Claude. -->
+<script type="text/plain" class="skill-nhung" data-ten="vn-co-phieu-tich-san" data-tep="SKILL.md">
+---
+name: vn-co-phieu-tich-san
+description: Workflow for analysing Vietnamese stocks for long-term accumulation, reading only original financial statements, handling scanned PDFs, and matching valuation methods to stock type. Use when evaluating a ticker to buy and hold long term.
+---
+
+# Long-term accumulation stock analysis
+
+## Principles
+- Rely only on **original financial statements, annual reports, and AGM resolutions**. Do not trust secondary sources.
+- Read each document in full rather than grepping a few lines and missing context.
+- Attractive yield threshold = savings deposit rate + risk premium.
+- **Match the valuation method to the stock type**: for a compounder (steady growth, strong reinvestment),
+  look at total earnings and P/E; for a low-dividend stock controlled by major shareholders, value strictly on
+  actual cash returned to shareholders and **set a clear sell target**.
+- Strip one-off gains (asset revaluations, disposals) out of EPS. Anchor EPS on a conservative basis rather than an optimistic one.
+
+## Tips for reading PDFs (Python)
+```
+pip install pymupdf
+import fitz
+doc = fitz.open("file.pdf")
+text = doc[i].get_text(sort=True)   # sort=True fixes split columns
+```
+- Text-layer PDF (such as an annual report): extract with `get_text()` to a .txt file and read it in full.
+- Scanned PDF (around 50 characters per page): render images with `page.get_pixmap(matrix=fitz.Matrix(200/72, 200/72)).save("p.png")` and read the images.
+
+## Full handbook
+Read `so-tay-dau-tu.md` (in the same folder) when you need full details: screening criteria, glossary of terms
+(net debt, OCF/net profit, earnings yield, auditor's opinion, etc.), the 12-step financial statement reading process,
+and decision rules.
+
+</script>
+<script type="text/plain" class="skill-nhung" data-ten="vn-co-phieu-tich-san" data-tep="so-tay-dau-tu.md">
+# INVESTMENT NOTEBOOK
+
+
+
+---
+
+# PART 1: STRATEGY & SCREENING CRITERIA
+
+**Philosophy:** Fundamentally sound businesses with durable foundations, steady dividends, and growth. Buy and hold for the long term.
+
+*The original criterion was "high dividend", which has been revised. Chasing high yield in Vietnam often leads into a trap: either the business has run out of investment avenues and pays out all its cash, or falling profits make the yield look artificially high.*
+
+| Criterion | Threshold |
+|---|---|
+| Net profit growth | CAGR ≥ 10%/year over 5 years, or a new growth driver already running |
+| ROE | ≥ 15%, consistent, not driven by leverage |
+| Debt / Equity | < 1.0 (except specialised sectors) |
+| **Operating cash flow** | Positive for 5 consecutive years, and **≥ 80% of net profit** on average |
+| Cash dividend | Uninterrupted for ≥ 5 years, **including 2020-2021** |
+| Dividend yield | ≥ 3% at purchase price, with room to grow steadily |
+| Payout ratio | 30-70%. Below 30% means under-distributing. Above 70% means out of growth avenues |
+| Dilution | No repeated low-priced private placements |
+| Free float | Sufficient to enter and exit; always check |
+
+**Prioritise dividend growth rate over the current dividend level.** A 3% yield growing at 15%/year will overtake a flat 7% yield after around 8-9 years.
+
+**Five-layer framework:** (1) Business model & competitive advantage → (2) 5-10 year financial health → (3) Real dividend capacity → (4) Management & governance → (5) Valuation & buy zone.
+
+---
+
+# PART 2: GLOSSARY OF CONCEPTS
+
+## 2.1 Debt and interest rates
+
+### Net debt
+> **Net debt = Total debt − Cash and cash equivalents − Term deposits**
+
+Do not look at gross debt. Borrowing 1,700 bn VND while holding 2,200 bn VND in bank deposits means the company is actually in a **net cash** position, not in debt.
+
+⚠️ *A mistake I made before was forgetting to include "Cash and cash equivalents" and only counting "Held-to-maturity investments". Both must be added together.*
+
+### Natural hedge
+When a business holds both debt and large deposits, rising interest rates increase interest expense, **but** deposit interest income also increases. They offset each other. It is a self-protecting structure that requires no action.
+
+**How to verify:** open the Note on "Financial income" and find the line *"Interest from deposits and loans"*. Compare it with *"Interest expense"* in the Note on "Financial expenses". If deposit interest > interest expense → the company benefits when interest rates rise.
+
+### Interest coverage ratio
+> **= (Profit before tax + Interest expense) ÷ Interest expense**
+
+| Result | How to read it |
+|---|---|
+| < 1.5 times | Dangerous: profits are insufficient to cover interest |
+| 1.5-3 | Tight, reliant on banks |
+| 3-5 | Acceptable |
+| > 5 | Safe |
+| > 20 | Debt is virtually non-existent in terms of risk |
+
+### Effective borrowing rate: how to check it yourself
+> **= 6-month interest expense ÷ Average debt balance × 2**
+
+Average debt balance = (opening balance + closing balance) ÷ 2.
+
+**If the result is unusually low** (for example, 4% when commercial borrowing rates are 7-8%) → suspect that **interest is being capitalised**, and interest expense will rise in future periods.
+
+### Capitalised interest
+During construction, borrowing interest is **added to the value of the asset** rather than booked as an expense. Only when the asset enters operation does the interest flow through the income statement.
+
+→ A sudden 2-3x jump in interest expense does **not** necessarily mean new borrowing.
+→ Conversely, unusually low interest expense can signal that costs are temporarily "hidden" inside assets.
+
+### Fixed vs floating interest rates: where to look
+Check the Note on **"Borrowings and finance lease liabilities"** (usually a separate appendix). Look for 3 things:
+1. **Breakdown of each loan**: lender, purpose, and balance.
+2. **Interest rate**: fixed or floating.
+3. **Borrowing currency**: VND or foreign currency (which determines whether exchange rate risk exists).
+
+*Quarterly reports usually omit items 2 and 3 → you must read the audited annual financial statements.*
+
+## 2.2 Valuation
+
+### Earnings Yield
+> **= EPS ÷ Price = 1 ÷ P/E**
+
+This puts shares and bank deposits on the same scale, since both are expressed in %/year.
+
+| P/E | Earnings Yield |
+|---|---|
+| 5 | 20% |
+| 8 | 12.5% |
+| 10 | 10% |
+| 15 | 6.7% |
+| 20 | 5% |
+
+**TRAP:** Earnings yield is **not cash in your pocket**. At a P/E of 8 (12.5% yield) with a 1.6% dividend → you actually receive 1.6%. The remaining 10.9% is retained by the business and is **only valuable if ROE is high**.
+- Retaining cash at 20% ROE = good, reinvesting at 20%/year on your behalf.
+- Retaining cash at 6% ROE = value-destructive; you would be better off putting the money in a savings deposit yourself.
+
+### ⚠️ EPS must use "Net profit attributable to parent", NOT total net profit
+Consolidated financial statements show two profit lines:
+- **Net profit after tax** (code 60): for the entire group, including the share belonging to other shareholders in subsidiaries.
+- **Net profit attributable to parent** (code 61) ← **USE THIS LINE**
+- Net profit attributable to non-controlling interests (code 62): does not belong to you.
+
+> **EPS = Net profit attributable to parent ÷ Number of shares outstanding**
+
+*Companies also publish EPS directly under code 70 "Basic earnings per share"; always cross-check it against your own calculation.*
+
+### ⚠️ P/B must deduct non-controlling interests
+> **BVPS = (Equity − Non-controlling interests) ÷ Number of shares**
+
+The "Non-controlling interests" line (usually code 429) sits inside total equity, but it **does not belong to you**.
+
+*A mistake I made before was using total equity → P/B of 1.65 instead of 1.84. That was off by 12%.*
+
+### Formula to decide between buying shares or holding a savings deposit
+> **Expected return ≈ Dividend yield + Sustainable earnings growth rate**
+>
+> **Minimum hurdle rate = Savings deposit rate + Risk premium (4-6 percentage points in Vietnam)**
+
+| Savings deposit rate | Minimum hurdle rate for shares |
+|---|---|
+| 6.4% | ~11-12%/year |
+| 7.8% | ~12-14%/year |
+| 9.5% | ~14-15%/year |
+
+If it falls short → **put the money in a savings deposit**. Buffett sat on hundreds of billions of dollars in cash for years.
+
+### Why interest rates are the enemy of equities: 4 mechanisms
+1. **Competition for capital**: when deposit rates are 9%, why take risks?
+2. **Discounting future cash flows** ← the strongest mechanism. 1 bn VND received in 10 years is worth 558 m VND at a 6% discount rate, but only 403 m VND at 9.5%. Fair value drops by ~28% even though the business did nothing wrong. This hits hardest on shares whose profits lie far in the future.
+3. **Higher corporate borrowing costs** → lower profits (except for cash-rich businesses).
+4. **Higher margin lending costs** → speculative money pulls out. This is why Vietnam's stock market reacts more sharply than developed markets.
+
+**Remember:** rising interest rates push **share prices** down, without necessarily reducing **business value**. That gap is an opportunity for long-term holders, and a death sentence for anyone borrowing money to buy shares.
+
+## 2.3 Earnings quality
+
+### OCF / Net profit: the most important ratio
+> **Net cash flow from operating activities ÷ Net profit**
+>
+> Found at **code 20** on the Cash Flow Statement.
+
+Our threshold is **≥ 80%**. If it falls below this threshold, ask *why* before drawing conclusions.
+
+**Three common causes, three different levels of severity:**
+
+| Cause | Severity | How to spot it |
+|---|---|---|
+| Profit from joint ventures and associates (equity method) | 🔴 **Structural, recurs indefinitely** | The line "Gains and losses from investing and financing activities" is deducted near the top of the Cash Flow Statement |
+| Bloated receivables / inventories | 🔴 **Dangerous**: could indicate fictitious sales | The line "Changes in receivables / inventories" shows a large negative figure |
+| Paying off prior-year tax arrears or reducing payables to suppliers | 🟡 **One-off, not a concern** | Cross-check the Tax Note: opening balance + incurred − paid |
+
+### ⚠️ Joint venture profit is an accounting number, not cash
+When a company owns 20-50% (or more without control), its share of profit is booked under the **equity method**: it enters reported profit, but **no cash comes in**.
+
+Cash only arrives when the joint venture **pays a dividend**, at which point it appears under **investing activities** (the line "Interest, dividends and profits received"), not operating activities.
+
+**How to check how much real cash came in:** take the line "Interest, dividends and profits received" and **subtract** "Interest from deposits" in the Note on financial income. The remainder is roughly the cash dividend actually received from joint ventures.
+
+**Implication for dividend investors:** a business **cannot pay dividends out of accounting profit, only out of real cash.** If a large share of profit sits in joint ventures, dividends will always be lower than reported profit suggests.
+
+### Operating leverage
+> **Incremental profit margin = (Incremental revenue − Incremental total costs) ÷ Incremental revenue**
+
+This measures how much of each additional VND of revenue flows down to profit. Infrastructure, software, and asset-leasing businesses usually have very high incremental margins (70-90%). Trading and contract manufacturing businesses are usually low (5-15%).
+
+**How to avoid being misled:** gross margin can be dressed up by shifting expenses from "Cost of goods sold" into "General and administrative expenses". Cross-check against the Note on **"Production and business costs by element"**: its total must equal Cost of goods sold + Selling expenses + General and administrative expenses. If it matches, the margin improvement is real.
+
+## 2.4 Audit opinion
+
+### FIRST CHECK, BEFORE ANY NUMBERS
+Open the financial statements → turn to the **"Independent Auditor's Report"** → find the opinion line.
+
+| Type | Meaning | Severity |
+|---|---|---|
+| Unqualified | "Gives a true and fair view" | Normal, expected |
+| **Qualified** | "True and fair, **except for** this item which I cannot verify" | ⚠️ Read the details carefully |
+| Adverse | "These financial statements do not give a true and fair view" | 🚨 Very bad |
+| Disclaimer of opinion | "There is not enough basis to express an opinion" | 🚨 Very bad |
+
+*Quarterly financial statements are NOT audited. Semi-annual financial statements are reviewed. Only annual financial statements receive a full audit.*
+
+### ⚠️ CORRECTION: A qualified opinion does NOT automatically mean fraud
+An important lesson learnt from reading primary financial statements:
+
+> A qualified opinion says *"I cannot verify this item"*. It does **not** mean *"the company committed fraud"* or *"profits are inflated"*. You must read the **CONTENT** of the qualification to see which way it leans.
+
+**Two fundamentally different types of qualification:**
+
+| Type A: Signs of concealment | Type B: Deadlock outside the company's control |
+|---|---|
+| Unable to verify receivables / inventories | Blocked by pending state regulations not yet issued |
+| Insufficient evidence on revenue | Asset ownership disputes dating back to equitisation |
+| No access to subsidiary accounting records | Waiting on an inter-ministerial decision |
+| Accompanied by weak cash flow and bloated receivables | Company has accounted conservatively and disclosed fully |
+| 🚨 **Stay away** | ⚠️ **Quantify it, then decide** |
+
+**How to quantify the risk of a qualification:**
+1. Find all related items in the notes (borrowings, accrued expenses, pending receivables, deferred tax assets).
+2. Add up the unfavourable items and subtract any recoverable amounts.
+3. Divide by the number of shares → compare with the market price.
+
+If the result is below 5% of the market price → the risk is manageable. If it is 20-30% → think very carefully.
+
+### Practical consequences of prolonged qualifications
+- **3 consecutive years** → HNX/HOSE imposes **mandatory delisting**, and the shares drop to UPCoM.
+- Continued qualifications → placed under **warning status**.
+- UPCoM means lower disclosure standards and thinner liquidity.
+
+## 2.5 Three general lessons
+
+> **1. When a business looks too cheap for its quality, do not celebrate; go find the reason.**
+> There is almost always a reason. Sometimes the reason is acceptable and it is a genuine opportunity. However, you must **find it beforehand**, not discover it after you have already bought.
+
+> **2. News articles give you the NUMBER. The notes give you the CONDITIONS behind that number.**
+> Take the same "383 bn VND loan": the press said "expenses had not been booked". The notes showed it was already recorded in debt, with 245 bn VND of accrued interest and 194 bn VND of provisional depreciation already paid. That is a completely different story.
+
+> **3. Changes in accounting standards make two years' figures incomparable.**
+> Circular 99/2025/TT-BTC, effective 1 Jan 2026 → the "Balance Sheet" is renamed the "Statement of Financial Position", and many line items are reclassified. Always read the "Applicable accounting standards and regime" section at the start of the notes.
+
+---
+
+# PART 3: PROCESS FOR READING FINANCIAL STATEMENTS
+
+This order applies to every business:
+
+| # | What to read | What to look for |
+|---|---|---|
+| 1 | **Independent Auditor's Report** | What is the opinion? If qualified → read the details before anything else |
+| 2 | **Note I: Corporate information** | How many subsidiaries and joint ventures? Have any ceased operations? |
+| 3 | **Note III: Accounting standards** | Any change in standards? Have opening balances been restated? |
+| 4 | **Income Statement** | Revenue, cost of goods sold, gross margin. **Use code 61 (net profit attributable to parent)** to calculate EPS |
+| 5 | **Cash Flow Statement, code 20** | OCF / net profit. If < 80% → trace the cause right away |
+| 6 | **Note on Borrowings and finance lease liabilities** | Breakdown of each loan, interest rates, borrowing currencies |
+| 7 | **Note on Financial income / expenses** | Deposit interest vs interest expense. Is foreign exchange a major item? |
+| 8 | **Note on Production and business costs by element** | Cross-check total costs to catch expenses shifted between lines |
+| 9 | **Statement of changes in equity** | Where does the money go: investment and development fund, bonus fund, or dividends? |
+| 10 | **Note on related-party transactions** | Any unusual transactions with the parent company or related parties? |
+| 11 | **Note on Board and CEO remuneration** | Management changes. **Are there still independent directors?** |
+| 12 | **Final notes in the disclosures** | Where the company explains special issues; often the most valuable section |
+
+---
+
+# PART 4: DECISION PRINCIPLES
+
+## 4.1 Three questions only I can answer
+1. **When will I need this money?** Within 1-3 years → put it in a savings deposit, no debate. Shares require at least 5 years.
+2. **What level of loss can I tolerate, in reality rather than in theory?** If 100 m VND dropping to 65 m VND would make me panic-sell → do not buy shares. Selling at the bottom is the surest way to turn a temporary loss into a permanent one.
+3. **Do I actually understand the business, or am I trusting someone else's understanding?**
+
+## 4.2 Suggested structure
+- **Most of the money → savings deposits, split into a 3/6/12-month MATURITY LADDER.** Every few months a tranche matures → I get the option to reconsider. I will not be locked in if an opportunity appears in month 4.
+- **A small portion → buy now, split into several tranches (COST AVERAGING).** This removes the need to time the market altogether.
+- The equity allocation should be **smaller than what I think is reasonable**, because I have not yet seen how I react when facing a loss.
+
+## 4.3 Buying conditions (instead of arbitrary timelines)
+
+Do not wait by **time**. Wait by **conditions**:
+
+> **(a)** I can read the company's financial statements myself without needing anyone to explain them
+> **(b)** I can write 3 lines of reasons to buy and 3 key risks myself
+> **(c)** The price offers an earnings yield at least 5 percentage points above the savings deposit rate
+
+Conditions (a) and (b) are completely within my control, unlike waiting for the market.
+
+## 4.4 Standing reminders
+
+- Claude is **not a licensed financial adviser**, can make mistakes, and bears no consequences if you lose money. Use it to **understand** a business, not to make decisions.
+- Investment content creators have their own incentives: channels need views, some sell courses, and some already hold the shares they talk about.
+- For beginners, most money should start in simple places: bank deposits, or index ETFs and open-ended index funds (VN30, VNDiamond). **They are not exciting, but they do not require you to be skilled.**
+- Individual shares: start with a small amount whose total loss would not affect daily life. Treat it as tuition.
+- Every important figure must be **cross-checked personally against the primary source file**.
+
+---
+
+</script>
+<script type="text/plain" class="skill-nhung" data-ten="vn-signal-strategy" data-tep="SKILL.md">
+---
+name: vn-signal-strategy
+description: Vietnamese stock signal strategy (MA Stack + Supertrend + VCP), Pure Trail ATR 1.5x exit, and Half Kelly sizing. Use when running or editing the signal bot, reviewing entry or exit points, or sizing Vietnamese stock positions.
+---
+
+# Vietnamese stock signal strategy
+
+
+## Entry conditions (all must hold)
+- MA Stack: price > EMA20 > EMA34 > EMA50 > EMA89
+- Supertrend(10, 3) is in an uptrend
+- VNINDEX > EMA200
+- Liquidity filter: weekly volume ≥ 100,000
+- Fundamental filter: ROE ≥ 15%, Debt/Equity ≤ 1.5
+
+## Exit: Pure Trail ATR 1.5x
+- Daily: `Trail Stop = highest peak since entry - 1.5 × ATR(10)`
+- If closing price ≤ Trail Stop, sell 100% in the next trading session.
+- Do not take partial profits.
+
+## Signal ranking + VCP (8-year backtest, 2018 to 2026, 111 tickers)
+- `score = stack_margin*0.5 + chg5d*0.5 + (3.0 if VCP-confirm)`
+- **Stack margin is the strongest ranking metric**: the top 25% has an expectancy of 8.74% per trade versus 1.82% for the bottom 25%.
+- Raw `vol_ratio` in the score is useless or slightly harmful (Spearman -0.048) and has been removed.
+- VCP-confirm means a low-volume base (20-bar average volume < 0.95× the prior 20 bars) followed by today's volume > 1.5× the base.
+  The VCP group has an expectancy of 5.87% vs 4.53% and a profit factor of 2.48 vs 2.15 (446 trades vs 1,404). Use it as a **bonus score**, not a hard filter.
+- Distribution candle (volume > 2× 20-bar average + price down + close < open): treat as a **warning only**, not a hard sell
+  (a hard sell cuts expectancy from 5.87% to 3.65%).
+
+## Key lesson
+A 2-year backtest (all bull market) gave the **exact opposite** conclusion to an 8-year backtest (which includes the 2022 bear market).
+Always backtest on long datasets that include bear markets.
+
+</script>
+<script type="text/plain" class="skill-nhung" data-ten="vn-backtest-oos" data-tep="SKILL.md">
+---
+name: vn-backtest-oos
+description: Mandatory rule before adding any trading strategy tweak, requiring backtesting with an out-of-sample split, honest figures, and comparison against savings deposits. Use when considering bot changes, new filters, or altered entry and exit rules.
+---
+
+# Out-of-sample backtesting before integration
+
+Never add a tweak just because it sounds reasonable.
+
+1. **Every new proposal must be backtested with an out-of-sample split** (for example, train on the first half and test on the second half).
+2. Report all metrics: win rate, expectancy per trade, profit factor, number of trades, and **whether performance holds up in the more recent (harder) half**.
+3. **Use long datasets that include bear markets.** Short datasets covering only a bull run can produce completely inverted conclusions.
+4. **Be candid when there is no edge.** An honest negative result is more valuable than a flattering result from cherry-picking.
+5. Benchmark: the strategy must beat **savings deposits** (at the current real interest rate) after costs, across multiple market regimes.
+6. Never fabricate numbers. If a test has not been run, there are no numbers; if an example placeholder is needed, use `<WR>` and `<avg>`.
+
+
+</script>
+<script>
+/* ---------- Data layer replacing dashboard platform: dash.data / onData / calc ---------- */
+(() => {
+  const EL = document.getElementById('du-lieu-nhung');
+  const init = JSON.parse(EL.textContent || '{}');
+  const state = { meta: init.meta || {}, raw: {} };
+  const calcs = {};
+  const listeners = [];
+  let cache = {};
+  let ready = false;
+
+  const parse = (v) => {
+    if (typeof v === 'string') {
+      const t = v.trim();
+      if (!t) return [];
+      const first = t.split('\n')[0];
+      const delim = (first.match(/\t/g) || []).length > (first.match(/,/g) || []).length ? '\t' : ((first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',');
+      // Keep dates as YYYY-MM-DD strings; only convert numbers and true/false
+      const conv = (s) => {
+        const x = s == null ? '' : String(s).trim();
+        if (x === '') return null;
+        if (x === 'true' || x === 'false') return x === 'true';
+        if (/^-?\d+(\.\d+)?(e-?\d+)?$/i.test(x)) return Number(x);
+        return x;
+      };
+      return Array.from(d3.dsvFormat(delim).parse(t, (r) => { const o = {}; Object.keys(r).forEach((k) => { o[k.trim()] = conv(r[k]); }); return o; }));
+    }
+    return Array.isArray(v) ? v : v ? [v] : [];
+  };
+  Object.entries(init.datasets || {}).forEach(([k, v]) => { state.raw[k] = parse(v); });
+
+  const compute = (id, seen = new Set()) => {
+    if (cache[id]) return cache[id];
+    let res;
+    if (calcs[id]) {
+      if (seen.has(id)) return { status: 'error', data: null, message: 'circular reference' };
+      seen.add(id);
+      const ins = calcs[id].inputs.map((i) => compute(i, seen));
+      if (ins.some((x) => x.status === 'error')) res = { status: 'error', data: null };
+      else if (ins.some((x) => x.status !== 'ok')) res = { status: 'missing', data: null };
+      else {
+        try { res = { status: 'ok', data: calcs[id].fn(...ins.map((x) => x.data)) }; }
+        catch (e) { console.warn('Could not calculate ' + id + ':', e); res = { status: 'error', data: null, message: String(e) }; }
+      }
+    } else {
+      const rows = state.raw[id];
+      res = rows && rows.length ? { status: 'ok', data: rows } : { status: 'missing', data: [] };
+    }
+    res.columns = res.status === 'ok' && Array.isArray(res.data) && res.data[0] ? Object.keys(res.data[0]) : [];
+    res.refreshing = false; res.truncated = false; res.meta = null;
+    cache[id] = res;
+    return res;
+  };
+
+  const notify = () => { cache = {}; if (ready) listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); };
+
+  window.dash = {
+    data: (id) => compute(id),
+    onData: (fn) => { listeners.push(fn); if (ready) fn(); },
+    calc: (id, def) => { calcs[id] = def; },
+    loader: () => {},
+    colors: ['#1d4ed8', '#d97706', '#7c3aed', '#0f766e', '#db2777', '#4d7c0f'],
+    setLink: (name) => { try { history.replaceState(null, '', '#' + name); } catch (e) {} },
+    params: () => ({}), setParams: () => {}, resetParams: () => {}, refresh: () => {},
+  };
+
+  /* Used for the Data tab */
+  window.khungDuLieu = {
+    state,
+    set(id, v) { state.raw[id] = parse(v); },
+    clear() { Object.keys(state.raw).forEach((k) => { state.raw[k] = []; }); },
+    notify,
+    rowsOf: (id) => (state.raw[id] || []).length,
+  };
+
+  let lastW = 0;
+  window.addEventListener('resize', () => {
+    const w = document.getElementById('dash-root').clientWidth;
+    if (Math.abs(w - lastW) > 4) { lastW = w; notify(); }
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    lastW = document.getElementById('dash-root').clientWidth;
+    ready = true; cache = {};
+    listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
+  });
+})();
+</script>
+
+<script>
+/* ---------- Auto-calculated metrics ---------- */
+/* Empty cells are MISSING, not 0: so() returns NaN when missing, lam() returns null when the result cannot be calculated. */
+const so = (x) => (x === null || x === undefined || x === '' || typeof x === 'boolean' ? NaN : Number(x));
+const lam = (x, d = 0) => (Number.isFinite(x) ? +x.toFixed(d) : null);
+/* Longest tail of the date series with nearly all sessions (excluding weekends, allowing for holidays). Returns the start index. */
+const ngayLamViec = (a, b) => { let n = 0; const d = new Date(a + 'T00:00:00Z'), e = new Date(b + 'T00:00:00Z'); for (; d <= e; d.setUTCDate(d.getUTCDate() + 1)) { const w = d.getUTCDay(); if (w && w !== 6) n++; } return n; };
+const dauDoanDay = (ngay) => { const cuoi = ngay.at(-1); for (let i = 0; i < ngay.length; i++) if ((ngay.length - i) / Math.max(1, ngayLamViec(ngay[i], cuoi)) >= 0.85) return i; return Math.max(0, ngay.length - 1); };
+dash.calc('dinh_gia', {
+  inputs: ['ket_qua_kinh_doanh', 'bang_can_doi', 'gia_dinh', 'chi_bao_moi_nhat'],
+  fn: (ket_qua_kinh_doanh, bang_can_doi, gia_dinh, chi_bao_moi_nhat) => {
+    const g = Object.fromEntries(gia_dinh.map((r) => [r.khoa, so(r.gia_tri)]));
+    const thieu_quy = !Number.isFinite(g.trich_quy);
+    if (thieu_quy) g.trich_quy = 0;
+    const nam = Math.max(...ket_qua_kinh_doanh.map((r) => Number(r.nam)));
+    const ky = ket_qua_kinh_doanh.filter((r) => Number(r.nam) === nam && r.loai !== 'Year');
+    const thang = { 'Quarter': 3, '6 months': 6, '9 months': 9 };
+    const cotLoi = (r) => (so(r.lai_mot_lan) === 0 ? so(r.lnst_me) : so(r.lnst_me) - so(r.lai_mot_lan) * (1 - g.thue_lai_mot_lan / 100));
+    const soThang = ky.reduce((s, r) => s + thang[r.loai], 0);
+    const luyKe = ky.reduce((s, r) => s + cotLoi(r), 0);
+    const cuoi = ky.at(-1);
+    const quyGanNhat = cotLoi(cuoi) / (thang[cuoi.loai] / 3);
+    const quyConLai = (12 - soThang) / 3;
+    const eps = (ln) => ln * 1e9 * (1 - g.trich_quy / 100) / g.so_cp;
+    const gia = so(chi_bao_moi_nhat[0].close);
+    const ln_tt = luyKe + quyConLai * quyGanNhat * g.q4_than_trong / 100;
+    const ln_cs = luyKe + quyConLai * quyGanNhat * g.q4_co_so / 100;
+    const eps_tt = eps(ln_tt), eps_cs = eps(ln_cs);
+    const b = bang_can_doi.at(-1), b0 = bang_can_doi.find((r) => String(r.ngay) === (nam - 1) + '-12-31') || bang_can_doi[0];
+    const vcsh_me = so(b.vcsh) - so(b.loi_ich_cdkks), vcsh_me0 = so(b0.vcsh) - so(b0.loi_ich_cdkks);
+    const bvps = vcsh_me * 1e9 / g.so_cp;
+    const nguong_mua = g.lai_gui + g.bu_rui_ro;
+    const mua_tt = eps_tt / (nguong_mua / 100), mua_cs = eps_cs / (nguong_mua / 100);
+    const chot_tt = eps_tt / (g.lai_gui / 100), chot_cs = eps_cs / (g.lai_gui / 100);
+    const vung = !Number.isFinite(mua_tt) ? null : gia <= mua_tt ? 'Buy zone (meets the conservative scenario)' : gia <= mua_cs ? 'Buy zone under the base scenario, not yet under the conservative scenario' : gia >= chot_tt ? 'Take-profit zone' : 'Hold, no new buying';
+    return [{
+      ky: soThang + ' months ' + nam, gia: lam(gia), cot_loi_me: lam(luyKe), eps_ytd: lam(eps(luyKe)),
+      eps_tt: lam(eps_tt), eps_cs: lam(eps_cs),
+      pe_tt: lam(gia / eps_tt, 1), pe_cs: lam(gia / eps_cs, 1),
+      ey_tt: lam(100 * eps_tt / gia, 1), ey_cs: lam(100 * eps_cs / gia, 1),
+      nguong_mua: lam(nguong_mua, 2), lai_gui: lam(g.lai_gui, 2), bvps: lam(bvps), pb: lam(gia / bvps, 2),
+      roe_cot_loi: lam(100 * luyKe * (12 / soThang) / ((vcsh_me + vcsh_me0) / 2), 1),
+      mua_tt: lam(mua_tt), mua_cs: lam(mua_cs), chot_tt: lam(chot_tt), chot_cs: lam(chot_cs), vung, thieu_quy,
+    }];
+  },
+});
+
+dash.calc('chi_so_ky', {
+  inputs: ['ket_qua_kinh_doanh', 'gia_dinh'],
+  fn: (ket_qua_kinh_doanh, gia_dinh) => {
+    const thue = so((gia_dinh.find((r) => r.khoa === 'thue_lai_mot_lan') || {}).gia_tri) / 100;
+    return ket_qua_kinh_doanh.map((r) => {
+      const mot_lan = so(r.lai_mot_lan) === 0 ? 0 : so(r.lai_mot_lan) * (1 - thue);
+      return {
+        ky: r.ky,
+        bien_gop: lam(100 * so(r.ln_gop) / so(r.doanh_thu), 1),
+        lnst_me_cot_loi: lam(so(r.lnst_me) - mot_lan),
+        ocf_lnst_cot_loi: lam(100 * so(r.ocf) / (so(r.lnst) - mot_lan)),
+        fcf: lam(so(r.ocf) - so(r.capex)),
+        he_so_lai: lam((so(r.lntt) - so(r.lai_mot_lan) + so(r.cp_lai_vay)) / so(r.cp_lai_vay), 1),
+      };
+    });
+  },
+});
+
+dash.calc('no_vay', {
+  inputs: ['bang_can_doi'],
+  fn: (bang_can_doi) => bang_can_doi.map((r) => {
+    const vay = so(r.vay_ngan_han) + so(r.vay_dai_han);
+    const tien = so(r.tien) + so(r.tien_gui_ngan_han) + (so(r.tien_gui_dai_han) || 0);
+    const vcsh_me = so(r.vcsh) - so(r.loi_ich_cdkks);
+    return {
+      ngay: r.ngay, no_vay: lam(vay), tien_va_gui: lam(tien), no_rong: lam(vay - tien),
+      vcsh_me: lam(vcsh_me), no_vcsh: lam(vay / vcsh_me, 2), no_rong_vcsh: lam((vay - tien) / vcsh_me, 2),
+    };
+  }),
+});
+
+dash.calc('tin_hieu', {
+  inputs: ['chi_bao_moi_nhat', 'dinh_gia', 'no_vay'],
+  fn: (chi_bao_moi_nhat, dinh_gia, no_vay) => {
+    const c = chi_bao_moi_nhat[0];
+    const n = (k) => so(c[k]);
+    const f = (x) => (Number.isFinite(x) ? x.toLocaleString('en-GB') : '—');
+    const roe = so(dinh_gia[0].roe_cot_loi), de = so((no_vay.filter((r) => r.no_vcsh !== null).at(-1) || {}).no_vcsh);
+    // If any number is missing, the condition is "no data" (null), neither met nor unmet
+    const xet = (cac, dung) => (cac.every(Number.isFinite) ? dung : null);
+    const co = (cac, chu) => (cac.some(Number.isFinite) ? chu : '—');
+    const es = ['close', 'ema20', 'ema34', 'ema50', 'ema89'].map(n);
+    return [
+      { dieu_kien: 'Price > EMA20 > EMA34 > EMA50 > EMA89', y_nghia: 'Clear uptrend: price is above the moving averages, with shorter-term averages above longer-term ones.', hien_tai: es.map(f).join(' / '), dat: xet(es, es.every((e, i) => i === 0 || es[i - 1] > e)), bat_buoc: true },
+      { dieu_kien: 'Supertrend (10, 3) in uptrend', y_nghia: 'Volatility-based trend indicator; turns upward when price breaks above its band.', hien_tai: co([n('st_dir')], (n('st_dir') === 1 ? 'Uptrend' : 'Downtrend') + ', line ' + f(n('supertrend'))), dat: xet([n('st_dir')], n('st_dir') === 1), bat_buoc: true },
+      { dieu_kien: 'VN-Index > EMA200', y_nghia: 'The broader market is healthy. Avoid buying when the overall market is in a long-term downtrend.', hien_tai: f(n('vnindex')) + ' / ' + f(n('vni_ema200')), dat: xet([n('vnindex'), n('vni_ema200')], n('vnindex') > n('vni_ema200')), bat_buoc: true },
+      { dieu_kien: '5-session volume ≥ 100,000 shares', y_nghia: 'Sufficient liquidity to buy and sell easily.', hien_tai: co([n('vol5_k')], f(n('vol5_k')) + ' thousand shares'), dat: xet([n('vol5_k')], n('vol5_k') * 1000 >= 100000), bat_buoc: true },
+      { dieu_kien: 'ROE ≥ 15%', y_nghia: 'The company generates a solid return on equity.', hien_tai: co([roe], f(roe) + '% (core, annualised)'), dat: xet([roe], roe >= 15), bat_buoc: true },
+      { dieu_kien: 'Debt / equity ≤ 1.5', y_nghia: 'Borrowings are not excessive relative to equity.', hien_tai: f(de), dat: xet([de], de <= 1.5), bat_buoc: true },
+      { dieu_kien: 'VCP confirmed (bonus)', y_nghia: 'Volume dries up and then surges, often a sign of institutional money returning. Optional.', hien_tai: co([n('vol20_k'), n('vol20_prev_k')], '20D avg vol ' + f(n('vol20_k')) + ' vs ' + f(n('vol20_prev_k')) + ' thousand'), dat: xet([n('vcp')], n('vcp') === 1), bat_buoc: false },
+      { dieu_kien: 'No distribution day (warning)', y_nghia: 'A distribution day is a down session on very heavy volume, signalling institutional selling. Warning only, not an automatic sell.', hien_tai: co([n('dist')], n('dist') === 1 ? 'Distribution day present' : 'No'), dat: xet([n('dist')], n('dist') !== 1), bat_buoc: false },
+    ];
+  },
+});
+
+dash.calc('khoang_cach', {
+  inputs: ['dinh_gia'],
+  fn: (dinh_gia) => {
+    const g = dinh_gia[0];
+    const giam = (muc) => (so(muc) > 0 && so(g.gia) > 0 ? Math.max(0, lam(100 * (1 - muc / g.gia), 1)) : null);
+    return [{ giam_de_mua_tt: giam(g.mua_tt), giam_de_mua_cs: giam(g.mua_cs), tang_de_chot_tt: so(g.chot_tt) > 0 && so(g.gia) > 0 ? Math.max(0, lam(100 * (g.chot_tt / g.gia - 1), 1)) : null }];
+  },
+});
+
+dash.calc('tin_hieu_tong', {
+  inputs: ['tin_hieu'],
+  fn: (tin_hieu) => {
+    const bb = tin_hieu.filter((r) => r.bat_buoc);
+    return [{ dat: bb.filter((r) => r.dat === true).length, tong: bb.length, thieu: bb.filter((r) => r.dat === null).length, truot: bb.filter((r) => r.dat === false).length }];
+  },
+});
+
+dash.calc('kn_cong_don', {
+  inputs: ['khoi_ngoai'],
+  fn: (kn) => {
+    const rows = kn.filter((r) => Number.isFinite(so(r.rong))).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const v = rows.map((r) => Number(r.rong));
+    // Only sum when those 20 rows are genuinely 20 nearly consecutive sessions
+    return rows.slice(19).map((r, j) => ({ date: String(r.date), cong_don_20: ngayLamViec(String(rows[j].date).slice(0, 10), String(r.date).slice(0, 10)) <= 28 ? lam(v.slice(j, j + 20).reduce((a, b) => a + b, 0), 1) : null })).filter((r) => r.cong_don_20 !== null);
+  },
+});
+
+dash.calc('khoi_ngoai_tong', {
+  inputs: ['khoi_ngoai'],
+  fn: (kn) => {
+    const rows = kn.filter((r) => Number.isFinite(so(r.rong))).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const sum = (rs) => +rs.reduce((a, r) => a + Number(r.rong), 0).toFixed(1);
+    if (!rows.length) return [{}];
+    const last = String(rows.at(-1).date).slice(0, 10);
+    const nam = last.slice(0, 4);
+    const d = new Date(last + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 3);
+    const tu3t = d.toISOString().slice(0, 10);
+    const r20 = rows.slice(-20);
+    // A period total is only meaningful when nearly all sessions in that period are present
+    const du = (rs, tu) => rs.length > 0 && rs.length / Math.max(1, ngayLamViec(tu, last)) >= 0.85;
+    const du20 = r20.length === 20 && ngayLamViec(String(r20[0].date).slice(0, 10), last) <= 28;
+    const rNam = rows.filter((r) => String(r.date).startsWith(nam)), r3t = rows.filter((r) => String(r.date) > tu3t);
+    const sh = rows.filter((r) => r.so_huu !== null && r.so_huu !== '' && Number(r.so_huu) > 0).at(-1);
+    let so_huu = null, so_huu_ngay = null;
+    if (sh) { const [y, m, dd] = String(sh.date).split('-'); so_huu = Number(sh.so_huu); so_huu_ngay = `${dd}/${m}/${y}`; }
+    return [{
+      so_phien: rows.length,
+      rong_20: du20 ? sum(r20) : null,
+      phien_mua_20: du20 ? r20.filter((r) => Number(r.rong) > 0).length : null,
+      nam: String(nam),
+      rong_nam: du(rNam, nam + '-01-01') ? sum(rNam) : null,
+      rong_3t: du(r3t, tu3t) ? sum(r3t) : null,
+      so_huu, so_huu_ngay,
+    }];
+  },
+});
+</script>
+
+<script>
+/* ---------- Render page ---------- */
+(() => {
+  const root = document.getElementById('dash-root');
+  const nf = new Intl.NumberFormat('en-GB');
+  const fmt = (v) => (v === null || v === undefined || v === '' || Number.isNaN(v) ? '—' : typeof v === 'number' ? nf.format(v) : v instanceof Date ? d3.utcFormat('%d/%m/%Y')(v) : String(v));
+  const MA = () => (window.khungDuLieu.state.meta.ma || '').trim().toUpperCase();
+
+  /* ---------- tabs ---------- */
+  const tabs = [...root.querySelectorAll('.hp-tab')];
+  const panes = [...root.querySelectorAll('.hp-pane')];
+  let current = 'tong-quan';
+  const show = (name, link) => {
+    if (!panes.some((p) => p.id === name)) return;
+    current = name;
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+    panes.forEach((p) => { p.hidden = p.id !== name; });
+    if (link) dash.setLink(name);
+    draw();
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab, true)));
+  document.getElementById('mo-tab-du-lieu').addEventListener('click', () => show('du-lieu', true));
+
+  /* ---------- ticker name ---------- */
+  const fillMeta = () => {
+    const ma = MA(), ten = (window.khungDuLieu.state.meta.ten || '').trim();
+    root.querySelectorAll('.ma-cp').forEach((el) => { el.textContent = ma || '—'; });
+    document.title = ma ? `Stock Tracker: ${ma}${ten ? ' - ' + ten : ''}` : 'Stock Tracker';
+    const coDuLieu = ['gia', 'chi_bao_moi_nhat', 'ket_qua_kinh_doanh'].some((id) => window.khungDuLieu.rowsOf(id));
+    const mt = window.khungDuLieu.state.meta, ng = document.getElementById('nguon-gia');
+    const cau = [mt.nguon_gia ? `Price source: ${mt.nguon_gia}.` : '', mt.gia_web_tu ? `Additional trading sessions found by Claude on the web: from ${String(mt.gia_web_tu).split('-').reverse().join('/')}.` : ''].filter(Boolean).join(' ');
+    ng.textContent = cau; ng.hidden = !cau || !window.khungDuLieu.rowsOf('gia');
+    const nb = document.getElementById('nguon-bctc'), web = Array.isArray(mt.bctc_web) ? mt.bctc_web : [];
+    nb.textContent = mt.nguon_bctc ? `Source: ${mt.nguon_bctc}.` + (web.length ? ` Additional periods found by Claude on the web, not yet verified against original statements: ${web.join(', ')}.` : '') : 'Figures were found by Claude on the web and have not been verified against the original financial statements.';
+    nb.hidden = !window.khungDuLieu.rowsOf('ket_qua_kinh_doanh');
+    const nk = document.getElementById('nguon-kn');
+    nk.textContent = `Foreign investor data source: ${mt.nguon_khoi_ngoai}.`; nk.hidden = !mt.nguon_khoi_ngoai || !window.khungDuLieu.rowsOf('khoi_ngoai');
+    const banner = document.getElementById('bang-bao-trong');
+    banner.hidden = coDuLieu || current === 'du-lieu';
+  };
+
+  /* ---------- simple marks ---------- */
+  const fillMarks = () => {
+    root.querySelectorAll('[data-source][data-field][data-row]').forEach((el) => {
+      if (el.closest('table')) return;
+      const d = dash.data(el.dataset.source);
+      const box = el.closest('.dash-skeleton') || (el.classList.contains('dash-skeleton') ? el : null);
+      if (d.status === 'ok') {
+        const row = (d.data || [])[Number(el.dataset.row)];
+        el.textContent = row ? fmt(row[el.dataset.field]) : '—';
+      } else el.textContent = '—';
+      if (box) box.classList.remove('dash-skeleton');
+    });
+    const th = dash.data('tin_hieu_tong');
+    const kl = document.getElementById('tin-hieu-ket-luan');
+    if (th.status === 'ok' && th.data[0]) {
+      const r = th.data[0];
+      kl.textContent = r.dat === r.tong ? 'All entry conditions met' : r.thieu && !r.truot ? `Inconclusive: missing data for ${r.thieu} condition(s)` : 'No buy signal yet';
+      kl.className = 'hp-k-sub ' + (r.dat === r.tong ? 'hp-ok' : '');
+    } else { kl.textContent = '—'; kl.className = 'hp-k-sub'; }
+  };
+
+  /* ---------- generic table ---------- */
+  const fail = (el) => { el.querySelector('svg')?.remove(); el.querySelector('.hp-empty')?.remove(); if (el.querySelector('.hp-fail')) return; const d = document.createElement('div'); d.className = 'hp-fail'; d.append(document.createElement('i'), document.createTextNode('Data format is invalid; chart cannot be rendered')); el.append(d); };
+  const empty = (el) => { el.querySelector('svg')?.remove(); el.querySelector('.hp-fail')?.remove(); if (el.querySelector('.hp-empty')) return; const d = document.createElement('div'); d.className = 'hp-empty'; d.textContent = 'No data yet'; el.append(d); };
+  const table = (id, src, key, cols, opts = {}) => {
+    const t = document.getElementById(id);
+    const body = t.tBodies[0];
+    const d = dash.data(src);
+    if (d.status !== 'ok') { body.replaceChildren(); return; }
+    let rows = [...d.data];
+    if (opts.sort) rows.sort(opts.sort);
+    const extra = {};
+    cols.filter((c) => c.calc).forEach((c) => {
+      const cd = dash.data(c.calc);
+      extra[c.calc] = cd.status === 'ok' ? new Map(cd.data.map((r) => [String(r[key]), r])) : new Map();
+    });
+    body.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      cols.forEach((c) => {
+        const td = document.createElement('td');
+        const v = c.calc ? (extra[c.calc].get(String(r[key])) || {})[c.f] : r[c.f];
+        td.textContent = c.show ? c.show(v, r) : fmt(v);
+        if (c.cls && v !== null && v !== undefined && v !== '') { const k = c.cls(v, r); if (k) td.className = k; }
+        if (c.wrap) td.classList.add('hp-wrap');
+        if (c.left) td.classList.add('hp-left');
+        tr.append(td);
+      });
+      return tr;
+    }));
+  };
+
+  /* ---------- price chart ---------- */
+  const tip = (box) => {
+    let el = box.querySelector('.hp-tip');
+    if (!el) { el = document.createElement('div'); el.className = 'hp-tip'; el.hidden = true; box.append(el); }
+    return el;
+  };
+  const drawPrice = () => {
+    const box = document.getElementById('chart-gia');
+    const legend = document.getElementById('chu-thich-gia');
+    const p = dash.data('gia'), v = dash.data('dinh_gia');
+    const tieuDe = document.getElementById('bieu-do-gia'), canh = document.getElementById('thieu-gia');
+    tieuDe.textContent = 'Price and valuation zones'; canh.hidden = true;
+    if (p.status === 'error') { legend.replaceChildren(); fail(box); return; }
+    if (p.status !== 'ok' || !box.clientWidth) { legend.replaceChildren(); empty(box); return; }
+    box.querySelector('.hp-fail')?.remove(); box.querySelector('.hp-empty')?.remove();
+    const rows = p.data.map((r) => ({ d: new Date(r.date), c: so(r.close), e20: so(r.ema20), e50: so(r.ema50), e89: so(r.ema89), st: so(r.supertrend), sd: so(r.st_dir) })).filter((r) => Number.isFinite(r.c) && !Number.isNaN(+r.d));
+    if (!rows.length) { legend.replaceChildren(); empty(box); return; }
+    const g = (v.status === 'ok' && v.data[0]) || {};
+    const coVung = ['mua_tt', 'mua_cs', 'chot_tt', 'chot_cs'].every((k) => so(g[k]) > 0);
+    const ngay = rows.map((r) => r.d.toISOString().slice(0, 10));
+    const lienTuc = rows.length - dauDoanDay(ngay);
+    const theoPhien = lienTuc === rows.length;
+    tieuDe.textContent = `Price (${rows.length} ${theoPhien ? 'trading sessions' : 'data points'}) and valuation zones`;
+    const loi = [];
+    const thieuE = [['e20', 'EMA20'], ['e50', 'EMA50'], ['e89', 'EMA89']].filter(([k]) => !rows.some((r) => Number.isFinite(r[k]))).map((z) => z[1]);
+    if (thieuE.length) loi.push(`Only ${rows.length} price ${theoPhien ? 'trading sessions' : 'data points'} available${theoPhien ? '' : lienTuc > 1 ? `, including the last ${lienTuc} consecutive sessions` : ' (spaced apart, not daily sessions)'}, so ${thieuE.join(', ')} could not be calculated (each line requires at least as many consecutive sessions as the number in its name).`);
+    if (!rows.some((r) => Number.isFinite(r.st))) loi.push('Supertrend was not calculated because at least 30 consecutive trading sessions with both high and low prices are required.');
+    if (!coVung) loi.push('Buy and take-profit zones are not shown due to missing valuation data.');
+    else if (g.thieu_quy) loi.push('Valuation zones are provisional: bonus and welfare fund allocations have not been deducted because the allocation rate is missing.');
+    canh.textContent = loi.join(' '); canh.hidden = !loi.length;
+    const series = [
+      { k: 'c', name: 'Close price', color: dash.colors[0], w: 2 },
+      { k: 'e20', name: 'EMA20', color: dash.colors[1], w: 1.25 },
+      { k: 'e50', name: 'EMA50', color: dash.colors[2], w: 1.25 },
+      { k: 'e89', name: 'EMA89', color: dash.colors[3], w: 1.25 },
+    ].filter((s) => rows.some((r) => Number.isFinite(r[s.k])));
+    legend.replaceChildren(...series.map((s) => { const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'hp-sw'; sw.style.background = s.color; sp.append(sw, s.name); return sp; }),
+      ...(coVung ? [['Buy zone', 'var(--color-ok)'], ['Take-profit zone', 'var(--color-bad)']] : []).map(([n, c]) => { const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'hp-swb'; sw.style.background = c; sw.style.opacity = '.25'; sp.append(sw, n); return sp; }));
+
+    const W = box.clientWidth, H = 340;
+    box.querySelector('svg')?.remove();
+    const svg = d3.select(box).insert('svg', ':first-child').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', `Price chart of ${MA()} with buy and take-profit zones`);
+    const muc = rows.flatMap((r) => series.map((s) => r[s.k])).filter(Number.isFinite).concat(coVung ? [g.mua_tt, g.chot_tt] : []);
+    const lo = d3.min(muc), hi = d3.max(muc);
+    const pad = (hi - lo) * 0.08 || hi * 0.02;
+    const y = d3.scaleLinear([lo - pad, hi + pad], [H - 26, 8]).nice();
+    const ticks = y.ticks(5);
+    const meas = svg.append('g').style('font-size', 'var(--cds-font-size-caption)');
+    let mw = 0; ticks.forEach((t) => { const tx = meas.append('text').text(nf.format(t)); mw = Math.max(mw, tx.node().getComputedTextLength()); });
+    meas.remove();
+    const endLabel = nf.format(rows.at(-1).c);
+    const m = { l: Math.ceil(mw) + 10, r: 8 + endLabel.length * 7.5 + 8, t: 8, b: 26 };
+    const x = d3.scaleUtc(d3.extent(rows, (r) => r.d), [m.l, W - m.r]);
+    const [y0, y1] = y.domain();
+    const zone = (a, b, color) => svg.append('rect').attr('x', m.l).attr('width', W - m.r - m.l).attr('y', y(b)).attr('height', Math.max(0, y(a) - y(b))).style('fill', color).style('opacity', .09);
+    if (coVung) { zone(y0, Math.min(g.mua_cs, y1), 'var(--color-ok)'); zone(Math.max(g.chot_tt, y0), y1, 'var(--color-bad)'); }
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
+    const ref = (val, dash_, label, anchorTop) => {
+      if (val < y0 || val > y1) return;
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(val)).attr('y2', y(val)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1).attr('stroke-dasharray', dash_ ? '4 3' : null);
+      if (label) svg.append('text').attr('x', m.l + 6).attr('y', y(val) + (anchorTop ? 13 : -5)).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text(label);
+    };
+    if (coVung) {
+      // Dashed line (base) is always above solid line (conservative), so place the label below the solid line to avoid being crossed out
+      ref(g.mua_cs, true, null);
+      ref(g.mua_tt, false, 'Buy ≤ ' + nf.format(g.mua_tt) + ' (conservative)', true);
+      ref(g.chot_cs, true, null);
+      ref(g.chot_tt, false, 'Take profit ≥ ' + nf.format(g.chot_tt) + ' (conservative)', true);
+    }
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text((t) => nf.format(t));
+    const nx = Math.max(2, Math.min(6, Math.floor((W - m.l - m.r) / 90)));
+    // Show day/month for short ranges so the axis does not repeat the same month
+    const soNgay = (rows.at(-1).d - rows[0].d) / 864e5;
+    const trucX = d3.axisBottom(x).tickFormat(d3.utcFormat(soNgay < 120 ? '%d/%m' : '%m/%Y')).tickSizeOuter(0);
+    if (rows.length <= nx) trucX.tickValues(rows.map((r) => r.d)); else if (soNgay < nx) trucX.ticks(d3.utcDay.every(1)); else trucX.ticks(nx);
+    const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(trucX);
+    xa.attr('font-size', null).attr('font-family', null);
+    xa.select('.domain').style('stroke', 'var(--cds-chart-axis)');
+    xa.selectAll('line').style('stroke', 'var(--cds-chart-axis)');
+    xa.selectAll('text').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)');
+    [...series].reverse().forEach((s) => {
+      svg.append('path').datum(rows).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', s.w).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('opacity', s.k === 'c' ? 1 : .8)
+        .attr('d', d3.line().defined((r) => Number.isFinite(r[s.k])).x((r) => x(r.d)).y((r) => y(r[s.k])));
+    });
+    if (rows.length < 40) svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r.c)).attr('r', 2.5).style('fill', dash.colors[0]);
+    const last = rows.at(-1);
+    svg.append('circle').attr('cx', x(last.d)).attr('cy', y(last.c)).attr('r', 3).style('fill', dash.colors[0]);
+    svg.append('text').attr('x', x(last.d) + 6).attr('y', y(last.c)).attr('dy', '0.32em').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg)').text(endLabel);
+    const t = tip(box);
+    const dot = svg.append('circle').attr('r', 3.5).style('fill', dash.colors[0]).style('display', 'none');
+    const rule = svg.append('line').style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+    const bis = d3.bisector((r) => r.d).center;
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const r = rows[bis(rows, x.invert(px))];
+        dot.style('display', null).attr('cx', x(r.d)).attr('cy', y(r.c));
+        rule.style('display', null).attr('x1', x(r.d)).attr('x2', x(r.d)).attr('y1', m.t).attr('y2', H - m.b);
+        t.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'hp-tip-d'; hd.textContent = d3.utcFormat('%d/%m/%Y')(r.d); t.append(hd);
+        series.forEach((s) => { const ln = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'hp-sw'; sw.style.background = s.color; ln.append(sw, `${s.name}: ${Number.isFinite(r[s.k]) ? nf.format(r[s.k]) : 'not enough sessions'}`); t.append(ln); });
+        if (Number.isFinite(r.st)) { const st = document.createElement('div'); st.textContent = `Supertrend: ${r.sd === 1 ? 'uptrend' : 'downtrend'} (${nf.format(r.st)})`; t.append(st); }
+        t.hidden = false;
+        const bw = t.offsetWidth, bh = t.offsetHeight, sx = box.clientWidth / W;
+        let left = x(r.d) * sx + 12; if (left + bw > box.clientWidth) left = x(r.d) * sx - bw - 12;
+        t.style.left = Math.max(0, left) + 'px'; t.style.top = Math.max(0, Math.min(y(r.c) * sx - bh / 2, box.clientHeight - bh)) + 'px';
+      })
+      .on('pointerleave', () => { t.hidden = true; dot.style('display', 'none'); rule.style('display', 'none'); });
+  };
+
+  /* ---------- profit vs cash bars ---------- */
+  const drawBars = () => {
+    const box = document.getElementById('chart-cot');
+    const legend = document.getElementById('chu-thich-cot');
+    const a = dash.data('chi_so_ky'), k = dash.data('ket_qua_kinh_doanh');
+    if (a.status === 'error' || k.status === 'error') { legend.replaceChildren(); fail(box); return; }
+    if (a.status !== 'ok' || k.status !== 'ok' || !box.clientWidth) { legend.replaceChildren(); empty(box); return; }
+    box.querySelector('.hp-fail')?.remove(); box.querySelector('.hp-empty')?.remove();
+    const ocf = new Map(k.data.map((r) => [r.ky, r.ocf]));
+    const rows = a.data.map((r) => ({ ky: r.ky, ln: so(r.lnst_me_cot_loi), ocf: so(ocf.get(r.ky)) }));
+    const gt = rows.flatMap((r) => [r.ln, r.ocf]).filter(Number.isFinite);
+    if (!gt.length) { legend.replaceChildren(); empty(box); return; }
+    const ser = [{ k: 'ln', name: 'Core parent net profit', color: dash.colors[0] }, { k: 'ocf', name: 'OCF', color: dash.colors[1] }];
+    legend.replaceChildren(...ser.map((s) => { const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'hp-swb'; sw.style.background = s.color; sp.append(sw, s.name); return sp; }));
+    const W = box.clientWidth, H = 240;
+    box.querySelector('svg')?.remove();
+    const svg = d3.select(box).insert('svg', ':first-child').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', 'Core net profit attributable to parent and OCF by period');
+    const y = d3.scaleLinear([Math.min(0, d3.min(gt)), Math.max(0, d3.max(gt)) * 1.12], [H - 24, 16]).nice();
+    const ticks = y.ticks(4);
+    const meas = svg.append('g'); let mw = 0; ticks.forEach((t) => { const tx = meas.append('text').style('font-size', 'var(--cds-font-size-caption)').text(nf.format(t)); mw = Math.max(mw, tx.node().getComputedTextLength()); }); meas.remove();
+    const m = { l: Math.ceil(mw) + 10, r: 4, b: 24 };
+    const x0 = d3.scaleBand(rows.map((r) => r.ky), [m.l, W - m.r]).padding(0.28);
+    const x1 = d3.scaleBand(ser.map((s) => s.k), [0, x0.bandwidth()]).padding(0.12);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', (t) => (t === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)'));
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text((t) => nf.format(t));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x0(r.ky) + x0.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text((r) => r.ky);
+    const bw = Math.min(32, x1.bandwidth());
+    const t = tip(box);
+    rows.forEach((r) => ser.forEach((s) => {
+      const bx = x0(r.ky) + x1(s.k) + (x1.bandwidth() - bw) / 2;
+      const v = r[s.k] || 0;
+      svg.append('rect').attr('x', bx).attr('width', bw).attr('y', y(Math.max(0, v))).attr('height', Math.max(0, Math.abs(y(0) - y(v)))).attr('rx', 4).style('fill', s.color)
+        .on('pointerenter', () => {
+          t.replaceChildren();
+          const hd = document.createElement('div'); hd.className = 'hp-tip-d'; hd.textContent = r.ky; t.append(hd);
+          ser.forEach((q) => { const ln = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'hp-swb'; sw.style.background = q.color; ln.append(sw, `${q.name}: ${Number.isFinite(r[q.k]) ? nf.format(r[q.k]) + ' bn VND' : 'no data'}`); t.append(ln); });
+          t.hidden = false;
+          const sx = box.clientWidth / W; let left = (bx + bw) * sx + 8; if (left + t.offsetWidth > box.clientWidth) left = bx * sx - t.offsetWidth - 8;
+          t.style.left = Math.max(0, left) + 'px'; t.style.top = Math.max(0, y(Math.max(0, v)) * sx - 10) + 'px';
+        })
+        .on('pointerleave', () => { t.hidden = true; });
+    }));
+  };
+
+  /* ---------- foreign flow bars ---------- */
+  let knThang = 12;
+  root.querySelectorAll('#kn-ky button').forEach((b) => b.addEventListener('click', () => {
+    knThang = Number(b.dataset.n);
+    root.querySelectorAll('#kn-ky button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    drawForeign();
+  }));
+  const dstr = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v));
+  const drawForeign = () => {
+    const box = document.getElementById('chart-khoi-ngoai');
+    const legend = document.getElementById('chu-thich-kn');
+    const doc = document.getElementById('kn-doc');
+    const k = dash.data('khoi_ngoai'), c = dash.data('kn_cong_don');
+    if (c.status === 'ok' && c.data.length > 11) {
+      const c20 = c.data.at(-1).cong_don_20, prev = c.data.at(-11).cong_don_20;
+      let msg = Math.abs(c20) < 20 ? 'Over the past 20 trading sessions, buying and selling by foreign investors have been broadly balanced.' : c20 > 0 ? 'Over the past 20 trading sessions, foreign investors have been net buyers: an accumulation trend.' : 'Over the past 20 trading sessions, foreign investors have been net sellers: an outflow trend.';
+      msg += c20 > prev ? ' Compared with 10 sessions ago, foreign flows are improving (the cumulative line is rising).' : ' Compared with 10 sessions ago, foreign flows are weakening (the cumulative line is falling).';
+      doc.textContent = msg;
+    } else {
+      const kt = dash.data('khoi_ngoai_tong');
+      const sp = (kt.status === 'ok' && kt.data[0].so_phien) || 0;
+      doc.textContent = sp ? `Data is only available for ${sp} trading sessions, which is not enough to calculate a cumulative trend. Summary cells remain blank when sessions are missing.` : '—';
+    }
+    if (k.status === 'error' || c.status === 'error') { legend.replaceChildren(); fail(box); return; }
+    if (k.status !== 'ok' || c.status !== 'ok' || !box.clientWidth || !k.data.length) { legend.replaceChildren(); empty(box); return; }
+    box.querySelector('.hp-fail')?.remove(); box.querySelector('.hp-empty')?.remove();
+    const cm = new Map(c.data.map((r) => [r.date, r.cong_don_20]));
+    const all = k.data.filter((r) => Number.isFinite(so(r.rong))).map((r) => { const ds = dstr(r.date); return { ds, d: new Date(ds + 'T00:00:00Z'), mua: so(r.mua), ban: so(r.ban), v: Number(r.rong), sh: r.so_huu === null || r.so_huu === '' ? null : Number(r.so_huu), cd: cm.has(ds) ? cm.get(ds) : null }; })
+      .sort((a, b) => a.d - b.d);
+    if (!all.length) { legend.replaceChildren(); empty(box); return; }
+    const from = new Date(all.at(-1).d); from.setUTCMonth(from.getUTCMonth() - knThang);
+    const rows = all.filter((r) => r.d > from);
+    const cUp = 'var(--color-ok)', cDn = 'var(--color-bad)', cLine = dash.colors[0];
+    legend.replaceChildren(
+      ...[['Session net buy', cUp], ['Session net sell', cDn]].map(([n, col]) => { const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'hp-swb'; sw.style.background = col; sp.append(sw, n); return sp; }),
+      (() => { const sp = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'hp-sw'; sw.style.background = cLine; sp.append(sw, '20-session cumulative'); return sp; })());
+    const W = box.clientWidth, H = 350, gap = 32, h1 = 130;
+    box.querySelector('svg')?.remove();
+    const svg = d3.select(box).insert('svg', ':first-child').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', `Daily and 20-session cumulative net foreign investor flows for ${MA()}, last ${knThang} months`);
+    const ext1 = d3.max(rows, (r) => Math.abs(r.v)) || 1;
+    const cds = rows.filter((r) => r.cd !== null);
+    const lo2 = Math.min(0, d3.min(cds, (r) => r.cd) ?? 0), hi2 = Math.max(0, d3.max(cds, (r) => r.cd) ?? 0);
+    const m = { t: 6, b: 24, r: 8 };
+    const y1 = d3.scaleLinear([-ext1, ext1], [m.t + h1, m.t]).nice();
+    const y2 = d3.scaleLinear([lo2, hi2], [H - m.b, m.t + h1 + gap]).nice();
+    const meas = svg.append('g'); let mw = 0;
+    [...y1.ticks(3), ...y2.ticks(4)].forEach((t) => { const tx = meas.append('text').style('font-size', 'var(--cds-font-size-caption)').text(nf.format(t)); mw = Math.max(mw, tx.node().getComputedTextLength()); }); meas.remove();
+    m.l = Math.ceil(mw) + 10;
+    const x = d3.scaleBand(rows.map((r) => r.ds), [m.l, W - m.r]).padding(rows.length > 120 ? 0.1 : 0.2);
+    const bw = x.bandwidth();
+    const cx = (r) => x(r.ds) + bw / 2;
+    const grid = (y, ticks) => {
+      svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', (t) => (t === 0 ? 'var(--color-border-line)' : 'var(--cds-chart-grid)'));
+      svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text((t) => nf.format(t));
+    };
+    grid(y1, y1.ticks(3)); if (cds.length) grid(y2, y2.ticks(4));
+    else svg.append('text').attr('x', m.l).attr('y', m.t + h1 + gap + 20).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text('Fewer than 20 consecutive trading sessions to plot the cumulative line');
+    const bars = svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.ds)).attr('width', bw)
+      .attr('y', (r) => y1(Math.max(0, r.v))).attr('height', (r) => Math.max(0.5, Math.abs(y1(r.v) - y1(0))))
+      .attr('rx', Math.min(2, bw / 3)).style('fill', (r) => (r.v >= 0 ? cUp : cDn));
+    svg.append('path').datum(cds).attr('fill', 'none').style('stroke', cLine).attr('stroke-width', 2).attr('d', d3.line().x(cx).y((r) => y2(r.cd)));
+    const dot = svg.append('circle').attr('r', 3.5).style('fill', cLine).style('display', 'none');
+    const firsts = rows.filter((r, i) => i === 0 || r.ds.slice(0, 7) !== rows[i - 1].ds.slice(0, 7));
+    // Pick month labels from right to left, spaced wide enough to avoid overlapping
+    let canPhai = W + 4;
+    const nhanThang = [...firsts].reverse().filter((r) => { if (x(r.ds) + 56 > canPhai) return false; canPhai = x(r.ds); return true; });
+    svg.append('g').selectAll('text').data(nhanThang).join('text').attr('x', (r) => x(r.ds)).attr('y', H - 6).attr('text-anchor', 'start').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text((r) => d3.utcFormat('%m/%Y')(r.d));
+    const t = tip(box);
+    const rule = svg.append('line').style('stroke', 'var(--color-border-line)').style('display', 'none');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (e) => {
+        const [px] = d3.pointer(e);
+        const i = Math.max(0, Math.min(rows.length - 1, Math.floor((px - m.l) / x.step())));
+        const r = rows[i];
+        bars.style('opacity', (q) => (q === r ? 1 : 0.45));
+        rule.style('display', null).attr('x1', cx(r)).attr('x2', cx(r)).attr('y1', m.t).attr('y2', H - m.b);
+        if (r.cd !== null) dot.style('display', null).attr('cx', cx(r)).attr('cy', y2(r.cd)); else dot.style('display', 'none');
+        t.replaceChildren();
+        const hd = document.createElement('div'); hd.className = 'hp-tip-d'; hd.textContent = d3.utcFormat('%d/%m/%Y')(r.d); t.append(hd);
+        [['Buy', r.mua], ['Sell', r.ban]].forEach(([n, v]) => { const ln = document.createElement('div'); ln.textContent = `${n}: ${Number.isFinite(v) ? nf.format(v) + ' bn VND' : 'no data'}`; t.append(ln); });
+        const ln = document.createElement('div'); const sw = document.createElement('i'); sw.className = 'hp-swb'; sw.style.background = r.v >= 0 ? cUp : cDn; ln.append(sw, `Net: ${nf.format(r.v)} bn VND`); t.append(ln);
+        if (r.cd !== null) { const l2 = document.createElement('div'); const s2 = document.createElement('i'); s2.className = 'hp-sw'; s2.style.background = cLine; l2.append(s2, `20-session cumulative: ${nf.format(r.cd)} bn VND`); t.append(l2); }
+        if (r.sh) { const s3 = document.createElement('div'); s3.textContent = `Ownership: ${nf.format(r.sh)}%`; t.append(s3); }
+        t.hidden = false;
+        const sx = box.clientWidth / W;
+        let left = cx(r) * sx + 12; if (left + t.offsetWidth > box.clientWidth) left = cx(r) * sx - t.offsetWidth - 12;
+        t.style.left = Math.max(0, left) + 'px'; t.style.top = Math.max(0, Math.min(20, box.clientHeight - t.offsetHeight)) + 'px';
+      })
+      .on('pointerleave', () => { t.hidden = true; bars.style('opacity', 1); rule.style('display', 'none'); dot.style('display', 'none'); });
+  };
+
+  /* ---------- tables ---------- */
+  const yes = (v) => (v === null || v === undefined ? 'No data yet' : v ? '✓ Met' : '✗ Not met');
+  const tron = (v) => fmt(lam(so(v)));
+  const drawTables = () => {
+    table('bang-tin-hieu', 'tin_hieu', 'dieu_kien', [
+      { f: 'dieu_kien', left: true },
+      { f: 'hien_tai' },
+      { f: 'dat', show: (v) => yes(v), cls: (v) => (v ? 'hp-ok' : 'hp-bad') },
+      { f: 'y_nghia', wrap: true },
+    ]);
+    table('bang-kqkd', 'ket_qua_kinh_doanh', 'ky', [
+      { f: 'ky' }, { f: 'doanh_thu', show: tron },
+      { f: 'bien_gop', calc: 'chi_so_ky' },
+      { f: 'lnst_me', show: tron },
+      { f: 'lai_mot_lan', show: tron },
+      { f: 'lnst_me_cot_loi', calc: 'chi_so_ky' },
+      { f: 'ocf', show: tron },
+      { f: 'ocf_lnst_cot_loi', calc: 'chi_so_ky', cls: (v) => (v >= 80 ? 'hp-ok' : 'hp-bad') },
+      { f: 'capex', show: tron },
+      { f: 'fcf', calc: 'chi_so_ky', cls: (v) => (v < 0 ? 'hp-warn' : '') },
+      { f: 'he_so_lai', calc: 'chi_so_ky', cls: (v) => (v > 5 ? 'hp-ok' : v < 3 ? 'hp-bad' : 'hp-warn') },
+      { f: 'eps_bao_cao' },
+    ]);
+    table('bang-no', 'bang_can_doi', 'ngay', [
+      { f: 'ngay' },
+      { f: 'no_vay', calc: 'no_vay' }, { f: 'tien_va_gui', calc: 'no_vay' }, { f: 'no_rong', calc: 'no_vay' }, { f: 'vcsh_me', calc: 'no_vay' },
+      { f: 'no_vcsh', calc: 'no_vay', cls: (v) => (v < 1 ? 'hp-ok' : 'hp-bad') },
+      { f: 'no_rong_vcsh', calc: 'no_vay' },
+    ]);
+    table('bang-gia-dinh', 'gia_dinh', 'ten', [{ f: 'ten' }, { f: 'gia_tri' }, { f: 'ghi_chu', wrap: true }]);
+    table('bang-backtest', 'backtest', 'giai_doan', [
+      { f: 'giai_doan' }, { f: 'so_lenh' }, { f: 'win' }, { f: 'ky_vong' }, { f: 'pf' },
+      { f: 'cl_cong_gui', cls: (v, r) => (v >= r.gui ? 'hp-ok' : 'hp-bad') }, { f: 'gui' }, { f: 'mua_giu' },
+      { f: 'thang_gui', show: (v) => (v === true || v === 1 || v === 'true' ? 'Yes' : 'No'), cls: (v) => (v === true || v === 1 || v === 'true' ? 'hp-ok' : 'hp-bad') },
+    ]);
+    table('bang-nhat-ky', 'nhat_ky', 'id', [
+      { f: 'id', left: true }, { f: 'ngay', left: true }, { f: 'loai', left: true }, { f: 'noi_dung', wrap: true },
+      { f: 'trang_thai', left: true, cls: (v) => ({ 'Waiting': 'hp-warn', 'Watching': 'hp-warn', 'Alert': 'hp-bad', 'Done': 'hp-ok' }[v] || '') },
+    ], { sort: (a, b) => (!a.ngay ? 1 : !b.ngay ? -1 : String(b.ngay).localeCompare(String(a.ngay))) });
+  };
+
+  const readers = () => {
+    const c = dash.data('chi_bao_moi_nhat'), th = dash.data('tin_hieu_tong'), bt = dash.data('backtest'), kc = dash.data('khoang_cach');
+    const xh = document.getElementById('doc-xu-huong');
+    if (c.status === 'ok' && c.data[0] && th.status === 'ok' && th.data[0]) {
+      const r = c.data[0], n = (k) => so(r[k]), co = (...k) => k.every((z) => Number.isFinite(n(z)));
+      const emas = ['ema20', 'ema34', 'ema50', 'ema89'].map(n);
+      const parts = [];
+      if (!emas.every(Number.isFinite)) parts.push('There are not yet enough consecutive price sessions to calculate the moving averages, so the trend cannot be read.');
+      else if (emas.every((e) => n('close') > e) && emas.every((e, i) => i === 0 || emas[i - 1] > e)) parts.push('Price is above all 4 moving averages and they are stacked in bullish order: a clear uptrend.');
+      else if (emas.every((e) => n('close') < e)) parts.push('Price is below all 4 moving averages (EMA20/34/50/89): both short- and medium-term trends are downward.');
+      else parts.push('Price is intertwined with the moving averages: no clear trend yet.');
+      if (co('st_dir')) parts.push(n('st_dir') === 1 ? 'Supertrend signals an uptrend.' : 'Supertrend signals a downtrend.');
+      if (co('vnindex', 'vni_ema200')) parts.push(n('vnindex') > n('vni_ema200') ? 'The broader market (VN-Index) is above its EMA200, indicating healthy conditions.' : 'The broader market (VN-Index) is below its EMA200, indicating weak conditions.');
+      const t = th.data[0];
+      parts.push(t.dat === t.tong ? 'All conditions are met: the strategy enters on the next trading session.' : t.thieu && !t.truot ? `Data is still missing for ${t.thieu}/${t.tong} conditions, so the signal cannot be determined yet.` : 'Conditions are not met, so the strategy stays on the sidelines and waits.');
+      xh.textContent = parts.join(' ');
+    } else xh.textContent = '—';
+
+    const btEl = document.getElementById('doc-backtest'), btK = document.getElementById('bt-ket-luan');
+    if (bt.status === 'ok' && bt.data.length) {
+      const recent = bt.data.at(-1);
+      const win = recent.thang_gui === true || recent.thang_gui === 1 || recent.thang_gui === 'true';
+      const ma = MA() || 'this stock';
+      const msg = win
+        ? `Yes. In the most recent period in the Backtest table, following the signals on ${ma} still outperformed term deposits.`
+        : `Not much. In the most recent period in the Backtest table, following the signals on ${ma} alone underperformed term deposits. Its main strength is keeping you out of the market during sharp broad-market sell-offs. Treat the signals on this stock as reference information only.`;
+      btEl.textContent = msg;
+      btK.textContent = 'Conclusion: ' + msg.charAt(0).toLowerCase() + msg.slice(1);
+    } else { btEl.textContent = '—'; btK.textContent = '—'; }
+
+    const main = document.getElementById('doc-khoang-cach'), alt = document.getElementById('doc-khoang-cach-khac'), cs = document.getElementById('doc-kc-cs');
+    if (kc.status === 'ok' && kc.data[0]) {
+      const k = kc.data[0];
+      cs.hidden = true;
+      if (k.giam_de_mua_tt === null) { main.hidden = true; alt.hidden = false; alt.textContent = 'Not enough data to calculate the buy and take-profit zones.'; }
+      else if (k.giam_de_mua_tt === 0) { main.hidden = true; alt.hidden = false; alt.textContent = 'The price is already in the buy zone, even under the conservative scenario.'; }
+      else if (k.tang_de_chot_tt === 0) { main.hidden = true; alt.hidden = false; alt.textContent = `The price has entered the take-profit zone: by this standard, holding the stock no longer beats a term deposit. The price would need to fall by around ${Math.round(k.giam_de_mua_tt)}% to reach the buy zone. This is measured against your required return, not a forecast that the price will fall.`; }
+      else if (k.giam_de_mua_cs === 0) { main.hidden = true; alt.hidden = true; cs.hidden = false; }
+      else { main.hidden = false; alt.hidden = true; }
+    } else { main.hidden = false; alt.hidden = true; cs.hidden = true; }
+  };
+
+  /* ---------- Data tab ---------- */
+  const SCHEMA = [
+    ['gia', 'date, close, high, low, open, volume', 'Daily closing prices (around 12 months), adjusted for dividends and splits. The page calculates EMA20/50/89 automatically when enough consecutive trading sessions are present; Supertrend also requires high and low. If open and volume (number of shares) are provided, the page also calculates volume averages, VCP, and distribution days.'],
+    ['chi_bao_moi_nhat', 'date, close, vnindex, vni_ema200, vol5_k, vol20_k, vol20_prev_k, vcp, dist, hi52, lo52', 'One row for the latest trading session. Volume is in thousands of shares. vcp, dist: 1 = yes, 0 = no. hi52, lo52: 52-week high/low. EMA and Supertrend are calculated automatically from gia.'],
+    ['ket_qua_kinh_doanh', 'ky, nam, loai, doanh_thu, ln_gop, lntt, lnst, lnst_me, lai_mot_lan, cp_lai_vay, ocf, capex, eps_bao_cao', 'In bn VND, one row per period in chronological order. loai must be "Year", "Quarter", "6 months", or "9 months". Periods in the latest year should not overlap.'],
+    ['bang_can_doi', 'ngay, vay_ngan_han, vay_dai_han, tien, tien_gui_ngan_han, tien_gui_dai_han, vcsh, loi_ich_cdkks', 'In bn VND, in chronological order; should include the 31/12 row from the previous year.'],
+    ['gia_dinh', 'khoa, ten, gia_tri, ghi_chu', 'Required khoa keys: lai_gui, bu_rui_ro, thue_lai_mot_lan, q4_than_trong, q4_co_so (% of the latest quarter), trich_quy (%), so_cp (number of shares).'],
+    ['khoi_ngoai', 'date, mua, ban, rong, so_huu', 'In bn VND per trading session, around 12 months. so_huu is the foreign ownership percentage (leave blank if unavailable).'],
+    ['backtest', 'giai_doan, so_lenh, win, ky_vong, pf, cl_cong_gui, gui, mua_giu, thang_gui', 'One row per period, with the most recent period last. thang_gui: true/false.'],
+    ['nhat_ky', 'id, ngay, loai, noi_dung, trang_thai', 'trang_thai: Waiting, Watching, Alert, Done, or Note.'],
+  ];
+  const drawSchema = () => {
+    const body = document.querySelector('#bang-cau-truc tbody');
+    body.replaceChildren(...SCHEMA.map(([id, cot, note]) => {
+      const tr = document.createElement('tr');
+      const a = document.createElement('td'); const code = document.createElement('code'); code.textContent = id; a.append(code); a.className = 'hp-left';
+      const n = window.khungDuLieu.rowsOf(id);
+      const b = document.createElement('td'); b.textContent = n ? n + ' rows' : 'Empty'; b.className = n ? 'hp-ok' : 'hp-warn';
+      const c = document.createElement('td'); c.textContent = cot; c.className = 'hp-wrap';
+      const d = document.createElement('td'); d.textContent = note; d.className = 'hp-wrap';
+      tr.append(a, b, c, d); return tr;
+    }));
+    const st = window.khungDuLieu.state.meta;
+    const im = document.getElementById('nhap-ma'), it = document.getElementById('nhap-ten');
+    if (document.activeElement !== im) im.value = st.ma || '';
+    if (document.activeElement !== it) it.value = st.ten || '';
+  };
+  const known = new Set(SCHEMA.map((s) => s[0]));
+  const msg = document.getElementById('thong-bao-claude');
+  document.getElementById('nhap-ma').addEventListener('input', (e) => { window.khungDuLieu.state.meta.ma = e.target.value; fillMeta(); msg.textContent = ''; });
+  document.getElementById('nhap-ten').addEventListener('input', (e) => { window.khungDuLieu.state.meta.ten = e.target.value; fillMeta(); });
+
+  /* ---------- Embedded skill ---------- */
+  const SKILLS = [...document.querySelectorAll('script.skill-nhung')].map((el) => ({ ten: el.dataset.ten, tep: el.dataset.tep, nd: el.textContent.trim() }));
+  const skillText = (names) => SKILLS.filter((k) => names.includes(k.ten))
+    .map((k) => `----- SKILL ${k.ten} / ${k.tep} -----\n${k.nd}\n----- END ${k.ten} / ${k.tep} -----`).join('\n\n');
+  document.getElementById('khung-skill').addEventListener('toggle', (e) => {
+    const box = document.getElementById('xem-skill');
+    if (!e.target.open || box.childElementCount) return;
+    SKILLS.forEach((k) => {
+      const d = document.createElement('details'); d.className = 'hp-x';
+      const sm = document.createElement('summary'); sm.textContent = `${k.ten} / ${k.tep} (${Math.round(k.nd.length / 1000)}k characters)`;
+      const pre = document.createElement('pre'); pre.style.cssText = 'white-space:pre-wrap;font:inherit;max-height:320px;overflow:auto;margin:4px 0 0'; pre.textContent = k.nd;
+      d.append(sm, pre); box.append(d);
+    });
+  });
+
+  /* ---------- Artifact capabilities (only available when the template runs on Claude) ---------- */
+  const capability = (name) => (window.claude && typeof window.claude.use === 'function' ? window.claude.use(name).catch(() => null) : Promise.resolve(null));
+  const sampleP = capability('sample');
+  const artifactP = capability('artifact');
+  if (!(window.claude && typeof window.claude.use === 'function')) {
+    document.getElementById('the-ngoai-claude').hidden = false;
+    document.getElementById('chay-claude').disabled = true;
+  }
+
+  /* ---------- Three tasks sent to Claude ---------- */
+  const cols = (id) => SCHEMA.find((x) => x[0] === id);
+  const moTa = (ids) => ids.map((id) => { const [k, c, n] = cols(id); return `- ${k}: columns ${c}. ${n}`; }).join('\n');
+  const PHAN = [
+    {
+      id: 'co_ban', ten: 'Financial statements, valuation, journal',
+      skills: ['vn-co-phieu-tich-san'],
+      sets: ['ket_qua_kinh_doanh', 'bang_can_doi', 'gia_dinh', 'nhat_ky'],
+      viec: 'Run fundamental analysis following the vn-co-phieu-tich-san skill and the investment handbook: income statement by period (most recent full year and quarters/6 months/9 months of the current year, with no overlapping periods), balance sheet snapshots (including 31/12 of the previous year and the latest period), valuation assumptions (benchmark deposit rate, equity risk premium by stock type, conservative/base profit assumptions for the remaining quarters, shares outstanding, etc.), and a journal covering the investment thesis, key risks, milestones to watch, and sell conditions if the thesis breaks. Separate one-off gains into the lai_mot_lan column; if verified as none, enter 0, and if unclear, leave null (the page treats null as missing, not 0). Make sure to find short-term debt, long-term debt, and non-controlling interests for the latest period, as missing any of these prevents P/B, ROE, and debt ratios from being calculated. Prioritise figures from original financial statements, annual reports, and AGM resolutions; state the source clearly in nhat_ky if only secondary sources are available. Where reviewed semi-annual financial statements exist, use the reviewed figures (Q2 = semi-annual minus Q1, Q3 = 9 months minus semi-annual); cash flows in quarterly statements are cumulative and must have prior periods subtracted. lai_mot_lan is pre-tax, capex is recorded as a positive number, and vcsh is total equity including non-controlling interests. trich_quy is the percentage of profit allocated to the bonus and welfare fund and board bonuses per the AGM resolution. so_cp must be on the same adjusted basis as the current share price, including after recent stock dividends or bonus shares. Write all journal entries, assumption labels, and notes in English.',
+      them: 'Add the "ten" field (full company name) to "meta".',
+    },
+    {
+      id: 'ky_thuat', ten: 'Prices, technical signals, and backtest',
+      skills: ['vn-signal-strategy', 'vn-backtest-oos'],
+      sets: ['gia', 'chi_bao_moi_nhat', 'backtest'],
+      viec: 'Fetch adjusted closing prices for trading sessions over roughly the past 12 months; if full daily sessions are unavailable, use weekly closing prices. The "gia" dataset needs columns date, close, and high, low, open, volume (matched share volume) where available; the page only calculates EMAs when enough consecutive sessions exist and only calculates Supertrend when high and low are present, so complete daily data is strongly preferred. All prices must use the same adjustment basis: do not mix unadjusted prices from before and after a dividend or stock split. The "chi_bao_moi_nhat" dataset has one row: date, close, vnindex, vni_ema200, vol5_k, vol20_k, vol20_prev_k, vcp, dist, hi52, lo52 (52-week high/low from the data source, on the same adjustment basis as the prices). Do not fill in EMA or Supertrend; the page calculates them automatically. The "backtest" dataset: ONLY populate this if you have real backtest results run strictly according to the vn-backtest-oos skill (long history covering a bear market, out-of-sample split, compared against term deposits); if web search cannot run a backtest, return an empty array and state the reason in English.',
+      them: '',
+    },
+    {
+      id: 'khoi_ngoai', ten: 'Foreign investor trading',
+      skills: [],
+      sets: ['khoi_ngoai'],
+      viec: 'Fetch daily buy, sell, and net buy/sell values for foreign investors over roughly the past 12 months (at least the past 3 months if full history is unavailable), plus foreign ownership percentage if available. Values must include put-through transactions; if the source only covers order-matching trades, state this clearly in English in ghi_chu_thieu.',
+      them: '',
+    },
+  ];
+  const ngayVN = (d) => String(d).slice(0, 10).split('-').reverse().join('/');
+  // Tell Claude what the page already has so it only looks up what is missing
+  const daCo = (ph) => {
+    const raw = window.khungDuLieu.state.raw;
+    if (ph.id === 'ky_thuat') {
+      const g = raw.gia || [];
+      if (g.length < 30) return '';
+      const c = g.at(-1), cb = (raw.chi_bao_moi_nhat || [])[0] || {};
+      return `THE PAGE ALREADY HAS ${g.length} price sessions from ${g[0].date} to ${c.date}; the ${c.date} session closed at ${c.close} VND. The "gia" dataset ONLY needs sessions after ${c.date}, plus ${c.date} again to verify the adjustment basis. If there are no newer sessions, return an empty array. Do not report older sessions as missing in ghi_chu_thieu.` + (Number.isFinite(so(cb.vni_ema200)) ? ` VN-Index EMA200 on ${cb.date} was ${cb.vni_ema200} (for reference only).` : '');
+    }
+    if (ph.id === 'co_ban' && window.khungDuLieu.state.meta.nguon_bctc) {
+      const kq = (raw.ket_qua_kinh_doanh || []).map((r) => r.ky), cd = (raw.bang_can_doi || []).map((r) => String(r.ngay).slice(0, 10));
+      return `THE PAGE ALREADY HAS figures from the original financial statements: income statement periods ${kq.join(', ')}; balance sheet dates ${cd.join(', ')}. ONLY return newer periods (by quarter or full year), and do not return periods already present. If no newer periods exist, return empty arrays for all four datasets. Do not report older periods as missing in ghi_chu_thieu.`;
+    }
+    if (ph.id === 'khoi_ngoai') {
+      const k = theoNgay(raw.khoi_ngoai).filter((r) => Number.isFinite(so(r.rong))).map((r) => r.date);
+      if (!k.length) return '';
+      const day = k.length >= 30 && dauDoanDay(k) === 0;
+      return day ? `THE PAGE ALREADY HAS complete sessions from ${k[0]} to ${k.at(-1)}. Only fetch sessions after ${k.at(-1)}, and do not report older sessions as missing.` : `THE PAGE ALREADY HAS data for these sessions: ${k.join(', ')}. Only fetch other sessions.`;
+    }
+    return '';
+  };
+  const promptFor = (ph, ma, ten) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const skills = skillText(ph.skills);
+    return [
+      `You are Claude running inside the Stock Tracker template for ${ma}${ten ? ' (' + ten + ')' : ''}. Today is ${today}.`,
+      `Task: ${ph.ten}.`,
+      ph.viec,
+      daCo(ph),
+      '',
+      'General rules:',
+      '- Use web search to obtain real, up-to-date figures.',
+      '- Never fabricate figures. If a figure cannot be found, use null or an empty array, and explain why in "ghi_chu_thieu". Write all notes, journal entries, and text content in English.',
+      '- Use a decimal point for decimals and no thousands separators in JSON numbers. Use YYYY-MM-DD for dates. Monetary amounts are in bn VND; share prices are in VND.',
+      skills ? '- Follow the full skills attached at the end strictly (read them completely before starting).' : '',
+      '',
+      'Datasets to return (each dataset is an array of row objects):',
+      moTa(ph.sets),
+      '',
+      'RETURN ONLY a single JSON block, with no accompanying explanation, in this exact format:',
+      `{"meta": {"ma": "${ma}"}, "datasets": {${ph.sets.map((x) => `"${x}": [...]`).join(', ')}}, "ghi_chu_thieu": ["..."]}`,
+      ph.them,
+      skills ? '\n========== ATTACHED SKILLS ==========\n\n' + skills : '',
+    ].filter((x) => x !== '').join('\n');
+  };
+
+  /* ---------- Fill in indicators auto-calculated from prices ---------- */
+  // Only calculate on the trailing stretch of nearly consecutive sessions. Leave null if sessions are insufficient; do not calculate blindly.
+  const emaArr = (v, n) => { const a = 2 / (n + 1); let e = null; return v.map((x, i) => { if (i < n - 1) return null; e = e === null ? v.slice(0, n).reduce((p, q) => p + q, 0) / n : a * x + (1 - a) * e; return Math.round(e); }); };
+  const supertrend = (rows) => {
+    const trong = rows.map(() => ({ v: null, d: null }));
+    const hl = rows.map((r) => ({ h: so(r.high), l: so(r.low) }));
+    const coHL = hl.map((q) => q.h >= q.l && q.l > 0);
+    if (rows.length < 30 || coHL.filter(Boolean).length / rows.length < 0.9) return trong;
+    const pc = (i) => (i ? rows[i - 1].close : rows[i].close);
+    const H = rows.map((r, i) => (coHL[i] ? hl[i].h : Math.max(r.close, pc(i)))), L = rows.map((r, i) => (coHL[i] ? hl[i].l : Math.min(r.close, pc(i))));
+    const tr = rows.map((r, i) => Math.max(H[i] - L[i], Math.abs(H[i] - pc(i)), Math.abs(L[i] - pc(i))));
+    let atr = null, up = null, dn = null, dir = 1;
+    return rows.map((r, i) => {
+      if (i < 9) return trong[i];
+      atr = atr === null ? tr.slice(0, 10).reduce((p, q) => p + q, 0) / 10 : (atr * 9 + tr[i]) / 10;
+      const mid = (H[i] + L[i]) / 2, bu = mid + 3 * atr, bl = mid - 3 * atr;
+      up = up === null || bu < up || pc(i) > up ? bu : up;
+      dn = dn === null || bl > dn || pc(i) < dn ? bl : dn;
+      if (dir === 1 && r.close < dn) dir = -1; else if (dir === -1 && r.close > up) dir = 1;
+      return { v: Math.round(dir === 1 ? dn : up), d: dir };
+    });
+  };
+  /* ---------- Merge new data into existing data (same ticker) ---------- */
+  const coSo = (x) => x !== null && x !== undefined && x !== '';
+  const phuLen = (cu, moi) => { const o = { ...cu }; Object.entries(moi).forEach(([k, v]) => { if (coSo(v)) o[k] = v; }); return o; };
+  const theoNgay = (rows) => [...new Map((rows || []).filter((r) => r && r.date).map((r) => [String(r.date).slice(0, 10), { ...r, date: String(r.date).slice(0, 10) }])).values()].sort((a, b) => a.date.localeCompare(b.date));
+  // Returns { rows, them: first added date, thay: fully replaced, ghi: reason for skipping new figures }
+  const gopGia = (cuRaw, moiRaw) => {
+    const ok = (r) => so(r.close) > 0;
+    const cu = theoNgay(cuRaw).filter(ok), moi = theoNgay(moiRaw).filter(ok);
+    if (!moi.length) return { rows: cu };
+    if (!cu.length) return { rows: moi, them: moi[0].date };
+    const M = new Map(cu.map((r) => [r.date, r]));
+    const chung = moi.filter((r) => M.has(r.date));
+    const lech = chung.filter((r) => Math.abs(so(r.close) / so(M.get(r.date).close) - 1) > 0.005);
+    if (lech.length * 2 > chung.length) {
+      if (moi.length >= cu.length) return { rows: moi, them: moi[0].date, thay: true };
+      const d = lech.at(-1);
+      return { rows: cu, ghi: `Newly fetched prices differ from saved prices for the same trading session (${ngayVN(d.date)}: ${d.close} vs ${M.get(d.date).close}), possibly due to a recent dividend or an inaccurate source. The page kept the existing prices. Ask Claude to "UPDATE PRICES" to reload the full series.` };
+    }
+    // Price cannot jump beyond ±7% per session (with extra allowance for UPCoM/HNX) from the nearest existing session
+    const bo = [], them = [];
+    moi.filter((r) => !M.has(r.date)).forEach((r) => {
+      const gan = cu.reduce((p, q) => (Math.abs(new Date(q.date) - new Date(r.date)) < Math.abs(new Date(p.date) - new Date(r.date)) ? q : p));
+      const [x, y] = [gan.date, r.date].sort();
+      const n = Math.max(1, ngayLamViec(x, y) - 1);
+      (Math.abs(so(r.close) / so(gan.close) - 1) <= Math.min(0.4, 0.15 * n) ? them : bo).push(r);
+    });
+    const rows = theoNgay([...cu.map((r) => { const m = moi.find((q) => q.date === r.date); return m ? phuLen(m, r) : r; }), ...them]);
+    return { rows, them: them.length ? them[0].date : null, ghi: bo.length ? `Skipped ${bo.length} newly fetched price session(s) because they diverged too far from existing prices (${bo.map((r) => ngayVN(r.date)).join(', ')}), possibly due to a dividend or an inaccurate source.` : null };
+  };
+  // Figures from original reports: keep existing periods and only fill blank cells; new periods must be quarterly or full-year to avoid overlap
+  const khoaKy = (r) => { const n = String(r.nam), q = r.loai === 'Quarter' ? (String(r.ky).replace(n, '').match(/[1-4]/) || ['?'])[0] : ''; return `${n}|${r.loai}|${q}`; };
+  const gopTheo = (cu, moi, khoa, nhan) => {
+    const M = new Map(cu.map((r) => [khoa(r), r])), them = [];
+    moi.forEach((r) => { const k = khoa(r); if (M.has(k)) M.set(k, phuLen(r, M.get(k))); else if (nhan(r)) { M.set(k, r); them.push(r); } });
+    return { rows: [...M.values()], them };
+  };
+  // Write one part's results into the template; return any resulting notes
+  const nhanKetQua = (datasets, sets) => {
+    const K = window.khungDuLieu, raw = K.state.raw, meta = K.state.meta, got = [], ghi = [];
+    const cb = (raw.chi_bao_moi_nhat || [])[0];
+    const goc = !!meta.nguon_bctc; let kyMoi = [];
+    sets.forEach((k) => {
+      const cu = raw[k] || [];
+      const v = datasets && datasets[k];
+      if (!coSo(v)) return;
+      K.set(k, v);
+      const moi = raw[k];
+      if (!moi.length) { raw[k] = cu; return; } // keep existing figures if nothing is found
+      got.push(k);
+      if (k === 'gia') {
+        const g = gopGia(cu, moi);
+        raw.gia = g.rows;
+        if (g.thay) { delete meta.nguon_gia; delete meta.gia_web_tu; }
+        if (g.them && (!meta.gia_web_tu || g.them < meta.gia_web_tu)) meta.gia_web_tu = g.them;
+        if (g.ghi) ghi.push(g.ghi);
+      } else if (k === 'khoi_ngoai') {
+        const M = new Map(theoNgay(cu).map((r) => [r.date, r]));
+        theoNgay(moi).forEach((r) => M.set(r.date, M.has(r.date) ? phuLen(r, M.get(r.date)) : r));
+        raw.khoi_ngoai = theoNgay([...M.values()]);
+      } else if (goc && k === 'ket_qua_kinh_doanh') {
+        const namCuoi = Math.max(...cu.map((r) => Number(r.nam)));
+        const thu = (r) => Number(r.nam) * 10 + (r.loai === 'Quarter' ? Number(khoaKy(r).slice(-1)) : 5);
+        const moiNhat = Math.max(...cu.map(thu));
+        const g = gopTheo(cu, moi, khoaKy, (r) => (r.loai === 'Quarter' || r.loai === 'Year') && Number(r.nam) >= namCuoi && thu(r) > moiNhat);
+        raw[k] = g.rows; kyMoi = g.them.map((r) => r.ky);
+        if (kyMoi.length) meta.bctc_web = [...new Set([...(meta.bctc_web || []), ...kyMoi])];
+      } else if (goc && k === 'bang_can_doi') {
+        const ngay = (r) => String(r.ngay).slice(0, 10), cuoi = cu.map(ngay).sort().at(-1) || '';
+        raw[k] = gopTheo(cu, moi, ngay, (r) => ngay(r) > cuoi).rows.sort((a, b) => ngay(a).localeCompare(ngay(b)));
+      } else if (goc && k === 'gia_dinh') {
+        // Deposit rate, risk premium, etc. are user choices; only update scenarios and share count on a new period
+        const doi = kyMoi.length ? ['q4_than_trong', 'q4_co_so', 'so_cp'] : [];
+        raw[k] = gopTheo(cu.map((r) => { const m = doi.includes(r.khoa) && moi.find((q) => q.khoa === r.khoa); return m ? phuLen(r, m) : r; }), moi, (r) => r.khoa, () => true).rows;
+      } else if (goc && k === 'nhat_ky') {
+        const so0 = Math.max(0, ...cu.map((r) => Number(r.id)).filter(Number.isFinite));
+        raw[k] = cu.concat(kyMoi.length ? moi.filter((r) => r.loai !== 'Missing data').map((r, i) => ({ ...r, id: so0 + i + 1 })) : []);
+      } else if (k === 'nhat_ky') {
+        raw.nhat_ky = moi.concat(cu.filter((r) => r.loai === 'Missing data'));
+      }
+    });
+    // Indicator row must match the latest price session's date: ignore figures from other dates, except 52-week high/low
+    if (sets.includes('chi_bao_moi_nhat')) {
+      const cuoi = raw.gia && raw.gia.length ? theoNgay(raw.gia).at(-1).date : null;
+      const m = got.includes('chi_bao_moi_nhat') ? raw.chi_bao_moi_nhat[0] : null;
+      const cung = (r) => r && (!cuoi || String(r.date).slice(0, 10) === cuoi);
+      const goc = { hi52: null, lo52: null };
+      [cb, m].forEach((r) => { if (r) Object.assign(goc, phuLen(goc, { hi52: r.hi52, lo52: r.lo52 })); });
+      const row = [cb, m].filter(cung).reduce((o, r) => phuLen(o, r), goc);
+      raw.chi_bao_moi_nhat = cb || m ? [{ ...row, date: cuoi || (m || cb).date }] : [];
+    }
+    return { got, ghi };
+  };
+  const boSungGia = () => {
+    const K = window.khungDuLieu;
+    const rows = (K.state.raw.gia || []).filter((r) => r && r.date && so(r.close) > 0)
+      .map((r) => ({ ...r, date: String(r.date).slice(0, 10), close: so(r.close) }))
+      .sort((x, y) => x.date.localeCompare(y.date))
+      .filter((r, i, a) => i === a.length - 1 || a[i + 1].date !== r.date);
+    if (!rows.length) return;
+    const dau = dauDoanDay(rows.map((r) => r.date)), doan = rows.slice(dau), c = doan.map((r) => r.close);
+    const e = Object.fromEntries([20, 34, 50, 89].map((n) => [n, emaArr(c, n)])), st = supertrend(doan);
+    K.state.raw.gia = rows.map((r, j) => {
+      const i = j - dau, co = i >= 0;
+      return { ...r, ema20: co ? e[20][i] : null, ema50: co ? e[50][i] : null, ema89: co ? e[89][i] : null, supertrend: co ? st[i].v : null, st_dir: co ? st[i].d : null };
+    });
+    const last = K.state.raw.gia.at(-1);
+    const row = { ...((K.state.raw.chi_bao_moi_nhat || [])[0] || {}), date: last.date, close: last.close, ema20: last.ema20, ema34: e[34].at(-1), ema50: last.ema50, ema89: last.ema89, supertrend: last.supertrend, st_dir: last.st_dir };
+    // 52-week high/low: auto-calculate when nearly a full year of daily sessions is present; otherwise use the figure Claude found (if any)
+    if (doan.length >= 235) { const n = doan.slice(-250); row.lo52 = Math.min(...n.map((r) => so(r.low) || r.close)); row.hi52 = Math.max(...n.map((r) => so(r.high) || r.close)); }
+    else { row.lo52 = row.lo52 ?? null; row.hi52 = row.hi52 ?? null; }
+    // Volume, VCP, distribution candles per the vn-signal-strategy skill: base is the 20 sessions before the final session, compared with the 20 sessions before that
+    const v = doan.slice(-41).map((r) => so(r.volume));
+    if (v.length === 41 && v.every((x) => x >= 0)) {
+      const tb = (a) => a.reduce((p, q) => p + q, 0) / a.length;
+      const nen = tb(v.slice(20, 40)), truoc = tb(v.slice(0, 20)), nay = v[40];
+      row.vol5_k = lam(tb(v.slice(-5)) / 1000, 1); row.vol20_k = lam(nen / 1000, 1); row.vol20_prev_k = lam(truoc / 1000, 1);
+      row.vcp = nen < 0.95 * truoc && nay > 1.5 * nen ? 1 : 0;
+      const mo = so(doan.at(-1).open);
+      if (Number.isFinite(mo)) row.dist = nay > 2 * nen && c.at(-1) < c.at(-2) && c.at(-1) < mo ? 1 : 0;
+    }
+    K.state.raw.chi_bao_moi_nhat = [row];
+  };
+
+  /* ---------- Parse JSON from response ---------- */
+  const extractJson = (text) => {
+    const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    const body = fence && fence[1].includes('{') ? fence[1] : text;
+    const i = body.indexOf('{'), j = body.lastIndexOf('}');
+    if (i < 0 || j <= i) throw new Error('Claude did not return any data');
+    return JSON.parse(body.slice(i, j + 1));
+  };
+
+  /* ---------- Save as a new version of the artifact ---------- */
+  const buildHtml = () => {
+    const st = window.khungDuLieu.state;
+    const datasets = {};
+    Object.entries(st.raw).forEach(([k, rows]) => { datasets[k] = rows.map((r) => { const o = {}; Object.entries(r).forEach(([kk, vv]) => { o[kk] = vv instanceof Date ? vv.toISOString().slice(0, 10) : vv; }); return o; }); });
+    const json = JSON.stringify({ meta: st.meta, datasets }, null, 1).replace(/</g, '\\u003c');
+    const doc = new DOMParser().parseFromString(window.__KHUNG_GOC__, 'text/html');
+    doc.getElementById('du-lieu-nhung').textContent = '\n' + json + '\n';
+    const ma = (st.meta.ma || '').trim().toUpperCase();
+    doc.title = ma ? `Stock Tracker: ${ma}` : 'Stock Tracker';
+    const head = window.__KHUNG_GOC__.slice(0, window.__KHUNG_GOC__.indexOf('<html'));
+    return head + doc.documentElement.outerHTML;
+  };
+  const luu = async () => {
+    const art = await artifactP;
+    if (!art) return 'Could not save to the artifact (the artifact does not have self-save permission); data will only remain visible until the page is reloaded.';
+    try { await art.publish(buildHtml()); return 'Data saved to the artifact.'; }
+    catch (e) {
+      if (e && (e.code === 'not_granted' || e.code === 'not_writer')) return 'You only have view access to this artifact, so the data could not be saved.';
+      if (e && e.code === 'conflict') return 'Someone else saved at the same time; the page will reload with their version.';
+      return 'Could not save to the artifact (' + ((e && e.message) || 'error') + ').';
+    }
+  };
+
+  /* ---------- Run ---------- */
+  const btnRun = document.getElementById('chay-claude'), btnStop = document.getElementById('dung-claude');
+  const list = document.getElementById('tien-do');
+  let ctrl = null;
+  const metaGoc = window.khungDuLieu.state.meta;
+  let maDuLieu = (metaGoc.ma || '').trim().toUpperCase(), tenDuLieu = (metaGoc.ten || '').trim(); // ticker of existing data
+  const setStep = (li, dau, chu, phu) => {
+    li.replaceChildren();
+    const a = document.createElement('span'); a.className = 'dau'; a.textContent = dau;
+    const b = document.createElement('span'); b.textContent = chu;
+    li.append(a, b);
+    if (phu) { const c = document.createElement('span'); c.className = 'phu'; c.textContent = phu; li.append(c); }
+  };
+  const addSources = (src) => {
+    const ul = document.getElementById('ds-nguon');
+    const seen = new Set([...ul.querySelectorAll('a')].map((x) => x.href));
+    (src || []).forEach((s) => {
+      if (!s || typeof s.url !== 'string' || !/^https?:\/\//i.test(s.url) || seen.has(s.url)) return;
+      seen.add(s.url);
+      const li = document.createElement('li'); const a = document.createElement('a');
+      a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = s.title || s.url;
+      li.append(a); ul.append(li);
+    });
+    document.getElementById('nguon-claude').hidden = !ul.childElementCount;
+  };
+
+  btnRun.addEventListener('click', async () => {
+    const st = window.khungDuLieu.state.meta;
+    const ma = (st.ma || '').trim().toUpperCase();
+    if (!ma) { msg.textContent = 'Please enter a stock ticker first.'; document.getElementById('nhap-ma').focus(); return; }
+    msg.textContent = 'Connecting to Claude…';
+    const sample = await sampleP;
+    if (!sample) { msg.textContent = 'This artifact does not have permission to call Claude. Ask Claude to declare the {"sample": {"webSearch": true}, "artifact": {}} capabilities for the artifact (see the instructions at the top of the file).'; return; }
+    let web = false;
+    try { web = !!(await sample.limits()).webSearch; } catch (e) {}
+    const cungMa = maDuLieu === ma;
+    if (!cungMa) {
+      window.khungDuLieu.clear();
+      delete st.nguon_gia; delete st.gia_web_tu; delete st.nguon_khoi_ngoai; delete st.nguon_bctc; delete st.bctc_web;
+      if ((st.ten || '').trim() === tenDuLieu) st.ten = '';
+    }
+    const ten = (st.ten || '').trim();
+    maDuLieu = ma; st.ma = ma;
+    window.khungDuLieu.notify();
+    document.getElementById('ds-nguon').replaceChildren(); document.getElementById('nguon-claude').hidden = true;
+    ctrl = new AbortController();
+    btnRun.disabled = true; btnStop.hidden = false; list.hidden = false;
+    list.replaceChildren(...PHAN.map(() => document.createElement('li')));
+    PHAN.forEach((ph, i) => setStep(list.children[i], '…', ph.ten, 'waiting'));
+    msg.textContent = web
+      ? `Claude is searching the web for ${ma} data following the skills. Each section may take a few minutes; results will appear in the template as soon as each section finishes.`
+      : `Web search is not enabled on this account, so Claude will answer from its existing knowledge (which may be outdated). Running…`;
+    const xong = [], hong = []; // missing-data notes for completed parts, and for parts that could not run
+    let ok = 0;
+    await Promise.all(PHAN.map(async (ph, i) => {
+      const li = list.children[i];
+      setStep(li, '…', ph.ten, 'Claude is working');
+      try {
+        const res = await sample(promptFor(ph, ma, ten), { webSearch: web, modelTier: 'complex', signal: ctrl.signal, cache: false });
+        const j = extractJson(res.text || '');
+        const { got, ghi } = nhanKetQua(j.datasets, ph.sets);
+        if (j.meta && j.meta.ten && !st.ten) st.ten = String(j.meta.ten);
+        xong.push({ ten: ph.ten, ghi: (Array.isArray(j.ghi_chu_thieu) ? j.ghi_chu_thieu : []).filter(Boolean).concat(ghi) });
+        if (ph.id === 'ky_thuat') boSungGia();
+        addSources(res.sources);
+        ok++;
+        setStep(li, '✓', ph.ten, got.length ? `got ${got.join(', ')}` : cungMa ? 'no new data, kept existing figures' : 'no data found');
+        window.khungDuLieu.notify();
+      } catch (e) {
+        const lyDo = e && e.name === 'AbortError' ? 'stopped' : e && e.code === 'rate_limited' ? 'usage limit reached, try again later' : e && e.code === 'not_granted' ? 'permission to call Claude not granted' : (e && e.message) || 'error';
+        setStep(li, '✗', ph.ten, lyDo + (cungMa ? ', kept existing figures' : ''));
+        hong.push(`${ph.ten}: did not finish (${lyDo})`);
+      }
+    }));
+    {
+      // Replace old missing-data notes for parts that just finished; keep old notes for parts that could not run
+      const raw = window.khungDuLieu.state.raw, today = new Date().toISOString().slice(0, 10);
+      const laThieu = (r) => r.loai === 'Missing data';
+      const nk = raw.nhat_ky || [];
+      const cuGiu = nk.filter((r) => laThieu(r) && !xong.some((x) => String(r.noi_dung).startsWith(x.ten + ':')) && !String(r.noi_dung).includes(': did not finish ('));
+      const moi = xong.flatMap((x) => x.ghi.map((g) => `${x.ten}: ${g}`)).concat(hong).map((g) => ({ ngay: today, loai: 'Missing data', noi_dung: g, trang_thai: 'Note' }));
+      raw.nhat_ky = nk.filter((r) => !laThieu(r)).concat([...cuGiu, ...moi].map((r, k) => ({ ...r, id: 'THIEU-' + (k + 1) })));
+    }
+    st.cap_nhat = new Date().toISOString().slice(0, 10);
+    window.khungDuLieu.notify();
+    btnRun.disabled = false; btnStop.hidden = true;
+    tenDuLieu = (st.ten || '').trim();
+    if (!ok) { msg.textContent = 'Claude did not return any sections' + (cungMa ? ', existing figures remain unchanged' : '') + '. See the list above for details.'; return; }
+    msg.textContent = `Completed ${ok}/${PHAN.length} sections. ` + (await luu()) + ' View results in the Overview tab.';
+  });
+  btnStop.addEventListener('click', () => { if (ctrl) ctrl.abort(); });
+  document.getElementById('xoa-du-lieu').addEventListener('click', async () => {
+    window.khungDuLieu.clear();
+    window.khungDuLieu.state.meta = { ma: '', ten: '' }; maDuLieu = ''; tenDuLieu = '';
+    list.hidden = true; document.getElementById('nguon-claude').hidden = true;
+    window.khungDuLieu.notify();
+    msg.textContent = 'Data cleared. ' + (await luu());
+  });
+
+  function draw() {
+    fillMeta();
+    fillMarks();
+    readers();
+    drawTables();
+    drawSchema();
+    if (current === 'tong-quan') { drawPrice(); drawForeign(); }
+    if (current === 'co-ban') drawBars();
+  }
+
+  boSungGia(); // recalculate from saved prices, including data saved by older versions of the template
+  dash.onData(draw);
+  const named = location.hash.slice(1);
+  if (named && panes.some((p) => p.id === named)) document.addEventListener('DOMContentLoaded', () => show(named, false));
+})();
+</script>
+<script>
+/* Keep the original template (before rendering) to save the artifact with new data */
+window.__KHUNG_GOC__ = [...document.childNodes].map((n) => (n.nodeType === 10 ? '<!doctype html>' : n.nodeType === 8 ? '<!--' + n.data + '-->' : n.nodeType === 1 ? n.outerHTML : '')).filter(Boolean).join('\n');
+</script>
+</body>
+</html>

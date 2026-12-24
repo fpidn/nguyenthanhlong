@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="ban-viet" content="cong-cu/goi-von-60-giay.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundraise in 60 Seconds — Nguyễn Thành Long</title>
+<meta name="description" content="A game showing why startup founders must balance competing priorities. Play as a founder and handle 15 scenarios in 60 seconds to raise funds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/goi-von.css">
+<script src="../../js/en/goi-von.js" defer></script>
+<link rel="alternate" hreflang="vi" href="https://ga.edu.vn/cong-cu/goi-von-60-giay.html">
+<link rel="alternate" hreflang="en" href="https://ga.edu.vn/en/tools/fundraise-in-60-seconds.html">
+<link rel="alternate" hreflang="x-default" href="https://ga.edu.vn/cong-cu/goi-von-60-giay.html">
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="../micro-tools.html">Micro-Tools</a>
+    <a href="../just-for-fun.html" aria-current="page">Just for Fun</a>
+    <a href="../articles.html">Articles</a>
+    <a href="../papers.html">Papers</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="nav-contact">Contact</a>
+  </nav>
+  <a class="doi-ngon-ngu" href="../../cong-cu/goi-von-60-giay.html" hreflang="vi" lang="vi" aria-label="Bản tiếng Việt">VI</a>
+</header>
+
+<main class="gv-page">
+  <div class="gv-wrap">
+    <a href="../just-for-fun.html" class="back-link">← Just for Fun</a>
+
+    <div class="gv-shell" id="gv-shell">
+      <div class="gv-top-bar">
+        <div class="gv-brand-pill">
+          <span class="gv-brand-dot" aria-hidden="true"></span>
+          <span>FUNDRAISE IN 60 SECONDS</span>
+        </div>
+        <div class="gv-top-actions">
+          <button type="button" id="gv-btn-sound" class="gv-icon-btn" title="Toggle sound" aria-label="Toggle sound on or off" aria-pressed="true">🔊</button>
+          <button type="button" id="gv-btn-home" class="gv-icon-btn" title="Back to home screen" aria-label="Back to home screen" hidden>🏠</button>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="gv-noscript">
+          <p>This game needs JavaScript to run in your browser. Please enable JavaScript and reload the page to play.</p>
+        </div>
+      </noscript>
+
+      <!-- START SCREEN -->
+      <section id="gv-start-screen" class="gv-screen" aria-labelledby="gv-hero-title">
+        <div class="gv-start-hero">
+          <div class="gv-hero-badge">A fun startup game</div>
+          <h1 class="gv-hero-title" id="gv-hero-title">Fundraise in 60 Seconds</h1>
+          <p class="gv-hero-subtitle">See why startup founders must balance cash, product, team morale and users. Keep all 4 metrics from hitting <strong>0%</strong> or <strong>100%</strong> and survive <strong>15 scenarios</strong> to close your Series A round.</p>
+        </div>
+
+        <div class="gv-rules-box">
+          <div class="gv-rules-title">4 Vital Metrics (Start at 50%)</div>
+          <div class="gv-rules-grid">
+            <div class="gv-rule-chip">💵 Cash</div>
+            <div class="gv-rule-chip">🚀 Product</div>
+            <div class="gv-rule-chip">❤️ Morale</div>
+            <div class="gv-rule-chip">👥 Users</div>
+          </div>
+          <p class="gv-rule-note">
+            <strong>Tip:</strong> Drag a card or hover over a button to preview <strong>impact dots</strong> (small dot = mild impact, big dot = major impact). A poor call can trigger <strong>Chain Events</strong>!
+          </p>
+        </div>
+
+        <div class="gv-mode-group" role="group" aria-label="Choose game mode">
+          <button type="button" class="gv-mode-card gv-selected" data-gv-mode="timed" aria-pressed="true">
+            <span class="gv-mode-card-title">⏱️ 60 Seconds</span>
+            <span class="gv-mode-card-desc">Real pitch pressure. Run out of time and the deal is off!</span>
+          </button>
+          <button type="button" class="gv-mode-card" data-gv-mode="relaxed" aria-pressed="false">
+            <span class="gv-mode-card-title">☕ Relaxed</span>
+            <span class="gv-mode-card-desc">No timer. Read each scenario and weigh your options.</span>
+          </button>
+        </div>
+
+        <button type="button" id="gv-btn-start" class="gv-btn-primary">
+          Launch your startup →
+        </button>
+      </section>
+
+      <!-- GAME SCREEN -->
+      <section id="gv-game-screen" class="gv-screen gv-game-screen" aria-label="Game screen" hidden>
+        <div class="gv-stats-grid" aria-label="Company metrics">
+          <div class="gv-stat-item" data-gv-stat="cash">
+            <div class="gv-telegraph-slot" aria-hidden="true"><span class="gv-telegraph-dot" id="gv-dot-cash"></span></div>
+            <div class="gv-stat-icon" aria-hidden="true">💵</div>
+            <div class="gv-stat-bar-track" aria-hidden="true"><div class="gv-stat-bar-fill" id="gv-bar-cash"></div></div>
+            <div class="gv-stat-label">Cash</div>
+          </div>
+          <div class="gv-stat-item" data-gv-stat="product">
+            <div class="gv-telegraph-slot" aria-hidden="true"><span class="gv-telegraph-dot" id="gv-dot-product"></span></div>
+            <div class="gv-stat-icon" aria-hidden="true">🚀</div>
+            <div class="gv-stat-bar-track" aria-hidden="true"><div class="gv-stat-bar-fill" id="gv-bar-product"></div></div>
+            <div class="gv-stat-label">Product</div>
+          </div>
+          <div class="gv-stat-item" data-gv-stat="morale">
+            <div class="gv-telegraph-slot" aria-hidden="true"><span class="gv-telegraph-dot" id="gv-dot-morale"></span></div>
+            <div class="gv-stat-icon" aria-hidden="true">❤️</div>
+            <div class="gv-stat-bar-track" aria-hidden="true"><div class="gv-stat-bar-fill" id="gv-bar-morale"></div></div>
+            <div class="gv-stat-label">Morale</div>
+          </div>
+          <div class="gv-stat-item" data-gv-stat="users">
+            <div class="gv-telegraph-slot" aria-hidden="true"><span class="gv-telegraph-dot" id="gv-dot-users"></span></div>
+            <div class="gv-stat-icon" aria-hidden="true">👥</div>
+            <div class="gv-stat-bar-track" aria-hidden="true"><div class="gv-stat-bar-fill" id="gv-bar-users"></div></div>
+            <div class="gv-stat-label">Users</div>
+          </div>
+        </div>
+
+        <div class="gv-meta-row">
+          <div class="gv-progress-pill" id="gv-progress-text">Card 1/15</div>
+          <div class="gv-timer-pill" id="gv-timer-pill"><span aria-hidden="true">⏱️</span> <span id="gv-timer-text">60.0s</span></div>
+        </div>
+
+        <div class="gv-card-stage" id="gv-card-stage">
+          <div class="gv-card-backdrop" aria-hidden="true"></div>
+          <article class="gv-story-card" id="gv-story-card">
+            <div class="gv-swipe-banner gv-banner-left" id="gv-banner-left" aria-hidden="true"></div>
+            <div class="gv-swipe-banner gv-banner-right" id="gv-banner-right" aria-hidden="true"></div>
+
+            <div class="gv-card-header">
+              <div class="gv-avatar-box" id="gv-card-avatar" aria-hidden="true">💼</div>
+              <div class="gv-role-meta">
+                <div class="gv-role-tag" id="gv-card-tag">CHARACTER</div>
+                <div class="gv-role-name" id="gv-card-role">Role name</div>
+              </div>
+            </div>
+
+            <div class="gv-card-dialogue" id="gv-card-dialogue">
+              Loading scenario...
+            </div>
+
+            <div class="gv-card-hint">
+              <span class="gv-hint-desktop">Swipe left / right • or click / press ← →</span>
+              <span class="gv-hint-touch">Swipe card or tap buttons</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="gv-choices-row">
+          <button type="button" id="gv-btn-left" class="gv-choice-btn gv-left-btn">
+            <span id="gv-btn-left-text">Left</span>
+            <span class="gv-choice-key" aria-hidden="true">← Key A</span>
+          </button>
+          <button type="button" id="gv-btn-right" class="gv-choice-btn gv-right-btn">
+            <span id="gv-btn-right-text">Right</span>
+            <span class="gv-choice-key" aria-hidden="true">Key D →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- END SCREEN -->
+      <section id="gv-end-screen" class="gv-screen gv-end-screen" aria-labelledby="gv-end-title" hidden>
+        <div class="gv-end-hero">
+          <div class="gv-end-emoji" id="gv-end-emoji" aria-hidden="true">🦄</div>
+          <div class="gv-end-status" id="gv-end-status">RESULT</div>
+          <h2 class="gv-end-title" id="gv-end-title" tabindex="-1">Immortal Unicorn</h2>
+          <p class="gv-end-desc" id="gv-end-desc">Ending description...</p>
+        </div>
+
+        <div class="gv-lesson-card" id="gv-lesson-card">
+          <div class="gv-lesson-label">Lesson from this run</div>
+          <h3 class="gv-lesson-concept" id="gv-lesson-concept"></h3>
+          <p class="gv-lesson-text" id="gv-lesson-text"></p>
+          <p class="gv-lesson-question"><strong>Think about it:</strong> <span id="gv-lesson-question"></span></p>
+        </div>
+
+        <div class="gv-summary-card">
+          <div class="gv-summary-meta">
+            <div class="gv-summary-metric">
+              <div class="gv-summary-metric-label">Cards survived</div>
+              <div class="gv-summary-metric-val" id="gv-end-cards">15 / 15</div>
+            </div>
+            <div class="gv-summary-metric">
+              <div class="gv-summary-metric-label">Time left</div>
+              <div class="gv-summary-metric-val" id="gv-end-time">24.5s</div>
+            </div>
+          </div>
+          <div class="gv-final-stats-list" id="gv-end-stats-list"></div>
+        </div>
+
+        <div class="gv-end-actions">
+          <button type="button" id="gv-btn-restart" class="gv-btn-primary">🔄 Play again</button>
+          <button type="button" id="gv-btn-share" class="gv-btn-secondary">📋 Copy result</button>
+        </div>
+      </section>
+
+      <div id="gv-toast" class="gv-toast" role="status" aria-live="polite"></div>
+      <div id="gv-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <p class="gv-disclaimer">Just for fun. The numbers are for gameplay only, not business or fundraising advice.</p>
+
+    <aside class="ban-quyen" aria-labelledby="ban-quyen">
+      <h2 class="ban-quyen-tieu-de" id="ban-quyen">Copyright</h2>
+      <p>© 2026 Nguyễn Thành Long (ga.edu.vn). All rights reserved.</p>
+      <p>You may play and share the link. Without the author’s permission, please do not copy the code, text or images to republish, rebrand as your own, sell or use commercially. For reuse or collaboration, please get in touch via the <a href="../contact.html">Contact</a> page.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Contact</h2>
+      <p>Send me a few lines about what you and your organisation need, and I will get back to you as soon as I can.</p>
+    </div>
+    <div class="actions">
+      <a href="../contact.html" class="btn btn-light">Send a message</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Da Nang</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

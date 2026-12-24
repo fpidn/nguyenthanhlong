@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="ban-viet" content="cong-cu/hay-hoi-vi-sao.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Why — Nguyễn Thành Long</title>
+<meta name="description" content="A game for the Research Methods course: link the cards to explain why ice floats, why apples are red, why the Sun shines, and why the sky is blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/hay-hoi-vi-sao.css">
+<script src="../../js/en/hay-hoi-vi-sao.js" defer></script>
+<link rel="alternate" hreflang="vi" href="https://ga.edu.vn/cong-cu/hay-hoi-vi-sao.html">
+<link rel="alternate" hreflang="en" href="https://ga.edu.vn/en/tools/ask-why.html">
+<link rel="alternate" hreflang="x-default" href="https://ga.edu.vn/cong-cu/hay-hoi-vi-sao.html">
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="../micro-tools.html">Micro-Tools</a>
+    <a href="../just-for-fun.html" aria-current="page">Just for Fun</a>
+    <a href="../articles.html">Articles</a>
+    <a href="../papers.html">Papers</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="nav-contact">Contact</a>
+  </nav>
+  <a class="doi-ngon-ngu" href="../../cong-cu/hay-hoi-vi-sao.html" hreflang="vi" lang="vi" aria-label="Bản tiếng Việt">VI</a>
+</header>
+
+<main class="hv-page">
+  <a href="../just-for-fun.html" class="back-link">← Just for Fun</a>
+  <p class="hv-intro">This game is designed to help students understand the principle of asking why in scientific research. How to play: use the 3 given steps to link the right cards explaining the phenomenon below.</p>
+
+  <div class="hv-game">
+<canvas id="confetti-canvas"></canvas>
+<div id="score-toast-layer" class="score-toast-layer" aria-hidden="true"></div>
+
+<div id="app-wrap" class="app-wrap">
+    <!-- 1. HEADER & 4 TABS -->
+    <header class="header">
+        <div class="header-top">
+            <h1 class="brand-title">🕵️ Ask Why</h1>
+            <div class="header-actions">
+                <span id="hud-score" class="hud-pill score-pill" title="Total score across the 3 main cases">🏆 0/360</span>
+                <span id="hud-timer" class="hud-pill timer-pill paused" title="Total time across the 3 main cases">⏱️ 00:00</span>
+                <button id="btn-sound" class="icon-btn" onclick="toggleSound()" title="Toggle sound" aria-label="Turn sound on or off">🔊</button>
+                <button class="icon-btn" onclick="openGuide()" title="How to play" aria-label="View game rules">?</button>
+            </div>
+        </div>
+        <nav class="tabs-row" aria-label="Choose a case">
+            <button class="tab-btn tutorial-tab active" data-case="0" onclick="loadCase(0)">🎓 Tutorial</button>
+            <button class="tab-btn" data-case="1" onclick="loadCase(1)">🍎 1. Red Apple</button>
+            <button class="tab-btn" data-case="2" onclick="loadCase(2)">☀️ 2. The Sun</button>
+            <button class="tab-btn" data-case="3" onclick="loadCase(3)">🌤️ 3. Blue Sky</button>
+        </nav>
+    </header>
+
+    <!-- 2. BANNER HƯỚNG DẪN TƯƠNG TÁC (CHỈ HIỆN Ở MÀN 0) -->
+    <div id="tutorial-banner" class="tutorial-banner" role="status" aria-live="polite"></div>
+
+    <!-- 3. THANH TIẾN TRÌNH 3 BƯỚC -->
+    <section id="steps-track" class="steps-track" aria-label="3 steps to link"></section>
+
+    <!-- 4. BẢNG PHÁ ÁN -->
+    <div id="board-area" class="board-area">
+        <svg id="string-svg"></svg>
+
+        <!-- Thẻ Hiện Tượng -->
+        <section class="phenom-card">
+            <div id="pin-origin" class="pushpin origin-glow"></div>
+            <div id="phenom-illus" class="phenom-illus"></div>
+            <div class="phenom-content">
+                <span id="phenom-badge" class="phenom-badge">📌 Phenomenon</span>
+                <h2 id="phenom-title" class="phenom-title"></h2>
+                <p id="phenom-desc" class="phenom-desc"></p>
+            </div>
+        </section>
+
+        <!-- 5 Thẻ Manh Mối -->
+        <section id="cards-grid" class="cards-grid"></section>
+    </div>
+
+    <!-- 5. THANH NÚT HÀNH ĐỘNG STICKY DƯỚI ĐÁY -->
+    <footer class="bottom-bar">
+        <div class="bottom-inner">
+            <button id="btn-reset" class="btn-sub" onclick="resetCurrentSelection()">↩️ Reset</button>
+            <button id="btn-keep" class="btn-sub btn-keep" onclick="keepCorrectCards()">✨ Keep correct</button>
+            <button id="btn-check" class="btn-check" onclick="checkConnections()" disabled>🔍 Check links (0/3)</button>
+        </div>
+    </footer>
+</div>
+
+<!-- MODAL TÓM TẮT LUẬT CHƠI -->
+<div id="modal-guide" class="modal-overlay" onclick="if(event.target===this) closeGuide()">
+    <div class="modal-card">
+        <div class="modal-emoji">🧶</div>
+        <h2 class="modal-title">How to play (3 steps)</h2>
+        <p class="modal-subtitle">Connect the red string to uncover the real mechanism behind things that seem obvious.</p>
+        <ul class="guide-steps">
+            <li class="guide-step">
+                <span class="guide-num">1</span>
+                <span>Read the <strong>Phenomenon</strong>, then read the three boxes <strong>Step 1, Step 2, Step 3</strong> above the cards. Each box gives a hint for one card.</span>
+            </li>
+            <li class="guide-step">
+                <span class="guide-num">2</span>
+                <span>For each box, tap the <strong>card that matches its hint</strong> in order from Step 1 to Step 3. Watch out for <strong>2 myth cards</strong>. Tap a card again to unlink it.</span>
+            </li>
+            <li class="guide-step">
+                <span class="guide-num">3</span>
+                <span>Tap <strong>“🔍 Check links”</strong> at the bottom. Get all three right on the first try for <strong>+20 bonus points</strong>.</span>
+            </li>
+        </ul>
+        <button class="modal-btn" onclick="closeGuide()">Got it, let’s play!</button>
+    </div>
+</div>
+
+<!-- MODAL KẾT QUẢ / CÀ KHỊA / TỔNG KẾT -->
+<div id="modal-result" class="modal-overlay">
+    <div id="modal-result-card" class="modal-card">
+        <div id="modal-result-scroll" class="modal-scroll">
+            <div id="res-emoji" class="modal-emoji">🎉</div>
+            <h2 id="res-title" class="modal-title"></h2>
+            <p id="res-subtitle" class="modal-subtitle"></p>
+            <div id="res-body"></div>
+        </div>
+        <div class="modal-footer">
+            <button id="res-btn" class="modal-btn green"></button>
+        </div>
+    </div>
+</div>
+  </div>
+
+  <aside class="ban-quyen" aria-labelledby="ban-quyen">
+    <h2 class="ban-quyen-tieu-de" id="ban-quyen">Copyright</h2>
+    <p>© 2026 Nguyễn Thành Long (ga.edu.vn). All rights reserved.</p>
+    <p>You are welcome to play and share the link. Without the author’s permission, please do not copy the code, text, or images to repost, rebrand as your own, sell, or use commercially. For reuse or collaboration, please get in touch via the <a href="../contact.html">Contact</a> page.</p>
+  </aside>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Contact</h2>
+      <p>Send me a few lines about what you and your organisation need, and I will get back to you as soon as I can.</p>
+    </div>
+    <div class="actions">
+      <a href="../contact.html" class="btn btn-light">Send a message</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Da Nang</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

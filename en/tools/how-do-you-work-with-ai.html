@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="ban-viet" content="cong-cu/kieu-lam-viec-voi-ai.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Do You Work with AI? — Nguyễn Thành Long</title>
+<meta name="description" content="An 8-question quiz to see whether you work back and forth with AI, keep the overall framework yourself and hand off specific parts, or delegate nearly the whole task to AI. Takes 2 minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<script src="../../js/en/kieu-lam-viec.js" defer></script>
+<link rel="alternate" hreflang="vi" href="https://ga.edu.vn/cong-cu/kieu-lam-viec-voi-ai.html">
+<link rel="alternate" hreflang="en" href="https://ga.edu.vn/en/tools/how-do-you-work-with-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://ga.edu.vn/cong-cu/kieu-lam-viec-voi-ai.html">
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="../micro-tools.html">Micro-Tools</a>
+    <a href="../just-for-fun.html" aria-current="page">Just for Fun</a>
+    <a href="../articles.html">Articles</a>
+    <a href="../papers.html">Papers</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="nav-contact">Contact</a>
+  </nav>
+  <a class="doi-ngon-ngu" href="../../cong-cu/kieu-lam-viec-voi-ai.html" hreflang="vi" lang="vi" aria-label="Bản tiếng Việt">VI</a>
+</header>
+
+<main class="kt-page">
+  <div class="kt-wrap">
+    <a href="../just-for-fun.html" class="back-link">← Just for Fun</a>
+
+    <div class="card kt-card" id="kt-app">
+      <noscript>
+        <div class="kt-noscript">
+          <p>This quiz needs JavaScript to move between questions and calculate your result directly in your browser. Please turn on JavaScript and reload the page to have a go.</p>
+        </div>
+      </noscript>
+
+      <section class="kt-screen kt-intro" id="kt-intro" aria-labelledby="kt-intro-title">
+        <p class="eyebrow">Fun quiz</p>
+        <h1 id="kt-intro-title">How Do You Work with AI?</h1>
+        <p class="kt-lead">This quiz helps you see how you work with AI using the framework from Randazzo et al. (2025) in their study of 244 junior consultants at BCG. There are 8 questions. I put this quiz together myself for reference; it is not a scientific scale from the authors.</p>
+        <div class="kt-reminder">
+          <p>Before you start, think of <strong>one specific recent task</strong> where you used AI. For each question, pick what you <strong>actually did</strong> on that task, not what you think you should do.</p>
+        </div>
+        <div class="kt-intro-actions">
+          <button type="button" class="btn btn-dark" id="kt-start">Start</button>
+        </div>
+        <ul class="kt-facts" aria-label="Quiz information">
+          <li>8 questions</li>
+          <li>About 2 minutes</li>
+          <li>No sign-in needed</li>
+          <li>Answers are not sent anywhere</li>
+        </ul>
+      </section>
+
+      <section class="kt-screen kt-quiz" id="kt-quiz" aria-label="Questions" hidden>
+        <div class="kt-progress">
+          <div class="kt-progress-head">
+            <span class="kt-progress-text" id="kt-progress-text" data-prefix="Question">Question 1/8</span>
+            <span class="kt-progress-hint">Think of a specific recent task</span>
+          </div>
+          <div class="kt-progress-track" id="kt-progress-bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+            <div class="kt-progress-fill" id="kt-progress-fill"></div>
+          </div>
+        </div>
+
+        <form class="kt-form" id="kt-quiz-form" novalidate>
+          <fieldset class="kt-step" data-kt-step="1">
+            <legend class="kt-question" tabindex="-1">When you first get a task, when do you open AI?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q1" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I work out the overall framework myself first, and only open AI when I need help with a specific part.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q1" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I open AI straight away and put in the brief so it can produce a complete version for me.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q1" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I open AI straight away to bounce ideas around and sketch out a general direction together.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="2" hidden>
+            <legend class="kt-question" tabindex="-1">How do you decide what parts the task needs?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q2" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I keep the main goal in mind, then go back and forth with AI to break it into steps and put them in order.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q2" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I list all the items to cover myself, and only ask AI what methods are commonly used in that field.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q2" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I describe the context and let AI choose the structure and decide which sections to include.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="3" hidden>
+            <legend class="kt-question" tabindex="-1">When you come across an unfamiliar concept or piece of information, how do you handle it?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q3" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I ask AI to look it up, summarise it and put that content straight into my work.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q3" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I ask AI to explain it, share the materials I have to hand and keep asking follow-up questions until everything is clear.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q3" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I ask AI for a quick overview of the context, then read the original sources myself to pick what I need.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="4" hidden>
+            <legend class="kt-question" tabindex="-1">How does the first draft of that task come together?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q4" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I write a section and send it to AI for feedback or expansion, going back and forth section by section until it is done.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q4" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I write one or two prompts setting out the overall requirements so AI generates the full first draft in one go.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q4" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I write the outline and main points myself first, and only ask AI to suggest wording for a few specific parts.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="5" hidden>
+            <legend class="kt-question" tabindex="-1">When an AI response is not quite what you wanted, what do you usually do next?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q5" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I redo that part myself in my own way, without spending another turn asking AI to fix it.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q5" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I point out where it is off, add more context or data and rework it with AI until it hits the mark.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q5" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I change the prompt once more so AI outputs a fresh version, and use it as soon as it fits the brief.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="6" hidden>
+            <legend class="kt-question" tabindex="-1">How do you check the information and figures AI gives you?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q6" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I read through it quickly from start to finish, and use it if the content matches the requirements.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q6" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I cross-check the main points against original sources and my own knowledge before finalising.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q6" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I check it against the original data and also push back on AI to see if any angle has been missed.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="7" hidden>
+            <legend class="kt-question" tabindex="-1">When it comes to polishing the wording and layout, what do you do?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q7" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I send my current draft to AI for comments, then refine it section by section with AI until I am happy with it.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q7" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I ask AI to shorten or adjust the tone of the whole piece in a single prompt, then keep that new version as it is.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q7" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I organise the layout and edit the main points myself, only asking AI to fix the phrasing of a few specific sentences.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="kt-step" data-kt-step="8" hidden>
+            <legend class="kt-question" tabindex="-1">Looking at the finished piece right before submitting or sending it, which description fits best?</legend>
+            <div class="kt-options">
+              <label class="kt-option">
+                <input type="radio" name="q8" value="centaur">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I built the ideas and approach myself from the start, with AI helping out on a few separate support tasks.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q8" value="cyborg">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">I held the main direction, while the content took shape through several rounds of discussion and adjustment with AI.</span></span>
+              </label>
+              <label class="kt-option">
+                <input type="radio" name="q8" value="self">
+                <span class="kt-option-box"><span class="kt-option-dot" aria-hidden="true"></span><span class="kt-option-text">Most of the structure and content was generated by AI from the brief I set, and I reviewed it before sending.</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="kt-nav">
+            <button type="button" class="btn btn-light" id="kt-prev" disabled>Back</button>
+            <button type="button" class="btn btn-dark" id="kt-next" data-label-next="Next" data-label-done="See result" disabled>Next</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="kt-screen kt-result" id="kt-result" aria-labelledby="kt-result-heading" hidden>
+        <p class="eyebrow">Your quiz result</p>
+        <h2 class="kt-result-title" id="kt-result-heading" tabindex="-1">
+          <span data-kt-heading-single hidden></span>
+          <span data-kt-heading-blend hidden>You are a blend of <span data-kt-blend-a></span> and <span data-kt-blend-b></span></span>
+          <span data-kt-heading-balanced hidden>You are an even mix of all three styles</span>
+        </h2>
+
+        <div class="kt-bars" id="kt-bars" data-unit="questions" aria-label="Breakdown across the three styles">
+          <div class="kt-bar-row" data-kt-bar="cyborg" data-kt-name="Cyborg" data-kt-full-name="Cyborg (step by step with AI)">
+            <div class="kt-bar-head">
+              <span class="kt-bar-name">Cyborg (step by step with AI)</span>
+              <span class="kt-bar-count" data-kt-bar-count>0/8 questions</span>
+            </div>
+            <div class="kt-bar-track" aria-hidden="true">
+              <div class="kt-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="kt-bar-row" data-kt-bar="centaur" data-kt-name="Centaur" data-kt-full-name="Centaur (you lead, AI on a few steps)">
+            <div class="kt-bar-head">
+              <span class="kt-bar-name">Centaur (you lead, AI on a few steps)</span>
+              <span class="kt-bar-count" data-kt-bar-count>0/8 questions</span>
+            </div>
+            <div class="kt-bar-track" aria-hidden="true">
+              <div class="kt-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="kt-bar-row" data-kt-bar="self" data-kt-name="Self-Automator" data-kt-full-name="Self-Automator (handing it all to AI)">
+            <div class="kt-bar-head">
+              <span class="kt-bar-name">Self-Automator (handing it all to AI)</span>
+              <span class="kt-bar-count" data-kt-bar-count>0/8 questions</span>
+            </div>
+            <div class="kt-bar-track" aria-hidden="true">
+              <div class="kt-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <article class="kt-profile" data-kt-full="cyborg" hidden>
+          <p class="kt-desc">You hold the main direction of the task, while working out how to do it back and forth with AI across many steps, such as adding data, questioning its answers and checking the results. In Randazzo et al. (2025), this was the largest group, and the authors suggest that people in this group learn further AI skills.</p>
+          <div class="kt-tips">
+            <p class="kt-tips-label">My tips</p>
+            <dl class="kt-tips-list">
+              <div>
+                <dt>Strength</dt>
+                <dd>You get the speed of AI while keeping your direction and correcting course as you go.</dd>
+              </div>
+              <div>
+                <dt>Watch out</dt>
+                <dd>Going back and forth too many times can make it hard to tell which arguments are yours and which ideas AI steered you towards.</dd>
+              </div>
+              <div>
+                <dt>Try next time</dt>
+                <dd>On your next task, spend 5 minutes sketching out the main outline yourself before opening an AI chat.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="kt-profile" data-kt-full="centaur" hidden>
+          <p class="kt-desc">You decide both what needs to be done and how to do it, bringing AI in only for a few separate steps such as getting up to speed on a field, asking about methods or polishing wording. In Randazzo et al. (2025), this was the smallest group, and the authors suggest that this approach helps build domain expertise.</p>
+          <div class="kt-tips">
+            <p class="kt-tips-label">My tips</p>
+            <dl class="kt-tips-list">
+              <div>
+                <dt>Strength</dt>
+                <dd>You have a firm grip on the structure of the task, keep clear control over quality and preserve your own professional stamp.</dd>
+              </div>
+              <div>
+                <dt>Watch out</dt>
+                <dd>If you keep AI too far out of every step, you may miss faster ways to handle repetitive parts.</dd>
+              </div>
+              <div>
+                <dt>Try next time</dt>
+                <dd>On a less sensitive step, try sharing more data and going back and forth with AI for two or three rounds to see whether any fresh perspective comes up.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="kt-profile" data-kt-full="self" hidden>
+          <p class="kt-desc">You hand over both what to do and how to do it to AI in one or two prompts, then use the output. In Randazzo et al. (2025), around a quarter of participants fell into this group, and the authors suggest that this approach does little to help people learn new skills.</p>
+          <div class="kt-tips">
+            <p class="kt-tips-label">My tips</p>
+            <dl class="kt-tips-list">
+              <div>
+                <dt>Strength</dt>
+                <dd>This saves time and effort, and works well for small, repetitive, low-risk tasks.</dd>
+              </div>
+              <div>
+                <dt>Watch out</dt>
+                <dd>For important work or tasks in your core field, staying mostly out of the process makes it harder to spot mistakes and leaves you with less hands-on experience.</dd>
+              </div>
+              <div>
+                <dt>Try next time</dt>
+                <dd>On a more important task, keep the step of checking the original figures yourself or ask AI one probing follow-up question before finalising the result.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="kt-blend" id="kt-result-blend" hidden>
+          <p class="kt-blend-intro" data-kt-blend-intro hidden>On that recent task, you combined two working styles quite closely depending on the step. The tips below are my personal suggestions for you to consider.</p>
+          <p class="kt-blend-intro" data-kt-balanced-intro hidden>All three styles are almost level (3, 3 and 2 questions), showing that you switch how you use AI fairly flexibly from step to step. On your next task, you might notice which steps are worth steering yourself and which ones can be handed over cleanly to AI.</p>
+
+          <div class="kt-short-list" id="kt-short-list">
+            <article class="kt-short-card" data-kt-short="cyborg" hidden>
+              <h3>Cyborg (step by step with AI)</h3>
+              <p>You keep the main direction and go back and forth with AI across many steps. This was the largest group in the study, and the authors suggest it helps build AI skills.</p>
+              <p class="kt-short-tip"><strong>My tip:</strong> Spend a few minutes outlining the main direction yourself before digging deeper with AI, so you do not drift along with its suggestions.</p>
+            </article>
+
+            <article class="kt-short-card" data-kt-short="centaur" hidden>
+              <h3>Centaur (you lead, AI on a few steps)</h3>
+              <p>You decide both what to do and how to do it, bringing AI in only for a few separate steps. This was the smallest group in the study, and the authors suggest it helps build domain expertise.</p>
+              <p class="kt-short-tip"><strong>My tip:</strong> Keep this strength in owning your craft, while trying a deeper back-and-forth with AI on more time-consuming parts.</p>
+            </article>
+
+            <article class="kt-short-card" data-kt-short="self" hidden>
+              <h3>Self-Automator (handing it all to AI)</h3>
+              <p>You hand over the full brief in one or two prompts and use the output. This made up around a quarter of participants in the study, and the authors suggest it does little to build new skills.</p>
+              <p class="kt-short-tip"><strong>My tip:</strong> This suits small, low-risk tasks; for more important work, add a step to push back on AI and check the original sources.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="kt-result-actions">
+          <button
+            type="button"
+            class="btn btn-dark"
+            id="kt-copy"
+            data-url="https://ga.edu.vn/en/tools/how-do-you-work-with-ai.html"
+            data-label-default="Copy result"
+            data-label-copied="Copied"
+            data-tpl-single="My How Do You Work with AI? quiz result: {a} ({score}). Have a go at {url}"
+            data-tpl-blend="My How Do You Work with AI? quiz result: a blend of {a} and {b} ({score}). Have a go at {url}"
+            data-tpl-balanced="My How Do You Work with AI? quiz result: an even mix of all three styles ({score}). Have a go at {url}"
+            data-live-copied="Result copied to clipboard."
+          >Copy result</button>
+          <button type="button" class="btn btn-light" id="kt-retry">Retake</button>
+        </div>
+
+        <aside class="kt-result-note" aria-label="Notes on the quiz and study">
+          <p>This is a fun quiz I wrote myself, not by the authors, and not a scientific scale. How you work with AI can change from task to task.</p>
+          <p>Randazzo et al. (2025) is a working paper that has not yet been peer-reviewed. The observations about skills are the authors’ own inferences rather than before-and-after measurements, and the tips above are my own views.</p>
+          <div class="kt-note-links">
+            <a href="../papers.html#cyborg-centaur">Read the study summary</a>
+            <a href="https://doi.org/10.2139/ssrn.4921696" target="_blank" rel="noopener">Original paper <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+      </section>
+
+      <div id="kt-live" class="sr-only" aria-live="polite"></div>
+    </div>
+
+    <aside class="ban-quyen" aria-labelledby="ban-quyen">
+      <h2 class="ban-quyen-tieu-de" id="ban-quyen">Copyright</h2>
+      <p>© 2026 Nguyễn Thành Long (ga.edu.vn). All rights reserved.</p>
+      <p>You are welcome to play and share the link. Without the author’s permission, please do not copy the code, text or images to republish, rebrand as your own, sell or use commercially. If you would like to reuse this work or collaborate, please get in touch via the <a href="../contact.html">Contact</a> page.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Contact</h2>
+      <p>Send me a few lines about what you and your organisation need, and I will get back to you as soon as I can.</p>
+    </div>
+    <div class="actions">
+      <a href="../contact.html" class="btn btn-light">Send a message</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Da Nang</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="ban-viet" content="cong-cu/bi-an-dong-song-bac.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystery of the Silver River — Nguyễn Thành Long</title>
+<meta name="description" content="A game for the Research Methods course: gather field evidence in Lam Forest to explain why the river turned silver and fish are dying.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/bi-an-dong-song-bac.css">
+<script src="../../js/en/bi-an-dong-song-bac.js" defer></script>
+<link rel="alternate" hreflang="vi" href="https://ga.edu.vn/cong-cu/bi-an-dong-song-bac.html">
+<link rel="alternate" hreflang="en" href="https://ga.edu.vn/en/tools/mystery-of-the-silver-river.html">
+<link rel="alternate" hreflang="x-default" href="https://ga.edu.vn/cong-cu/bi-an-dong-song-bac.html">
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="../micro-tools.html">Micro-Tools</a>
+    <a href="../just-for-fun.html" aria-current="page">Just for Fun</a>
+    <a href="../articles.html">Articles</a>
+    <a href="../papers.html">Papers</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="nav-contact">Contact</a>
+  </nav>
+  <a class="doi-ngon-ngu" href="../../cong-cu/bi-an-dong-song-bac.html" hreflang="vi" lang="vi" aria-label="Bản tiếng Việt">VI</a>
+</header>
+
+<main class="sb-page">
+  <a href="../just-for-fun.html" class="back-link">← Just for Fun</a>
+  <h1 class="sb-title">Mystery of the Silver River</h1>
+  <p class="sb-intro">This game is designed to help students on the Research Methods course see how evidence supports conclusions. How to play: inspect the clues in each stage, record them in your Notebook, and choose the answer that fits the evidence.</p>
+
+  <div class="sb-game" id="sb-game">
+    <canvas id="game-canvas" aria-label="Game map for Mystery of the Silver River"></canvas>
+
+    <!-- 1. Màn hình mở đầu -->
+    <div id="title-overlay" class="sb-overlay sb-overlay--top" role="dialog" aria-modal="true" aria-labelledby="sb-title-heading">
+      <div class="sb-panel sb-panel--split sb-panel--title sb-animate">
+        <div class="sb-panel-body sb-scroll">
+          <div class="sb-badge">
+            <span aria-hidden="true">🧭</span>
+            <span>Scientific Investigation · 5 Stages</span>
+          </div>
+          <h2 id="sb-title-heading" class="sb-panel-title">Mystery of the Silver River</h2>
+
+          <div class="sb-story">
+            <p>For the past month, the river flowing from <strong>Lam Forest</strong> into the village has turned cloudy silver, and many fish have died. The villagers blame <strong>Glowing Moss</strong> for poisoning the water and plan to burn it.</p>
+            <p>Your supervisor, <strong>Dr Minh</strong>, went into the forest to find the cause and has been out of contact for 5 days. You set off with <strong>100 Food</strong> to find Dr Minh and uncover the cause using field evidence.</p>
+          </div>
+
+          <p class="sb-controls">Controls: click or tap the map to move and inspect objects. On a computer, you can also use the arrow keys or WASD to move, E to inspect objects, and N to open your Notebook.</p>
+
+          <p class="sb-disclaimer">The story, places, and Glowing Moss in this game are fictional.</p>
+        </div>
+        <div class="sb-panel-footer">
+          <button id="btn-start-game" type="button" class="sb-btn">
+            <span aria-hidden="true">🏮</span>
+            <span>Start Investigation</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Thanh thông tin trên cùng -->
+    <div id="hud-overlay" class="sb-hud-overlay sb-an">
+      <div class="sb-hud-box sb-hud-status">
+        <div class="sb-hud-top">
+          <div id="hud-stage-title" class="sb-hud-stage">Stage 1/5: Old Camp at the Forest Edge</div>
+          <div class="sb-hud-stamina" title="Current Food">
+            <span aria-hidden="true">🎒</span>
+            <span id="hud-stamina-text" class="sb-mono">100/100</span>
+          </div>
+        </div>
+        <div class="sb-stamina-track" aria-hidden="true">
+          <div id="hud-stamina-bar" class="sb-stamina-bar" style="width: 100%;"></div>
+        </div>
+        <div id="hud-objective" class="sb-hud-objective">Gather the records around camp to choose the right path upstream.</div>
+      </div>
+
+      <div class="sb-hud-actions">
+        <button id="btn-camp" type="button" class="sb-hud-btn sb-btn-camp sb-an" title="Make camp to restore 25 Food">
+          <span aria-hidden="true">🔥</span>
+          <span>Camp (+25)</span>
+        </button>
+        <div id="hud-timer" class="sb-hud-box sb-hud-timer" title="Investigation time">
+          <span aria-hidden="true">⏱️</span>
+          <span id="hud-timer-text" class="sb-mono">00:00</span>
+        </div>
+        <button id="btn-pause" type="button" class="sb-hud-btn sb-hud-icon-btn" title="Pause or resume" aria-label="Pause or resume">
+          <span id="pause-icon" aria-hidden="true">⏸️</span>
+        </button>
+        <button id="btn-notebook" type="button" class="sb-hud-btn sb-btn-notebook" title="Open Notebook" aria-label="Open Notebook">
+          <span aria-hidden="true">📓</span>
+          <span class="sb-hud-label">Notebook</span>
+          <span id="clue-count-badge" class="sb-count-badge">0</span>
+        </button>
+        <button id="btn-sound" type="button" class="sb-hud-btn sb-hud-icon-btn" title="Toggle sound" aria-label="Toggle sound">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Hộp thoại dưới cùng -->
+    <div id="dialogue-overlay" class="sb-dialogue-overlay sb-an" role="dialog" aria-labelledby="dlg-speaker">
+      <div class="sb-panel sb-dialogue-panel sb-scroll sb-animate">
+        <div class="sb-dialogue-layout">
+          <div id="dlg-icon" class="sb-dlg-icon" aria-hidden="true">📜</div>
+          <div class="sb-dlg-header">
+            <h2 id="dlg-speaker" class="sb-dlg-speaker">Information</h2>
+            <span id="dlg-saved-badge" class="sb-saved-badge sb-an">✓ Saved to Notebook</span>
+          </div>
+          <div class="sb-dlg-body">
+            <div id="dlg-text" class="sb-dlg-text" aria-live="polite"></div>
+            <div id="dlg-choices" class="sb-dlg-choices"></div>
+            <div id="dlg-quick-footer" class="sb-dlg-footer sb-an">
+              <span class="sb-dlg-hint">Click the map or press Space to continue.</span>
+              <button id="dlg-continue" type="button" class="sb-btn-secondary sb-btn-compact">Continue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Thông báo nổi dưới HUD -->
+    <div id="toast-box" class="sb-toast sb-an" role="status" aria-live="polite"></div>
+
+    <!-- 5. Màn hình tạm dừng -->
+    <div id="pause-overlay" class="sb-overlay sb-overlay--mid sb-an" role="dialog" aria-modal="true" aria-labelledby="sb-pause-heading">
+      <div class="sb-panel sb-panel--narrow sb-scroll sb-animate">
+        <div class="sb-pause-icon" aria-hidden="true">⏸️</div>
+        <h2 id="sb-pause-heading" class="sb-panel-title">Investigation Paused</h2>
+        <p class="sb-panel-desc">The timer is paused. Take a short break before continuing your journey through Lam Forest.</p>
+        <div class="sb-pause-time">
+          <span><span aria-hidden="true">⏱️</span> Elapsed time:</span>
+          <span id="pause-time-text" class="sb-mono sb-pause-time-val">00:00</span>
+        </div>
+        <div class="sb-pause-actions">
+          <button id="btn-resume" type="button" class="sb-btn">
+            <span aria-hidden="true">▶️</span>
+            <span>Resume Investigation</span>
+          </button>
+          <button id="btn-restart-pause" type="button" class="sb-btn-secondary">
+            <span aria-hidden="true">🔄</span>
+            <span>Restart Game</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Sổ Tay manh mối -->
+    <div id="notebook-overlay" class="sb-overlay sb-overlay--mid sb-an" role="dialog" aria-modal="true" aria-labelledby="sb-notebook-heading">
+      <div class="sb-panel sb-panel--split sb-panel--notebook sb-animate">
+        <div class="sb-notebook-header">
+          <div class="sb-notebook-heading">
+            <span aria-hidden="true">📓</span>
+            <h2 id="sb-notebook-heading" class="sb-panel-title-sm">Notebook</h2>
+          </div>
+          <button id="btn-close-notebook" type="button" class="sb-btn-close" aria-label="Close Notebook">
+            <span>Close</span>
+            <span aria-hidden="true">✕</span>
+          </button>
+        </div>
+        <div id="notebook-list" class="sb-notebook-list sb-scroll"></div>
+      </div>
+    </div>
+
+    <!-- 7. Màn hình hoàn thành màn chơi -->
+    <div id="stage-complete-overlay" class="sb-overlay sb-overlay--top sb-an" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+      <div class="sb-panel sb-panel--split sb-panel--stage sb-animate">
+        <div class="sb-panel-body sb-scroll">
+          <div class="sb-badge sb-badge--green">
+            <span aria-hidden="true">🗺️</span>
+            <span>Investigation Progress</span>
+          </div>
+          <h2 id="sc-title" class="sb-panel-title"></h2>
+          <p id="sc-desc" class="sb-panel-desc"></p>
+
+          <div class="sb-stats-grid">
+            <div class="sb-stat-card">
+              <span class="sb-stat-label"><span aria-hidden="true">⏱️</span> This stage</span>
+              <span id="sc-stage-time" class="sb-stat-val sb-stat-val--green sb-mono">00:00</span>
+            </div>
+            <div class="sb-stat-card">
+              <span class="sb-stat-label"><span aria-hidden="true">🕒</span> Total time</span>
+              <span id="sc-total-time" class="sb-stat-val sb-stat-val--gold sb-mono">00:00</span>
+            </div>
+            <div class="sb-stat-card">
+              <span class="sb-stat-label"><span aria-hidden="true">🎒</span> Food</span>
+              <span id="sc-stamina" class="sb-stat-val sb-mono">100/100</span>
+            </div>
+          </div>
+
+          <div class="sb-section-box">
+            <h3 class="sb-box-heading">
+              <span aria-hidden="true">🔍</span>
+              <span>Reasoning: Why is this answer right?</span>
+            </h3>
+            <div id="sc-reasoning-list" class="sb-reasoning-list"></div>
+          </div>
+
+          <div class="sb-lesson-box">
+            <div id="sc-lesson-title" class="sb-lesson-title"></div>
+            <p id="sc-lesson-text" class="sb-lesson-text"></p>
+          </div>
+        </div>
+        <div class="sb-panel-footer">
+          <button id="sc-next-btn" type="button" class="sb-btn">Continue Journey</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Màn hình kết thúc -->
+    <div id="ending-overlay" class="sb-overlay sb-overlay--top sb-an" role="dialog" aria-modal="true" aria-labelledby="end-rank">
+      <div class="sb-panel sb-panel--split sb-panel--ending sb-animate">
+        <div class="sb-panel-body sb-scroll">
+          <div class="sb-end-head">
+            <div class="sb-badge sb-badge--green">
+              <span aria-hidden="true">🏆</span>
+              <span>Investigation Complete · Mystery of the Silver River</span>
+            </div>
+            <h2 id="end-rank" class="sb-panel-title sb-panel-title--gold"></h2>
+            <p id="end-stats" class="sb-panel-desc"></p>
+            <div class="sb-end-time-wrap">
+              <span class="sb-time-chip">
+                <span aria-hidden="true">⏱️</span>
+                <span>Total time:</span>
+                <span id="end-total-time" class="sb-mono">00:00</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="sb-map-box">
+            <svg viewBox="0 0 540 110" class="sb-journey-svg" role="img" aria-label="Five-stage journey map: Old Camp, White Rapids, Marsh, Red Rock Cave, and Village Council">
+              <path d="M48 64 Q125 26, 162 58 T270 54 T378 62 T490 44" fill="none" stroke="#c9a45c" stroke-width="3" stroke-dasharray="6 5"/>
+              <g font-family="inherit" font-size="11" fill="#fdf4dc" text-anchor="middle" font-weight="600">
+                <circle cx="48" cy="64" r="10" fill="#2e7d32" stroke="#f0c975" stroke-width="2"/>
+                <text x="48" y="92">1. Old Camp</text>
+                <circle cx="160" cy="58" r="10" fill="#2e7d32" stroke="#f0c975" stroke-width="2"/>
+                <text x="160" y="92">2. White Rapids</text>
+                <circle cx="270" cy="54" r="10" fill="#2e7d32" stroke="#f0c975" stroke-width="2"/>
+                <text x="270" y="92">3. Marsh</text>
+                <circle cx="380" cy="62" r="10" fill="#2e7d32" stroke="#f0c975" stroke-width="2"/>
+                <text x="380" y="92">4. Red Rock Cave</text>
+                <circle cx="490" cy="44" r="12" fill="#b45309" stroke="#fef08a" stroke-width="2.5"/>
+                <text x="490" y="92">5. Council</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sb-outcome">
+            <p><strong>Outcome:</strong> The villagers call off the burning of Glowing Moss. A technical team enters Red Rock Cave to deal with the leaking waste tunnel. Dr Minh recovers and continues surveying the remaining tributaries.</p>
+          </div>
+
+          <div class="sb-section-box">
+            <h3 class="sb-box-heading sb-box-heading--green">
+              <span aria-hidden="true">⏱️</span>
+              <span>Time by Stage</span>
+            </h3>
+            <div id="end-time-breakdown" class="sb-time-breakdown"></div>
+          </div>
+
+          <div class="sb-section-box">
+            <h3 class="sb-box-heading">
+              <span aria-hidden="true">💡</span>
+              <span>5 Research Principles</span>
+            </h3>
+            <div id="end-lessons" class="sb-end-lessons"></div>
+          </div>
+        </div>
+        <div class="sb-panel-footer">
+          <button id="btn-restart-end" type="button" class="sb-btn">
+            <span aria-hidden="true">🔄</span>
+            <span>Restart Game</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="ban-quyen" aria-labelledby="ban-quyen">
+    <h2 class="ban-quyen-tieu-de" id="ban-quyen">Copyright</h2>
+    <p>© 2026 Nguyễn Thành Long (ga.edu.vn). All rights reserved.</p>
+    <p>You are welcome to play and share the link. Without the author’s permission, please do not copy the code, text, or images to republish, rebrand as your own, sell, or use commercially. For reuse or collaboration, please get in touch via the <a href="../contact.html">Contact</a> page.</p>
+  </aside>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Contact</h2>
+      <p>Send me a few lines about what you and your organisation need, and I will get back to you as soon as I can.</p>
+    </div>
+    <div class="actions">
+      <a href="../contact.html" class="btn btn-light">Send a message</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Da Nang</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
