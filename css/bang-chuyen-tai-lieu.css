@@ -1,0 +1,1479 @@
+/*
+ * © 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.
+ * Vui lòng không sao chép, đăng lại hoặc bán khi chưa có đồng ý của tác giả.
+ * Liên hệ: https://ga.edu.vn/lien-he.html
+ */
+
+/* ================= BỐ CỤC TRANG ================= */
+.bc-page {
+  --bc-bg-dark: #090d16;
+  --bc-bg-panel: #111827;
+  --bc-bg-card: #1e293b;
+  --bc-border-subtle: rgba(148, 163, 184, 0.22);
+  --bc-text-main: #f8fafc;
+  --bc-text-sub: #e2e8f0;
+  --bc-text-muted: #94a3b8;
+
+  --bc-primary: #10b981;
+  --bc-primary-bg: rgba(16, 185, 129, 0.16);
+  --bc-secondary: #3b82f6;
+  --bc-secondary-bg: rgba(59, 130, 246, 0.16);
+  --bc-tertiary: #a855f7;
+  --bc-tertiary-bg: rgba(168, 85, 247, 0.16);
+  --bc-trash: #ef4444;
+  --bc-trash-bg: rgba(239, 68, 68, 0.16);
+  --bc-gold: #f59e0b;
+
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 0 8px;
+}
+
+.bc-page .back-link {
+  margin-bottom: 12px;
+}
+
+.bc-page .bc-title {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.8vw, 34px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.bc-page .bc-intro {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.bc-page .bc-ghi-chu {
+  margin: 16px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+/* ================= KHUNG GAME CHÍNH ================= */
+.bc-game,
+.bc-game *,
+.bc-game *::before,
+.bc-game *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bc-game {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  background: radial-gradient(circle at top, #172033 0%, #090d16 70%);
+  color: var(--bc-text-main);
+  font-family: inherit;
+  line-height: 1.45;
+  box-shadow: 0 16px 40px rgba(9, 13, 22, 0.35);
+  user-select: none;
+  -webkit-user-select: none;
+  scroll-margin-top: calc(var(--bc-dau-trang, 0px) + 8px);
+}
+
+.bc-game .bc-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.bc-game .bc-ico-inline {
+  display: inline-block;
+  line-height: 1;
+  margin-right: 4px;
+}
+
+.bc-game :where(h2, h3, p, button, span, div) {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+.bc-game :where(h2, h3, p) {
+  margin: 0;
+}
+
+.bc-game :focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* ================= QUẢN LÝ MÀN HÌNH ================= */
+.bc-game .screen {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+}
+
+.bc-game .screen.active {
+  display: flex;
+}
+
+.bc-game .screen-intro {
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.bc-game .screen-game {
+  position: relative;
+  height: clamp(500px, calc(100svh - var(--bc-dau-trang, 0px) - 16px), 660px);
+  overflow: hidden;
+  justify-content: space-between;
+}
+
+.bc-game .screen-result {
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.bc-game .screen-game.combo-x2 {
+  box-shadow: inset 0 0 0 4px var(--bc-gold), inset 0 0 36px rgba(245, 158, 11, 0.45);
+}
+
+@keyframes bc-screen-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-7px, 4px); }
+  40% { transform: translate(7px, -4px); }
+  60% { transform: translate(-5px, -3px); }
+  80% { transform: translate(5px, 3px); }
+}
+
+.bc-game .screen-game.shake {
+  animation: bc-screen-shake 0.35s ease-in-out;
+}
+
+/* ================= MÀN HÌNH MỞ ĐẦU ================= */
+.bc-game .intro-card {
+  width: 100%;
+  max-width: 540px;
+  background: rgba(17, 24, 39, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.bc-game .chat-header {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--bc-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bc-game .chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bc-game .chat-avatar-wrap {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+.bc-game .status-dot-off {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #64748b;
+  border: 2px solid #0f172a;
+}
+
+.bc-game .chat-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.bc-game .chat-sub {
+  font-size: 12.5px;
+  color: var(--bc-text-muted);
+  margin-top: 2px;
+}
+
+.bc-game .chat-time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bc-game .chat-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #0b1120;
+}
+
+.bc-game .chat-date-divider {
+  text-align: center;
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.bc-game .msg-sender {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bc-gold);
+  margin-bottom: 4px;
+  margin-left: 4px;
+}
+
+.bc-game .msg-bubble {
+  background: var(--bc-bg-card);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #f1f5f9;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  max-width: 94%;
+}
+
+.bc-game .intro-footer {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--bc-bg-panel);
+  border-top: 1px solid var(--bc-border-subtle);
+}
+
+.bc-game .summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid var(--bc-border-subtle);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.bc-game .summary-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bc-game .btn-primary-cta {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.bc-game .btn-primary-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.bc-game .btn-primary-cta:active {
+  transform: scale(0.98);
+}
+
+.bc-game .btn-secondary-cta {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--bc-border-subtle);
+  background: var(--bc-bg-card);
+  color: var(--bc-text-main);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+
+.bc-game .btn-secondary-cta:hover {
+  background: #283548;
+}
+
+.bc-game .btn-secondary-cta:active {
+  transform: scale(0.98);
+}
+
+/* ================= THANH THÔNG TIN (HUD) ================= */
+.bc-game .hud-bar {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.94);
+  border-bottom: 1px solid var(--bc-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.bc-game .hud-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.bc-game .clock-box {
+  background: var(--bc-bg-card);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+  padding: 5px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #38bdf8;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+@keyframes bc-clock-flash {
+  0%, 100% { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border-color: #ef4444; }
+  50% { background: rgba(239, 68, 68, 0.65); color: #ffffff; border-color: #fca5a5; }
+}
+
+.bc-game .clock-box.urgent {
+  animation: bc-clock-flash 0.65s infinite;
+}
+
+.bc-game .level-pill {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bc-text-sub);
+  background: rgba(99, 102, 241, 0.2);
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.bc-game .score-box {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fbbf24;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bc-game .combo-badge {
+  display: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+  white-space: nowrap;
+}
+
+.bc-game .combo-badge.show {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bc-game .hearts-box {
+  font-size: 16px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.bc-game .minh-hud {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid var(--bc-border-subtle);
+  padding: 4px 9px 4px 5px;
+  border-radius: 999px;
+  min-width: 0;
+}
+
+.bc-game .minh-hud-svg {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.bc-game .minh-hud-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  max-width: 112px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-game .icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--bc-border-subtle);
+  background: var(--bc-bg-card);
+  color: var(--bc-text-main);
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bc-game .icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* ================= KHU VỰC BĂNG CHUYỀN ================= */
+.bc-game .stage-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 8px 0;
+  overflow: hidden;
+}
+
+.bc-game .progress-strip {
+  width: calc(100% - 28px);
+  max-width: 860px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bc-text-muted);
+  flex-shrink: 0;
+}
+
+.bc-game .progress-strip span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bc-game .belt-wrapper {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 224px;
+  max-height: 300px;
+  background: #131c2e;
+  border-top: 5px solid #334155;
+  border-bottom: 5px solid #334155;
+  box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.55), 0 12px 30px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.bc-game .belt-track {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(51, 65, 85, 0.32) 0px,
+    rgba(51, 65, 85, 0.32) 22px,
+    transparent 22px,
+    transparent 44px
+  );
+  background-size: 62px 62px;
+  animation: bc-belt-scroll 1.2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes bc-belt-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 62px 0; }
+}
+
+.bc-game .speed-zone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.03));
+  border-right: 2px dashed rgba(16, 185, 129, 0.45);
+  pointer-events: none;
+  display: flex;
+  align-items: flex-start;
+  padding: 6px 10px;
+  z-index: 2;
+}
+
+.bc-game .speed-zone-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.bc-game .danger-zone {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 102px;
+  background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.36));
+  border-left: 2px dashed rgba(239, 68, 68, 0.55);
+  pointer-events: none;
+  animation: bc-danger-pulse 1s ease-in-out infinite;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 6px 8px;
+  z-index: 2;
+}
+
+.bc-game .danger-zone-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #fca5a5;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 3px 4px;
+  white-space: nowrap;
+}
+
+@keyframes bc-danger-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.bc-game .belt-gear {
+  position: absolute;
+  bottom: 6px;
+  width: 30px;
+  height: 30px;
+  opacity: 0.45;
+  pointer-events: none;
+  animation: bc-gear-spin 2.4s linear infinite;
+  z-index: 2;
+}
+
+.bc-game .belt-gear.left {
+  left: 14px;
+}
+
+.bc-game .belt-gear.right {
+  right: 14px;
+}
+
+@keyframes bc-gear-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.bc-game .belt-wrapper.paused-anim .belt-track,
+.bc-game .belt-wrapper.paused-anim .belt-gear {
+  animation-play-state: paused;
+}
+
+/* Lớp chứa thẻ nằm gọn giữa nhãn phía trên và bánh răng phía dưới */
+.bc-game .card-layer {
+  position: absolute;
+  top: 34px;
+  bottom: 36px;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.bc-game .bc-drag-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 120;
+  overflow: hidden;
+}
+
+/* ================= THẺ TÀI LIỆU ================= */
+.bc-game .file-card {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 296px;
+  background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+  border: 2px solid #475569;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 5;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bc-game .file-card.target-card {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 14px 28px rgba(0, 0, 0, 0.6);
+  z-index: 8;
+}
+
+.bc-game .file-card.gold-card {
+  background: linear-gradient(155deg, #451a03 0%, #1e1b4b 100%);
+  border-color: var(--bc-gold);
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.5), 0 12px 26px rgba(0, 0, 0, 0.6);
+}
+
+.bc-game .file-card.dragging {
+  position: absolute;
+  transform: scale(1.04) rotate(-1.5deg);
+  cursor: grabbing;
+  z-index: 125;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
+  border-color: var(--bc-text-main);
+}
+
+.bc-game .file-card.flying {
+  position: absolute;
+  pointer-events: none;
+  z-index: 130;
+  transition: left 0.24s cubic-bezier(0.2, 0.85, 0.3, 1), top 0.24s cubic-bezier(0.2, 0.85, 0.3, 1), transform 0.24s ease, opacity 0.24s ease;
+}
+
+.bc-game .card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bc-game .file-type-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+  text-transform: uppercase;
+}
+
+.bc-game .target-badge {
+  display: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0284c7;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.bc-game .file-card.target-card .target-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bc-game .file-name {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.bc-game .file-desc {
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--bc-text-sub);
+  font-weight: 500;
+}
+
+.bc-game .file-card.gold-card .file-desc {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+/* ================= CÁC GIỎ PHÂN LOẠI ================= */
+.bc-game .bins-container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 10px 12px 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  flex-shrink: 0;
+  z-index: 15;
+}
+
+.bc-game .bins-container.four-bins {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.bc-game .sort-bin {
+  position: relative;
+  min-height: 102px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  color: #ffffff;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.bc-game .sort-bin.hidden {
+  display: none;
+}
+
+.bc-game .sort-bin:active {
+  transform: scale(0.96);
+}
+
+.bc-game .sort-bin.drag-over {
+  transform: scale(1.04);
+  box-shadow: 0 0 26px rgba(255, 255, 255, 0.25);
+}
+
+.bc-game .bin-primary {
+  background: var(--bc-primary-bg);
+  border-color: var(--bc-primary);
+}
+
+.bc-game .bin-secondary {
+  background: var(--bc-secondary-bg);
+  border-color: var(--bc-secondary);
+}
+
+.bc-game .bin-tertiary {
+  background: var(--bc-tertiary-bg);
+  border-color: var(--bc-tertiary);
+}
+
+.bc-game .bin-trash {
+  background: var(--bc-trash-bg);
+  border-color: var(--bc-trash);
+}
+
+.bc-game .bin-key {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #cbd5e1;
+}
+
+.bc-game .bin-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.bc-game .bin-sub {
+  font-size: 12.5px;
+  color: var(--bc-text-sub);
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+/* ================= THÔNG BÁO & HỘP THOẠI ================= */
+.bc-game .toast-feedback {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  z-index: 150;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: calc(100% - 24px);
+  width: max-content;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.bc-game .toast-feedback.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.bc-game .toast-feedback.ok {
+  background: rgba(5, 150, 105, 0.96);
+  border: 1px solid #34d399;
+}
+
+.bc-game .toast-feedback.err {
+  background: rgba(220, 38, 38, 0.96);
+  border: 1px solid #f87171;
+}
+
+.bc-game .overlay-modal {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 13, 22, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 160;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.bc-game .overlay-modal.active {
+  display: flex;
+}
+
+.bc-game .modal-box {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bc-bg-panel);
+  border: 2px solid #38bdf8;
+  border-radius: 20px;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.bc-game .modal-box-transition {
+  cursor: pointer;
+}
+
+.bc-game .modal-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.bc-game .modal-desc {
+  font-size: 15px;
+  color: var(--bc-text-sub);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.bc-game .modal-continue-btn {
+  margin-bottom: 10px;
+}
+
+.bc-game .modal-hint {
+  font-size: 12.5px;
+  color: var(--bc-text-muted);
+  font-weight: 600;
+}
+
+.bc-game .pause-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ================= MÀN HÌNH KẾT QUẢ ================= */
+.bc-game .result-card {
+  width: 100%;
+  max-width: 680px;
+  background: rgba(17, 24, 39, 0.97);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 22px;
+  padding: 22px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bc-game .result-top {
+  text-align: center;
+}
+
+.bc-game .rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.bc-game .rank-S {
+  background: linear-gradient(135deg, #f59e0b, #eab308);
+  color: #1e1b4b;
+}
+
+.bc-game .rank-A {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+}
+
+.bc-game .rank-B {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+}
+
+.bc-game .rank-C {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #ffffff;
+}
+
+.bc-game .result-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.bc-game .result-title:focus {
+  outline: none;
+}
+
+.bc-game .result-title:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.bc-game .result-sub {
+  font-size: 14.5px;
+  color: #cbd5e1;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.bc-game .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bc-game .stat-box {
+  background: #0f172a;
+  border: 1px solid var(--bc-border-subtle);
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.bc-game .stat-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fbbf24;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.bc-game .stat-lbl {
+  font-size: 12.5px;
+  color: var(--bc-text-muted);
+  margin-top: 4px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.bc-game .wrong-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.bc-game .wrong-heading {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #fca5a5;
+}
+
+.bc-game .wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bc-game .wrong-item {
+  background: #0f172a;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bc-game .wrong-row-1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bc-game .wrong-filename {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.bc-game .ans-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.bc-game .ans-primary {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+  border: 1px solid var(--bc-primary);
+}
+
+.bc-game .ans-secondary {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+  border: 1px solid var(--bc-secondary);
+}
+
+.bc-game .ans-tertiary {
+  background: rgba(168, 85, 247, 0.22);
+  color: #d8b4fe;
+  border: 1px solid var(--bc-tertiary);
+}
+
+.bc-game .ans-trash {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border: 1px solid var(--bc-trash);
+}
+
+.bc-game .wrong-explain {
+  font-size: 14.5px;
+  color: var(--bc-text-sub);
+  line-height: 1.55;
+}
+
+.bc-game .perfect-box {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 14.5px;
+  color: #a7f3d0;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.bc-game .memory-map {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--bc-text-sub);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.bc-game .memory-map strong {
+  color: #38bdf8;
+}
+
+/* ================= THIẾT BỊ CẢM ỨNG ================= */
+@media (hover: none) {
+  .bc-game .bin-key {
+    display: none;
+  }
+}
+
+/* ================= MÀN HÌNH VỪA (< 768px) ================= */
+@media (max-width: 767.98px) {
+  .bc-game .bins-container.four-bins {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px 12px 10px;
+    gap: 8px;
+  }
+
+  .bc-game .bins-container.four-bins .sort-bin {
+    min-height: 76px;
+    padding: 8px 10px;
+  }
+
+  .bc-game .belt-wrapper {
+    min-height: 176px;
+  }
+
+  .bc-game .file-card {
+    width: 268px;
+  }
+}
+
+/* ================= ĐIỆN THOẠI (< 640px) ================= */
+@media (max-width: 639.98px) {
+  .bc-page {
+    padding-top: 16px;
+  }
+
+  .bc-page .bc-title {
+    font-size: 24px;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .bc-page .bc-intro {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .bc-game .screen-intro,
+  .bc-game .screen-result {
+    padding: 14px 12px;
+  }
+
+  .bc-game .chat-header {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .bc-game .chat-body,
+  .bc-game .intro-footer {
+    padding: 14px;
+  }
+
+  .bc-game .hud-bar {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+
+  .bc-game .hud-group {
+    gap: 5px;
+  }
+
+  .bc-game .hud-group-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .bc-game .clock-box {
+    font-size: 13px;
+    padding: 3px 7px;
+    gap: 5px;
+  }
+
+  .bc-game .level-pill {
+    font-size: 11.5px;
+    padding: 3px 7px;
+  }
+
+  .bc-game .score-box {
+    font-size: 13px;
+  }
+
+  .bc-game .combo-badge {
+    font-size: 11.5px;
+    padding: 2px 7px;
+  }
+
+  .bc-game .minh-hud {
+    padding: 3px 8px 3px 4px;
+    gap: 5px;
+  }
+
+  .bc-game .minh-hud-svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .bc-game .minh-hud-label {
+    font-size: 11.5px;
+    max-width: 88px;
+  }
+
+  .bc-game .hearts-box {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .bc-game .icon-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .bc-game .stage-area {
+    padding: 4px 0;
+  }
+
+  .bc-game .progress-strip {
+    width: calc(100% - 16px);
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  .bc-game .progress-strip span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bc-game .belt-wrapper {
+    min-height: 164px;
+    max-height: 300px;
+    border-top-width: 4px;
+    border-bottom-width: 4px;
+  }
+
+  .bc-game .speed-zone {
+    padding: 4px 6px;
+  }
+
+  .bc-game .speed-zone-tag {
+    gap: 4px;
+    padding: 2px 6px;
+    font-size: 11.5px;
+  }
+
+  .bc-game .danger-zone {
+    width: 92px;
+    padding: 4px 6px;
+  }
+
+  .bc-game .danger-zone-tag {
+    gap: 4px;
+    padding: 2px 2px;
+    font-size: 11.5px;
+  }
+
+  .bc-game .belt-gear {
+    width: 22px;
+    height: 22px;
+    bottom: 3px;
+  }
+
+  .bc-game .card-layer {
+    top: 28px;
+    bottom: 26px;
+  }
+
+  .bc-game .file-card {
+    width: min(244px, 78%);
+    padding: 8px 10px;
+    gap: 4px;
+  }
+
+  .bc-game .file-name {
+    font-size: 14.5px;
+    line-height: 1.25;
+  }
+
+  .bc-game .file-desc {
+    font-size: 12.5px;
+    line-height: 1.32;
+  }
+
+  .bc-game .bins-container {
+    padding: 6px 8px 8px;
+    gap: 6px;
+  }
+
+  .bc-game .bin-key {
+    display: none;
+  }
+
+  .bc-game .sort-bin {
+    min-height: 100px;
+    padding: 8px 6px;
+  }
+
+  .bc-game .bins-container.four-bins .sort-bin {
+    min-height: 68px;
+    padding: 6px 6px;
+  }
+
+  .bc-game .bin-title {
+    font-size: 13.5px;
+    line-height: 1.2;
+    margin-top: 0;
+  }
+
+  .bc-game .bin-sub {
+    font-size: 11.5px;
+    line-height: 1.22;
+    margin-top: 2px;
+  }
+
+  .bc-game .toast-feedback {
+    top: 84px;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .bc-game .result-card {
+    padding: 18px 14px;
+  }
+
+  .bc-game .stats-grid {
+    gap: 8px;
+  }
+
+  .bc-game .stat-val {
+    font-size: 17px;
+  }
+
+  .bc-game .stat-lbl {
+    font-size: 12px;
+  }
+}
+
+/* ================= MÀN HÌNH RẤT HẸP (<= 380px) ================= */
+@media (max-width: 380px) {
+  .bc-game .chat-header {
+    flex-wrap: wrap;
+  }
+
+  .bc-game .bins-container:not(.four-bins) {
+    gap: 6px;
+    padding: 8px 8px 10px;
+  }
+
+  .bc-game .bins-container:not(.four-bins) .sort-bin {
+    padding: 8px 5px;
+  }
+
+  .bc-game .bin-title {
+    font-size: 13.5px;
+  }
+
+  .bc-game .speed-zone-tag {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ================= GIẢM CHUYỂN ĐỘNG ================= */
+@media (prefers-reduced-motion: reduce) {
+  .bc-game .screen-game.shake,
+  .bc-game .clock-box.urgent,
+  .bc-game .belt-track,
+  .bc-game .danger-zone,
+  .bc-game .belt-gear {
+    animation: none;
+  }
+
+  .bc-game .btn-primary-cta,
+  .bc-game .btn-secondary-cta,
+  .bc-game .sort-bin,
+  .bc-game .toast-feedback,
+  .bc-game .file-card {
+    transition-duration: 0.01ms;
+  }
+}

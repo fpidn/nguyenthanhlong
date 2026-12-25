@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="ban-viet" content="cong-cu/bang-chuyen-tai-lieu.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 23:55 Mission: Document Conveyor — Nguyễn Thành Long</title>
+<meta name="description" content="A game for the Research Methods course to practise sorting Primary, Secondary, and Tertiary sources before the conveyor belt runs out of time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/bang-chuyen-tai-lieu.css">
+<script src="../../js/en/bang-chuyen-tai-lieu.js" defer></script>
+<!-- CHIA-SE:BAT-DAU (tự sinh bằng _cong-cu/the-chia-se.py) -->
+<link rel="canonical" href="https://ga.edu.vn/en/tools/document-conveyor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nguyễn Thành Long">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://ga.edu.vn/en/tools/document-conveyor.html">
+<meta property="og:title" content="The 23:55 Mission: Document Conveyor">
+<meta property="og:description" content="A game for the Research Methods course to practise sorting Primary, Secondary, and Tertiary sources before the conveyor belt runs out of time.">
+<meta property="og:image" content="https://ga.edu.vn/images/cong-cu/en/bang-chuyen-tai-lieu/tong-quan.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../images/bieu-tuong/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../images/bieu-tuong/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../images/bieu-tuong/apple-touch-icon.png">
+<!-- CHIA-SE:KET-THUC -->
+<link rel="alternate" hreflang="vi" href="https://ga.edu.vn/cong-cu/bang-chuyen-tai-lieu.html">
+<link rel="alternate" hreflang="en" href="https://ga.edu.vn/en/tools/document-conveyor.html">
+<link rel="alternate" hreflang="x-default" href="https://ga.edu.vn/cong-cu/bang-chuyen-tai-lieu.html">
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="../micro-tools.html">Micro-Tools</a>
+    <a href="../just-for-fun.html" aria-current="page">Just for Fun</a>
+    <a href="../articles.html">Articles</a>
+    <a href="../papers.html">Papers</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="nav-contact">Contact</a>
+  </nav>
+  <a class="doi-ngon-ngu" href="../../cong-cu/bang-chuyen-tai-lieu.html" hreflang="vi" lang="vi" aria-label="Bản tiếng Việt">VI</a>
+</header>
+
+<main class="bc-page">
+  <a href="../just-for-fun.html" class="back-link">← Just for Fun</a>
+  <h1 class="bc-title">The 23:55 Mission: Document Conveyor</h1>
+  <p class="bc-intro">This game is designed to help students on the Research Methods course learn how to classify literature sources. How to play: read the filename and description of each file on the conveyor belt, then drag it into the right Primary, Secondary, or Tertiary bin before it slips away. You can also click a bin or use the number keys.</p>
+
+  <div class="bc-game" id="bc-game">
+
+    <!-- Screen 1: Intro -->
+    <section id="screen-intro" class="screen screen-intro active" aria-labelledby="intro-chat-title">
+      <div class="intro-card">
+        <div class="chat-header">
+          <div class="chat-header-left">
+            <div class="chat-avatar-wrap" id="intro-avatar"></div>
+            <div>
+              <h2 id="intro-chat-title" class="chat-title">Team Pass the Module (4)</h2>
+              <div class="chat-sub">Minh "the Ghost" • Just went offline</div>
+            </div>
+          </div>
+          <div class="chat-time-pill"><span class="bc-ico" aria-hidden="true">⏰</span><span>23:55 Sun</span></div>
+        </div>
+
+        <div class="chat-body">
+          <div class="chat-date-divider">Sunday, 23:55 — 5 minutes until 00:00</div>
+
+          <div>
+            <div class="msg-sender">Minh "the Ghost"</div>
+            <div class="msg-bubble">
+              Mate, help! I’ve rounded up 25 files for our Literature Review and I’m sending them down the conveyor belt now 😅
+            </div>
+          </div>
+
+          <div class="msg-bubble">
+            I’m shattered after my part-time shift and can barely keep my eyes open, so I’m crashing first...
+          </div>
+
+          <div class="msg-bubble">
+            Only 5 minutes until the portal closes at 00:00! Could you sort them into the right <strong>Primary / Secondary / Tertiary</strong> folders for me? Legend <span class="bc-ico-inline" aria-hidden="true">❤️</span> (Watch out — I might accidentally send a few random junk links too!)
+          </div>
+        </div>
+
+        <div class="intro-footer">
+          <div class="summary-strip">
+            <span class="summary-item"><span class="bc-ico" aria-hidden="true">🔥</span><span>5 levels (23:55 → 00:00)</span></span>
+            <span aria-hidden="true">•</span>
+            <span class="summary-item"><span class="bc-ico" aria-hidden="true">❤️❤️❤️</span><span>3 lives</span></span>
+            <span aria-hidden="true">•</span>
+            <span class="summary-item"><span class="bc-ico" aria-hidden="true">👆</span><span>Drag &amp; drop, click a bin, or press 1–4</span></span>
+          </div>
+          <button id="btn-start" type="button" class="btn-primary-cta">
+            <span class="bc-ico" aria-hidden="true">🚀</span><span>Start sorting &amp; save the team</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Gameplay -->
+    <section id="screen-game" class="screen screen-game" aria-label="Document conveyor game area">
+      <div class="hud-bar">
+        <div class="hud-group">
+          <div id="hud-clock" class="clock-box"><span class="bc-ico" aria-hidden="true">⏰</span><span>23:55</span></div>
+          <div id="hud-level" class="level-pill">Level 1/5</div>
+          <div id="hud-score" class="score-box">0 points</div>
+          <div id="hud-combo" class="combo-badge"><span class="bc-ico" aria-hidden="true">🔥</span><span>x1.5 Combo</span></div>
+        </div>
+
+        <div class="hud-group hud-group-right">
+          <div class="minh-hud">
+            <div id="hud-minh-avatar" class="minh-hud-svg"></div>
+            <div id="hud-minh-status" class="minh-hud-label">Still awake</div>
+          </div>
+          <div id="hud-hearts" class="hearts-box" aria-label="3 of 3 lives left">❤️❤️❤️</div>
+          <button id="btn-pause" type="button" class="icon-btn" title="Pause" aria-label="Pause">
+            <span aria-hidden="true">⏸</span>
+          </button>
+          <button id="btn-mute" type="button" class="icon-btn" title="Mute sound" aria-label="Mute sound" aria-pressed="false">
+            <span aria-hidden="true">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-area">
+        <div class="progress-strip">
+          <span id="stage-subtitle">Level 1: While Minh is still awake</span>
+          <span id="stage-counter">Files: 0 / 25</span>
+        </div>
+
+        <div id="belt-wrapper" class="belt-wrapper">
+          <div id="belt-track" class="belt-track" aria-hidden="true"></div>
+
+          <div class="speed-zone" aria-hidden="true">
+            <span class="speed-zone-tag"><span class="bc-ico" aria-hidden="true">⚡</span><span>Speed bonus +50</span></span>
+          </div>
+
+          <div class="danger-zone" aria-hidden="true">
+            <span class="danger-zone-tag"><span class="bc-ico" aria-hidden="true">⚠️</span><span>Missed</span></span>
+          </div>
+
+          <svg class="belt-gear left" viewBox="0 0 64 64" fill="#94a3b8" aria-hidden="true" focusable="false">
+            <path d="M27 4h10l2 8a20 20 0 0 1 6 3l7-4 7 7-4 7a20 20 0 0 1 3 6l8 2v10l-8 2a20 20 0 0 1-3 6l4 7-7 7-7-4a20 20 0 0 1-6 3l-2 8H27l-2-8a20 20 0 0 1-6-3l-7 4-7-7 4-7a20 20 0 0 1-3-6l-8-2V27l8-2a20 20 0 0 1 3-6l-4-7 7-7 7 4a20 20 0 0 1 6-3l2-8zm5 18a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
+          </svg>
+
+          <svg class="belt-gear right" viewBox="0 0 64 64" fill="#94a3b8" aria-hidden="true" focusable="false">
+            <path d="M27 4h10l2 8a20 20 0 0 1 6 3l7-4 7 7-4 7a20 20 0 0 1 3 6l8 2v10l-8 2a20 20 0 0 1-3 6l4 7-7 7-7-4a20 20 0 0 1-6 3l-2 8H27l-2-8a20 20 0 0 1-6-3l-7 4-7-7 4-7a20 20 0 0 1-3-6l-8-2V27l8-2a20 20 0 0 1 3-6l-4-7 7-7 7 4a20 20 0 0 1 6-3l2-8zm5 18a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
+          </svg>
+
+          <div id="card-layer" class="card-layer"></div>
+        </div>
+      </div>
+
+      <div id="bins-container" class="bins-container">
+        <button type="button" class="sort-bin bin-primary" data-bin="primary">
+          <span class="bin-key" aria-hidden="true">1</span>
+          <span class="bin-title">Primary</span>
+          <span class="bin-sub">Original work, first published here</span>
+        </button>
+
+        <button type="button" class="sort-bin bin-secondary" data-bin="secondary">
+          <span class="bin-key" aria-hidden="true">2</span>
+          <span class="bin-title">Secondary</span>
+          <span class="bin-sub">Published or summarised later</span>
+        </button>
+
+        <button type="button" class="sort-bin bin-tertiary" data-bin="tertiary">
+          <span class="bin-key" aria-hidden="true">3</span>
+          <span class="bin-title">Tertiary</span>
+          <span class="bin-sub">Tools for finding sources</span>
+        </button>
+
+        <button type="button" class="sort-bin bin-trash hidden" data-bin="trash">
+          <span class="bin-key" aria-hidden="true">4</span>
+          <span class="bin-title"><span class="bc-ico" aria-hidden="true">🗑️</span><span>Bin</span></span>
+          <span class="bin-sub">Social media, anonymous posts</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 3: Results -->
+    <section id="screen-result" class="screen screen-result" aria-labelledby="res-title">
+      <div class="result-card">
+        <div class="result-top">
+          <div id="res-rank-badge" class="rank-badge rank-S" aria-hidden="true">S</div>
+          <h2 id="res-title" class="result-title" tabindex="-1">Ultimate Team Carrier</h2>
+          <p id="res-sub" class="result-sub">Saved the group before 00:00!</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="res-score" class="stat-val">0 points</div>
+            <div class="stat-lbl">Total score</div>
+          </div>
+          <div class="stat-box">
+            <div id="res-correct" class="stat-val">0/25</div>
+            <div class="stat-lbl">Sorted right</div>
+          </div>
+          <div id="res-combo-box" class="stat-box" aria-label="0 correct in a row">
+            <div id="res-combo" class="stat-val">0</div>
+            <div class="stat-lbl">Best streak</div>
+          </div>
+        </div>
+
+        <div id="res-wrong-section" class="wrong-section"></div>
+
+        <div class="memory-map">
+          <strong><span class="bc-ico-inline" aria-hidden="true">📌</span> One-sentence cheat sheet:</strong>
+          Use <strong>Tertiary</strong> to find keywords and leads → read <strong>Secondary</strong> (journals, books) to build your theoretical framework → dig into <strong>Primary</strong> for raw data and original documents → toss unverified links into the <strong><span class="bc-ico-inline" aria-hidden="true">🗑️</span> Bin</strong>.
+        </div>
+
+        <button id="btn-replay" type="button" class="btn-primary-cta">
+          <span class="bc-ico" aria-hidden="true">🔄</span><span>Play again</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Dragging / flying card layer -->
+    <div id="bc-drag-layer" class="bc-drag-layer"></div>
+
+    <!-- Correct / wrong feedback toast -->
+    <div id="toast-feedback" class="toast-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Level transition modal -->
+    <div id="modal-transition" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="trans-title" aria-describedby="trans-desc">
+      <div class="modal-box modal-box-transition">
+        <h2 id="trans-title" class="modal-title">Level 1 — 23:55</h2>
+        <p id="trans-desc" class="modal-desc">Easy warm-up!</p>
+        <button id="btn-trans-continue" type="button" class="btn-primary-cta modal-continue-btn">Continue</button>
+        <p class="modal-hint">Or tap the background to continue right away</p>
+      </div>
+    </div>
+
+    <!-- Pause modal -->
+    <div id="modal-pause" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="pause-title" aria-describedby="pause-desc">
+      <div class="modal-box">
+        <h2 id="pause-title" class="modal-title"><span class="bc-ico-inline" aria-hidden="true">⏸</span> Paused</h2>
+        <p id="pause-desc" class="modal-desc">The conveyor belt is on hold. Take a breath, then jump back in to save the team!</p>
+        <div class="pause-actions">
+          <button id="btn-resume" type="button" class="btn-primary-cta"><span class="bc-ico" aria-hidden="true">▶️</span><span>Resume game</span></button>
+          <button id="btn-restart-pause" type="button" class="btn-secondary-cta"><span class="bc-ico" aria-hidden="true">🔄</span><span>Restart from Level 1</span></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="bc-ghi-chu">This game follows the literature classification in <em>Research Methods for Business Students</em> by Saunders, Lewis, and Thornhill. Some disciplines and libraries classify sources differently — for example, journal articles reporting original research are often placed under Primary. For your coursework, follow the classification your lecturer asks for. The characters and filenames in this game are fictional, apart from real journals and websites used as examples.</p>
+
+  <aside class="ban-quyen" aria-labelledby="ban-quyen">
+    <h2 class="ban-quyen-tieu-de" id="ban-quyen">Copyright</h2>
+    <p>© 2026 Nguyễn Thành Long (ga.edu.vn). All rights reserved.</p>
+    <p>You are welcome to play and share the link. Without the author’s permission, please do not copy the code, text, or images to republish, rebrand as your own, sell, or use commercially. For reuse or collaboration, please get in touch via the <a href="../contact.html">Contact</a> page.</p>
+  </aside>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Contact</h2>
+      <p>Send me a few lines about what you and your organisation need, and I will get back to you as soon as I can.</p>
+    </div>
+    <div class="actions">
+      <a href="../contact.html" class="btn btn-light">Send a message</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Da Nang</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
