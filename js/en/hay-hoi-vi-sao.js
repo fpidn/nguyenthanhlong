@@ -320,7 +320,7 @@ function getTotalScore() {
 function isTimerActive() {
     const resModal = document.getElementById('modal-result');
     const resOpen = resModal ? resModal.classList.contains('show') : false;
-    return currentCaseIdx >= 1 && !solvedCases[currentCaseIdx] && !isWon && !isGuideOpen && !resOpen;
+    return !document.hidden && currentCaseIdx >= 1 && !solvedCases[currentCaseIdx] && !isWon && !isGuideOpen && !resOpen;
 }
 
 function updateHUD() {

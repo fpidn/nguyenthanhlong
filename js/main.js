@@ -291,6 +291,7 @@ thuGon(document.querySelector('.certs ul'), 3, 'chứng chỉ', true, ['certific
   function close() {
     if (!box) return;
     box.remove(); box = null;
+    document.documentElement.classList.remove('khoa-cuon');
     document.removeEventListener('keydown', onKey);
     if (opener) opener.focus();
   }
@@ -298,6 +299,14 @@ thuGon(document.querySelector('.certs ul'), 3, 'chứng chỉ', true, ['certific
     if (e.key === 'Escape') close();
     else if (e.key === 'ArrowRight') show(idx + 1);
     else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'Tab' && box) {
+      var btns = Array.prototype.slice.call(box.querySelectorAll('button'));
+      if (!btns.length) return;
+      e.preventDefault();
+      var i = btns.indexOf(document.activeElement);
+      var next = e.shiftKey ? (i <= 0 ? btns.length - 1 : i - 1) : (i + 1) % btns.length;
+      btns[next].focus();
+    }
   }
   function open(fig) {
     var laAnh = laTrangTiengAnh();
@@ -311,6 +320,7 @@ thuGon(document.querySelector('.certs ul'), 3, 'chứng chỉ', true, ['certific
       '<button type="button" class="lb-prev" aria-label="' + (laAnh ? 'Previous photo' : 'Ảnh trước') + '">‹</button>' +
       '<button type="button" class="lb-next" aria-label="' + (laAnh ? 'Next photo' : 'Ảnh sau') + '">›</button>';
     document.body.appendChild(box);
+    document.documentElement.classList.add('khoa-cuon');
     box.addEventListener('click', function (e) { if (e.target === box) close(); });
     box.querySelector('.lb-close').addEventListener('click', close);
     box.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
