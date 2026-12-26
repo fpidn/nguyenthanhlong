@@ -10,6 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/bi-an-dong-song-bac.css">
+<script src="../js/bi-an-dong-song-bac-3d-canh.js" defer></script>
+<script src="../js/bi-an-dong-song-bac-3d.js" defer></script>
 <script src="../js/bi-an-dong-song-bac.js" defer></script>
 <!-- CHIA-SE:BAT-DAU (tự sinh bằng _cong-cu/the-chia-se.py) -->
 <link rel="canonical" href="https://ga.edu.vn/cong-cu/bi-an-dong-song-bac.html">
@@ -70,7 +72,7 @@
             <p><strong>Tiến sĩ Minh</strong>, thầy của bạn, đã vào rừng tìm nguyên nhân và mất liên lạc 5 ngày nay. Bạn mang theo <strong>100 Lương thực</strong> để tìm thầy và tìm ra nguyên nhân bằng bằng chứng thực địa.</p>
           </div>
 
-          <p class="sb-controls">Cách điều khiển: Bạn bấm vào bản đồ để đi và xem đồ vật. Trên máy tính, bạn có thể dùng thêm phím mũi tên hoặc phím WASD để di chuyển, phím E để xem đồ vật và phím N để mở Sổ Tay.</p>
+          <p class="sb-controls">Cách điều khiển: Bạn bấm vào bản đồ để đi và xem đồ vật. Trên máy tính, bạn có thể dùng thêm phím mũi tên hoặc phím WASD để di chuyển, phím E để xem đồ vật và phím N để mở Sổ Tay. Bạn bấm nút mũi tên xoay hoặc phím R để đổi góc nhìn.</p>
 
           <p class="sb-disclaimer">Câu chuyện, địa danh và loài Rêu Phát Sáng trong game là hư cấu.</p>
         </div>
@@ -108,6 +110,9 @@
           <span aria-hidden="true">⏱️</span>
           <span id="hud-timer-text" class="sb-mono">00:00</span>
         </div>
+        <button id="btn-xoay" type="button" class="sb-hud-btn sb-hud-icon-btn sb-an" title="Xoay góc nhìn (phím R)" aria-label="Xoay góc nhìn (phím R)">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.5v5h-5"/></svg>
+        </button>
         <button id="btn-pause" type="button" class="sb-hud-btn sb-hud-icon-btn" title="Tạm dừng hoặc tiếp tục" aria-label="Tạm dừng hoặc tiếp tục">
           <span id="pause-icon" aria-hidden="true">⏸️</span>
         </button>

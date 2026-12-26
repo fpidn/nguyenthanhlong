@@ -11,6 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
 <link rel="stylesheet" href="../../css/bi-an-dong-song-bac.css">
+<script src="../../js/bi-an-dong-song-bac-3d-canh.js" defer></script>
+<script src="../../js/bi-an-dong-song-bac-3d.js" defer></script>
 <script src="../../js/en/bi-an-dong-song-bac.js" defer></script>
 <!-- CHIA-SE:BAT-DAU (tự sinh bằng _cong-cu/the-chia-se.py) -->
 <link rel="canonical" href="https://ga.edu.vn/en/tools/mystery-of-the-silver-river.html">
@@ -71,7 +73,7 @@
             <p>Your supervisor, <strong>Dr Minh</strong>, went into the forest to find the cause and has been out of contact for 5 days. You set off with <strong>100 Food</strong> to find Dr Minh and uncover the cause using field evidence.</p>
           </div>
 
-          <p class="sb-controls">Controls: click or tap the map to move and inspect objects. On a computer, you can also use the arrow keys or WASD to move, E to inspect objects, and N to open your Notebook.</p>
+          <p class="sb-controls">Controls: click or tap the map to move and inspect objects. On a computer, you can also use the arrow keys or WASD to move, E to inspect objects, and N to open your Notebook. Click the rotating arrow button or press R to change the view.</p>
 
           <p class="sb-disclaimer">The story, places, and Glowing Moss in this game are fictional.</p>
         </div>
@@ -109,6 +111,9 @@
           <span aria-hidden="true">⏱️</span>
           <span id="hud-timer-text" class="sb-mono">00:00</span>
         </div>
+        <button id="btn-xoay" type="button" class="sb-hud-btn sb-hud-icon-btn sb-an" title="Rotate the view (R key)" aria-label="Rotate the view (R key)">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.5v5h-5"/></svg>
+        </button>
         <button id="btn-pause" type="button" class="sb-hud-btn sb-hud-icon-btn" title="Pause or resume" aria-label="Pause or resume">
           <span id="pause-icon" aria-hidden="true">⏸️</span>
         </button>

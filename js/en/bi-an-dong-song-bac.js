@@ -346,6 +346,108 @@
 
     const camera = { x: 0, y: 0, scale: 1 };
 
+    /* Cảnh 3D (three.js). Máy không chạy được 3D thì game tự dùng bản đồ 2D ở mục 11. */
+    const NGUON_3D = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    const MA_3D = 'sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==';
+    const CHU_TAI_3D = 'Loading the 3D scene…';
+    let may3D = null;         // máy vẽ 3D đang dùng
+    let trangThai3D = 'chua'; // 'chua' | 'dang-tai' | 'san-sang' | 'khong-co'
+    let choBatDau = null;     // hàm chờ cảnh 3D tải xong để bắt đầu chơi
+    let canVeLai = true;
+    let trongManHinh = true;
+
+    function ketThucTai3D(trangThai) {
+        trangThai3D = trangThai;
+        if (choBatDau) choBatDau();
+        else if (gameState.mode === 'title') dungNenMoDau();
+    }
+
+    function nap3D() {
+        if (!window.SB3D || !window.SB3D_CANH) {
+            trangThai3D = 'khong-co';
+            return;
+        }
+        trangThai3D = 'dang-tai';
+        const the = document.createElement('script');
+        the.src = NGUON_3D;
+        the.integrity = MA_3D;
+        the.crossOrigin = 'anonymous';
+        the.referrerPolicy = 'no-referrer';
+        the.onload = () => ketThucTai3D('san-sang');
+        the.onerror = () => ketThucTai3D('khong-co');
+        document.head.appendChild(the);
+    }
+
+    function bat3D() {
+        if (may3D || trangThai3D !== 'san-sang') return;
+        may3D = window.SB3D.tao({ khung: document.getElementById('sb-game'), giamChuyenDong: reducedMotion });
+        if (!may3D) {
+            trangThai3D = 'khong-co';
+            return;
+        }
+        may3D.khiMatNguCanh = tat3D;
+        may3D.canvas.addEventListener('pointerdown', khiBamKhung);
+        canvas.classList.add('sb-an');
+        const nut = document.getElementById('btn-xoay');
+        if (nut) nut.classList.remove('sb-an');
+        resizeCanvas();
+    }
+
+    function tat3D() {
+        if (!may3D) return;
+        const cu = may3D;
+        may3D = null;
+        trangThai3D = 'khong-co';
+        cu.huy();
+        canvas.classList.remove('sb-an');
+        const nut = document.getElementById('btn-xoay');
+        if (nut) nut.classList.add('sb-an');
+        resizeCanvas();
+    }
+
+    // Cảnh màn 1 làm nền cho màn hình mở đầu; startGame sẽ đặt lại toàn bộ trạng thái
+    function dungNenMoDau() {
+        bat3D();
+        if (!may3D) return;
+        gameState.runConfig = generateRunConfig();
+        loadStage(1);
+        gameState.mode = 'title';
+    }
+
+    function xoayGocNhin(chieu) {
+        if (!may3D || gameState.isPaused || gameState.isNotebookOpen) return;
+        may3D.xoay(chieu);
+        canVeLai = true;
+    }
+
+    function khiBamKhung(e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        handlePointer(e.clientX, e.clientY);
+    }
+
+    // Bấm bắt đầu khi cảnh 3D chưa tải xong thì chờ tối đa 8 giây
+    function batDauKhiSanSang() {
+        if (choBatDau) return;
+        if (trangThai3D !== 'dang-tai') {
+            startGame();
+            return;
+        }
+        const nut = document.getElementById('btn-start-game');
+        const chu = nut ? nut.querySelector('span:last-child') : null;
+        const chuCu = chu ? chu.textContent : '';
+        if (nut) nut.disabled = true;
+        if (chu) chu.textContent = CHU_TAI_3D;
+        const xong = () => {
+            clearTimeout(hen);
+            choBatDau = null;
+            if (nut) nut.disabled = false;
+            if (chu) chu.textContent = chuCu;
+            startGame();
+        };
+        const hen = setTimeout(xong, 8000);
+        choBatDau = xong;
+    }
+
     function clampCamera() {
         const halfW = viewW / 2 / camera.scale;
         if (halfW < WORLD_W / 2) {
@@ -387,6 +489,8 @@
         const minDim = Math.min(viewW, viewH);
         camera.scale = Math.max(0.72, Math.min(1.15, minDim / 680));
         clampCamera();
+        canVeLai = true;
+        if (may3D) may3D.doiKichThuoc(viewW, viewH);
     }
 
     function screenToWorld(clientX, clientY) {
@@ -503,6 +607,7 @@
         closeDialogue();
 
         const cfg = gameState.runConfig;
+        bat3D();
 
         if (stageNum === 1) {
             player.x = 600;
@@ -655,6 +760,15 @@
         camera.x = player.x;
         camera.y = player.y;
         clampCamera();
+        nearestInteractable = null;
+        if (may3D) {
+            try {
+                may3D.taiMan({ stage: stageNum, map: currentMap, player });
+            } catch (loi) {
+                tat3D();
+            }
+        }
+        canVeLai = true;
     }
 
     function hasClue(id) {
@@ -1665,12 +1779,14 @@
         }
         if (gameState.mode !== 'playing') return;
         ensureAudio();
-        const wp = screenToWorld(clientX, clientY);
+        const wp = may3D ? may3D.bam(clientX, clientY) : screenToWorld(clientX, clientY);
+        if (!wp) return;
         const tx = Math.max(40, Math.min(WORLD_W - 40, wp.x));
         const ty = Math.max(40, Math.min(WORLD_H - 40, wp.y));
 
-        let clickedObj = null;
+        let clickedObj = wp.obj || null;
         for (const obj of currentMap.interactables) {
+            if (clickedObj) break;
             if (!isInteractableVisible(obj)) continue;
             if (Math.hypot(obj.x - tx, obj.y - ty) < 46) {
                 clickedObj = obj;
@@ -1772,6 +1888,10 @@
         }
 
         if (gameState.mode === 'playing') {
+            if (e.code === 'KeyQ' || e.code === 'KeyR') {
+                if (!e.repeat) xoayGocNhin(e.code === 'KeyR' ? 1 : -1);
+                return;
+            }
             if (isArrow) e.preventDefault();
             if (e.code === 'Space' && !activeOnControl) e.preventDefault();
 
@@ -1823,6 +1943,14 @@
         if (keys['KeyA'] || keys['ArrowLeft']) dx -= 1;
         if (keys['KeyD'] || keys['ArrowRight']) dx += 1;
 
+        if (may3D && (dx !== 0 || dy !== 0)) {
+            // Đi theo hướng đang nhìn trên màn hình
+            const goc = may3D.gocXoay();
+            const ngang = dx * Math.cos(goc) + dy * Math.sin(goc);
+            dy = -dx * Math.sin(goc) + dy * Math.cos(goc);
+            dx = ngang;
+        }
+
         if (dx !== 0 || dy !== 0) {
             player.target = null;
             player.pendingInteract = null;
@@ -1860,6 +1988,8 @@
                 }
             }
         }
+
+        if (may3D) may3D.chinhViTri(player);
 
         nearestInteractable = null;
         let minD = 68;
@@ -2052,6 +2182,24 @@
         ctx.restore();
     }
 
+    // Khi tạm dừng, mở Sổ Tay hoặc xem bảng tổng kết thì chỉ vẽ lại khi có thay đổi
+    function ve3D(dt) {
+        const mode = gameState.mode;
+        const dangDong = (mode === 'title' || mode === 'playing' || mode === 'dialogue') &&
+            !gameState.isPaused && !gameState.isNotebookOpen;
+        may3D.lopNhan.classList.toggle('sb-an', mode === 'title' || mode === 'ending');
+        if (!trongManHinh || (!dangDong && !canVeLai)) return;
+        canVeLai = dangDong;
+        may3D.ve({
+            player,
+            near: nearestInteractable,
+            dt: dangDong ? dt : 0,
+            time: globalTime,
+            giamChuyenDong: reducedMotion,
+            dangChoi: mode === 'playing'
+        });
+    }
+
     function gameLoop(timestamp) {
         const now = performance.now();
         const rawDeltaMs = lastPerfNow ? Math.min(100, Math.max(0, now - lastPerfNow)) : 0;
@@ -2073,7 +2221,8 @@
         const dt = Math.min(0.05, (timestamp - lastTime) / 1000 || 0.016);
         lastTime = timestamp;
         update(dt);
-        render();
+        if (may3D) ve3D(dt);
+        else render();
         requestAnimationFrame(gameLoop);
     }
 
@@ -2112,10 +2261,13 @@
         }
         window.addEventListener('resize', resizeCanvas);
 
-        canvas.addEventListener('pointerdown', e => {
-            if (e.button !== undefined && e.button !== 0) return;
-            handlePointer(e.clientX, e.clientY);
-        });
+        canvas.addEventListener('pointerdown', khiBamKhung);
+        if (typeof IntersectionObserver === 'function' && gameBox) {
+            new IntersectionObserver(ds => {
+                trongManHinh = ds[ds.length - 1].isIntersecting;
+                canVeLai = true;
+            }).observe(gameBox);
+        }
 
         window.addEventListener('keydown', handleKeyDown);
         window.addEventListener('keyup', handleKeyUp);
@@ -2134,8 +2286,9 @@
             }
         });
 
-        bindButton('btn-start-game', startGame, true);
+        bindButton('btn-start-game', batDauKhiSanSang, true);
         bindButton('btn-camp', doCamp, true);
+        bindButton('btn-xoay', () => xoayGocNhin(1), true);
         bindButton('btn-pause', togglePause, true);
         bindButton('btn-notebook', () => {
             if (gameState.isNotebookOpen) closeNotebook();
@@ -2151,6 +2304,7 @@
 
         resizeCanvas();
         initFireflies();
+        nap3D();
 
         if (!loopStarted) {
             loopStarted = true;
