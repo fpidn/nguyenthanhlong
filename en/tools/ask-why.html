@@ -53,99 +53,169 @@
   <p class="hv-intro">This game is designed to help students understand the principle of asking why in scientific research. How to play: use the 3 given steps to link the right cards explaining the phenomenon below.</p>
 
   <div class="hv-game">
-<canvas id="confetti-canvas"></canvas>
-<div id="score-toast-layer" class="score-toast-layer" aria-hidden="true"></div>
+<div id="toast-layer" class="toast-layer" aria-hidden="true"></div>
 
-<div id="app-wrap" class="app-wrap">
-    <!-- 1. HEADER & 4 TABS -->
-    <header class="header">
-        <div class="header-top">
-            <h1 class="brand-title">🕵️ Ask Why</h1>
-            <div class="header-actions">
-                <span id="hud-score" class="hud-pill score-pill" title="Total score across the 3 main cases">🏆 0/360</span>
-                <span id="hud-timer" class="hud-pill timer-pill paused" title="Total time across the 3 main cases">⏱️ 00:00</span>
-                <button id="btn-sound" class="icon-btn" onclick="toggleSound()" title="Toggle sound" aria-label="Turn sound on or off">🔊</button>
-                <button class="icon-btn" onclick="openGuide()" title="How to play" aria-label="View game rules">?</button>
+<!-- ==================== 1. MÀN HÌNH MỞ ĐẦU (#screen-intro) ==================== -->
+<section id="screen-intro" class="screen active">
+    <div class="intro-card">
+        <div>
+        <span class="intro-badge">☕ Pavement iced-tea stall • 4 stories</span>
+        <div id="intro-avatar" class="intro-avatar"></div>
+        <h1 class="intro-title">Ask <span>why?</span></h1>
+        <p class="intro-subtitle">An afternoon of iced tea with Tùng</p>
+        </div>
+        <div>
+        <div class="intro-rules">
+            <div class="intro-rule-row">
+                <span>🧶</span>
+                <span>Pick the <strong>3 right cards</strong> out of 5 (avoid the 2 myths) and run the red string to challenge Tùng.</span>
+            </div>
+            <div class="intro-rule-row">
+                <span>🪜</span>
+                <span>Link them in the right order: <strong>1. Start → 2. Mechanism → 3. Result</strong>.</span>
+            </div>
+            <div class="intro-rule-row">
+                <span>🏆</span>
+                <span>Round 0 is a tutorial; the next 3 rounds are scored (up to 360 pts) and timed.</span>
             </div>
         </div>
-        <nav class="tabs-row" aria-label="Choose a case">
-            <button class="tab-btn tutorial-tab active" data-case="0" onclick="loadCase(0)">🎓 Tutorial</button>
-            <button class="tab-btn" data-case="1" onclick="loadCase(1)">🍎 1. Red Apple</button>
-            <button class="tab-btn" data-case="2" onclick="loadCase(2)">☀️ 2. The Sun</button>
-            <button class="tab-btn" data-case="3" onclick="loadCase(3)">🌤️ 3. Blue Sky</button>
-        </nav>
-    </header>
+        <button id="btn-start" type="button" class="btn-primary">Start playing →</button>
+        </div>
+    </div>
+</section>
 
-    <!-- 2. BANNER HƯỚNG DẪN TƯƠNG TÁC (CHỈ HIỆN Ở MÀN 0) -->
-    <div id="tutorial-banner" class="tutorial-banner" role="status" aria-live="polite"></div>
-
-    <!-- 3. THANH TIẾN TRÌNH 3 BƯỚC -->
-    <section id="steps-track" class="steps-track" aria-label="3 steps to link"></section>
-
-    <!-- 4. BẢNG PHÁ ÁN -->
-    <div id="board-area" class="board-area">
-        <svg id="string-svg"></svg>
-
-        <!-- Thẻ Hiện Tượng -->
-        <section class="phenom-card">
-            <div id="pin-origin" class="pushpin origin-glow"></div>
-            <div id="phenom-illus" class="phenom-illus"></div>
-            <div class="phenom-content">
-                <span id="phenom-badge" class="phenom-badge">📌 Phenomenon</span>
-                <h2 id="phenom-title" class="phenom-title"></h2>
-                <p id="phenom-desc" class="phenom-desc"></p>
+<!-- ==================== 2. MÀN HÌNH CHƠI (#screen-game) ==================== -->
+<section id="screen-game" class="screen">
+    <div class="hud-bar">
+        <div class="hv-khung hud-inner">
+            <div class="hud-left">
+                <div id="hud-stage-name" class="hud-stage-name">Round 0 (Tutorial) • 🧊 Floating ice</div>
+                <div id="hud-dots" class="hud-dots"></div>
             </div>
-        </section>
-
-        <!-- 5 Thẻ Manh Mối -->
-        <section id="cards-grid" class="cards-grid"></section>
+            <div class="hud-right">
+                <span id="hud-score" class="hud-pill score">🏆 0/360</span>
+                <span id="hud-timer" class="hud-pill timer paused">⏱️ 00:00</span>
+                <button id="btn-sound" type="button" class="sound-btn" aria-label="Turn sound on or off">🔊</button>
+            </div>
+        </div>
     </div>
 
-    <!-- 5. THANH NÚT HÀNH ĐỘNG STICKY DƯỚI ĐÁY -->
-    <footer class="bottom-bar">
+    <div class="game-body">
+        <div class="hv-khung">
+            <!-- Khu 1: Bong bóng thoại của Tùng -->
+            <section class="tung-bubble-wrap" aria-label="What Tùng says">
+                <div id="tung-avatar" class="tung-avatar-sm"></div>
+                <div class="tung-bubble">
+                    <div class="tung-label">Tùng declares:</div>
+                    <div id="tung-quote" class="tung-quote"></div>
+                </div>
+            </section>
+
+            <!-- Rãnh dây đỏ 52px bên lề trái -->
+            <div id="board-wrap" class="board-wrap">
+                <svg id="string-svg"></svg>
+
+                <!-- Khu 2: Khung Câu hỏi vặn lại (Ghim gốc #0) -->
+                <section class="question-card" aria-label="The comeback question">
+                    <div id="pin-origin" class="pin-node origin-pin"></div>
+                    <div id="question-icon" class="question-icon"></div>
+                    <div class="question-body">
+                        <span id="question-eyebrow" class="question-eyebrow">The comeback question</span>
+                        <h2 id="question-text" class="question-text"></h2>
+                    </div>
+                </section>
+
+                <!-- Khu 3: Thanh 3 ô đích -->
+                <section id="stepper-bar" class="stepper-bar" aria-label="Order of the 3 steps"></section>
+
+                <!-- Banner phản hồi ngắn -->
+                <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite"></div>
+
+                <!-- Khu 4: 5 thẻ nối dây đỏ -->
+                <section id="cards-list" class="cards-list" aria-label="The 5 clue cards"></section>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-bar">
         <div class="bottom-inner">
-            <button id="btn-reset" class="btn-sub" onclick="resetCurrentSelection()">↩️ Reset</button>
-            <button id="btn-keep" class="btn-sub btn-keep" onclick="keepCorrectCards()">✨ Keep correct</button>
-            <button id="btn-check" class="btn-check" onclick="checkConnections()" disabled>🔍 Check links (0/3)</button>
+            <button id="btn-clear" type="button" class="btn-secondary">↩️ Unhook</button>
+            <button id="btn-check" type="button" class="btn-check" disabled>Check my answer (0/3)</button>
         </div>
-    </footer>
-</div>
-
-<!-- MODAL TÓM TẮT LUẬT CHƠI -->
-<div id="modal-guide" class="modal-overlay" onclick="if(event.target===this) closeGuide()">
-    <div class="modal-card">
-        <div class="modal-emoji">🧶</div>
-        <h2 class="modal-title">How to play (3 steps)</h2>
-        <p class="modal-subtitle">Connect the red string to uncover the real mechanism behind things that seem obvious.</p>
-        <ul class="guide-steps">
-            <li class="guide-step">
-                <span class="guide-num">1</span>
-                <span>Read the <strong>Phenomenon</strong>, then read the three boxes <strong>Step 1, Step 2, Step 3</strong> above the cards. Each box gives a hint for one card.</span>
-            </li>
-            <li class="guide-step">
-                <span class="guide-num">2</span>
-                <span>For each box, tap the <strong>card that matches its hint</strong> in order from Step 1 to Step 3. Watch out for <strong>2 myth cards</strong>. Tap a card again to unlink it.</span>
-            </li>
-            <li class="guide-step">
-                <span class="guide-num">3</span>
-                <span>Tap <strong>“🔍 Check links”</strong> at the bottom. Get all three right on the first try for <strong>+20 bonus points</strong>.</span>
-            </li>
-        </ul>
-        <button class="modal-btn" onclick="closeGuide()">Got it, let’s play!</button>
     </div>
-</div>
+</section>
 
-<!-- MODAL KẾT QUẢ / CÀ KHỊA / TỔNG KẾT -->
-<div id="modal-result" class="modal-overlay">
-    <div id="modal-result-card" class="modal-card">
-        <div id="modal-result-scroll" class="modal-scroll">
-            <div id="res-emoji" class="modal-emoji">🎉</div>
-            <h2 id="res-title" class="modal-title"></h2>
-            <p id="res-subtitle" class="modal-subtitle"></p>
-            <div id="res-body"></div>
+<!-- ==================== 3. MÀN HÌNH KẾT THÚC (#screen-end) ==================== -->
+<section id="screen-end" class="screen">
+    <div class="end-wrap">
+        <div class="researcher-card">
+            <div class="rc-header">
+                <span>RESEARCHER CARD</span>
+                <span>ASK WHY?</span>
+            </div>
+            <div class="rc-stats">
+                <div class="rc-stat">
+                    <div class="rc-stat-label">🏆 Total score</div>
+                    <div id="end-score" class="rc-stat-value">0 / 360</div>
+                </div>
+                <div class="rc-stat">
+                    <div class="rc-stat-label">⏱️ Time</div>
+                    <div id="end-time" class="rc-stat-value time">00:00</div>
+                </div>
+            </div>
+            <div id="end-rank" class="rc-rank"></div>
         </div>
-        <div class="modal-footer">
-            <button id="res-btn" class="modal-btn green"></button>
+
+        <!-- Thông điệp tổng kết giữ CHÍNH XÁC NGUYÊN VĂN -->
+        <article class="end-message">
+            <p class="lead">Doing research means never ceasing to ask why.</p>
+            <p>Every round you just played began with an answer that sounded perfectly reasonable: ice is lighter than water, apples are simply red, the Sun is on fire, the sky reflects the sea. At first hearing, that seems to settle it.</p>
+            <p>But ask why just once more and everything looks very different. Water turns out to be an exception. The colour of the apple depends on your viewpoint. Inside the Sun’s core the context changes completely, so familiar experience no longer holds. And as for sky and sea, two things that always go together don’t necessarily cause one another.</p>
+            <p>Next time you hear an explanation that seems complete, try asking why one more time.</p>
+        </article>
+
+        <div class="replay-section-title">Watch the 6-second explainers again:</div>
+        <div class="replay-grid">
+            <button type="button" class="replay-chip" data-replay="0">🧊 Floating ice</button>
+            <button type="button" class="replay-chip" data-replay="1">🍎 Red apple</button>
+            <button type="button" class="replay-chip" data-replay="2">☀️ The Sun</button>
+            <button type="button" class="replay-chip" data-replay="3">🌤️ Blue sky</button>
+        </div>
+
+        <button id="btn-restart" type="button" class="btn-primary">🔄 Play again from the start</button>
+    </div>
+</section>
+
+<!-- ==================== 4. MODAL STORY 6 GIÂY (#story-modal) ==================== -->
+<div id="story-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="story-title">
+    <div class="story-card">
+        <div class="story-progress-track">
+            <div id="story-progress-fill" class="story-progress-fill"></div>
+        </div>
+        <div class="story-header">
+            <span id="story-title">Quick explainer (6s)</span>
+            <button id="btn-story-close" type="button" class="story-close" aria-label="Close">✕</button>
+        </div>
+        <div class="story-tung">
+            <div id="story-tung-av" class="story-tung-av"></div>
+            <div id="story-tung-text" class="story-tung-text"></div>
+        </div>
+        <div class="story-canvas-wrap">
+            <canvas id="story-canvas"></canvas>
+        </div>
+        <div class="story-explain-box">
+            <div class="explain-tier tier-real">
+                <span class="explain-tier-title">🔍 What really happens?</span>
+                <div id="story-explain-real"></div>
+            </div>
+            <div class="explain-tier tier-research">
+                <span class="explain-tier-title">💡 The research angle</span>
+                <div id="story-explain-research"></div>
+            </div>
+        </div>
+        <div class="story-actions">
+            <button id="btn-story-replay" type="button" class="story-btn-replay">🔄 Replay</button>
+            <button id="btn-story-next" type="button" class="story-btn-next">Next round →</button>
         </div>
     </div>
 </div>

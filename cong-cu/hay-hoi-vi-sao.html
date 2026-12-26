@@ -52,99 +52,169 @@
   <p class="hv-intro">Game được thiết kế để giúp sinh viên hiểu nguyên tắc đặt câu hỏi vì sao trong nghiên cứu khoa học. Cách chơi: Dựa trên 3 bước đưa sẵn để nối đúng các thẻ giải thích hiện tượng ở bên dưới.</p>
 
   <div class="hv-game">
-<canvas id="confetti-canvas"></canvas>
-<div id="score-toast-layer" class="score-toast-layer" aria-hidden="true"></div>
+<div id="toast-layer" class="toast-layer" aria-hidden="true"></div>
 
-<div id="app-wrap" class="app-wrap">
-    <!-- 1. HEADER & 4 TABS -->
-    <header class="header">
-        <div class="header-top">
-            <h1 class="brand-title">🕵️ Hãy hỏi vì sao?</h1>
-            <div class="header-actions">
-                <span id="hud-score" class="hud-pill score-pill" title="Tổng điểm 3 hồ sơ chính">🏆 0/360</span>
-                <span id="hud-timer" class="hud-pill timer-pill paused" title="Tổng thời gian giải 3 hồ sơ chính">⏱️ 00:00</span>
-                <button id="btn-sound" class="icon-btn" onclick="toggleSound()" title="Bật/Tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">🔊</button>
-                <button class="icon-btn" onclick="openGuide()" title="Tóm tắt luật chơi" aria-label="Xem tóm tắt luật chơi">?</button>
+<!-- ==================== 1. MÀN HÌNH MỞ ĐẦU (#screen-intro) ==================== -->
+<section id="screen-intro" class="screen active">
+    <div class="intro-card">
+        <div>
+        <span class="intro-badge">☕ Quán trà đá vỉa hè • 4 câu chuyện</span>
+        <div id="intro-avatar" class="intro-avatar"></div>
+        <h1 class="intro-title">Hãy hỏi <span>vì sao?</span></h1>
+        <p class="intro-subtitle">Buổi chiều quán trà đá cùng Tùng</p>
+        </div>
+        <div>
+        <div class="intro-rules">
+            <div class="intro-rule-row">
+                <span>🧶</span>
+                <span>Chọn <strong>3 thẻ đúng</strong> trong 5 thẻ (tránh 2 bẫy ngộ nhận) để kéo dây đỏ phản biện lại Tùng.</span>
+            </div>
+            <div class="intro-rule-row">
+                <span>🪜</span>
+                <span>Nối theo đúng thứ tự: <strong>1. Bắt đầu → 2. Cơ chế → 3. Kết quả</strong>.</span>
+            </div>
+            <div class="intro-rule-row">
+                <span>🏆</span>
+                <span>Màn 0 là hướng dẫn; 3 màn sau tính điểm (tối đa 360đ) và bấm giờ.</span>
             </div>
         </div>
-        <nav class="tabs-row" aria-label="Chọn màn chơi">
-            <button class="tab-btn tutorial-tab active" data-case="0" onclick="loadCase(0)">🎓 Hướng dẫn</button>
-            <button class="tab-btn" data-case="1" onclick="loadCase(1)">🍎 1. Táo Đỏ</button>
-            <button class="tab-btn" data-case="2" onclick="loadCase(2)">☀️ 2. Mặt Trời</button>
-            <button class="tab-btn" data-case="3" onclick="loadCase(3)">🌤️ 3. Trời Xanh</button>
-        </nav>
-    </header>
+        <button id="btn-start" type="button" class="btn-primary">Bắt đầu chơi →</button>
+        </div>
+    </div>
+</section>
 
-    <!-- 2. BANNER HƯỚNG DẪN TƯƠNG TÁC (CHỈ HIỆN Ở MÀN 0) -->
-    <div id="tutorial-banner" class="tutorial-banner" role="status" aria-live="polite"></div>
-
-    <!-- 3. THANH TIẾN TRÌNH 3 BƯỚC -->
-    <section id="steps-track" class="steps-track" aria-label="3 bước cần nối"></section>
-
-    <!-- 4. BẢNG PHÁ ÁN -->
-    <div id="board-area" class="board-area">
-        <svg id="string-svg"></svg>
-
-        <!-- Thẻ Hiện Tượng -->
-        <section class="phenom-card">
-            <div id="pin-origin" class="pushpin origin-glow"></div>
-            <div id="phenom-illus" class="phenom-illus"></div>
-            <div class="phenom-content">
-                <span id="phenom-badge" class="phenom-badge">📌 Hiện tượng</span>
-                <h2 id="phenom-title" class="phenom-title"></h2>
-                <p id="phenom-desc" class="phenom-desc"></p>
+<!-- ==================== 2. MÀN HÌNH CHƠI (#screen-game) ==================== -->
+<section id="screen-game" class="screen">
+    <div class="hud-bar">
+        <div class="hv-khung hud-inner">
+            <div class="hud-left">
+                <div id="hud-stage-name" class="hud-stage-name">Màn 0 (Hướng dẫn) • 🧊 Đá nổi</div>
+                <div id="hud-dots" class="hud-dots"></div>
             </div>
-        </section>
-
-        <!-- 5 Thẻ Manh Mối -->
-        <section id="cards-grid" class="cards-grid"></section>
+            <div class="hud-right">
+                <span id="hud-score" class="hud-pill score">🏆 0/360</span>
+                <span id="hud-timer" class="hud-pill timer paused">⏱️ 00:00</span>
+                <button id="btn-sound" type="button" class="sound-btn" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+            </div>
+        </div>
     </div>
 
-    <!-- 5. THANH NÚT HÀNH ĐỘNG STICKY DƯỚI ĐÁY -->
-    <footer class="bottom-bar">
+    <div class="game-body">
+        <div class="hv-khung">
+            <!-- Khu 1: Bong bóng thoại của Tùng -->
+            <section class="tung-bubble-wrap" aria-label="Lời của Tùng">
+                <div id="tung-avatar" class="tung-avatar-sm"></div>
+                <div class="tung-bubble">
+                    <div class="tung-label">Tùng phán:</div>
+                    <div id="tung-quote" class="tung-quote"></div>
+                </div>
+            </section>
+
+            <!-- Rãnh dây đỏ 52px bên lề trái -->
+            <div id="board-wrap" class="board-wrap">
+                <svg id="string-svg"></svg>
+
+                <!-- Khu 2: Khung Câu hỏi vặn lại (Ghim gốc #0) -->
+                <section class="question-card" aria-label="Câu hỏi vặn lại">
+                    <div id="pin-origin" class="pin-node origin-pin"></div>
+                    <div id="question-icon" class="question-icon"></div>
+                    <div class="question-body">
+                        <span id="question-eyebrow" class="question-eyebrow">Câu hỏi vặn lại</span>
+                        <h2 id="question-text" class="question-text"></h2>
+                    </div>
+                </section>
+
+                <!-- Khu 3: Thanh 3 ô đích -->
+                <section id="stepper-bar" class="stepper-bar" aria-label="Thứ tự 3 bước nối dây"></section>
+
+                <!-- Banner phản hồi ngắn -->
+                <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite"></div>
+
+                <!-- Khu 4: 5 thẻ nối dây đỏ -->
+                <section id="cards-list" class="cards-list" aria-label="Danh sách 5 thẻ manh mối"></section>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-bar">
         <div class="bottom-inner">
-            <button id="btn-reset" class="btn-sub" onclick="resetCurrentSelection()">↩️ Làm lại</button>
-            <button id="btn-keep" class="btn-sub btn-keep" onclick="keepCorrectCards()">✨ Giữ thẻ đúng</button>
-            <button id="btn-check" class="btn-check" onclick="checkConnections()" disabled>🔍 Kiểm tra dây nối (0/3)</button>
+            <button id="btn-clear" type="button" class="btn-secondary">↩️ Gỡ dây</button>
+            <button id="btn-check" type="button" class="btn-check" disabled>Kiểm tra kết quả (0/3)</button>
         </div>
-    </footer>
-</div>
-
-<!-- MODAL TÓM TẮT LUẬT CHƠI -->
-<div id="modal-guide" class="modal-overlay" onclick="if(event.target===this) closeGuide()">
-    <div class="modal-card">
-        <div class="modal-emoji">🧶</div>
-        <h2 class="modal-title">Cách chơi (3 bước)</h2>
-        <p class="modal-subtitle">Nối dây đỏ để tìm cơ chế thật sự phía sau những điều tưởng như hiển nhiên.</p>
-        <ul class="guide-steps">
-            <li class="guide-step">
-                <span class="guide-num">1</span>
-                <span>Đọc <strong>Hiện tượng</strong>, rồi đọc ba ô <strong>Bước 1, Bước 2, Bước 3</strong> ở phía trên các thẻ. Mỗi ô là một gợi ý cho một thẻ.</span>
-            </li>
-            <li class="guide-step">
-                <span class="guide-num">2</span>
-                <span>Với mỗi ô, bấm <strong>thẻ giải thích đúng gợi ý</strong> của ô đó theo thứ tự từ Bước 1 đến Bước 3. Có <strong>2 thẻ ngộ nhận</strong> cần tránh. Bấm lại thẻ để tháo dây.</span>
-            </li>
-            <li class="guide-step">
-                <span class="guide-num">3</span>
-                <span>Bấm nút <strong>"🔍 Kiểm tra dây nối"</strong> ở phía dưới. Nối đúng ngay lần đầu được thưởng <strong>+20 điểm</strong>.</span>
-            </li>
-        </ul>
-        <button class="modal-btn" onclick="closeGuide()">Đã hiểu, chơi tiếp!</button>
     </div>
-</div>
+</section>
 
-<!-- MODAL KẾT QUẢ / CÀ KHỊA / TỔNG KẾT -->
-<div id="modal-result" class="modal-overlay">
-    <div id="modal-result-card" class="modal-card">
-        <div id="modal-result-scroll" class="modal-scroll">
-            <div id="res-emoji" class="modal-emoji">🎉</div>
-            <h2 id="res-title" class="modal-title"></h2>
-            <p id="res-subtitle" class="modal-subtitle"></p>
-            <div id="res-body"></div>
+<!-- ==================== 3. MÀN HÌNH KẾT THÚC (#screen-end) ==================== -->
+<section id="screen-end" class="screen">
+    <div class="end-wrap">
+        <div class="researcher-card">
+            <div class="rc-header">
+                <span>THẺ NHÀ NGHIÊN CỨU</span>
+                <span>HÃY HỎI VÌ SAO?</span>
+            </div>
+            <div class="rc-stats">
+                <div class="rc-stat">
+                    <div class="rc-stat-label">🏆 Tổng điểm</div>
+                    <div id="end-score" class="rc-stat-value">0 / 360</div>
+                </div>
+                <div class="rc-stat">
+                    <div class="rc-stat-label">⏱️ Thời gian</div>
+                    <div id="end-time" class="rc-stat-value time">00:00</div>
+                </div>
+            </div>
+            <div id="end-rank" class="rc-rank"></div>
         </div>
-        <div class="modal-footer">
-            <button id="res-btn" class="modal-btn green"></button>
+
+        <!-- Thông điệp tổng kết giữ CHÍNH XÁC NGUYÊN VĂN -->
+        <article class="end-message">
+            <p class="lead">Làm nghiên cứu là biết không ngừng đặt câu hỏi tại sao.</p>
+            <p>Mỗi màn bạn vừa đi qua đều bắt đầu bằng một câu trả lời nghe rất xuôi tai: đá nhẹ hơn nước, táo vốn màu đỏ, Mặt Trời đang cháy, bầu trời phản chiếu màu biển. Nghe qua tưởng vậy là xong.</p>
+            <p>Nhưng chỉ cần hỏi tiếp một câu tại sao, mọi thứ lại hiện ra rất khác. Nước hóa ra là một ngoại lệ. Màu quả táo lại phụ thuộc vào góc nhìn. Vào đến lõi Mặt Trời, bối cảnh đổi hẳn nên kinh nghiệm quen thuộc không còn đúng nữa. Còn chuyện trời và biển, hai thứ luôn đi cùng nhau chưa chắc cái này đã gây ra cái kia.</p>
+            <p>Lần tới, khi nghe một lời giải thích có vẻ đã đủ, bạn cứ thử hỏi thêm một lần tại sao nữa.</p>
+        </article>
+
+        <div class="replay-section-title">Xem lại clip giải thích 6 giây:</div>
+        <div class="replay-grid">
+            <button type="button" class="replay-chip" data-replay="0">🧊 Đá nổi</button>
+            <button type="button" class="replay-chip" data-replay="1">🍎 Táo đỏ</button>
+            <button type="button" class="replay-chip" data-replay="2">☀️ Mặt Trời</button>
+            <button type="button" class="replay-chip" data-replay="3">🌤️ Trời xanh</button>
+        </div>
+
+        <button id="btn-restart" type="button" class="btn-primary">🔄 Chơi lại từ đầu</button>
+    </div>
+</section>
+
+<!-- ==================== 4. MODAL STORY 6 GIÂY (#story-modal) ==================== -->
+<div id="story-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="story-title">
+    <div class="story-card">
+        <div class="story-progress-track">
+            <div id="story-progress-fill" class="story-progress-fill"></div>
+        </div>
+        <div class="story-header">
+            <span id="story-title">Giải thích nhanh (6s)</span>
+            <button id="btn-story-close" type="button" class="story-close" aria-label="Đóng">✕</button>
+        </div>
+        <div class="story-tung">
+            <div id="story-tung-av" class="story-tung-av"></div>
+            <div id="story-tung-text" class="story-tung-text"></div>
+        </div>
+        <div class="story-canvas-wrap">
+            <canvas id="story-canvas"></canvas>
+        </div>
+        <div class="story-explain-box">
+            <div class="explain-tier tier-real">
+                <span class="explain-tier-title">🔍 Chuyện gì thật sự xảy ra?</span>
+                <div id="story-explain-real"></div>
+            </div>
+            <div class="explain-tier tier-research">
+                <span class="explain-tier-title">💡 Góc nhìn nghiên cứu</span>
+                <div id="story-explain-research"></div>
+            </div>
+        </div>
+        <div class="story-actions">
+            <button id="btn-story-replay" type="button" class="story-btn-replay">🔄 Xem lại</button>
+            <button id="btn-story-next" type="button" class="story-btn-next">Màn tiếp theo →</button>
         </div>
     </div>
 </div>

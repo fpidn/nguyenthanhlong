@@ -5,1293 +5,1283 @@
  * Liên hệ: https://ga.edu.vn/lien-he.html
  */
 
-(() => {
-'use strict';
+(function () {
+    'use strict';
 
-// =====================================================================
-// 1. DỮ LIỆU 4 MÀN CHƠI (MÀN 0 HƯỚNG DẪN + 3 HỒ SƠ CHÍNH)
-// =====================================================================
-const CASES = [
-    {
-        id: 0,
-        isTutorial: true,
-        tabLabel: '🎓 Tutorial',
-        badge: '🎓 Practice round (Unscored)',
-        title: 'Why does an ice cube float on water?',
-        phenomenon: 'Drop an ice cube into a glass of water and it floats to the top. Many people say ice is lighter than water, but if ice is made of water, why is it lighter?',
-        illus: `<svg viewBox="0 0 64 64" width="52" height="52">
-            <path d="M16 14 L20 56 L44 56 L48 14 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
-            <path d="M18 28 L20 54 L44 54 L46 28 Z" fill="#38bdf8" opacity="0.65"/>
-            <rect x="23" y="20" width="16" height="14" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="2" transform="rotate(-10 31 27)"/>
-            <rect x="33" y="23" width="11" height="10" rx="2" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8" transform="rotate(14 38 28)"/>
-        </svg>`,
-        stepLabels: [
-            'Step 1: How water changes when it freezes',
-            'Step 2: Comparing ice with liquid water',
-            'Step 3: Why the ice floats'
-        ],
-        cards: [
-            {
-                id: 't_1', step: 0, isTrap: false,
-                text: 'When water freezes, its molecules arrange into an open framework with more empty space than in liquid water.'
-            },
-            {
-                id: 't_2', step: 1, isTrap: false,
-                text: 'Because of all that empty space, water expands as it becomes ice, giving it a lower density than liquid water.'
-            },
-            {
-                id: 't_3', step: 2, isTrap: false,
-                text: 'When an object has a lower density than liquid water, the water’s upward force lifts it so it floats on the surface.'
-            },
-            {
-                id: 't_x1', step: -1, isTrap: true,
-                text: 'During freezing, the freezer fan blows lots of air bubbles into the ice, trapping them inside so the ice cube becomes light and floats.',
-                roast: 'An ice cube does not need a freezer fan to blow air into it to float. Even crystal-clear ice with no air bubbles floats because water’s molecular structure expands on its own.'
-            },
-            {
-                id: 't_x2', step: -1, isTrap: true,
-                text: 'Because the water in the glass is warmer than the ice cube, the warm water underneath rises and carries the ice cube to the surface.',
-                roast: 'Ice does not float because warm water rises. Even in water just as cold as the ice cube, ice still floats because of its lower density.'
-            }
-        ],
-        twist: 'Water is a rare exception because ice floats instead of sinking. Most substances contract when they solidify and then sink; water expands instead, so it has a lower density than liquid water. Thanks to this, many lakes in cold climates do not freeze from the bottom up, helping fish survive the winter.',
-        spirit: '<b class="cau-chot">Exceptions are often the clues most worth stopping for.</b> It was by asking why water behaves differently from most substances that people uncovered its unusual structure. In a classroom, if almost everyone gets low marks and just one student scores high, that is a notable exception. Instead of brushing it off as luck, look into how that student studies.'
-    },
-    {
-        id: 1,
-        isTutorial: false,
-        tabLabel: '🍎 1. Red Apple',
-        badge: '📌 Case #1',
-        title: 'Why do we see an apple as red?',
-        phenomenon: 'When we look at a ripe apple, we see red. Many people think the redness sits right on the skin, but does colour really belong to the apple’s skin?',
-        illus: `<svg viewBox="0 0 64 64" width="52" height="52">
-            <path d="M32 16 C32 9 38 7 41 8" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M33 13 C38 8 46 10 46 15 C41 18 35 16 33 13 Z" fill="#22c55e"/>
-            <path d="M32 18 C20 15 11 26 14 40 C17 52 25 56 32 53 C39 56 47 52 50 40 C53 26 44 15 32 18 Z" fill="#ef4444"/>
-            <ellipse cx="23" cy="29" rx="4" ry="7" fill="#fca5a5" opacity="0.6" transform="rotate(-18 23 29)"/>
-        </svg>`,
-        stepLabels: [
-            'Step 1: When light hits the apple',
-            'Step 2: What the eye does',
-            'Step 3: How we perceive red'
-        ],
-        cards: [
-            {
-                id: 'c1_1', step: 0, isTrap: false,
-                text: 'When light shines on the apple, its skin absorbs most other colours and reflects mainly red light towards our eyes.'
-            },
-            {
-                id: 'c1_2', step: 1, isTrap: false,
-                text: 'Cells in the eye receive that red light and turn it into electrical signals sent straight to the brain.'
-            },
-            {
-                id: 'c1_3', step: 2, isTrap: false,
-                text: 'The brain processes those electrical signals and produces the sensation of red, helping us tell the apple apart from what is around it.'
-            },
-            {
-                id: 'c1_x1', step: -1, isTrap: true,
-                text: 'Red is built into the apple’s skin, so even in a dark room with no light at all, the apple still gives off red on its own.',
-                roast: 'An apple does not produce its own light. With all the lights off, there is no light hitting it to reflect into your eyes, so the apple simply looks pitch black.'
-            },
-            {
-                id: 'c1_x2', step: -1, isTrap: true,
-                text: 'Human eyes send out invisible visual rays straight to the apple to scan its surface and read its red colour.',
-                roast: 'Human eyes only receive light from outside; they do not emit rays to scan objects. If our eyes could send out rays, we would see everything clearly in the dark.'
-            }
-        ],
-        twist: 'Red does not sit ready-made on the apple’s skin. You see red because light bounces off the skin into your eyes, and your brain then creates that perception. That is why an apple lit only by green light looks almost black.',
-        spirit: '<b class="cau-chot">“Truth” changes when your perspective changes.</b> Looking at the same apple, a physicist measures reflected light, while a colour-blind person sees a different colour from you. That is why you need to state clearly which angle you are looking from. For instance, a lecture that a lecturer considers “good” may feel quite different to students because the two sides stand in different positions.'
-    },
-    {
-        id: 2,
-        isTutorial: false,
-        tabLabel: '☀️ 2. The Sun',
-        badge: '📌 Case #2',
-        title: 'Why does the Sun shine?',
-        phenomenon: 'The Sun shines brightly and feels scorching hot every day. Many people imagine it as a ball of fire burning away, yet there is no oxygen in space, so how could it burn?',
-        illus: `<svg viewBox="0 0 64 64" width="52" height="52">
-            <circle cx="32" cy="32" r="15" fill="#f59e0b"/>
-            <circle cx="32" cy="32" r="10" fill="#fde047"/>
-            <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round">
-                <line x1="32" y1="6" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="58"/>
-                <line x1="6" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="58" y2="32"/>
-                <line x1="14" y1="14" x2="18" y2="18"/><line x1="46" y1="46" x2="50" y2="50"/>
-                <line x1="50" y1="14" x2="46" y2="18"/><line x1="18" y1="46" x2="14" y2="50"/>
-            </g>
-        </svg>`,
-        stepLabels: [
-            'Step 1: Conditions in the Sun’s core',
-            'Step 2: How energy is produced',
-            'Step 3: Light and heat released'
-        ],
-        cards: [
-            {
-                id: 'c2_1', step: 0, isTrap: false,
-                text: 'The Sun has enormous mass, so gravity crushes hydrogen gas tightly at its core, driving the temperature up to 15 million °C.'
-            },
-            {
-                id: 'c2_2', step: 1, isTrap: false,
-                text: 'Under that extreme pressure and heat, hydrogen nuclei fuse into helium through nuclear fusion, without needing any oxygen.'
-            },
-            {
-                id: 'c2_3', step: 2, isTrap: false,
-                text: 'That nuclear fusion reaction releases an immense amount of energy, radiating out into space as light and heat.'
-            },
-            {
-                id: 'c2_x1', step: -1, isTrap: true,
-                text: 'Inside the Sun, billions of tonnes of coal and gas burn non-stop, producing intense light and heat.',
-                roast: 'Ordinary burning requires oxygen, and space has none. If the Sun were only burning coal and gas, it would have gone out long ago.'
-            },
-            {
-                id: 'c2_x2', step: -1, isTrap: true,
-                text: 'The Sun spins very fast, so its surface rubs hard against the air in space, generating high heat and light.',
-                roast: 'Outer space is a vacuum, so there is no air for the Sun to rub against. Its light is generated deep inside its core.'
-            }
-        ],
-        twist: 'The Sun does not burn like a flame on a gas hob. This star shines because it is a super-hot ball of gas acting like a natural nuclear fusion reactor. Through that reaction, the Sun needs no oxygen yet gives off far more energy than ordinary burning.',
-        spirit: '<b class="cau-chot">What works in one setting does not automatically work in another.</b> The rule “fire needs oxygen” holds for a gas hob, but in the Sun’s core the conditions are completely different. Likewise, a business model that succeeds abroad can still fail easily if a company copies it wholesale into a new market, because customers and circumstances differ from place to place.'
-    },
-    {
-        id: 3,
-        isTutorial: false,
-        tabLabel: '🌤️ 3. Blue Sky',
-        badge: '📌 Case #3',
-        title: 'Why is the sky blue?',
-        phenomenon: 'On a clear day, the sky is blue. Many people believe the sky reflects the colour of the sea, but does the sea really make the sky blue?',
-        illus: `<svg viewBox="0 0 64 64" width="52" height="52">
-            <rect x="6" y="10" width="52" height="44" rx="10" fill="#38bdf8"/>
-            <circle cx="44" cy="22" r="7" fill="#fde047"/>
-            <path d="M16 42 C12 42 10 38 13 35 C14 31 19 29 23 31 C26 27 33 28 35 33 C39 33 41 37 39 40 C38 42 36 42 34 42 Z" fill="#ffffff"/>
-        </svg>`,
-        stepLabels: [
-            'Step 1: Light from the Sun',
-            'Step 2: Light through the atmosphere',
-            'Step 3: Why we see a blue sky'
-        ],
-        cards: [
-            {
-                id: 'c3_1', step: 0, isTrap: false,
-                text: 'Sunlight looks white, yet it is actually a mix of many colours, just like a rainbow.'
-            },
-            {
-                id: 'c3_2', step: 1, isTrap: false,
-                text: 'As that light travels through the atmosphere, blue light has a short wavelength, so it readily hits air molecules and scatters in every direction.'
-            },
-            {
-                id: 'c3_3', step: 2, isTrap: false,
-                text: 'That blue light scatters across the whole sky and reaches our eyes, so whichever way we look up, we see a blue sky.'
-            },
-            {
-                id: 'c3_x1', step: -1, isTrap: true,
-                text: 'The sea covers most of Earth’s surface, so its blue colour reflects back up into the atmosphere and turns the sky blue.',
-                roast: 'It is partly the sky that makes the sea look blue, not the sea making the sky blue. In the middle of a desert far from any sea, the sky is still blue.'
-            },
-            {
-                id: 'c3_x2', step: -1, isTrap: true,
-                text: 'Oxygen gas in the atmosphere is naturally blue, so looking up through the layer of air above us makes the sky appear blue.',
-                roast: 'Under normal conditions, oxygen gas is completely colourless. If air were naturally blue, the room around you right now would look blue too.'
-            }
-        ],
-        twist: 'Air is nearly transparent and has no blue colour of its own. The sky looks blue because blue light is scattered across the atmosphere much more easily than many other colours. By contrast, the Moon has almost no atmosphere, so its sky is pitch black even in the middle of the day.',
-        spirit: '<b class="cau-chot">Just because two things appear together does not mean one causes the other.</b> Many people assume the sea makes the sky blue, yet the sea looks blue partly because it reflects the sky. In a lecture hall, noticing that students in the front row tend to get higher marks does not prove that sitting at the front raises marks. Could it be that diligent students are the ones who choose to sit at the front?'
-    }
-];
+    // =====================================================================
+    // 1. DỮ LIỆU 4 MÀN CHƠI
+    // =====================================================================
+    const STEP_LABELS = ['1. Start', '2. Mechanism', '3. Result'];
 
-const TONG_KET = `
-    <p><b class="cau-chot">Doing research means knowing how to keep asking why.</b></p>
-    <p>Every case you just played began with an answer that sounded completely plausible: ice is lighter than water, apples are simply red, the Sun is on fire, the sky reflects the sea. At first glance, that seems to settle it.</p>
-    <p>Yet ask why just one more time, and everything looks very different. Water turns out to be an exception. An apple’s colour depends on perspective. Inside the Sun’s core, the context shifts completely, so familiar experience no longer holds. As for the sky and the sea, two things that always appear together do not necessarily cause one another.</p>
-    <p>Next time you hear an explanation that sounds convincing, try asking why one more time.</p>
-`;
-
-// =====================================================================
-// 2. ÂM THANH WEB AUDIO API (OFFLINE, KHÔNG CẦN FILE NGOÀI)
-// =====================================================================
-let audioCtx = null;
-let soundOn = true;
-
-function ensureAudio() {
-    try {
-        if (!audioCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) audioCtx = new AC();
+    const LEVELS = [
+        {
+            id: 0,
+            isTutorial: true,
+            hudName: 'Round 0 (Tutorial) • 🧊 Floating ice',
+            eyebrow: 'Tutorial • The comeback question',
+            tungClaim: '“Ice is lighter than water, so it floats. End of story.”',
+            question: 'Ice is made of water too, so why does freezing make it lighter and let it float?',
+            tungWin: '“Hmm... water really does expand when it freezes. But in the end it’s still lighter than water, so how was I wrong?”',
+            winMood: 'humbled',
+            explainReal: 'Tùng is right that ice is lighter than water, but that is only half the story. Most liquids shrink and sink as they get cold and solidify. Water instead forms an open hexagonal lattice at 0°C, so it swells up and becomes lighter than its own liquid form.',
+            explainResearch: 'Water turns out to be an exception, so don’t rush to apply what is true of the majority to every case.',
+            iconSvg: `<svg viewBox="0 0 64 64" width="38" height="38">
+                <path d="M16 14 L20 56 L44 56 L48 14 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                <path d="M18 28 L20 54 L44 54 L46 28 Z" fill="#38bdf8" opacity="0.65"/>
+                <rect x="23" y="20" width="15" height="13" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="2" transform="rotate(-10 30 26)"/>
+                <rect x="33" y="23" width="11" height="10" rx="2" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8" transform="rotate(14 38 28)"/>
+            </svg>`,
+            cards: [
+                { id: 'l0_1', step: 0, isTrap: false, text: 'Water cools to 0°C and starts to freeze.' },
+                { id: 'l0_t1', step: -1, isTrap: true, text: 'Lots of air bubbles inside the ice cube push it up.', explain: 'Clear ice with no air bubbles still floats just fine.' },
+                { id: 'l0_2', step: 1, isTrap: false, text: 'Water molecules form an open hexagonal lattice, so the volume swells.' },
+                { id: 'l0_t2', step: -1, isTrap: true, text: 'Every liquid expands when it solidifies and floats on its own liquid.', explain: 'Most liquids shrink and sink when they solidify; water is a rare exception.' },
+                { id: 'l0_3', step: 2, isTrap: false, text: 'With the same mass but a larger volume, ice is lighter than water and floats.' }
+            ]
+        },
+        {
+            id: 1,
+            isTutorial: false,
+            hudName: 'Round 1/3 • 🍎 Red apple',
+            eyebrow: 'Round 1 • The comeback question',
+            tungClaim: '“Apples are red because their skin is red. Ask me something harder.”',
+            question: 'Apple skin doesn’t give off light, so why do our eyes see it as red?',
+            tungWin: '“Hang on... so if you turn off the light, it’s not red any more?”',
+            winMood: 'shocked',
+            explainReal: 'Redness isn’t stuck to the apple’s skin the way we imagine. The apple absorbs the other colours and reflects red light into our eyes. Turn off the light, or shine a blue one, and there is no red light to reflect, so the apple looks black.',
+            explainResearch: 'The colour of the apple depends on viewpoint and lighting. What we see is not necessarily a fixed property of the object.',
+            iconSvg: `<svg viewBox="0 0 64 64" width="38" height="38">
+                <path d="M32 16 C32 9 38 7 41 8" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M33 13 C38 8 46 10 46 15 C41 18 35 16 33 13 Z" fill="#22c55e"/>
+                <path d="M32 18 C20 15 11 26 14 40 C17 52 25 56 32 53 C39 56 47 52 50 40 C53 26 44 15 32 18 Z" fill="#ef4444"/>
+                <ellipse cx="23" cy="29" rx="4" ry="7" fill="#fca5a5" opacity="0.6" transform="rotate(-18 23 29)"/>
+            </svg>`,
+            cards: [
+                { id: 'l1_1', step: 0, isTrap: false, text: 'White light (containing every colour) shines on the apple.' },
+                { id: 'l1_2', step: 1, isTrap: false, text: 'The skin absorbs the other colours and reflects only the red light.' },
+                { id: 'l1_3', step: 2, isTrap: false, text: 'Red light enters the eye, and the brain turns that signal into the sensation of "red".' },
+                { id: 'l1_t1', step: -1, isTrap: true, text: 'The red pigment in the skin gives off its own red light, even in the dark.', explain: 'With all the lights off the apple is pitch black; it does not glow.' },
+                { id: 'l1_t2', step: -1, isTrap: true, text: 'Red is a fixed property of the skin, so it stays red under any colour of light.', explain: 'Shine a pure blue light on the apple and it turns black.' }
+            ]
+        },
+        {
+            id: 2,
+            isTutorial: false,
+            hudName: 'Round 2/3 • ☀️ The Sun',
+            eyebrow: 'Round 2 • The comeback question',
+            tungClaim: '“With sunshine this fierce, there must be a huge fire burning up there on the Sun.”',
+            question: 'There is no oxygen in space to burn, so what makes the Sun shine?',
+            tungWin: '“So there’s no fire after all. Then why did everyone draw the Sun in flames when we were kids?”',
+            winMood: 'humbled',
+            explainReal: 'There is no oxygen in space, so no flame can burn there. The light we see comes from the Sun’s core, where enormous pressure and heat force hydrogen nuclei to fuse into helium, releasing a vast amount of energy.',
+            explainResearch: 'Inside the Sun’s core the context changes completely, so our familiar experience on Earth no longer holds.',
+            iconSvg: `<svg viewBox="0 0 64 64" width="38" height="38">
+                <circle cx="32" cy="32" r="14" fill="#f59e0b"/>
+                <circle cx="32" cy="32" r="9" fill="#fde047"/>
+                <g stroke="#d97706" stroke-width="3" stroke-linecap="round">
+                    <line x1="32" y1="7" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="57"/>
+                    <line x1="7" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="57" y2="32"/>
+                    <line x1="14" y1="14" x2="18" y2="18"/><line x1="46" y1="46" x2="50" y2="50"/>
+                    <line x1="50" y1="14" x2="46" y2="18"/><line x1="18" y1="46" x2="14" y2="50"/>
+                </g>
+            </svg>`,
+            cards: [
+                { id: 'l2_1', step: 0, isTrap: false, text: 'Enormous heat and pressure in the Sun’s core squeeze hydrogen gas tightly.' },
+                { id: 'l2_2', step: 1, isTrap: false, text: 'Hydrogen nuclei are forced together to form helium (nuclear fusion).' },
+                { id: 'l2_3', step: 2, isTrap: false, text: 'This fusion releases a huge amount of energy as light and heat.' },
+                { id: 'l2_t1', step: -1, isTrap: true, text: 'The Sun holds a giant store of oxygen that keeps its fire going for billions of years.', explain: 'Space is a vacuum and the Sun is mostly hydrogen and helium; it does not burn with oxygen.' },
+                { id: 'l2_t2', step: -1, isTrap: true, text: 'The Sun’s surface is a mass of lava burning like charcoal on Earth.', explain: 'Burning like charcoal would last only a few thousand years, not billions.' }
+            ]
+        },
+        {
+            id: 3,
+            isTutorial: false,
+            hudName: 'Round 3/3 • 🌤️ Blue sky',
+            eyebrow: 'Round 3 • The comeback question',
+            tungClaim: '“The sky is blue because it reflects the sea. Everyone knows that.”',
+            question: 'The sky doesn’t reflect the sea, so why do we look up and see blue?',
+            tungWin: '“Wait, so I’ve had it backwards all this time...”',
+            winMood: 'humbled',
+            explainReal: 'Sky and sea always appear together, so many people think the sky borrows its colour from the sea. It is the other way round: gas particles scatter the Sun’s blue light all over the sky, and the sea’s surface just reflects that blue back.',
+            explainResearch: 'Two things that always go together don’t necessarily cause one another. Watch out for getting cause and effect the wrong way round.',
+            iconSvg: `<svg viewBox="0 0 64 64" width="38" height="38">
+                <rect x="6" y="10" width="52" height="44" rx="10" fill="#38bdf8"/>
+                <circle cx="44" cy="22" r="7" fill="#fde047"/>
+                <path d="M16 42 C12 42 10 38 13 35 C14 31 19 29 23 31 C26 27 33 28 35 33 C39 33 41 37 39 40 C38 42 36 42 34 42 Z" fill="#ffffff"/>
+            </svg>`,
+            cards: [
+                { id: 'l3_1', step: 0, isTrap: false, text: 'White light from the Sun (made of many coloured wavelengths) enters Earth’s atmosphere.' },
+                { id: 'l3_2', step: 1, isTrap: false, text: 'Blue light has a short wavelength, so it hits gas particles and scatters in every direction.' },
+                { id: 'l3_3', step: 2, isTrap: false, text: 'Scattered blue light fills the sky and reaches our eyes from all sides.' },
+                { id: 'l3_t1', step: -1, isTrap: true, text: 'Blue seawater throws light back up to the clouds and turns the sky blue.', explain: 'Clouds are white, not blue, and the sky is still blue in the middle of a desert with no sea.' },
+                { id: 'l3_t2', step: -1, isTrap: true, text: 'Oxygen in the air is naturally deep blue, which gives the sky its colour.', explain: 'Air is transparent; the blue appears because light is scattered.' }
+            ]
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume();
+    ];
+
+    // Câu chữ còn lại hiện trên màn hình
+    const CHU = {
+        huongDan: '💡 Tutorial: tap each card as it glows yellow to run the red string from 1 → 2 → 3.',
+        dauBay: 'MYTH!',
+        goiYBuoc: 'HINT: STEP',
+        nutKiemTra: 'Check my answer',
+        diemBay: ' pts (Fell for a myth!)',
+        diemThuTu: ' pts (Wrong order)',
+        diemLanDau: ' pts (Right first time!)',
+        diem: ' pts',
+        hieuLuat: '✓ You’ve got the rules!',
+        baoBay: '⚠️ You fell for a myth: ',
+        baoThuTu: '🔀 These are the right 3 cards, but in the wrong order (1. Start → 2. Mechanism → 3. Result). Tap a yellow card to unhook it and try again!',
+        tung: 'Tùng: ',
+        dong: 'Close ✓',
+        xemTongKet: 'See the summary →',
+        manTiep: 'Next round →',
+        hang: ['🏆 Professor "Hold On!"', '🔎 Science Detective', '🧪 Critical Thinking Intern', '🤡 "So I Heard" Expert'],
+        // Nhãn trong clip 6 giây
+        clip: {
+            chatLongThuong: 'Ordinary liquid',
+            nuoc0: 'Water (0°C)',
+            coDac: 'Shrinks → Sinks',
+            rong: 'OPEN',
+            khungRong: 'Open → Swells → Floats',
+            sangTrang: 'White light',
+            hapThu: 'Absorbs other colours',
+            phanXa: 'Reflects red light',
+            mat: 'Eye',
+            doRoi: 'RED!',
+            nao: 'Brain',
+            dotChay: 'Burning (needs oxygen)',
+            loi: 'Sun’s core (high pressure)',
+            vuTru: 'Space: 0% oxygen',
+            tatNgum: 'Goes out!',
+            epHat: 'Squeezing H+ together',
+            nhietHach: 'Fusion (H + H → He)',
+            tiaDo: 'Red light: straight through',
+            tiaXanh: 'Blue light: scattered everywhere',
+            bien: 'The sea just reflects the sky'
         }
-    } catch (e) {}
-}
-
-function toggleSound() {
-    soundOn = !soundOn;
-    document.getElementById('btn-sound').textContent = soundOn ? '🔊' : '🔇';
-}
-
-function playTone(type, f1, f2, dur, vol = 0.08, delay = 0) {
-    if (!soundOn) return;
-    try {
-        ensureAudio();
-        if (!audioCtx) return;
-        const t = audioCtx.currentTime + delay;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(f1, t);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t + dur);
-        gain.gain.setValueAtTime(vol, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(t);
-        osc.stop(t + dur);
-    } catch (e) {}
-}
-
-function sfxPin() { playTone('triangle', 640, 340, 0.07, 0.09); }
-function sfxUnpin() { playTone('sine', 360, 200, 0.07, 0.06); }
-function sfxScan(i) { playTone('sine', 420 + i * 110, 520 + i * 110, 0.14, 0.06); }
-function sfxOk() { playTone('triangle', 740, 987, 0.14, 0.09); }
-function sfxWarn() { playTone('triangle', 330, 260, 0.16, 0.08); }
-function sfxSnap() {
-    playTone('sawtooth', 220, 75, 0.22, 0.1);
-    playTone('square', 140, 60, 0.18, 0.07, 0.03);
-}
-function sfxWin() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-        playTone('triangle', f, f * 1.01, 0.24, 0.09, i * 0.08);
-    });
-}
-
-// =====================================================================
-// 3. TRẠNG THÁI GAME, ĐIỂM & ĐỒNG HỒ (OPTION B)
-// =====================================================================
-let currentCaseIdx = 0; // Mặc định mở Màn 0: Hướng dẫn
-let solvedCases = [false, false, false, false];
-let caseScores = [0, null, null, null];
-let casePotential = [0, 100, 100, 100];
-let caseAttempts = [0, 0, 0, 0];
-let totalElapsedSec = 0;
-let timerInterval = null;
-let isGuideOpen = false;
-
-let shuffledCards = [];
-let selectedIds = [null, null, null];
-let cardStatus = {}; // { [cardId]: 'correct' | 'misplaced' | 'trap' }
-let isScanning = false;
-let isWon = false;
-let lastAddedIdx = -1;
-let mousePos = null;
-
-const isDesktopHover = () => window.innerWidth > 680 && window.matchMedia('(hover: hover)').matches;
-const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-
-function shuffle(arr) {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-}
-
-function getCard(id) {
-    if (id === null || id === undefined) return null;
-    return shuffledCards.find(c => c.id === id) || null;
-}
-
-function getSelectedCount() {
-    return selectedIds.filter(id => id !== null).length;
-}
-
-function getFirstEmptySlot() {
-    return selectedIds.indexOf(null);
-}
-
-function formatTime(sec) {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
-
-function getTotalScore() {
-    return (caseScores[1] || 0) + (caseScores[2] || 0) + (caseScores[3] || 0);
-}
-
-function isTimerActive() {
-    const resModal = document.getElementById('modal-result');
-    const resOpen = resModal ? resModal.classList.contains('show') : false;
-    return !document.hidden && currentCaseIdx >= 1 && !solvedCases[currentCaseIdx] && !isWon && !isGuideOpen && !resOpen;
-}
-
-function updateHUD() {
-    const scoreEl = document.getElementById('hud-score');
-    const timerEl = document.getElementById('hud-timer');
-    if (scoreEl) scoreEl.textContent = `🏆 ${getTotalScore()}/360`;
-    if (timerEl) {
-        timerEl.textContent = `⏱️ ${formatTime(totalElapsedSec)}`;
-        timerEl.classList.toggle('paused', !isTimerActive());
-    }
-}
-
-function ensureTimerLoop() {
-    if (timerInterval) return;
-    timerInterval = setInterval(() => {
-        if (isTimerActive()) {
-            totalElapsedSec++;
-            updateHUD();
-        }
-    }, 1000);
-}
-
-function showScoreToast(text, isPlus) {
-    const layer = document.getElementById('score-toast-layer');
-    if (!layer) return;
-    const el = document.createElement('div');
-    el.className = `score-toast ${isPlus ? 'plus' : 'minus'}`;
-    el.textContent = text;
-    layer.appendChild(el);
-    setTimeout(() => el.remove(), 1200);
-}
-
-function getResearcherRank(score) {
-    if (score >= 330) {
-        return {
-            title: '🏆 Professor “Hold On!”',
-            desc: 'Nothing gets past you, and you are ready to peer-review for a journal.'
-        };
-    }
-    if (score >= 250) {
-        return {
-            title: '🔎 Science Detective',
-            desc: 'You have a sharp mind, with only a tiny scratch from a couple of traps.'
-        };
-    }
-    if (score >= 150) {
-        return {
-            title: '🧪 Critical-Thinking Intern',
-            desc: 'You know how to question things, though you still fall for hearsay now and then.'
-        };
-    }
-    return {
-        title: '🤡 “Hearsay” Expert',
-        desc: 'You are very keen to tap and see, though next time read the brief carefully before signing off.'
     };
-}
 
-function resetAllProgress() {
-    solvedCases = [false, false, false, false];
-    caseScores = [0, null, null, null];
-    casePotential = [0, 100, 100, 100];
-    caseAttempts = [0, 0, 0, 0];
-    totalElapsedSec = 0;
-    loadCase(1);
-    updateHUD();
-}
+    // ==== PHẦN MÁY CHẠY (giống hệt nhau ở bản tiếng Việt và tiếng Anh) ====
 
-// =====================================================================
-// 4. HƯỚNG DẪN & CHUYỂN MÀN
-// =====================================================================
-function openGuide() {
-    ensureAudio();
-    isGuideOpen = true;
-    document.getElementById('modal-guide').classList.add('show');
-    const guideCard = document.querySelector('#modal-guide .modal-card');
-    if (guideCard) guideCard.scrollTop = 0;
-    updateHUD();
-}
+    // =====================================================================
+    // 2. AVATAR SVG CỦA TÙNG (4 BIỂU CẢM)
+    // =====================================================================
+    function getTungSVG(mood) {
+        let eyes = '';
+        let mouth = '';
+        let extra = '';
 
-function closeGuide() {
-    ensureAudio();
-    isGuideOpen = false;
-    document.getElementById('modal-guide').classList.remove('show');
-    updateHUD();
-    requestAnimationFrame(() => drawStrings(false));
-}
-
-function loadCase(idx) {
-    if (isScanning) return;
-    currentCaseIdx = idx;
-    const c = CASES[idx];
-
-    shuffledCards = shuffle(c.cards);
-    selectedIds = [null, null, null];
-    cardStatus = {};
-    isWon = false;
-    lastAddedIdx = -1;
-
-    document.getElementById('phenom-illus').innerHTML = c.illus;
-    document.getElementById('phenom-badge').textContent = c.badge;
-    document.getElementById('phenom-title').textContent = c.title;
-    document.getElementById('phenom-desc').textContent = c.phenomenon;
-    document.getElementById('modal-result').classList.remove('show');
-
-    updateTabs();
-    renderCards();
-    syncCards();
-    renderSteps();
-    updateTutorialGuidance();
-    updateButtons();
-    updateHUD();
-    requestAnimationFrame(() => drawStrings(false));
-}
-
-function resetCurrentSelection() {
-    if (isScanning) return;
-    ensureAudio();
-    selectedIds = [null, null, null];
-    cardStatus = {};
-    isWon = false;
-    lastAddedIdx = -1;
-    sfxUnpin();
-    syncCards();
-    renderSteps();
-    updateTutorialGuidance();
-    updateButtons();
-    requestAnimationFrame(() => drawStrings(false));
-}
-
-function keepCorrectCards() {
-    if (isScanning || isWon) return;
-    ensureAudio();
-    selectedIds = selectedIds.map(id => (id !== null && cardStatus[id] === 'correct') ? id : null);
-    Object.keys(cardStatus).forEach(id => {
-        if (cardStatus[id] !== 'correct') delete cardStatus[id];
-    });
-    lastAddedIdx = -1;
-    sfxUnpin();
-    syncCards();
-    renderSteps();
-    updateTutorialGuidance();
-    updateButtons();
-    requestAnimationFrame(() => drawStrings(false));
-}
-
-function updateTabs() {
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        const i = parseInt(btn.dataset.case, 10);
-        btn.classList.toggle('active', i === currentCaseIdx);
-        btn.innerHTML = `${CASES[i].tabLabel}${solvedCases[i] ? '<span class="done-tick">✓</span>' : ''}`;
-    });
-}
-
-// =====================================================================
-// 5. DẪN ĐƯỜNG TƯƠNG TÁC CHO MÀN 0
-// =====================================================================
-function getTutorialTargetCardId() {
-    if (currentCaseIdx !== 0 || isWon || isScanning) return null;
-    for (let i = 0; i < 3; i++) {
-        const cid = selectedIds[i];
-        if (cid === null) continue;
-        const card = getCard(cid);
-        if (!card || card.isTrap || card.step !== i) {
-            return 'DEVIATED';
-        }
-    }
-    const nextSlot = getFirstEmptySlot();
-    if (nextSlot === -1) return 'READY';
-    const nextCard = shuffledCards.find(c => !c.isTrap && c.step === nextSlot);
-    return nextCard ? nextCard.id : null;
-}
-
-function updateTutorialGuidance() {
-    const banner = document.getElementById('tutorial-banner');
-    const btnCheck = document.getElementById('btn-check');
-    btnCheck.classList.remove('tutorial-ready');
-
-    document.querySelectorAll('.clue-card').forEach(el => el.classList.remove('tutorial-hint'));
-
-    if (currentCaseIdx !== 0) {
-        banner.classList.remove('show');
-        return;
-    }
-
-    banner.classList.add('show');
-    if (isWon) {
-        banner.textContent = '🎉 You have got the hang of it. In the next cases, cards will no longer flash, so use the hints in the three Step boxes to choose the right cards. Move on to Case 1: Red Apple.';
-        return;
-    }
-
-    const target = getTutorialTargetCardId();
-    const nextSlot = getFirstEmptySlot();
-    const stepHint = nextSlot >= 0 && CASES[0].stepLabels[nextSlot]
-        ? CASES[0].stepLabels[nextSlot].replace(/^Step\s*\d+:\s*/, '')
-        : '';
-    if (target === 'DEVIATED') {
-        banner.textContent = "💡 You linked a different card. Compare it with the hint in the Step box right below. Then tap the card again to unlink it, or tap “Check links” to see the result.";
-        if (getSelectedCount() === 3) btnCheck.classList.add('tutorial-ready');
-    } else if (target === 'READY') {
-        banner.textContent = "✅ All 3 links are in place. Tap the glowing “🔍 Check links” button below to see the result.";
-        btnCheck.classList.add('tutorial-ready');
-    } else if (nextSlot === 0) {
-        banner.textContent = `👋 The three Step boxes below give hints for picking cards. Read the Step 1 hint: “${stepHint}”. Then tap the flashing card that explains it.`;
-        if (target) {
-            const el = document.querySelector(`.clue-card[data-id="${target}"]`);
-            if (el) el.classList.add('tutorial-hint');
-        }
-    } else if (nextSlot === 1) {
-        banner.textContent = `👏 Step 1 is done. Now read the hint in the Step 2 box: “${stepHint}”. Then tap the flashing card that explains it.`;
-        if (target) {
-            const el = document.querySelector(`.clue-card[data-id="${target}"]`);
-            if (el) el.classList.add('tutorial-hint');
-        }
-    } else if (nextSlot === 2) {
-        banner.textContent = `🔥 Step 2 is done, with only Step 3 left. Read the hint: “${stepHint}”. Then tap the flashing card that explains it.`;
-        if (target) {
-            const el = document.querySelector(`.clue-card[data-id="${target}"]`);
-            if (el) el.classList.add('tutorial-hint');
-        }
-    }
-}
-
-// =====================================================================
-// 6. RENDER 3 BƯỚC & 5 THẺ
-// =====================================================================
-function renderSteps() {
-    const c = CASES[currentCaseIdx];
-    const track = document.getElementById('steps-track');
-    track.innerHTML = '';
-
-    const nextEmptyIdx = getFirstEmptySlot();
-
-    for (let i = 0; i < 3; i++) {
-        const slot = document.createElement('div');
-        slot.className = 'step-slot';
-
-        const cid = selectedIds[i];
-        const st = cid !== null ? cardStatus[cid] : null;
-        let preview = 'Tap a card...';
-        let pClass = 'step-preview empty';
-        let tag = 'Wait';
-
-        if (cid !== null) {
-            const card = getCard(cid);
-            preview = card ? card.text : '';
-            pClass = 'step-preview';
-            if (st === 'correct') { slot.classList.add('correct'); tag = '✓ Right'; }
-            else if (st === 'misplaced') { slot.classList.add('misplaced'); tag = '⚠ Reorder'; }
-            else if (st === 'trap') { slot.classList.add('filled'); tag = '✗ Myth'; }
-            else { slot.classList.add('filled'); tag = `Card #${i + 1}`; }
-        } else if (i === nextEmptyIdx && !isWon) {
-            slot.classList.add('next-target');
-            tag = 'Select';
-        }
-
-        slot.innerHTML = `
-            <div class="step-slot-top">
-                <span class="step-role">${c.stepLabels[i]}</span>
-                <span class="step-tag">${tag}</span>
-            </div>
-            <div class="${pClass}">${preview}</div>
-        `;
-        track.appendChild(slot);
-
-        if (i < 2) {
-            const arrow = document.createElement('div');
-            arrow.className = 'step-arrow';
-            arrow.textContent = '→';
-            track.appendChild(arrow);
-        }
-    }
-}
-
-function renderCards() {
-    const grid = document.getElementById('cards-grid');
-    grid.innerHTML = '';
-
-    shuffledCards.forEach(card => {
-        const el = document.createElement('article');
-        el.className = 'clue-card';
-        el.dataset.id = card.id;
-        el.onclick = () => onCardClick(card.id);
-
-        el.innerHTML = `
-            <div class="pushpin" id="pin-${card.id}"></div>
-            <span class="hint-pill">👆 Tap here</span>
-            <span class="order-badge" id="badge-${card.id}"></span>
-            <p class="card-text">${card.text}</p>
-            <div class="card-status-pill" id="pill-${card.id}"></div>
-            <div class="trap-stamp">MYTH!</div>
-        `;
-        grid.appendChild(el);
-    });
-}
-
-function syncCards() {
-    shuffledCards.forEach(card => {
-        const el = document.querySelector(`.clue-card[data-id="${card.id}"]`);
-        if (!el) return;
-        const badge = document.getElementById(`badge-${card.id}`);
-        const pill = document.getElementById(`pill-${card.id}`);
-
-        const pos = selectedIds.indexOf(card.id);
-        const st = cardStatus[card.id];
-
-        el.classList.remove('selected', 'status-correct', 'status-misplaced', 'status-trap', 'locked');
-        pill.textContent = '';
-
-        if (pos !== -1) {
-            el.classList.add('selected');
-            badge.textContent = `${pos + 1}`;
+        if (mood === 'thinking') {
+            eyes = `
+                <circle cx="24" cy="31" r="2.6" fill="#1f2937"/>
+                <circle cx="40" cy="31" r="2.6" fill="#1f2937"/>
+                <path d="M19 25 L28 25" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
+                <path d="M36 26 L45 23" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
+            `;
+            mouth = `<path d="M27 42 Q32 41 37 43" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>`;
+            extra = `<text x="50" y="18" font-size="13" font-weight="900" fill="#d97706">?</text>`;
+        } else if (mood === 'shocked') {
+            eyes = `
+                <circle cx="24" cy="31" r="4" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+                <circle cx="24" cy="31" r="1.4" fill="#1f2937"/>
+                <circle cx="40" cy="31" r="4" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+                <circle cx="40" cy="31" r="1.4" fill="#1f2937"/>
+            `;
+            mouth = `<circle cx="32" cy="43" r="4.2" fill="#dc2626" stroke="#1f2937" stroke-width="2"/>`;
+            extra = `<path d="M51 21 Q54 26 51 29 Q48 26 51 21 Z" fill="#38bdf8" stroke="#1f2937" stroke-width="1.2"/>`;
+        } else if (mood === 'humbled') {
+            eyes = `
+                <path d="M20 31 Q24 28 28 31" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M36 31 Q40 28 44 31" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+            `;
+            mouth = `<path d="M28 42 Q32 44 36 42" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>`;
+            extra = `
+                <ellipse cx="19" cy="37" rx="4" ry="2.2" fill="#fca5a5" opacity="0.85"/>
+                <ellipse cx="45" cy="37" rx="4" ry="2.2" fill="#fca5a5" opacity="0.85"/>
+            `;
         } else {
-            badge.textContent = '';
+            eyes = `
+                <circle cx="24" cy="31" r="2.6" fill="#1f2937"/>
+                <circle cx="40" cy="31" r="2.6" fill="#1f2937"/>
+                <path d="M19 25 Q24 23 28 25" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
+                <path d="M36 25 Q40 23 45 25" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
+            `;
+            mouth = `<path d="M27 42 Q33 45 39 40" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>`;
         }
 
-        if (st === 'correct') {
-            el.classList.add('status-correct', 'locked');
-            pill.textContent = '✓ Spot on!';
-        } else if (st === 'misplaced') {
-            el.classList.add('status-misplaced');
-            pill.textContent = '⚠ Right card, wrong order';
-        } else if (st === 'trap') {
-            el.classList.add('status-trap');
-        }
-    });
-}
-
-function updateButtons() {
-    const btnCheck = document.getElementById('btn-check');
-    const btnKeep = document.getElementById('btn-keep');
-    const cnt = getSelectedCount();
-    btnCheck.textContent = `🔍 Check links (${cnt}/3)`;
-    btnCheck.disabled = isScanning || isWon || cnt !== 3;
-
-    const hasCorrect = selectedIds.some(id => id !== null && cardStatus[id] === 'correct');
-    const hasBad = selectedIds.some(id => id !== null && (cardStatus[id] === 'trap' || cardStatus[id] === 'misplaced'));
-    btnKeep.classList.toggle('show', !isWon && !isScanning && hasCorrect && hasBad);
-}
-
-function onCardClick(cardId) {
-    if (isScanning || isWon || !cardId) return;
-    ensureAudio();
-
-    const pos = selectedIds.indexOf(cardId);
-    if (pos !== -1) {
-        if (cardStatus[cardId] !== 'correct') {
-            selectedIds[pos] = null;
-            delete cardStatus[cardId];
-            lastAddedIdx = -1;
-            sfxUnpin();
-            syncCards();
-            renderSteps();
-            updateTutorialGuidance();
-            updateButtons();
-            requestAnimationFrame(() => drawStrings(false));
-        }
-        return;
+        return `
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" fill="#fef3c7"/>
+                <path d="M12 64 C14 51 22 48 32 48 C42 48 50 51 52 64 Z" fill="#0f766e" stroke="#1f2937" stroke-width="2.2"/>
+                <circle cx="32" cy="33" r="17" fill="#fde68a" stroke="#1f2937" stroke-width="2.2"/>
+                <path d="M15 30 C14 17 23 11 33 11 C43 11 50 18 49 30 C45 22 39 20 32 20 C24 20 19 23 15 30 Z" fill="#1f2937"/>
+                ${eyes}
+                ${mouth}
+                ${extra}
+            </svg>
+        `;
     }
 
-    const emptyIdx = getFirstEmptySlot();
-    if (emptyIdx !== -1) {
-        delete cardStatus[cardId];
-        selectedIds[emptyIdx] = cardId;
-        lastAddedIdx = emptyIdx;
-        sfxPin();
-        syncCards();
-        renderSteps();
-        updateTutorialGuidance();
-        updateButtons();
-        requestAnimationFrame(() => drawStrings(true));
-    }
-}
+    // =====================================================================
+    // 3. ÂM THANH WEB AUDIO API (BỌC TRY/CATCH TOÀN BỘ)
+    // =====================================================================
+    let audioCtx = null;
+    let soundOn = true;
 
-// =====================================================================
-// 7. VẼ DÂY ĐỎ SVG (RÃNH TRÁI 52px TRÊN MOBILE & LƯỚI TRÊN DESKTOP)
-// =====================================================================
-function getPinCenter(pinEl, boardRect) {
-    const r = pinEl.getBoundingClientRect();
-    return {
-        x: r.left - boardRect.left + r.width / 2,
-        y: r.top - boardRect.top + r.height / 2
-    };
-}
-
-function buildCurve(p1, p2, isMobile) {
-    if (isMobile) {
-        const dy = Math.abs(p2.y - p1.y);
-        const bend = Math.min(44, Math.max(16, 14 + dy * 0.14));
-        const ctrlX = Math.max(5, Math.min(p1.x, p2.x) - bend);
-        const cp1y = p1.y + (p2.y - p1.y) * 0.25;
-        const cp2y = p1.y + (p2.y - p1.y) * 0.75;
-        return {
-            d: `M ${p1.x} ${p1.y} C ${ctrlX} ${cp1y}, ${ctrlX} ${cp2y}, ${p2.x} ${p2.y}`
-        };
-    } else {
-        const dx = p2.x - p1.x;
-        const dy = p2.y - p1.y;
-        const dist = Math.hypot(dx, dy);
-        const sag = Math.min(42, Math.max(14, dist * 0.15));
-        const cp1x = p1.x + dx * 0.28;
-        const cp1y = p1.y + dy * 0.22 + sag;
-        const cp2x = p1.x + dx * 0.72;
-        const cp2y = p1.y + dy * 0.78 + sag;
-        return {
-            d: `M ${p1.x} ${p1.y} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`
-        };
-    }
-}
-
-function drawStrings(animateLatest = false) {
-    const svg = document.getElementById('string-svg');
-    const board = document.getElementById('board-area');
-    if (!svg || !board) return;
-
-    const w = board.scrollWidth;
-    const h = board.scrollHeight;
-    svg.setAttribute('width', w);
-    svg.setAttribute('height', h);
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-
-    svg.innerHTML = `
-        <defs>
-            <filter id="red-glow" x="-25%" y="-25%" width="150%" height="150%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#ef4444" flood-opacity="0.55"/>
-            </filter>
-            <filter id="green-glow" x="-25%" y="-25%" width="150%" height="150%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#10b981" flood-opacity="0.6"/>
-            </filter>
-            <filter id="amber-glow" x="-25%" y="-25%" width="150%" height="150%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#f59e0b" flood-opacity="0.55"/>
-            </filter>
-        </defs>
-    `;
-
-    const boardRect = board.getBoundingClientRect();
-    const originPin = document.getElementById('pin-origin');
-    if (!originPin) return;
-
-    const isMobile = window.innerWidth <= 680;
-    let prevPt = getPinCenter(originPin, boardRect);
-
-    selectedIds.forEach((cid, idx) => {
-        if (cid === null) {
-            prevPt = null;
-            return;
+    function ensureAudio() {
+        try {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        } catch (e) {
+            // Bỏ qua an toàn nếu trình duyệt chặn audio
         }
-        const targetPin = document.getElementById(`pin-${cid}`);
-        if (!targetPin) {
-            prevPt = null;
-            return;
-        }
-        const currPt = getPinCenter(targetPin, boardRect);
-        if (prevPt) {
-            const st = cardStatus[cid];
-            const curve = buildCurve(prevPt, currPt, isMobile);
+    }
 
-            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            path.setAttribute('id', `wire-${idx}`);
-            path.setAttribute('d', curve.d);
-            path.setAttribute('fill', 'none');
-            path.setAttribute('stroke-width', '3.5');
-            path.setAttribute('stroke-linecap', 'round');
+    function toggleSound() {
+        soundOn = !soundOn;
+        const btn = document.getElementById('btn-sound');
+        if (btn) btn.textContent = soundOn ? '🔊' : '🔇';
+    }
+
+    function playTone(type, f1, f2, dur, vol, delay) {
+        if (!soundOn) return;
+        try {
+            ensureAudio();
+            if (!audioCtx) return;
+            const t = audioCtx.currentTime + (delay || 0);
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(f1, t);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), t + dur);
+            gain.gain.setValueAtTime(vol || 0.08, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + dur);
+        } catch (e) {
+            // Bỏ qua an toàn
+        }
+    }
+
+    function sfxPin() { playTone('triangle', 600, 320, 0.07, 0.08, 0); }
+    function sfxUnpin() { playTone('sine', 340, 200, 0.06, 0.05, 0); }
+    function sfxWarn() { playTone('triangle', 320, 240, 0.16, 0.08, 0); }
+    function sfxTrap() {
+        playTone('sawtooth', 210, 80, 0.22, 0.09, 0);
+        playTone('square', 130, 60, 0.16, 0.06, 0.04);
+    }
+    function sfxWin() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            playTone('triangle', f, f * 1.01, 0.22, 0.08, i * 0.08);
+        });
+    }
+
+    // =====================================================================
+    // 4. TRẠNG THÁI GAME, CHẤM ĐIỂM OPTION B & ĐỒNG HỒ
+    // =====================================================================
+    let currentIdx = 0;
+    let solved = [false, false, false, false];
+    let levelScores = [0, 0, 0, 0];
+    let levelPotential = [0, 100, 100, 100];
+    let levelAttempts = [0, 0, 0, 0];
+    let elapsedSec = 0;
+    let timerId = null;
+
+    let shuffledCards = [];
+    let selectedIds = [];
+    let cardState = {};
+    let isLevelWon = false;
+    let dangGoBay = false; // khoá thao tác trong lúc chờ gỡ thẻ bẫy
+    let henGoBay = null;
+
+    function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+        }
+        return copy;
+    }
+
+    function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function getTotalScore() {
+        return levelScores[1] + levelScores[2] + levelScores[3];
+    }
+
+    function getRankTitle(score) {
+        if (score >= 330) return CHU.hang[0];
+        if (score >= 250) return CHU.hang[1];
+        if (score >= 150) return CHU.hang[2];
+        return CHU.hang[3];
+    }
+
+    function isStoryOpen() {
+        const modal = document.getElementById('story-modal');
+        return modal ? modal.classList.contains('show') : false;
+    }
+
+    function isTimerRunning() {
+        const gameEl = document.getElementById('screen-game');
+        const gameActive = gameEl ? gameEl.classList.contains('active') : false;
+        return !document.hidden && gameActive && currentIdx >= 1 && !solved[currentIdx] && !isLevelWon && !isStoryOpen();
+    }
+
+    function updateHUD() {
+        const lv = LEVELS[currentIdx];
+        document.getElementById('hud-stage-name').textContent = lv.hudName;
+        document.getElementById('hud-score').textContent = '🏆 ' + getTotalScore() + '/360';
+
+        const timerEl = document.getElementById('hud-timer');
+        timerEl.textContent = '⏱️ ' + formatTime(elapsedSec);
+        timerEl.classList.toggle('paused', !isTimerRunning());
+
+        const dotsWrap = document.getElementById('hud-dots');
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i < 4; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'hud-dot';
+            if (solved[i]) dot.classList.add('done');
+            else if (i === currentIdx) dot.classList.add('active');
+            dotsWrap.appendChild(dot);
+        }
+    }
+
+    function startTimerLoop() {
+        if (timerId) return;
+        timerId = setInterval(() => {
+            if (isTimerRunning()) {
+                elapsedSec += 1;
+                updateHUD();
+            }
+        }, 1000);
+    }
+
+    function showToast(text, isPlus) {
+        const layer = document.getElementById('toast-layer');
+        const el = document.createElement('div');
+        el.className = 'score-toast ' + (isPlus ? 'plus' : 'minus');
+        el.textContent = text;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+    }
+
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById(id);
+        if (target) target.classList.add('active');
+        updateHUD();
+        veDauGame();
+    }
+
+    // Đổi màn thì đưa đầu khung game về lại trong tầm nhìn
+    function veDauGame() {
+        const game = document.querySelector('.hv-game');
+        if (!game) return;
+        // Điện thoại màn hình thấp nên luôn đưa khung game lên đầu, máy tính thì chỉ khi đã cuộn quá
+        if (window.innerWidth < 860 || game.getBoundingClientRect().top < 0) game.scrollIntoView({ block: 'start' });
+    }
+
+    function startGame() {
+        ensureAudio();
+        showScreen('screen-game');
+        loadLevel(0);
+    }
+
+    function restartGame() {
+        ensureAudio();
+        solved = [false, false, false, false];
+        levelScores = [0, 0, 0, 0];
+        levelPotential = [0, 100, 100, 100];
+        levelAttempts = [0, 0, 0, 0];
+        elapsedSec = 0;
+        showScreen('screen-game');
+        loadLevel(0);
+    }
+
+    // =====================================================================
+    // 5. RENDER MÀN CHƠI, STEPPER, 5 THẺ & ÁNH SÁNG VÀNG MÀN 0
+    // =====================================================================
+    function setFeedback(type, msg) {
+        const el = document.getElementById('feedback-banner');
+        if (!msg) {
+            el.className = 'feedback-banner';
+            el.textContent = '';
+        } else {
+            el.className = 'feedback-banner show ' + type;
+            el.textContent = msg;
+        }
+        requestAnimationFrame(drawWires);
+    }
+
+    function loadLevel(idx) {
+        currentIdx = idx;
+        const lv = LEVELS[idx];
+        shuffledCards = lv.isTutorial ? lv.cards.slice() : shuffle(lv.cards);
+        selectedIds = [];
+        cardState = {};
+        isLevelWon = false;
+        dangGoBay = false;
+        clearTimeout(henGoBay);
+
+        document.getElementById('tung-avatar').innerHTML = getTungSVG('smug');
+        document.getElementById('tung-quote').textContent = lv.tungClaim;
+        document.getElementById('question-icon').innerHTML = lv.iconSvg;
+        document.getElementById('question-eyebrow').textContent = lv.eyebrow;
+        document.getElementById('question-text').textContent = lv.question;
+
+        if (lv.isTutorial) {
+            setFeedback('info', CHU.huongDan);
+        } else {
+            setFeedback('', '');
+        }
+
+        renderCards();
+        syncUI();
+        updateHUD();
+        requestAnimationFrame(drawWires);
+    }
+
+    function renderCards() {
+        const list = document.getElementById('cards-list');
+        list.innerHTML = '';
+
+        shuffledCards.forEach(card => {
+            const el = document.createElement('article');
+            el.className = 'clue-card';
+            el.dataset.id = card.id;
+            el.setAttribute('role', 'button');
+            el.tabIndex = 0;
+            el.addEventListener('click', () => toggleCard(card.id));
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleCard(card.id);
+                }
+            });
+
+            el.innerHTML = `
+                <div class="pin-node" id="pin-${card.id}"></div>
+                <div class="card-top-row">
+                    <span class="step-badge" id="badge-${card.id}"></span>
+                    <span class="tutorial-hint-badge" id="tut-badge-${card.id}"></span>
+                </div>
+                <p class="card-text">${card.text}</p>
+                <div class="trap-stamp">${CHU.dauBay}</div>
+            `;
+            list.appendChild(el);
+        });
+    }
+
+    function syncUI() {
+        // Tính bước gợi ý tiếp theo (CHỈ bật ở Màn 0 khi chưa thắng)
+        let nextTutStep = -1;
+        if (currentIdx === 0 && !isLevelWon) {
+            nextTutStep = 0;
+            for (let s = 0; s < 3; s++) {
+                const cid = selectedIds[s];
+                const c = cid ? shuffledCards.find(item => item.id === cid) : null;
+                if (c && !c.isTrap && c.step === s) {
+                    nextTutStep = s + 1;
+                } else {
+                    break;
+                }
+            }
+        }
+
+        // 1. Cập nhật 5 thẻ
+        shuffledCards.forEach(card => {
+            const el = document.querySelector(`.clue-card[data-id="${card.id}"]`);
+            if (!el) return;
+            const badge = document.getElementById('badge-' + card.id);
+            const tutBadge = document.getElementById('tut-badge-' + card.id);
+            const pos = selectedIds.indexOf(card.id);
+            const st = cardState[card.id];
+            el.setAttribute('aria-pressed', pos !== -1 ? 'true' : 'false');
+
+            el.classList.remove('selected', 'status-correct', 'status-misplaced', 'status-trap', 'locked', 'tutorial-glow');
+
+            if (pos !== -1) {
+                el.classList.add('selected');
+                badge.textContent = STEP_LABELS[pos];
+            } else {
+                badge.textContent = '';
+            }
+
+            if (st === 'correct') el.classList.add('status-correct', 'locked');
+            else if (st === 'misplaced') el.classList.add('status-misplaced');
+            else if (st === 'trap') el.classList.add('status-trap');
+
+            if (nextTutStep >= 0 && nextTutStep < 3 && !card.isTrap && card.step === nextTutStep) {
+                el.classList.add('tutorial-glow');
+                tutBadge.innerHTML = `✨ ${CHU.goiYBuoc} ${nextTutStep + 1} <span class="tutorial-finger">👆</span>`;
+            } else {
+                tutBadge.innerHTML = '';
+            }
+        });
+
+        // 2. Cập nhật thanh 3 ô đích
+        const bar = document.getElementById('stepper-bar');
+        bar.innerHTML = '';
+        for (let i = 0; i < 3; i++) {
+            const slot = document.createElement('div');
+            slot.className = 'step-slot';
+            const cid = selectedIds[i];
+            const st = cid ? cardState[cid] : null;
 
             if (st === 'correct') {
-                path.setAttribute('stroke', '#10b981');
-                path.setAttribute('filter', 'url(#green-glow)');
+                slot.classList.add('correct');
+                slot.textContent = '✓ ' + STEP_LABELS[i];
             } else if (st === 'misplaced') {
-                path.setAttribute('stroke', '#f59e0b');
-                path.setAttribute('filter', 'url(#amber-glow)');
-            } else if (st === 'trap') {
-                path.setAttribute('stroke', '#ef4444');
-                path.setAttribute('stroke-dasharray', '10 12');
-                path.setAttribute('opacity', '0.65');
+                slot.classList.add('misplaced');
+                slot.textContent = '! ' + STEP_LABELS[i];
+            } else if (cid) {
+                slot.classList.add('filled');
+                slot.textContent = '✓ ' + STEP_LABELS[i];
+            } else if (i === selectedIds.length && !isLevelWon) {
+                slot.classList.add('waiting');
+                slot.textContent = STEP_LABELS[i];
             } else {
-                path.setAttribute('stroke', '#ef4444');
-                path.setAttribute('filter', 'url(#red-glow)');
+                slot.textContent = STEP_LABELS[i];
             }
 
-            svg.appendChild(path);
-
-            if (animateLatest && idx === lastAddedIdx && st !== 'trap' && typeof path.getTotalLength === 'function') {
-                const len = path.getTotalLength();
-                path.style.strokeDasharray = len;
-                path.style.strokeDashoffset = len;
-                path.getBoundingClientRect();
-                path.style.transition = 'stroke-dashoffset 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
-                path.style.strokeDashoffset = '0';
+            bar.appendChild(slot);
+            if (i < 2) {
+                const arr = document.createElement('span');
+                arr.className = 'stepper-arrow';
+                arr.textContent = '→';
+                bar.appendChild(arr);
             }
-
-            const knot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            knot.setAttribute('cx', currPt.x);
-            knot.setAttribute('cy', currPt.y);
-            knot.setAttribute('r', '4');
-            knot.setAttribute('fill', st === 'correct' ? '#34d399' : st === 'misplaced' ? '#fbbf24' : '#fca5a5');
-            svg.appendChild(knot);
         }
 
-        prevPt = currPt;
-    });
-
-    const nextEmptyIdx = getFirstEmptySlot();
-    if (isDesktopHover() && mousePos && !isScanning && !isWon && nextEmptyIdx !== -1) {
-        const prevCid = nextEmptyIdx === 0 ? null : selectedIds[nextEmptyIdx - 1];
-        const previewStartPin = nextEmptyIdx === 0
-            ? originPin
-            : (prevCid !== null ? document.getElementById(`pin-${prevCid}`) : null);
-        if (previewStartPin) {
-            const previewCurve = buildCurve(getPinCenter(previewStartPin, boardRect), mousePos, false);
-            const preview = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            preview.setAttribute('id', 'wire-preview');
-            preview.setAttribute('d', previewCurve.d);
-            preview.setAttribute('fill', 'none');
-            preview.setAttribute('stroke', 'rgba(239, 68, 68, 0.55)');
-            preview.setAttribute('stroke-width', '2.5');
-            preview.setAttribute('stroke-dasharray', '7 6');
-            preview.setAttribute('stroke-linecap', 'round');
-            svg.appendChild(preview);
-        }
+        // 3. Cập nhật nút Kiểm tra kết quả
+        const btnCheck = document.getElementById('btn-check');
+        const count = selectedIds.length;
+        btnCheck.textContent = `${CHU.nutKiemTra} (${count}/3)`;
+        btnCheck.disabled = isLevelWon || dangGoBay || count !== 3;
+        btnCheck.classList.toggle('tutorial-glow-btn', nextTutStep === 3 && count === 3 && !isLevelWon);
     }
-}
 
-function animatePulse(wireIdx, duration = 340) {
-    return new Promise(resolve => {
-        if (selectedIds[wireIdx] == null) {
-            resolve();
-            return;
+    function toggleCard(cardId) {
+        if (isLevelWon || dangGoBay) return;
+        ensureAudio();
+
+        const pos = selectedIds.indexOf(cardId);
+        if (pos !== -1) {
+            const removed = selectedIds.splice(pos);
+            removed.forEach(id => { delete cardState[id]; });
+            sfxUnpin();
+        } else if (selectedIds.length < 3) {
+            Object.keys(cardState).forEach(id => {
+                if (cardState[id] !== 'correct') delete cardState[id];
+            });
+            selectedIds.push(cardId);
+            sfxPin();
         }
+
+        syncUI();
+        requestAnimationFrame(drawWires);
+    }
+
+    function clearWires() {
+        if (isLevelWon || dangGoBay) return;
+        ensureAudio();
+        selectedIds = [];
+        cardState = {};
+        sfxUnpin();
+        if (!LEVELS[currentIdx].isTutorial) setFeedback('', '');
+        syncUI();
+        requestAnimationFrame(drawWires);
+    }
+
+    // =====================================================================
+    // 6. VẼ DÂY ĐỎ BEZIER TRONG RÃNH LỀ TRÁI 52px
+    // =====================================================================
+    function getPinCenter(el, boardRect) {
+        const r = el.getBoundingClientRect();
+        return {
+            x: r.left - boardRect.left + r.width / 2,
+            y: r.top - boardRect.top + r.height / 2
+        };
+    }
+
+    function drawWires() {
         const svg = document.getElementById('string-svg');
-        const path = document.getElementById(`wire-${wireIdx}`);
-        if (!svg || !path || typeof path.getTotalLength !== 'function') {
-            resolve();
+        const board = document.getElementById('board-wrap');
+        const originPin = document.getElementById('pin-origin');
+        if (!svg || !board || !originPin) return;
+
+        const boardRect = board.getBoundingClientRect();
+        if (boardRect.width === 0) return;
+
+        svg.setAttribute('viewBox', `0 0 ${boardRect.width} ${boardRect.height}`);
+        svg.innerHTML = '';
+
+        if (selectedIds.length === 0) return;
+
+        const points = [getPinCenter(originPin, boardRect)];
+        selectedIds.forEach(id => {
+            const pin = document.getElementById('pin-' + id);
+            if (pin) points.push(getPinCenter(pin, boardRect));
+        });
+
+        for (let i = 0; i < points.length - 1; i++) {
+            const p1 = points[i];
+            const p2 = points[i + 1];
+            const targetId = selectedIds[i];
+            const st = cardState[targetId];
+
+            let strokeColor = '#dc2626';
+            if (st === 'correct') strokeColor = '#059669';
+            else if (st === 'misplaced') strokeColor = '#d97706';
+
+            const curveOffset = Math.max(10, Math.min(26, Math.abs(p2.y - p1.y) * 0.12)) * (i % 2 === 0 ? -1 : 1);
+            const cx = Math.min(p1.x, p2.x) + curveOffset;
+            const cy = (p1.y + p2.y) / 2;
+
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', `M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', strokeColor);
+            path.setAttribute('stroke-width', '3.5');
+            path.setAttribute('stroke-linecap', 'round');
+            if (st === 'misplaced') path.setAttribute('stroke-dasharray', '6 5');
+            svg.appendChild(path);
+        }
+    }
+
+    // =====================================================================
+    // 7. KIỂM TRA KẾT QUẢ & CHẤM ĐIỂM OPTION B
+    // =====================================================================
+    function checkConnections() {
+        if (isLevelWon || dangGoBay || selectedIds.length !== 3) return;
+        ensureAudio();
+
+        const lv = LEVELS[currentIdx];
+        levelAttempts[currentIdx] += 1;
+
+        const chosen = selectedIds.map(id => shuffledCards.find(c => c.id === id));
+        const traps = chosen.filter(c => c.isTrap);
+
+        // Trường hợp 1: Dính bẫy ngộ nhận (-20đ)
+        if (traps.length > 0) {
+            sfxTrap();
+            dangGoBay = true;
+            document.getElementById('tung-avatar').innerHTML = getTungSVG('smug');
+            cardState = {};
+            traps.forEach(t => { cardState[t.id] = 'trap'; });
+
+            if (!lv.isTutorial) {
+                const before = levelPotential[currentIdx];
+                levelPotential[currentIdx] = Math.max(20, before - 20);
+                const lost = before - levelPotential[currentIdx];
+                if (lost > 0) showToast('-' + lost + CHU.diemBay, false);
+            }
+
+            setFeedback('error', CHU.baoBay + traps[0].explain);
+            syncUI();
+            requestAnimationFrame(drawWires);
+
+            henGoBay = setTimeout(() => {
+                // Gỡ từ thẻ bẫy đầu tiên trở đi, để thẻ đúng phía sau không bị dồn sang sai bước
+                selectedIds = selectedIds.slice(0, selectedIds.findIndex(id => cardState[id] === 'trap'));
+                dangGoBay = false;
+                traps.forEach(t => { delete cardState[t.id]; });
+                syncUI();
+                requestAnimationFrame(drawWires);
+            }, 950);
             return;
         }
-        const totalLen = path.getTotalLength();
-        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        dot.setAttribute('r', '7');
-        dot.setAttribute('fill', '#fef08a');
-        dot.setAttribute('stroke', '#ffffff');
-        dot.setAttribute('stroke-width', '2.5');
-        svg.appendChild(dot);
 
-        const start = performance.now();
-        function step(now) {
-            const p = Math.min(1, (now - start) / duration);
-            const pt = path.getPointAtLength(totalLen * p);
-            dot.setAttribute('cx', pt.x);
-            dot.setAttribute('cy', pt.y);
-            if (p < 1) requestAnimationFrame(step);
-            else { dot.remove(); resolve(); }
-        }
-        requestAnimationFrame(step);
-    });
-}
-
-function spawnSnapSparks(wireIdx) {
-    if (selectedIds[wireIdx] == null) return;
-    const svg = document.getElementById('string-svg');
-    const path = document.getElementById(`wire-${wireIdx}`);
-    if (!svg || !path || typeof path.getTotalLength !== 'function') return;
-
-    const mid = path.getPointAtLength(path.getTotalLength() * 0.5);
-    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    svg.appendChild(g);
-
-    const sparks = [];
-    for (let i = 0; i < 14; i++) {
-        const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
-        const speed = 2.2 + Math.random() * 3.5;
-        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        c.setAttribute('cx', mid.x);
-        c.setAttribute('cy', mid.y);
-        c.setAttribute('r', 2.5 + Math.random() * 2.5);
-        c.setAttribute('fill', i % 2 === 0 ? '#fde047' : '#ef4444');
-        g.appendChild(c);
-        sparks.push({ el: c, x: mid.x, y: mid.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1 });
-    }
-
-    function anim() {
-        let alive = false;
-        sparks.forEach(s => {
-            s.x += s.vx;
-            s.y += s.vy;
-            s.vy += 0.15;
-            s.life -= 0.045;
-            if (s.life > 0) {
-                alive = true;
-                s.el.setAttribute('cx', s.x);
-                s.el.setAttribute('cy', s.y);
-                s.el.setAttribute('opacity', s.life);
-            }
-        });
-        if (alive) requestAnimationFrame(anim);
-        else g.remove();
-    }
-    requestAnimationFrame(anim);
-}
-
-// =====================================================================
-// 8. KIỂM TRA DÂY NỐI & TÍNH ĐIỂM
-// =====================================================================
-async function checkConnections() {
-    if (isScanning || isWon || getSelectedCount() !== 3) return;
-    ensureAudio();
-
-    isScanning = true;
-    lastAddedIdx = -1;
-    updateTutorialGuidance();
-    updateButtons();
-    drawStrings(false);
-
-    const isScoredCase = currentCaseIdx >= 1 && !solvedCases[currentCaseIdx];
-    if (isScoredCase) {
-        caseAttempts[currentCaseIdx]++;
-    }
-
-    const issues = [];
-    let allCorrect = true;
-    let hitTrap = false;
-    let roundPenalty = 0;
-
-    for (let i = 0; i < 3; i++) {
-        const cid = selectedIds[i];
-        const card = cid !== null ? getCard(cid) : null;
-        if (!card) {
-            allCorrect = false;
-            continue;
-        }
-        sfxScan(i);
-        await animatePulse(i, 340);
-
-        if (card.isTrap) {
-            allCorrect = false;
-            hitTrap = true;
-            roundPenalty += 20;
-            cardStatus[cid] = 'trap';
-            sfxSnap();
-            spawnSnapSparks(i);
-            issues.push({
-                type: 'trap',
-                text: `<strong>Card ${i + 1} (Myth${isScoredCase ? ', -20 pts' : ''}):</strong> ${card.roast}`
-            });
-        } else if (card.step === i) {
-            cardStatus[cid] = 'correct';
-            sfxOk();
-        } else {
-            allCorrect = false;
-            roundPenalty += 10;
-            cardStatus[cid] = 'misplaced';
+        // Trường hợp 2: Đủ 3 thẻ đúng nhưng sai thứ tự (-10đ)
+        const isOrderRight = chosen.every((c, idx) => c.step === idx);
+        if (!isOrderRight) {
             sfxWarn();
-            issues.push({
-                type: 'warn',
-                text: `<strong>Card ${i + 1} (Wrong order${isScoredCase ? ', -10 pts' : ''}):</strong> This point is right, but it is linked to the wrong step. Put it in the right order.`
+            document.getElementById('tung-avatar').innerHTML = getTungSVG('thinking');
+            cardState = {};
+            chosen.forEach((c, idx) => {
+                cardState[c.id] = c.step === idx ? 'correct' : 'misplaced';
             });
+
+            if (!lv.isTutorial) {
+                const before = levelPotential[currentIdx];
+                levelPotential[currentIdx] = Math.max(20, before - 10);
+                const lost = before - levelPotential[currentIdx];
+                if (lost > 0) showToast('-' + lost + CHU.diemThuTu, false);
+            }
+
+            setFeedback('warn', CHU.baoThuTu);
+            syncUI();
+            requestAnimationFrame(drawWires);
+            return;
         }
 
-        syncCards();
-        renderSteps();
-        drawStrings(false);
-        await sleep(140);
-    }
-
-    isScanning = false;
-
-    if (allCorrect) {
-        isWon = true;
-        let earnedNow = null;
-        let firstTryBonus = false;
-
-        if (isScoredCase) {
-            firstTryBonus = caseAttempts[currentCaseIdx] === 1;
-            earnedNow = casePotential[currentCaseIdx] + (firstTryBonus ? 20 : 0);
-            caseScores[currentCaseIdx] = earnedNow;
-            showScoreToast(firstTryBonus ? `+${earnedNow} pts (first try)` : `+${earnedNow} pts`, true);
-        }
-
-        solvedCases[currentCaseIdx] = true;
+        // Trường hợp 3: Chính xác hoàn toàn!
+        isLevelWon = true;
+        solved[currentIdx] = true;
+        cardState = {};
+        chosen.forEach(c => { cardState[c.id] = 'correct'; });
         sfxWin();
-        updateTabs();
-        updateTutorialGuidance();
-        updateButtons();
+        document.getElementById('tung-avatar').innerHTML = getTungSVG(lv.winMood);
+
+        if (!lv.isTutorial) {
+            const bonus = levelAttempts[currentIdx] === 1 ? 20 : 0;
+            const earned = levelPotential[currentIdx] + bonus;
+            levelScores[currentIdx] = earned;
+            showToast(bonus > 0 ? '+' + earned + CHU.diemLanDau : '+' + earned + CHU.diem, true);
+        } else {
+            showToast(CHU.hieuLuat, true);
+        }
+
+        setFeedback('', '');
+        syncUI();
         updateHUD();
-        launchConfetti();
-        setTimeout(() => showWinModal(earnedNow, firstTryBonus), 420);
-        return;
+        requestAnimationFrame(drawWires);
+
+        setTimeout(() => openStory(currentIdx, false), 550);
     }
 
-    if (isScoredCase && roundPenalty > 0) {
-        casePotential[currentCaseIdx] = Math.max(20, casePotential[currentCaseIdx] - roundPenalty);
-        showScoreToast(`-${roundPenalty} pts`, false);
+    // =====================================================================
+    // 8. MODAL STORY 6 GIÂY (CANVAS 60FPS TRỰC QUAN CHO CẢ 4 MÀN)
+    // =====================================================================
+    const STORY_MS = 6000;
+    let storyIdx = 0;
+    let storyFromOutro = false;
+    let storyStart = 0;
+    let storyRAF = null;
+
+    function resizeStoryCanvas(canvas) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(240, Math.floor(rect.width));
+        const h = Math.max(200, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
     }
 
-    if (hitTrap) {
-        const wrap = document.getElementById('app-wrap');
-        wrap.classList.remove('screen-shake');
-        void wrap.offsetWidth;
-        wrap.classList.add('screen-shake');
+    function openStory(idx, fromOutro) {
+        storyIdx = idx;
+        storyFromOutro = Boolean(fromOutro);
+        const lv = LEVELS[idx];
+
+        document.getElementById('story-title').textContent = lv.hudName;
+        document.getElementById('story-tung-av').innerHTML = getTungSVG(lv.winMood);
+        document.getElementById('story-tung-text').textContent = CHU.tung + lv.tungWin;
+        document.getElementById('story-explain-real').textContent = lv.explainReal;
+        document.getElementById('story-explain-research').textContent = lv.explainResearch;
+
+        const nextBtn = document.getElementById('btn-story-next');
+        if (storyFromOutro) {
+            nextBtn.textContent = CHU.dong;
+        } else if (idx === 3) {
+            nextBtn.textContent = CHU.xemTongKet;
+        } else {
+            nextBtn.textContent = CHU.manTiep;
+        }
+
+        document.getElementById('story-modal').classList.add('show');
+        nextBtn.focus({ preventScroll: true });
+        updateHUD();
+        replayStory();
     }
 
-    updateTutorialGuidance();
-    updateButtons();
-    updateHUD();
-    setTimeout(() => showRoastModal(issues), 220);
-}
+    function replayStory() {
+        if (storyRAF) cancelAnimationFrame(storyRAF);
+        storyStart = performance.now();
+        storyRAF = requestAnimationFrame(storyLoop);
+    }
 
-function resetResultScroll() {
-    const scrollEl = document.getElementById('modal-result-scroll');
-    if (scrollEl) scrollEl.scrollTop = 0;
-    const cardEl = document.getElementById('modal-result-card');
-    if (cardEl) cardEl.scrollTop = 0;
-}
+    function closeStory() {
+        if (storyRAF) {
+            cancelAnimationFrame(storyRAF);
+            storyRAF = null;
+        }
+        document.getElementById('story-modal').classList.remove('show');
+        updateHUD();
+    }
 
-function showRoastModal(issues) {
-    const card = document.getElementById('modal-result-card');
-    card.className = 'modal-card roast';
-    document.getElementById('res-emoji').textContent = '💥';
-    document.getElementById('res-title').textContent = 'Links aren’t right';
-    document.getElementById('res-subtitle').textContent = 'Check the gaps in logic below and relink:';
+    // Bấm ✕ sau khi thắng thì sang màn tiếp, vì màn vừa thắng không còn gì để bấm
+    function dongClip() {
+        if (storyFromOutro) closeStory();
+        else storyNextAction();
+    }
 
-    let html = '<ul class="roast-list">';
-    issues.forEach(it => {
-        html += `<li class="roast-item ${it.type === 'warn' ? 'warn' : ''}">${it.text}</li>`;
+    function storyNextAction() {
+        ensureAudio();
+        closeStory();
+        if (storyFromOutro) return;
+        if (storyIdx < 3) {
+            loadLevel(storyIdx + 1);
+            veDauGame();
+        } else {
+            openOutro();
+        }
+    }
+
+    function storyLoop(now) {
+        const p = Math.min(1, (now - storyStart) / STORY_MS);
+        document.getElementById('story-progress-fill').style.width = (p * 100) + '%';
+
+        const canvas = document.getElementById('story-canvas');
+        const { ctx, w, h } = resizeStoryCanvas(canvas);
+        ctx.clearRect(0, 0, w, h);
+        rongClip = w;
+
+        if (storyIdx === 0) drawStory0(ctx, w, h, p);
+        else if (storyIdx === 1) drawStory1(ctx, w, h, p);
+        else if (storyIdx === 2) drawStory2(ctx, w, h, p);
+        else drawStory3(ctx, w, h, p);
+
+        if (p < 1) {
+            storyRAF = requestAnimationFrame(storyLoop);
+        } else {
+            storyRAF = null;
+        }
+    }
+
+    // Cỡ chữ lớn dần theo bề rộng clip
+    let rongClip = 300;
+
+    function phong(dam, co) {
+        return dam + ' ' + (co * Math.max(1, Math.min(1.35, rongClip / 340))) + 'px system-ui, sans-serif';
+    }
+
+    // Thu nhỏ chữ cho vừa bề rộng tối đa, trả về cỡ chữ đã dùng
+    function vuaChu(ctx, text, dam, co, maxW) {
+        ctx.font = phong(dam, co);
+        let px = parseFloat(ctx.font.match(/([\d.]+)px/)[1]);
+        const tw = ctx.measureText(text).width;
+        if (tw > maxW) {
+            px = Math.max(7.5, px * maxW / tw);
+            ctx.font = dam + ' ' + px + 'px system-ui, sans-serif';
+        }
+        return px;
+    }
+
+    function drawPillLabel(ctx, text, x, y, bg, color, maxW) {
+        ctx.save();
+        const co = vuaChu(ctx, text, 800, 10.5, (maxW || rongClip - 8) - 12);
+        const pw = ctx.measureText(text).width + 12;
+        const ph = co + 7.5;
+        x = Math.max(pw / 2 + 4, Math.min(rongClip - pw / 2 - 4, x));
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        if (ctx.roundRect) {
+            ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 6);
+        } else {
+            ctx.rect(x - pw / 2, y - ph / 2, pw, ph);
+        }
+        ctx.fill();
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y + 0.5);
+        ctx.restore();
+    }
+
+    // Canvas Màn 0: 2 cốc nước + nhiệt kế 25°C -> 0°C
+    function drawStory0(ctx, w, h, p) {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(w / 2, 12); ctx.lineTo(w / 2, h - 12); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.font = phong(800, 11.5);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#cbd5e1';
+        vuaChu(ctx, CHU.clip.chatLongThuong, 800, 11.5, w / 2 - 12);
+        ctx.fillText(CHU.clip.chatLongThuong, w * 0.25, 20);
+        ctx.fillStyle = '#38bdf8';
+        vuaChu(ctx, CHU.clip.nuoc0, 800, 11.5, w / 2 - 12);
+        ctx.fillText(CHU.clip.nuoc0, w * 0.75, 20);
+
+        const temp = Math.round(25 * (1 - Math.min(1, p * 1.25)));
+        drawPillLabel(ctx, `🌡️ ${temp}°C`, w * 0.5, 38, '#1e293b', temp === 0 ? '#38bdf8' : '#fbbf24');
+
+        function drawGlass(cx, topY, botY, gw, waterColor) {
+            const waterY = topY + (botY - topY) * 0.24;
+            ctx.fillStyle = waterColor;
+            ctx.beginPath();
+            ctx.moveTo(cx - gw * 0.46, waterY);
+            ctx.lineTo(cx + gw * 0.46, waterY);
+            ctx.lineTo(cx + gw * 0.40, botY);
+            ctx.lineTo(cx - gw * 0.40, botY);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx - gw * 0.5, topY);
+            ctx.lineTo(cx - gw * 0.41, botY);
+            ctx.lineTo(cx + gw * 0.41, botY);
+            ctx.lineTo(cx + gw * 0.5, topY);
+            ctx.stroke();
+            return waterY;
+        }
+
+        const cupTop = 58, cupBot = h - 38, cupW = Math.min(118, w * 0.38);
+        const t = Math.min(1, p * 1.15);
+
+        // Trái: Co đặc -> Chìm
+        const lx = w * 0.25;
+        const lwY = drawGlass(lx, cupTop, cupBot, cupW, 'rgba(148, 163, 184, 0.22)');
+        const sinkY = lwY + 26 + t * (cupBot - lwY - 46);
+        const lr = 18 - t * 8;
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.beginPath(); ctx.arc(lx, sinkY, lr + 8, 0, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < 6; i++) {
+            const a = (Math.PI * 2 * i) / 6;
+            ctx.fillStyle = '#cbd5e1';
+            ctx.beginPath(); ctx.arc(lx + Math.cos(a) * lr, sinkY + Math.sin(a) * lr, 4.2, 0, Math.PI * 2); ctx.fill();
+        }
+        drawPillLabel(ctx, CHU.clip.coDac, lx, h - 18, 'rgba(148,163,184,0.2)', '#e2e8f0', w / 2 - 8);
+
+        // Phải: Khung lục giác rỗng -> Phồng lên -> Nổi
+        const rx = w * 0.75;
+        const rwY = drawGlass(rx, cupTop, cupBot, cupW, 'rgba(56, 189, 248, 0.28)');
+        const floatY = (cupBot - 36) - t * (cupBot - rwY - 44);
+        const rr = 13 + t * 13;
+
+        ctx.fillStyle = `rgba(224, 242, 254, ${0.15 + t * 0.25})`;
+        ctx.strokeStyle = `rgba(125, 211, 252, ${0.4 + t * 0.6})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+            const a = (Math.PI * 2 * i) / 6 - Math.PI / 6;
+            const px = rx + Math.cos(a) * rr, py = floatY + Math.sin(a) * rr;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        for (let i = 0; i < 6; i++) {
+            const a = (Math.PI * 2 * i) / 6 - Math.PI / 6;
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath(); ctx.arc(rx + Math.cos(a) * rr, floatY + Math.sin(a) * rr, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        if (t > 0.55) {
+            ctx.fillStyle = '#e0f2fe';
+            ctx.font = phong(800, 9);
+            ctx.textAlign = 'center';
+            ctx.fillText(CHU.clip.rong, rx, floatY + 3);
+        }
+        drawPillLabel(ctx, CHU.clip.khungRong, rx, h - 18, 'rgba(56,189,248,0.22)', '#7dd3fc', w / 2 - 8);
+    }
+
+    // Canvas Màn 1: Đèn chiếu cầu vồng -> Táo -> Tia đỏ vào mắt -> Não bật "ĐỎ!"
+    function drawStory1(ctx, w, h, p) {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        const lx = w * 0.13, ly = h * 0.24;
+        const ax = w * 0.34, ay = h * 0.64;
+        const ex = w * 0.63, ey = h * 0.42;
+        const bx = w * 0.86, by = h * 0.42;
+
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath(); ctx.arc(lx, ly, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(lx - 6, ly + 13, 12, 7);
+        drawPillLabel(ctx, CHU.clip.sangTrang, lx + 18, ly - 24, 'rgba(254,240,138,0.18)', '#fef08a');
+
+        const p1 = Math.min(1, p / 0.34);
+        ['#ef4444', '#facc15', '#22c55e', '#3b82f6'].forEach((col, i) => {
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 3;
+            ctx.globalAlpha = i === 0 ? 1 : (p > 0.34 ? 0.35 : 0.9);
+            ctx.beginPath();
+            ctx.moveTo(lx + 10, ly + 6 + i * 3);
+            ctx.lineTo(lx + 10 + (ax - lx - 16) * p1, ly + 6 + i * 3 + (ay - ly - 16) * p1);
+            ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+
+        ctx.strokeStyle = '#92400e'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(ax, ay - 20); ctx.lineTo(ax + 4, ay - 30); ctx.stroke();
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath(); ctx.ellipse(ax + 11, ay - 26, 8, 4, -0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath(); ctx.arc(ax, ay, 22, 0, Math.PI * 2); ctx.fill();
+        if (p > 0.28) {
+            drawPillLabel(ctx, CHU.clip.hapThu, ax, ay + 34, 'rgba(148,163,184,0.2)', '#cbd5e1');
+        }
+
+        if (p > 0.32) {
+            const p2 = Math.min(1, (p - 0.32) / 0.32);
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(ax + 16, ay - 12);
+            ctx.lineTo(ax + 16 + (ex - ax - 30) * p2, ay - 12 + (ey - ay + 12) * p2);
+            ctx.stroke();
+            drawPillLabel(ctx, CHU.clip.phanXa, (ax + ex) / 2, ey - 28, 'rgba(239,68,68,0.25)', '#fca5a5');
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.ellipse(ex, ey, 20, 12, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(ex - 4, ey, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(ex - 6, ey - 2, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#94a3b8'; ctx.font = phong(700, 10.5); ctx.textAlign = 'center';
+        ctx.fillText(CHU.clip.mat, ex, ey + 24);
+
+        if (p > 0.62) {
+            const p3 = Math.min(1, (p - 0.62) / 0.34);
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath(); ctx.moveTo(ex + 20, ey); ctx.lineTo(bx - 24, by); ctx.stroke();
+            ctx.setLineDash([]);
+
+            const pulseX = ex + 20 + (bx - ex - 44) * p3;
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath(); ctx.arc(pulseX, ey, 4.5, 0, Math.PI * 2); ctx.fill();
+
+            ctx.fillStyle = p3 > 0.55 ? '#ef4444' : '#334155';
+            ctx.beginPath(); ctx.arc(bx, by, 24, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = p3 > 0.55 ? '#fca5a5' : '#64748b';
+            ctx.lineWidth = 2; ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = phong(900, 13);
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(p3 > 0.55 ? CHU.clip.doRoi : CHU.clip.nao, bx, by);
+        } else {
+            ctx.fillStyle = '#334155';
+            ctx.beginPath(); ctx.arc(bx, by, 24, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = phong(700, 11);
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(CHU.clip.nao, bx, by);
+        }
+    }
+
+    // Canvas Màn 2: Đốt cháy (cần Oxy) tắt ngoài vũ trụ | Lõi Mặt Trời ép H+ -> He
+    function drawStory2(ctx, w, h, p) {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(w / 2, 12); ctx.lineTo(w / 2, h - 12); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.font = phong(800, 11);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#cbd5e1';
+        vuaChu(ctx, CHU.clip.dotChay, 800, 11, w / 2 - 12);
+        ctx.fillText(CHU.clip.dotChay, w * 0.25, 20);
+        ctx.fillStyle = '#fbbf24';
+        vuaChu(ctx, CHU.clip.loi, 800, 11, w / 2 - 12);
+        ctx.fillText(CHU.clip.loi, w * 0.75, 20);
+
+        const lx = w * 0.25, ly = h * 0.56;
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(14, 34, w * 0.5 - 28, h - 78, 12);
+        else ctx.rect(14, 34, w * 0.5 - 28, h - 78);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = phong(700, 10);
+        vuaChu(ctx, CHU.clip.vuTru, 700, 10, w / 2 - 40);
+        ctx.fillText(CHU.clip.vuTru, lx, 50);
+
+        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(lx - 20, ly + 26); ctx.lineTo(lx + 4, ly + 2); ctx.stroke();
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath(); ctx.arc(lx + 5, ly + 1, 5.5, 0, Math.PI * 2); ctx.fill();
+
+        const flame = Math.max(0, 1 - p * 2.1);
+        if (flame > 0) {
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath(); ctx.ellipse(lx + 6, ly - 10 * flame, 9 * flame, 15 * flame, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath(); ctx.ellipse(lx + 6, ly - 7 * flame, 4.5 * flame, 8 * flame, 0, 0, Math.PI * 2); ctx.fill();
+        } else {
+            const sp = Math.min(1, (p - 0.48) * 2);
+            ctx.strokeStyle = `rgba(148, 163, 184, ${0.7 - sp * 0.4})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(lx + 6, ly - 6);
+            ctx.quadraticCurveTo(lx + 14, ly - 18, lx + 4, ly - 30 - sp * 8);
+            ctx.stroke();
+            drawPillLabel(ctx, CHU.clip.tatNgum, lx, h - 22, 'rgba(239,68,68,0.22)', '#fca5a5', w / 2 - 8);
+        }
+
+        const rx = w * 0.75, ry = h * 0.54;
+        if (p < 0.52) {
+            const dist = 42 * (1 - p / 0.52);
+            ctx.fillStyle = '#facc15'; ctx.font = phong(900, 14);
+            ctx.fillText('→', rx - dist - 26, ry + 5);
+            ctx.fillText('←', rx + dist + 26, ry + 5);
+
+            [rx - dist, rx + dist].forEach(px => {
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath(); ctx.arc(px, ry, 16, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.font = phong(900, 12);
+                ctx.fillText('H+', px, ry + 4);
+            });
+            drawPillLabel(ctx, CHU.clip.epHat, rx, h - 22, 'rgba(249,115,22,0.2)', '#fdba74', w / 2 - 8);
+        } else {
+            const wp = (p - 0.52) / 0.48;
+            [0, 0.25].forEach(off => {
+                const rWave = Math.max(0, wp - off);
+                if (rWave > 0) {
+                    ctx.strokeStyle = `rgba(253, 224, 71, ${Math.max(0, 1 - rWave * 1.2)})`;
+                    ctx.lineWidth = 4;
+                    ctx.beginPath(); ctx.arc(rx, ry, 20 + rWave * 68, 0, Math.PI * 2); ctx.stroke();
+                }
+            });
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath(); ctx.arc(rx, ry, 23, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#1f2937'; ctx.font = phong(900, 14);
+            ctx.fillText('He', rx, ry + 5);
+            drawPillLabel(ctx, CHU.clip.nhietHach, rx, h - 22, 'rgba(250,204,21,0.22)', '#fef08a', w / 2 - 8);
+        }
+    }
+
+    // Canvas Màn 3: Khí quyển tán xạ tia xanh + Biển chỉ phản chiếu lại màu trời
+    function drawStory3(ctx, w, h, p) {
+        const hor = h * 0.72;
+        const skyAlpha = Math.min(1, p * 1.4);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, hor);
+        ctx.fillStyle = `rgba(14, 165, 233, ${0.15 + skyAlpha * 0.42})`;
+        ctx.fillRect(0, 0, w, hor);
+
+        ctx.fillStyle = '#0369a1';
+        ctx.fillRect(0, hor, w, h - hor);
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.45)';
+        ctx.lineWidth = 1.5;
+        for (let y = hor + 10; y < h; y += 14) {
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 20) {
+                const wy = y + Math.sin(x * 0.08 + p * 8) * 2.5;
+                if (x === 0) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+            }
+            ctx.stroke();
+        }
+
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(28, 28, 16, 0, Math.PI * 2); ctx.fill();
+
+        const p1 = Math.min(1, p / 0.5);
+        ctx.strokeStyle = '#f87171';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(42, 34);
+        ctx.lineTo(42 + (w - 64) * p1, 34 + (hor - 42) * p1);
+        ctx.stroke();
+        drawPillLabel(ctx, CHU.clip.tiaDo, w * 0.72, 26, 'rgba(248,113,113,0.22)', '#fecaca');
+
+        const pts = [
+            [0.26, 0.34], [0.42, 0.28], [0.56, 0.42], [0.34, 0.56],
+            [0.68, 0.48], [0.82, 0.36], [0.48, 0.58], [0.22, 0.58]
+        ];
+        if (p > 0.2) {
+            const p2 = Math.min(1, (p - 0.2) / 0.45);
+            pts.forEach(pt => {
+                const x = w * pt[0], y = hor * pt[1];
+                ctx.fillStyle = '#e0f2fe';
+                ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
+
+                ctx.strokeStyle = `rgba(125, 211, 252, ${p2 * 0.9})`;
+                ctx.lineWidth = 1.6;
+                for (let k = 0; k < 6; k++) {
+                    const a = (Math.PI * 2 * k) / 6 + p * 2;
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(x + Math.cos(a) * 14 * p2, y + Math.sin(a) * 14 * p2);
+                    ctx.stroke();
+                }
+            });
+            drawPillLabel(ctx, CHU.clip.tiaXanh, w * 0.44, hor - 18, 'rgba(56,189,248,0.28)', '#e0f2fe');
+        }
+
+        if (p > 0.58) {
+            ctx.strokeStyle = '#fef08a';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(w * 0.16, hor - 16);
+            ctx.quadraticCurveTo(w * 0.10, hor + 8, w * 0.19, hor + 22);
+            ctx.stroke();
+            drawPillLabel(ctx, CHU.clip.bien, w * 0.54, hor + (h - hor) * 0.54, 'rgba(15,23,42,0.68)', '#fef08a');
+        }
+    }
+
+    // =====================================================================
+    // 9. MÀN HÌNH KẾT THÚC (#screen-end)
+    // =====================================================================
+    function openOutro() {
+        const total = getTotalScore();
+        document.getElementById('end-score').textContent = total + ' / 360';
+        document.getElementById('end-time').textContent = formatTime(elapsedSec);
+        document.getElementById('end-rank').textContent = getRankTitle(total);
+        showScreen('screen-end');
+    }
+
+    // =====================================================================
+    // 10. KHỞI TẠO & GẮN SỰ KIỆN AN TOÀN TRONG DOMContentLoaded
+    // =====================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('intro-avatar').innerHTML = getTungSVG('smug');
+
+        document.getElementById('btn-start').addEventListener('click', startGame);
+        document.getElementById('btn-sound').addEventListener('click', toggleSound);
+        document.getElementById('btn-clear').addEventListener('click', clearWires);
+        document.getElementById('btn-check').addEventListener('click', checkConnections);
+        document.getElementById('btn-restart').addEventListener('click', restartGame);
+
+        document.getElementById('btn-story-close').addEventListener('click', dongClip);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && isStoryOpen()) dongClip();
+        });
+        document.getElementById('btn-story-replay').addEventListener('click', replayStory);
+        document.getElementById('btn-story-next').addEventListener('click', storyNextAction);
+
+        document.querySelectorAll('.replay-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-replay'), 10);
+                if (!isNaN(idx)) openStory(idx, true);
+            });
+        });
+
+        const board = document.getElementById('board-wrap');
+        if (board && window.ResizeObserver) {
+            new ResizeObserver(() => requestAnimationFrame(drawWires)).observe(board);
+        }
+        window.addEventListener('resize', () => {
+            requestAnimationFrame(drawWires);
+            if (isStoryOpen() && !storyRAF) storyRAF = requestAnimationFrame(storyLoop);
+        });
+        startTimerLoop();
     });
-    html += '</ul>';
-    document.getElementById('res-body').innerHTML = html;
-
-    const btn = document.getElementById('res-btn');
-    btn.className = 'modal-btn';
-    btn.textContent = '✨ Keep correct, unlink wrong';
-    btn.onclick = () => {
-        document.getElementById('modal-result').classList.remove('show');
-        keepCorrectCards();
-        updateHUD();
-    };
-
-    document.getElementById('modal-result').classList.add('show');
-    resetResultScroll();
-    updateHUD();
-}
-
-function showWinModal(earnedNow = null, firstTryBonus = false) {
-    const c = CASES[currentCaseIdx];
-    const mainAllDone = solvedCases[1] && solvedCases[2] && solvedCases[3];
-    const card = document.getElementById('modal-result-card');
-
-    let bodyHtml = '';
-
-    if (c.isTutorial) {
-        card.className = 'modal-card win';
-        document.getElementById('res-emoji').textContent = '🧊🎉';
-        document.getElementById('res-title').textContent = 'Tutorial complete';
-        document.getElementById('res-subtitle').textContent = c.title;
-        bodyHtml = `
-            <div class="info-box">
-                <strong>⚡ Surprising truth</strong>
-                ${c.twist}
-            </div>
-            <div class="info-box spirit">
-                <strong>🔬 Spirit of Scientific Research</strong>
-                ${c.spirit}
-            </div>
-        `;
-    } else {
-        card.className = 'modal-card win';
-        document.getElementById('res-emoji').textContent = '🎉';
-        document.getElementById('res-title').textContent = 'Case solved';
-        document.getElementById('res-subtitle').textContent = c.title;
-
-        const scoreText = earnedNow !== null
-            ? (firstTryBonus ? `🏆 +${earnedNow} pts (+20 first-try bonus)` : `🏆 +${earnedNow} pts`)
-            : `🏆 Saved: ${caseScores[currentCaseIdx] || 0} pts`;
-
-        bodyHtml = `
-            <div style="text-align:center;">
-                <span class="case-score-badge">${scoreText}</span>
-            </div>
-            <div class="info-box">
-                <strong>⚡ Surprising truth</strong>
-                ${c.twist}
-            </div>
-            <div class="info-box spirit">
-                <strong>🔬 Spirit of Scientific Research</strong>
-                ${c.spirit}
-            </div>
-        `;
-    }
-
-    document.getElementById('res-body').innerHTML = bodyHtml;
-
-    const btn = document.getElementById('res-btn');
-    btn.className = 'modal-btn green';
-
-    if (c.isTutorial) {
-        btn.textContent = '🚀 Go to Case 1: Red Apple →';
-        btn.onclick = () => loadCase(1);
-    } else if (mainAllDone) {
-        btn.textContent = '🎓 Claim Researcher Card →';
-        btn.onclick = () => showGrandModal();
-    } else {
-        let nextIdx = currentCaseIdx < 3 ? currentCaseIdx + 1 : 1;
-        for (let k = 1; k <= 3; k++) {
-            if (!solvedCases[k]) { nextIdx = k; break; }
-        }
-        btn.textContent = `Next case: ${CASES[nextIdx].tabLabel} →`;
-        btn.onclick = () => loadCase(nextIdx);
-    }
-
-    document.getElementById('modal-result').classList.add('show');
-    resetResultScroll();
-    updateHUD();
-}
-
-function showGrandModal() {
-    const totalScore = getTotalScore();
-    const rank = getResearcherRank(totalScore);
-    const card = document.getElementById('modal-result-card');
-
-    card.className = 'modal-card grand';
-    document.getElementById('res-emoji').textContent = '🎓🏆';
-    document.getElementById('res-title').textContent = 'RESEARCHER CARD';
-    document.getElementById('res-subtitle').textContent = 'Take a screenshot of this card to share your score with the class.';
-
-    document.getElementById('res-body').innerHTML = `
-        <div class="researcher-card">
-            <div class="rc-header">
-                <span>ASK WHY</span>
-                <span>COMPLETION CERTIFICATE</span>
-            </div>
-            <div class="rc-stats">
-                <div class="rc-stat-box">
-                    <div class="rc-stat-label">🏆 Total score</div>
-                    <div class="rc-stat-val">${totalScore} / 360</div>
-                </div>
-                <div class="rc-stat-box">
-                    <div class="rc-stat-label">⏱️ Total time</div>
-                    <div class="rc-stat-val time">${formatTime(totalElapsedSec)}</div>
-                </div>
-            </div>
-            <div class="rc-rank-box">
-                <div class="rc-rank-title">${rank.title}</div>
-                <div class="rc-rank-desc">${rank.desc}</div>
-            </div>
-            <div class="rc-breakdown">
-                <div class="rc-mini">
-                    <div class="rc-mini-name">🍎 Red Apple</div>
-                    <div class="rc-mini-score">${caseScores[1] || 0} pts</div>
-                </div>
-                <div class="rc-mini">
-                    <div class="rc-mini-name">☀️ The Sun</div>
-                    <div class="rc-mini-score">${caseScores[2] || 0} pts</div>
-                </div>
-                <div class="rc-mini">
-                    <div class="rc-mini-name">🌤️ Blue Sky</div>
-                    <div class="rc-mini-score">${caseScores[3] || 0} pts</div>
-                </div>
-            </div>
-        </div>
-        <div class="info-box spirit">
-            <strong>🔬 Summary</strong>
-            ${TONG_KET}
-        </div>
-    `;
-
-    const btn = document.getElementById('res-btn');
-    btn.className = 'modal-btn green';
-    btn.textContent = '🔄 Play again';
-    btn.onclick = () => resetAllProgress();
-
-    document.getElementById('modal-result').classList.add('show');
-    resetResultScroll();
-    updateHUD();
-}
-
-// =====================================================================
-// 9. PHÁO HOA CONFETTI
-// =====================================================================
-let confetti = [];
-let confettiLooping = false;
-
-function launchConfetti() {
-    const canvas = document.getElementById('confetti-canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const colors = ['#facc15', '#10b981', '#ef4444', '#38bdf8', '#f472b6', '#ffffff'];
-    confetti = Array.from({ length: 95 }, () => ({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 140,
-        w: 7 + Math.random() * 6,
-        h: 5 + Math.random() * 5,
-        vx: (Math.random() - 0.5) * 4,
-        vy: 2.8 + Math.random() * 4,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.2,
-        col: colors[Math.floor(Math.random() * colors.length)],
-        life: 1
-    }));
-
-    if (confettiLooping) return;
-    confettiLooping = true;
-
-    function tick() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        let alive = false;
-        confetti.forEach(p => {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.rot += p.vr;
-            if (p.y > canvas.height * 0.72) p.life -= 0.025;
-            if (p.life > 0 && p.y < canvas.height + 24) {
-                alive = true;
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, p.life);
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.rot);
-                ctx.fillStyle = p.col;
-                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                ctx.restore();
-            }
-        });
-        if (alive) requestAnimationFrame(tick);
-        else {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            confettiLooping = false;
-        }
-    }
-    requestAnimationFrame(tick);
-}
-
-// =====================================================================
-// 10. KHỞI TẠO AN TOÀN KHI DOM SẴN SÀNG
-// =====================================================================
-document.addEventListener('DOMContentLoaded', () => {
-    const boardEl = document.getElementById('board-area');
-    if (boardEl) {
-        boardEl.addEventListener('pointermove', (e) => {
-            if (e.pointerType !== 'mouse' || !isDesktopHover()) {
-                mousePos = null;
-                return;
-            }
-            const rect = boardEl.getBoundingClientRect();
-            mousePos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-            if (!isScanning && !isWon && getSelectedCount() < 3) {
-                drawStrings(false);
-            }
-        });
-
-        boardEl.addEventListener('pointerleave', () => {
-            if (mousePos) {
-                mousePos = null;
-                drawStrings(false);
-            }
-        });
-
-        if (window.ResizeObserver) {
-            new ResizeObserver(() => requestAnimationFrame(() => drawStrings(false)))
-                .observe(boardEl);
-        }
-    }
-
-    window.addEventListener('resize', () => requestAnimationFrame(() => drawStrings(false)));
-
-    ensureTimerLoop();
-    loadCase(0); // Render ngay Màn 0: Hướng dẫn
-});
-
-window.toggleSound = toggleSound;
-window.openGuide = openGuide;
-window.closeGuide = closeGuide;
-window.loadCase = loadCase;
-window.resetCurrentSelection = resetCurrentSelection;
-window.keepCorrectCards = keepCorrectCards;
-window.checkConnections = checkConnections;
 })();
