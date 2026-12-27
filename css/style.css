@@ -3477,3 +3477,273 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     font-size: 12px;
   }
 }
+
+
+/* ---------- Khối đọc tiếp cuối bài viết ---------- */
+.doc-tiep {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.doc-tiep + .author-box {
+  margin-top: 24px;
+}
+
+.doc-tiep h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.doc-tiep-ds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.doc-tiep-the {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+
+.doc-tiep-the:hover {
+  color: inherit;
+  border-color: var(--line-2);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.doc-tiep-the:hover .doc-tiep-ten {
+  color: var(--accent);
+}
+
+.doc-tiep-the:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-color: var(--accent);
+}
+
+.doc-tiep-the img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--placeholder);
+}
+
+.doc-tiep-noi-dung {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.doc-tiep-nhan {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.doc-tiep-ten {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color .15s;
+  overflow-wrap: break-word;
+}
+
+.doc-tiep-ly-do {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+/* Điện thoại: xếp 1 cột, ảnh bên trái và chữ bên phải để khối gọn */
+@media (max-width: 640px) {
+  .doc-tiep {
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+  .doc-tiep + .author-box {
+    margin-top: 20px;
+  }
+  .doc-tiep h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+  }
+  .doc-tiep-ds {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .doc-tiep-the {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+  }
+  .doc-tiep-the img {
+    width: 96px;
+    height: 72px;
+    aspect-ratio: auto;
+    flex: 0 0 96px;
+  }
+  .doc-tiep-noi-dung {
+    gap: 4px;
+  }
+  .doc-tiep-ten {
+    font-size: 15px;
+  }
+  .doc-tiep-ly-do {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* Màn hình rất nhỏ (320px): thu nhẹ ảnh và đệm để chữ không quá hẹp */
+@media (max-width: 359px) {
+  .doc-tiep-the {
+    gap: 10px;
+    padding: 10px;
+  }
+  .doc-tiep-the img {
+    width: 78px;
+    height: 58px;
+    flex-basis: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-tiep-the,
+  .doc-tiep-ten {
+    transition: none;
+  }
+  .doc-tiep-the:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Phần đầu Trang chủ gọn hơn trên máy tính và điện thoại ---------- */
+.hero .lead {
+  margin-bottom: 16px;
+}
+
+/* Điện thoại: đưa hai nút lên ngay sau đoạn giới thiệu, ảnh thấp hơn tỉ lệ 3/2 */
+@media (max-width: 640px) {
+  .hero {
+    gap: 16px;
+    padding-top: 14px;
+  }
+  .hero-photo .portrait {
+    aspect-ratio: 3 / 2;
+    object-position: 50% 22%;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-text .eyebrow {
+    order: 1;
+    margin-bottom: 6px;
+  }
+  .hero-text h1 {
+    order: 2;
+    margin-bottom: 10px;
+  }
+  .hero .hero-text .lead {
+    order: 3;
+    font-size: 15.5px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .hero-text .actions {
+    order: 4;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .hero-text .actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 14px;
+    white-space: nowrap;
+  }
+  .hero-text .bullets {
+    order: 5;
+    margin-bottom: 0;
+  }
+}
+
+/* ---------- Vùng bấm đầu trang tối thiểu 44px trên điện thoại ---------- */
+@media (max-width: 640px) {
+  .site-header {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    gap: 4px 6px;
+  }
+  .site-header .brand {
+    min-height: 44px;
+    max-width: calc(100% - 140px);
+  }
+  .site-header .doi-ngon-ngu {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .site-header .nav a:not(.nav-contact) {
+    min-height: 44px;
+  }
+  /* Giữ nút Liên hệ nhìn cao 36px và nới vùng bấm thành 44px bằng ::after mà không đè mục khác */
+  .site-header .nav a.nav-contact {
+    top: 10px;
+    min-height: 36px;
+    height: 36px;
+  }
+  .site-header .nav a.nav-contact::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+  }
+}
+
+/* Màn hình 360px-399px: chừa đủ chỗ cho nút ngôn ngữ rộng 44px */
+@media (max-width: 399px) {
+  .site-header .brand {
+    max-width: calc(100% - 134px);
+  }
+}
+
+/* Màn hình dưới 360px (gồm 320px): giữ khoảng trống an toàn cho tên web và nút ngôn ngữ */
+@media (max-width: 359px) {
+  .site-header .brand {
+    max-width: calc(100% - 126px);
+  }
+}

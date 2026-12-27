@@ -29,7 +29,7 @@ function laTrangTiengAnh() {
   function chuoiForm() {
     if (laTrangTiengAnh()) {
       return {
-        thanhCong: 'Thank you. Your message has been received and I will reply by email soon.',
+        thanhCong: 'Thank you. Your message has been received and I will reply by email within one day.',
         moEmail: 'open a pre-filled email',
         hoacZalo: ' or message ',
         thieuThongTin: 'Please fill in your name, a valid email address, and your message.',
@@ -47,7 +47,7 @@ function laTrangTiengAnh() {
       };
     }
     return {
-      thanhCong: 'Tôi đã nhận lời nhắn của bạn và sẽ trả lời qua email sớm.',
+      thanhCong: 'Tôi đã nhận lời nhắn của bạn và sẽ trả lời qua email trong vòng 1 ngày.',
       moEmail: 'mở email điền sẵn',
       hoacZalo: ' hay nhắn ',
       thieuThongTin: 'Bạn điền giúp họ tên, email hợp lệ và nội dung nhé.',
