@@ -3747,3 +3747,146 @@ main:has(> .contact) + .site-footer { margin-top: 32px; }
     max-width: calc(100% - 126px);
   }
 }
+
+/* ---------- Khung Dùng trên lớp dưới các game môn Phương pháp nghiên cứu khoa học ---------- */
+main[class] > section.tren-lop {
+  display: block;
+  position: static;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 24px 0 0;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  color: var(--ink-2);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.6;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+/* Tiêu đề và câu dẫn đầu khung */
+main[class] > section.tren-lop h2.tren-lop-tieu-de {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-align: left;
+}
+
+main[class] > section.tren-lop p.tren-lop-dan {
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: left;
+}
+
+/* Ba mục thông tin xếp 3 cột trên máy tính */
+main[class] > section.tren-lop dl.tren-lop-thong-tin {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 14px;
+  margin: 0 0 18px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+main[class] > section.tren-lop .tren-lop-muc {
+  margin: 0;
+  padding: 12px 14px;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+main[class] > section.tren-lop dt.tren-lop-nhan {
+  margin: 0 0 5px;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+main[class] > section.tren-lop dd.tren-lop-noi-dung {
+  margin: 0;
+  padding: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* Danh sách ba câu hỏi thảo luận sau khi chơi */
+main[class] > section.tren-lop h3.tren-lop-phu {
+  margin: 0 0 10px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  font-size: 15.5px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+}
+
+main[class] > section.tren-lop ol.tren-lop-cau-hoi {
+  margin: 0;
+  padding: 0 0 0 1.35em;
+  list-style: decimal;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+main[class] > section.tren-lop ol.tren-lop-cau-hoi > li {
+  margin: 0;
+  padding: 0 0 0 2px;
+  min-width: 0;
+  list-style: decimal;
+}
+
+/* Màn hình hẹp và điện thoại: chuyển ba mục thông tin sang một cột */
+@media (max-width: 760px) {
+  main[class] > section.tren-lop dl.tren-lop-thong-tin {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  main[class] > section.tren-lop {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+  main[class] > section.tren-lop h2.tren-lop-tieu-de {
+    font-size: 17.5px;
+  }
+  main[class] > section.tren-lop .tren-lop-muc {
+    padding: 10px 12px;
+  }
+}
+
+/* Màn hình rất nhỏ (320px): thu nhẹ đệm khung để không tràn ngang */
+@media (max-width: 359px) {
+  main[class] > section.tren-lop {
+    padding: 14px 12px;
+  }
+}
