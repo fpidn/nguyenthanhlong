@@ -3890,3 +3890,169 @@ main[class] > section.tren-lop ol.tren-lop-cau-hoi > li {
     padding: 14px 12px;
   }
 }
+
+/* ---------- Khối mã QR cho sinh viên trên các trang game ---------- */
+main[class] section.qr-game {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  position: static;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 24px 0 0;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  color: var(--ink-2);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.6;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+/* Ảnh mã QR vuông, nền trắng, giữ sắc nét */
+main[class] section.qr-game img.qr-game-hinh {
+  display: block;
+  width: 140px;
+  height: 140px;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+main[class] section.qr-game .qr-game-noi-dung {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+main[class] section.qr-game h2.qr-game-tieu-de {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-align: left;
+}
+
+main[class] section.qr-game p.qr-game-mo-ta {
+  margin: 0;
+  padding: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: left;
+}
+
+main[class] section.qr-game .qr-game-nut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+main[class] section.qr-game .qr-game-nut .btn {
+  margin: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Khung hẹp của game Gọi Vốn 60 Giây (max-width 460px): giữ khối gọn và vừa hai nút */
+main[class] .gv-wrap section.qr-game {
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+main[class] .gv-wrap section.qr-game img.qr-game-hinh {
+  width: 128px;
+  height: 128px;
+}
+
+main[class] .gv-wrap section.qr-game .qr-game-nut {
+  gap: 8px;
+}
+
+main[class] .gv-wrap section.qr-game .qr-game-nut .btn {
+  padding: 9px 14px;
+  font-size: 13.5px;
+}
+
+/* Điện thoại: xếp ảnh lên trên, chữ và nút ở dưới */
+@media (max-width: 640px) {
+  main[class] section.qr-game,
+  main[class] .gv-wrap section.qr-game {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  main[class] section.qr-game img.qr-game-hinh,
+  main[class] .gv-wrap section.qr-game img.qr-game-hinh {
+    width: 140px;
+    height: 140px;
+    justify-self: center;
+  }
+
+  main[class] section.qr-game h2.qr-game-tieu-de {
+    font-size: 17.5px;
+  }
+}
+
+/* Màn hình điện thoại hẹp (gồm 375px và 320px): hai nút trải đủ chiều rộng, không tràn ngang */
+@media (max-width: 480px) {
+  main[class] section.qr-game .qr-game-nut,
+  main[class] .gv-wrap section.qr-game .qr-game-nut {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  main[class] section.qr-game .qr-game-nut .btn,
+  main[class] .gv-wrap section.qr-game .qr-game-nut .btn {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    white-space: normal;
+  }
+}
+
+/* Màn hình rất nhỏ (320px): thu nhẹ đệm khung đồng bộ với section.tren-lop */
+@media (max-width: 359px) {
+  main[class] section.qr-game,
+  main[class] .gv-wrap section.qr-game {
+    padding: 14px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main[class] section.qr-game .qr-game-nut .btn {
+    transition: none;
+  }
+  main[class] section.qr-game .qr-game-nut .btn:hover {
+    transform: none;
+  }
+}
