@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="ban-viet" content="bai-viet/dung-ai-tu-lam-cong-cu-van-hanh.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your own operations tools with AI: Breaking free from buried Zalo chats and software nobody uses — Nguyễn Thành Long</title>
+<meta name="description" content="From using AI to build SRMH to support nearly 400 students, I drew three lessons on making internal tools actually stick, rather than being abandoned for Zalo.">
+<!-- Thông tin bài: _cong-cu/cap-nhat-danh-sach.py đọc các dòng post:* này để dựng danh sách bài -->
+<meta name="post:title" content="Build your own operations tools with AI: Breaking free from buried Zalo chats and software nobody uses">
+<meta name="post:date" content="2026-12-28">
+<meta name="post:tag" content="AI for business">
+<meta name="post:cover" content="images/bai-viet/dung-ai-tu-lam-cong-cu-van-hanh/bia.jpg">
+<meta name="post:reading" content="7">
+<meta name="post:status" content="da-dang">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="alternate" hreflang="vi" href="https://ga.edu.vn/bai-viet/dung-ai-tu-lam-cong-cu-van-hanh.html">
+<link rel="alternate" hreflang="en" href="https://ga.edu.vn/en/articles/build-your-own-operations-tools-with-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://ga.edu.vn/bai-viet/dung-ai-tu-lam-cong-cu-van-hanh.html">
+<!-- CHIA-SE:BAT-DAU (tự sinh bằng _cong-cu/the-chia-se.py) -->
+<link rel="canonical" href="https://ga.edu.vn/en/articles/build-your-own-operations-tools-with-ai.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nguyễn Thành Long">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://ga.edu.vn/en/articles/build-your-own-operations-tools-with-ai.html">
+<meta property="og:title" content="Build your own operations tools with AI: Breaking free from buried Zalo chats and software nobody uses">
+<meta property="og:description" content="From using AI to build SRMH to support nearly 400 students, I drew three lessons on making internal tools actually stick, rather than being abandoned for Zalo.">
+<meta property="og:image" content="https://ga.edu.vn/images/bai-viet/dung-ai-tu-lam-cong-cu-van-hanh/bia.jpg">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../images/bieu-tuong/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../images/bieu-tuong/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../images/bieu-tuong/apple-touch-icon.png">
+<!-- CHIA-SE:KET-THUC -->
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="../micro-tools.html">Micro-Tools</a>
+    <a href="../just-for-fun.html">Just for Fun</a>
+    <a href="../articles.html" aria-current="page">Articles</a>
+    <a href="../papers.html">Papers</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="nav-contact">Contact</a>
+  </nav>
+  <a class="doi-ngon-ngu" href="../../bai-viet/dung-ai-tu-lam-cong-cu-van-hanh.html" hreflang="vi" lang="vi" aria-label="Bản tiếng Việt">VI</a>
+</header>
+
+<main class="article">
+  <a href="../articles.html" class="back-link">← All articles</a>
+  <header class="article-head">
+    <span class="tag">AI for business</span>
+    <h1>Build your own operations tools with AI: Breaking free from buried Zalo chats and software nobody uses</h1>
+    <p class="lead">From using AI to build SRMH to support nearly 400 students, I drew three lessons on making internal tools actually stick, rather than being abandoned for Zalo.</p>
+    <p class="meta">28 Dec 2026 · 7 min read · Nguyễn Thành Long</p>
+  </header>
+
+  <figure class="article-cover">
+    <img src="../../images/bai-viet/dung-ai-tu-lam-cong-cu-van-hanh/bia.jpg" alt="An illustration of an office worker assembling a small tool out of building blocks on a desk, while a small robot hands over another piece and a dusty software box sits behind them." width="1400" height="788">
+  </figure>
+
+  <div class="prose">
+    <p>Have you ever looked back at how your company runs day to day and just felt exhausted? Everything goes through Zalo (Vietnam's most popular messaging app) and email, while each department keeps its own separate Excel file. Messages get buried within a few hours, and when a report is due at the end of the week, staff have to pull everything together by hand from all sorts of places. If you try to escape that mess by buying off-the-shelf software, you run into a different set of headaches: it isn't cheap, it's packed with features you'll barely ever touch, yet it still doesn't quite fit the exact bits your company actually needs. As a result, plenty of businesses buy software only to find that a few weeks later, staff are quietly back on Zalo because it's faster.</p>
+    <p>In the past, if you wanted software tailored to how your organisation actually works, the only option was hiring a tech team to build it from scratch, and not every business can afford that. With AI today, another path has opened up: building small tools yourself for the exact jobs you need done, and using the opportunity to tidy up how your departments work together at the same time.</p>
+    <p>I saw this pretty clearly while using AI myself to build SRMH, a web app for tracking and supporting nearly 400 students that runs straight in the browser on free hosting. Before SRMH, our college was stuck in the exact same vicious cycle many businesses face: lecturers see students every day and are the first to spot an issue, yet they're reluctant to flag it because it means juggling too many channels; the Head of Department sits in the middle, passively waiting for summaries; and Student Affairs at the back lacks information from the classroom, spending two to three hours at the end of each week pulling updates together by hand. A single loop from noticing a warning sign to someone stepping in took a full three to five working days. In truth, many businesses operate in the exact same three layers: frontline staff dealing directly with customers, managers in the middle, and a back-office team handling cases.</p>
+    <p>Once we put SRMH into live operation, the time from the frontline flagging an issue to the back office receiving it dropped from three to five days down to under a minute. The report that used to eat up two to three hours of manual compiling now takes a single click and 30 seconds, and urgent cases almost never slip through the cracks any more.</p>
+    <figure><img src="../../images/bai-viet/ai-giup-ban-tu-dung-phan-mem-quan-ly-cong-viec/en/03.jpg" alt="Screenshot of the SRMH interface showing the dashboard, the student list and one student's feedback timeline." loading="lazy"><figcaption>The SRMH interface showing the dashboard, student list and a student's timeline; names and figures shown are for illustration only.</figcaption></figure>
+    <p>After finishing SRMH, I realised that using AI to build tools for a business isn't really about how fast you can write the software. AI can shoulder a good chunk of the technical work now; what decides whether a tool actually survives is whether you're willing to fix the old way of working alongside it. Here are three lessons I took away from doing it for real:</p>
+
+    <h2>1. Bring information into one place before you start building</h2>
+    <p>If every department keeps holding on to its own files and you just use AI to help individuals do their own bit a little faster, everything stays just as tangled as before. Before you open AI to write any code, the first thing to do is map out how information should flow between departments. In SRMH, every note from lecturers, every follow-up from Student Affairs and every comment from management is brought together in a single profile.</p>
+    <figure><img src="../../images/bai-viet/dung-ai-tu-lam-cong-cu-van-hanh/02.jpg" alt="An illustration of three people from different teams placing sticky notes into one shared folder on a table." loading="lazy"><figcaption>Notes from every department go into one shared profile instead of staying scattered across separate channels.</figcaption></figure>
+    <p>Anyone who opens someone's name can get the full story in 30 seconds, putting an end to chasing updates across three or four different channels.</p>
+
+    <h2>2. Make it effortless for frontline users, not just built for management reports</h2>
+    <p>Plenty of internal software ends up gathering dust because whoever built it only focused on the reports managers wanted to see, then forced frontline staff to fill in all sorts of fiddly details. With SRMH, I preloaded the lists at the start of the term so lecturers don't have to fill out forms or pick their class again; they just open their phone and type a few lines as lightly as sending a text. If a colleague has already flagged the exact same issue, they can just tap the "Same comment" button to second it instead of typing everything out from scratch.</p>
+    <p>Once logging is that easy, you also have to think about the people handling cases at the back, otherwise they'll be overwhelmed if every single note sets off an alarm. That's why the app sorts severity into three colours (green, yellow and red), and the alert bell only rings for cases that genuinely need urgent support. Once a case is sorted, they hit confirm to log the record automatically and silence the bell. When the people entering updates don't feel burdened and the people handling them see exactly what needs action, everyone naturally wants to use it.</p>
+    <figure><img src="../../images/bai-viet/ai-giup-ban-tu-dung-phan-mem-quan-ly-cong-viec/en/04.jpg" alt="Student statuses colour-coded in green, yellow and red, alongside a priority flag for urgent support cases." loading="lazy"><figcaption>Cases are colour-coded in green, yellow and red so the alert bell only rings for those that genuinely need urgent support.</figcaption></figure>
+
+    <h2>3. Fix as you go, and don't try to make it perfect from day one</h2>
+    <p>The biggest advantage of building your own tools with AI is how quickly you can tweak them. When we put SRMH out for a trial run, a lecturer suggested adding quick-select buttons for common issues to make logging even tidier. With off-the-shelf software, feedback like that usually sits in a queue while the vendor promises to look at it in the next upgrade. Building it myself with AI, I spent a short while adjusting it and the feature appeared straight away. For a business, this approach cuts out a lot of risk: you don't need to guess everything upfront and design a perfect system from day one. You can ship a lean version into real use and fix whatever trips staff up right on the spot. When users see their suggestions acted on immediately, they also feel much less like a top-down tool is being forced on them.</p>
+    <figure><img src="../../images/bai-viet/dung-ai-tu-lam-cong-cu-van-hanh/03.jpg" alt="An illustration of two colleagues adjusting a tool together at a desk based on feedback, while a small robot hands them a toolbox." loading="lazy"><figcaption>Adjusting the tool on the spot based on real feedback helps it fit smoothly into how everyone actually works.</figcaption></figure>
+    <p>To be fair, building tools yourself with AI has very clear limits. It's well suited to untangling messy internal workflows, replacing scattered Zalo groups or spreadsheets. Areas involving money, accounting or sensitive customer data shouldn't be built this way, though, because AI-built software hasn't been through professional security testing and it's hard to keep every technical risk under control on your own.</p>
+    <p>At the end of the day, the biggest value in using AI to build your own operations tools isn't necessarily the money you save compared with buying software. What's worth even more is that the people who best understand where their company is getting stuck can now directly reshape how daily work flows, instead of hitting a wall simply because they don't know how to code.</p>
+  </div>
+
+  <section class="doc-tiep" aria-labelledby="tieu-de-doc-tiep">
+    <h2 id="tieu-de-doc-tiep">Read next</h2>
+    <div class="doc-tiep-ds">
+      <a href="ai-can-build-the-app-but-will-people-use-it.html" class="doc-tiep-the">
+        <img src="../../images/bai-viet/ai-giup-ban-tu-dung-phan-mem-quan-ly-cong-viec/bia.jpg" alt="" width="1344" height="756" loading="lazy">
+        <div class="doc-tiep-noi-dung">
+          <span class="doc-tiep-nhan">Article</span>
+          <span class="doc-tiep-ten">AI can help you build a work management app in a few days, but will people want to use it?</span>
+          <span class="doc-tiep-ly-do">I go deeper into building SRMH to bridge the disconnects between different teams.</span>
+        </div>
+      </a>
+      <a href="../tools/how-do-you-work-with-ai.html" class="doc-tiep-the">
+        <img src="../../images/cong-cu/en/kieu-lam-viec-voi-ai/tong-quan.jpg" alt="" width="1280" height="800" loading="lazy">
+        <div class="doc-tiep-noi-dung">
+          <span class="doc-tiep-nhan">Quiz</span>
+          <span class="doc-tiep-ten">How Do You Work with AI?</span>
+          <span class="doc-tiep-ly-do">I put together this short quiz to help you see your own working style with AI.</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <aside class="author-box">
+    <img src="../../images/chan-dung.jpg" alt="" width="64" height="64">
+    <div>
+      <strong>Nguyễn Thành Long</strong>
+      <p>Head of the Business Administration Department at BTEC FPT British College in Da Nang, PhD student in Management at UTP Malaysia. Trains businesses and educators on applying AI.</p>
+    </div>
+    <a href="../contact.html" class="btn btn-dark">Contact</a>
+  </aside>
+
+  <section class="binh-luan" id="binh-luan" data-bai="dung-ai-tu-lam-cong-cu-van-hanh" aria-labelledby="tieu-de-binh-luan">
+    <h2 id="tieu-de-binh-luan">Comments</h2>
+    <noscript>
+      <p class="binh-luan-trong">Please enable JavaScript to view and post comments.</p>
+    </noscript>
+    <div class="binh-luan-danh-sach" id="binh-luan-danh-sach" hidden></div>
+    <form class="binh-luan-form card" id="binh-luan-form" hidden>
+      <div class="binh-luan-bay" aria-hidden="true">
+        <label for="binh-luan-trang-web">Website</label>
+        <input type="text" id="binh-luan-trang-web" name="trang_web_phu" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <div class="binh-luan-truong">
+        <label for="binh-luan-ten">Your name</label>
+        <input type="text" id="binh-luan-ten" name="ten" required maxlength="60" autocomplete="name" placeholder="e.g. Minh Anh">
+      </div>
+      <div class="binh-luan-truong">
+        <label for="binh-luan-noi-dung">Comment</label>
+        <textarea id="binh-luan-noi-dung" name="noi_dung" rows="4" required minlength="2" maxlength="2000" placeholder="Share your thoughts or ask a question"></textarea>
+      </div>
+      <p class="binh-luan-luu-y">You can write in English or Vietnamese. Your name and comment will appear publicly once I approve them. Please don't include phone numbers, email addresses or other private information.</p>
+      <div class="binh-luan-hanh-dong">
+        <button type="submit" class="btn btn-dark" id="binh-luan-gui">Post comment</button>
+      </div>
+      <p class="binh-luan-trang-thai" id="binh-luan-trang-thai" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Contact</h2>
+      <p>Send me a few lines about what you and your organisation need, and I will get back to you as soon as I can.</p>
+    </div>
+    <div class="actions">
+      <a href="../contact.html" class="btn btn-light">Send a message</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Da Nang</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+<script src="../../js/binh-luan.js" defer></script>
+</body>
+</html>
