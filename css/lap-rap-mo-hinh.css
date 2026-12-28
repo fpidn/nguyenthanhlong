@@ -633,7 +633,8 @@
   width: 100%;
 }
 
-.lr-game #diagram-svg {
+.lr-game #diagram-svg,
+.lr-game .win-diagram-svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1202,6 +1203,50 @@
   margin-bottom: 10px;
 }
 
+.lr-game .win-diagram-box {
+  background: #ffffff;
+  border: 1.5px solid var(--lr-border-soft);
+  border-radius: var(--lr-radius-md);
+  padding: 10px 12px;
+  margin: 0 0 12px;
+}
+
+.lr-game .win-diagram-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.lr-game .win-diagram {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.lr-game .win-diagram-scaler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
+.lr-game .win-diagram-canvas {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lr-game .win-diagram .slot {
+  cursor: default;
+  transition: none;
+  animation: none;
+}
+
 .lr-game .verified-stamp {
   background: var(--lr-emerald-bg);
   border: 2px solid #10b981;
@@ -1585,6 +1630,10 @@
 
 /* ================= MÁY TÍNH (TỪ 700px) ================= */
 @media (min-width: 700px) {
+  .lr-game #win-modal .modal-card {
+    max-width: 840px;
+  }
+
   .lr-game.is-playing .scenario-box {
     padding: 9px 14px;
     margin-bottom: 8px;
@@ -1697,6 +1746,18 @@
 
   .lr-game .panel-card {
     padding: 16px 14px;
+  }
+
+  .lr-game .modal-overlay {
+    padding: 10px;
+  }
+
+  .lr-game .modal-card {
+    padding: 16px 14px;
+  }
+
+  .lr-game .win-diagram-box {
+    padding: 8px;
   }
 
   .lr-game .app-shell {

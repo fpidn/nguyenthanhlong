@@ -67,7 +67,7 @@
     diemNoiTru: '−{tru}{donVi}',
     khenThungRac: 'Sharp eye! You discarded the distractor card “{card}”.',
     saiNemBienThat: 'Hold on! “{card}” is a real variable in this model, so do not throw it in the bin.',
-    saiDvVaoIv: '“{card}” is the dependent variable (DV); an outcome cannot travel back in time to cause the predictor.',
+    saiDvVaoIv: '“{card}” is the dependent variable (DV), the variable this study aims to explain, so it does not belong in an independent variable slot.',
     saiMod: '“{card}” is a moderator that strengthens or weakens a relationship, so it does not belong in {slot}.',
     saiMed: '“{card}” is a mediator that explains the link between variables, so it does not belong in {slot}.',
     saiDirectVaoIv: '“{card}” affects purchase intention directly rather than building trust in the platform.',
@@ -803,8 +803,11 @@
   const btnPwHint = document.getElementById('btn-pw-hint');
 
   const winModal = document.getElementById('win-modal');
+  const winModalCard = winModal ? winModal.querySelector('.modal-card') : null;
   const winHeading = document.getElementById('win-heading');
   const winSubbonus = document.getElementById('win-subbonus');
+  const winDiagramBox = document.getElementById('win-diagram-box');
+  const winDiagram = document.getElementById('win-diagram');
   const winVerifiedStamp = document.getElementById('win-verified-stamp');
   const winSource = document.getElementById('win-source');
   const winFinding = document.getElementById('win-finding');
@@ -1462,6 +1465,184 @@
     diagramSvg.innerHTML = defs + pathsHtml + badgesHtml;
   }
 
+  function renderWinDiagram() {
+    if (!winDiagram || !diagramInner || !diagramNodes || !diagramSvg) {
+      if (winDiagramBox) winDiagramBox.hidden = true;
+      return;
+    }
+
+    if (svgRafId) {
+      cancelAnimationFrame(svgRafId);
+      svgRafId = null;
+    }
+    drawDiagramArrows();
+
+    if (winDiagramBox) winDiagramBox.hidden = false;
+    winDiagram.innerHTML = '';
+    winDiagram.style.height = '';
+
+    const innerRect = diagramInner.getBoundingClientRect();
+    const innerW = innerRect.width;
+    const innerH = innerRect.height;
+    const targetW = winDiagram.clientWidth;
+
+    if (innerW <= 0 || innerH <= 0 || targetW <= 0) {
+      if (winDiagramBox) winDiagramBox.hidden = true;
+      return;
+    }
+
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+
+    const slotEls = diagramNodes.querySelectorAll('[data-slot-id]');
+    slotEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 && r.height <= 0) return;
+      const left = r.left - innerRect.left;
+      const top = r.top - innerRect.top;
+      const right = r.right - innerRect.left;
+      const bottom = r.bottom - innerRect.top;
+      if (left < minX) minX = left;
+      if (top < minY) minY = top;
+      if (right > maxX) maxX = right;
+      if (bottom > maxY) maxY = bottom;
+    });
+
+    try {
+      const svgBox = diagramSvg.getBBox();
+      if (svgBox && (svgBox.width > 0 || svgBox.height > 0)) {
+        const strokePad = 3;
+        const sLeft = svgBox.x - strokePad;
+        const sTop = svgBox.y - strokePad;
+        const sRight = svgBox.x + svgBox.width + strokePad;
+        const sBottom = svgBox.y + svgBox.height + strokePad;
+        if (sLeft < minX) minX = sLeft;
+        if (sTop < minY) minY = sTop;
+        if (sRight > maxX) maxX = sRight;
+        if (sBottom > maxY) maxY = sBottom;
+      }
+    } catch (e) {}
+
+    if (!Number.isFinite(minX) || !Number.isFinite(minY) || !Number.isFinite(maxX) || !Number.isFinite(maxY)) {
+      if (winDiagramBox) winDiagramBox.hidden = true;
+      return;
+    }
+
+    const pad = 6;
+    const cropX = minX - pad;
+    const cropY = minY - pad;
+    const contentW = (maxX - minX) + pad * 2;
+    const contentH = (maxY - minY) + pad * 2;
+
+    if (contentW <= 0 || contentH <= 0) {
+      if (winDiagramBox) winDiagramBox.hidden = true;
+      return;
+    }
+
+    const scale = Math.min(1, targetW / contentW);
+    const scaledW = contentW * scale;
+    const scaledH = contentH * scale;
+    const offsetX = Math.max(0, (targetW - scaledW) / 2);
+
+    const nodesClone = diagramNodes.cloneNode(true);
+    nodesClone.removeAttribute('id');
+    nodesClone.setAttribute('aria-hidden', 'true');
+
+    const buttons = Array.from(nodesClone.querySelectorAll('button'));
+    buttons.forEach((btn) => {
+      const div = document.createElement('div');
+      div.className = btn.className;
+      while (btn.firstChild) {
+        div.appendChild(btn.firstChild);
+      }
+      btn.parentNode.replaceChild(div, btn);
+    });
+
+    const effectClasses = ['tutorial-highlight', 'slot-flash-err', 'drag-over', 'glow-gold', 'glow-fire', 'drop-slot'];
+    const cloneEls = nodesClone.querySelectorAll('*');
+    cloneEls.forEach((el) => {
+      el.removeAttribute('id');
+      el.removeAttribute('data-slot');
+      el.removeAttribute('data-slot-id');
+      el.removeAttribute('tabindex');
+      effectClasses.forEach((cls) => el.classList.remove(cls));
+    });
+
+    const svgClone = diagramSvg.cloneNode(true);
+    svgClone.removeAttribute('id');
+    svgClone.classList.add('win-diagram-svg');
+    svgClone.setAttribute('aria-hidden', 'true');
+
+    const markerIdMap = {};
+    svgClone.querySelectorAll('marker[id]').forEach((marker) => {
+      const oldId = marker.getAttribute('id');
+      if (!oldId) return;
+      const newId = oldId + '-win-view';
+      markerIdMap[oldId] = newId;
+      marker.setAttribute('id', newId);
+    });
+
+    svgClone.querySelectorAll('[id]').forEach((el) => {
+      if (el.tagName.toLowerCase() !== 'marker') {
+        el.removeAttribute('id');
+      }
+    });
+
+    svgClone.querySelectorAll('*').forEach((el) => {
+      const attrs = Array.from(el.attributes);
+      attrs.forEach((attr) => {
+        if (attr.value && attr.value.indexOf('url(#') !== -1) {
+          const updated = attr.value.replace(/url\(#([^)]+)\)/g, (_, refId) => (
+            'url(#' + (markerIdMap[refId] || (refId + '-win-view')) + ')'
+          ));
+          el.setAttribute(attr.name, updated);
+        }
+      });
+    });
+
+    const canvas = document.createElement('div');
+    canvas.className = 'win-diagram-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.width = innerW + 'px';
+    canvas.style.height = innerH + 'px';
+    canvas.style.left = (-cropX) + 'px';
+    canvas.style.top = (-cropY) + 'px';
+
+    const innerStyle = window.getComputedStyle(diagramInner);
+    canvas.style.paddingTop = innerStyle.paddingTop;
+    canvas.style.paddingRight = innerStyle.paddingRight;
+    canvas.style.paddingBottom = innerStyle.paddingBottom;
+    canvas.style.paddingLeft = innerStyle.paddingLeft;
+
+    canvas.appendChild(svgClone);
+    canvas.appendChild(nodesClone);
+
+    const scaler = document.createElement('div');
+    scaler.className = 'win-diagram-scaler';
+    scaler.setAttribute('aria-hidden', 'true');
+    scaler.style.width = contentW + 'px';
+    scaler.style.height = contentH + 'px';
+    scaler.style.left = offsetX + 'px';
+    scaler.style.transform = 'scale(' + scale + ')';
+    scaler.appendChild(canvas);
+
+    winDiagram.style.height = Math.ceil(scaledH) + 'px';
+    winDiagram.appendChild(scaler);
+
+    const finalW = winDiagram.clientWidth;
+    if (finalW > 0 && Math.abs(finalW - targetW) > 0.5) {
+      const nextScale = Math.min(1, finalW / contentW);
+      const nextScaledW = contentW * nextScale;
+      const nextScaledH = contentH * nextScale;
+      const nextOffsetX = Math.max(0, (finalW - nextScaledW) / 2);
+      scaler.style.left = nextOffsetX + 'px';
+      scaler.style.transform = 'scale(' + nextScale + ')';
+      winDiagram.style.height = Math.ceil(nextScaledH) + 'px';
+    }
+  }
+
   /* ---- Render Navigation, Diagram, Cards ---- */
   function renderLevelNav() {
     levelNav.innerHTML = '';
@@ -1810,6 +1991,10 @@
     pauseMainTimer();
     stopCardSpeedTimer();
     winModal.classList.remove('open');
+    if (winDiagram) {
+      winDiagram.innerHTML = '';
+      winDiagram.style.height = '';
+    }
     hudTimer.textContent = level.isTutorial ? CHU.dongHoKhongTinhGio : CHU.dongHoDocDe;
 
     levelTitle.textContent = level.title;
@@ -1999,7 +2184,9 @@
         winModalTimer = null;
         if (tokenAtComplete !== levelSessionToken) return;
         winModal.classList.add('open');
+        renderWinDiagram();
         focusSafely(btnNextLevel);
+        if (winModalCard) winModalCard.scrollTop = 0;
       }, 280);
       return;
     }
@@ -2049,7 +2236,9 @@
       winModalTimer = null;
       if (tokenAtComplete !== levelSessionToken) return;
       winModal.classList.add('open');
+      renderWinDiagram();
       focusSafely(btnNextLevel);
+      if (winModalCard) winModalCard.scrollTop = 0;
     }, 280);
   }
 
@@ -2575,14 +2764,24 @@
     });
 
     if (typeof ResizeObserver !== 'undefined' && diagramInner) {
-      const ro = new ResizeObserver(() => scheduleDrawArrows());
+      const ro = new ResizeObserver(() => {
+        if (winModal && winModal.classList.contains('open')) {
+          renderWinDiagram();
+        } else {
+          scheduleDrawArrows();
+        }
+      });
       ro.observe(diagramInner);
     }
 
     window.addEventListener('resize', () => {
       updateHeaderOffset();
       resizeConfetti();
-      scheduleDrawArrows();
+      if (winModal && winModal.classList.contains('open')) {
+        renderWinDiagram();
+      } else {
+        scheduleDrawArrows();
+      }
     });
   }
 

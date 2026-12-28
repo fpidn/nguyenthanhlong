@@ -41,9 +41,9 @@
     nhanOTrongAria: '{nhan}: ô trống, bấm để đặt thẻ hiện tại',
     nhanODaDienAria: '{nhan}: {noiDung}',
     huongDanBuoc1: '<strong>Bước 1/4:</strong> Chào mừng bạn. Trước mỗi màn, đồng hồ sẽ tạm dừng để bạn đọc Bối cảnh và xem Sơ đồ. Bấm nút <strong>Sẵn sàng rút thẻ đầu tiên</strong> bên dưới để bắt đầu.',
-    huongDanBuoc2: '<strong>Bước 2/4:</strong> Thẻ <em>"Thời lượng ngủ đủ giấc"</em> là <strong>Nguyên nhân (IV)</strong>. Hãy kéo thẻ hoặc chạm thẳng vào ô <strong>IV: Nguyên nhân</strong> đang phát sáng.',
+    huongDanBuoc2: '<strong>Bước 2/4:</strong> Thẻ <em>"Thời lượng ngủ đủ giấc"</em> là <strong>Biến độc lập (IV)</strong>. Hãy kéo thẻ hoặc chạm thẳng vào ô <strong>IV: Biến độc lập</strong> đang phát sáng.',
     huongDanBuoc3: '<strong>Bước 3/4:</strong> Cẩn thận! <em>"Màu sắc chiếc gối đang dùng"</em> là <strong>Thẻ nhiễu</strong>. Hãy kéo thẻ hoặc bấm nút <strong>Thùng Rác Thẻ Nhiễu</strong> đang phát sáng.',
-    huongDanBuoc4: '<strong>Bước 4/4:</strong> Thẻ <em>"Mức độ tỉnh táo buổi sáng"</em> là <strong>Kết quả (DV)</strong>. Hãy đặt vào ô <strong>DV: Kết quả</strong> đang phát sáng để hoàn thành mô hình.',
+    huongDanBuoc4: '<strong>Bước 4/4:</strong> Thẻ <em>"Mức độ tỉnh táo buổi sáng"</em> là <strong>Biến phụ thuộc (DV)</strong>. Hãy đặt vào ô <strong>DV: Biến phụ thuộc</strong> đang phát sáng để hoàn thành mô hình.',
     khenTapHuan1: 'Chính xác! Vào màn chính thức, xếp đúng nhanh trong 15 giây sẽ được thưởng thêm tối đa 25 điểm tốc độ mỗi thẻ.',
     khenTapHuan2: 'Chuẩn rồi! Loại đúng thẻ nhiễu giúp bạn giữ nguyên tim và tăng chuỗi combo nhân điểm lên đến x2.0.',
     khenTapHuan3: 'Tuyệt vời! Bạn đã hoàn thành sơ đồ mẫu đầu tiên.',
@@ -67,12 +67,12 @@
     diemNoiTru: '-{tru}{donVi}',
     khenThungRac: 'Quá tỉnh! Bạn đã loại bỏ đúng thẻ nhiễu “{card}”.',
     saiNemBienThat: 'Khoan đã! “{card}” là biến thật quan trọng của mô hình, đừng đưa vào thùng rác nhé.',
-    saiDvVaoIv: '“{card}” là biến kết quả (DV), không thể chạy ngược thời gian đi gây ra nguyên nhân được!',
+    saiDvVaoIv: '“{card}” là biến phụ thuộc (DV), là biến mà nghiên cứu muốn giải thích, nên không đặt vào ô biến độc lập.',
     saiMod: '“{card}” là biến điều tiết (Moderator) làm mạnh hoặc yếu mối quan hệ, chưa đúng ô {slot}.',
     saiMed: '“{card}” là biến trung gian (Mediator) giải thích cơ chế tác động, chưa đúng ô {slot}.',
     saiDirectVaoIv: '“{card}” tác động thẳng đến ý định mua hàng, không phải yếu tố xây dựng niềm tin vào sàn.',
     saiIvVaoDirect: '“{card}” là yếu tố xây dựng niềm tin vào sàn trước, không đi thẳng vào ô tác động trực tiếp.',
-    saiDirectKhac: '“{card}” là biến độc lập tác động thẳng đến kết quả, chưa đúng ô {slot}.',
+    saiDirectKhac: '“{card}” là biến độc lập tác động thẳng đến biến phụ thuộc, chưa đúng ô {slot}.',
     saiChung: 'Đặt “{card}” vào ô {slot} sẽ tạo ra giả thuyết bị ngược logic. Bạn thử ô khác nhé.',
     mayQuetNhiu: 'Máy Quét phát hiện thẻ nhiễu và đã tự động đưa vào Thùng Rác.',
     mayQuetBienThatTieuDe: 'KẾT QUẢ MÁY QUÉT NHIỄU',
@@ -128,8 +128,8 @@
       contextHtml: 'Ví dụ nhập môn: Nghiên cứu mối quan hệ giữa <span class="kw">thời lượng ngủ đủ giấc</span> và <span class="kw">mức độ tỉnh táo buổi sáng</span> của sinh viên.',
       goalText: 'Nhiệm vụ: Đặt đúng 1 Biến độc lập (IV), 1 Biến phụ thuộc (DV) và đưa 1 Thẻ nhiễu vào Thùng rác.',
       slots: [
-        { key: 'iv', role: 'iv', label: 'IV: Nguyên nhân' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' }
+        { key: 'iv', role: 'iv', label: 'IV: Biến độc lập' },
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' }
       ],
       edges: [
         { id: 'e1', from: 'iv', to: 'dv', label: 'H1', winLabel: 'H1 (+)' }
@@ -153,8 +153,8 @@
       contextHtml: 'Khi mua đồ trên sàn thương mại điện tử, yếu tố nào từ <span class="kw">người mua trước</span> tác động trực tiếp làm tăng <span class="kw">ý định mua sản phẩm</span>?',
       goalText: 'Cấu trúc: Biến độc lập tác động trực tiếp đến Biến phụ thuộc (2 ô sơ đồ và 2 thẻ nhiễu cần loại).',
       slots: [
-        { key: 'iv', role: 'iv', label: 'IV: Nguyên nhân' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' }
+        { key: 'iv', role: 'iv', label: 'IV: Biến độc lập' },
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' }
       ],
       edges: [
         { id: 'e1', from: 'iv', to: 'dv', label: 'H1', winLabel: 'H1 (+)' }
@@ -179,9 +179,9 @@
       contextHtml: 'Vì sao người đi làm <span class="kw">dùng điện thoại cho công việc vào buổi tối</span> lại <span class="kw">kém gắn kết với công việc</span> vào ngày hôm sau?',
       goalText: 'Cấu trúc: Biến độc lập tác động qua Biến trung gian đến Biến phụ thuộc (3 ô sơ đồ và 1 thẻ nhiễu).',
       slots: [
-        { key: 'iv', role: 'iv', label: 'IV: Nguyên nhân' },
+        { key: 'iv', role: 'iv', label: 'IV: Biến độc lập' },
         { key: 'med', role: 'med', label: 'Mediator: Trung gian' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' }
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' }
       ],
       edges: [
         { id: 'e1', from: 'iv', to: 'med', label: 'H1', winLabel: 'H1 (+)' },
@@ -191,7 +191,7 @@
         { id: 'iv', role: 'iv', text: 'Thời gian dùng điện thoại cho công việc vào buổi tối' },
         { id: 'med', role: 'med', text: 'Mức độ kiệt sức vào buổi sáng' },
         { id: 'dv', role: 'dv', text: 'Mức độ gắn kết với công việc trong ngày' },
-        { id: 'd1', role: 'trash', text: 'Dung lượng pin còn lại của máy', roast: 'Pin tụt không phải nguyên nhân khiến người đi làm kiệt sức vào buổi sáng hay kém gắn kết với công việc.' }
+        { id: 'd1', role: 'trash', text: 'Dung lượng pin còn lại của máy', roast: 'Pin tụt không giải thích được vì sao người đi làm kiệt sức vào buổi sáng hay kém gắn kết với công việc.' }
       ],
       source: 'Lanaj, Johnson và Barnes (2014), Organizational Behavior and Human Decision Processes',
       finding: 'Dùng điện thoại cho công việc vào buổi tối làm giấc ngủ kém đi, nên sáng hôm sau người đi làm kiệt sức hơn và ít gắn kết với công việc hơn. Đây là mô hình rút gọn; bài gốc có thêm biến giấc ngủ.',
@@ -210,8 +210,8 @@
       contextHtml: 'Cùng đối mặt với <span class="kw">áp lực học tập và deadline</span>, yếu tố nào đóng vai trò <span class="kw">biến điều tiết (tấm đệm)</span> giúp giảm căng thẳng tâm lý hoặc kiệt sức?',
       goalText: 'Cấu trúc: Biến độc lập tác động đến Biến phụ thuộc, kèm Biến điều tiết (3 ô sơ đồ và 2 thẻ nhiễu).',
       slots: [
-        { key: 'iv', role: 'iv', label: 'IV: Nguyên nhân' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' },
+        { key: 'iv', role: 'iv', label: 'IV: Biến độc lập' },
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' },
         { key: 'mod', role: 'mod', label: 'Moderator: Điều tiết' }
       ],
       edges: [
@@ -243,9 +243,9 @@
       goalText: 'Cấu trúc: 2 Biến độc lập (đã khóa sẵn IV 1) tác động qua Biến trung gian đến Biến phụ thuộc (3 ô cần điền và 1 thẻ nhiễu).',
       lockedIv1: 'Niềm tin bản thân đủ khả năng làm tốt',
       slots: [
-        { key: 'iv2', role: 'iv', label: 'IV 2: Nguyên nhân' },
+        { key: 'iv2', role: 'iv', label: 'IV 2: Biến độc lập' },
         { key: 'med', role: 'med', label: 'Mediator: Trung gian' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' }
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' }
       ],
       edges: [
         { id: 'e1', from: 'iv1_locked', to: 'med', label: 'H1', winLabel: 'H1 (+)', fanIndex: 0, fanTotal: 2 },
@@ -276,9 +276,9 @@
       contextHtml: 'Nhiều khách hàng không còn quá <span class="kw">hài lòng</span> nhưng vẫn có <span class="kw">ý định tiếp tục sử dụng</span> ứng dụng. Yếu tố nào đang điều tiết giữ chân họ?',
       goalText: 'Cấu trúc: Biến độc lập qua Biến trung gian đến Biến phụ thuộc, kèm Biến điều tiết nhánh sau (4 ô sơ đồ và 1 thẻ nhiễu).',
       slots: [
-        { key: 'iv', role: 'iv', label: 'IV: Nguyên nhân' },
+        { key: 'iv', role: 'iv', label: 'IV: Biến độc lập' },
         { key: 'med', role: 'med', label: 'Mediator: Trung gian' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' },
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' },
         { key: 'mod', role: 'mod', label: 'Moderator: Điều tiết' }
       ],
       edges: [
@@ -315,7 +315,7 @@
         { key: 'iv2', role: 'iv', label: 'IV 2' },
         { key: 'iv3', role: 'iv', label: 'IV 3' },
         { key: 'med', role: 'med', label: 'Mediator: Trung gian' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' }
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' }
       ],
       edges: [
         { id: 'e1', from: 'iv1', to: 'med', label: 'H1', winLabel: 'H1 (+)', fanIndex: 0, fanTotal: 3 },
@@ -354,7 +354,7 @@
         { key: 'iv2', role: 'iv', label: 'IV 2' },
         { key: 'iv3', role: 'iv', label: 'IV 3' },
         { key: 'iv4', role: 'iv', label: 'IV 4' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' }
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' }
       ],
       edges: [
         { id: 'e1', from: 'iv1', to: 'dv', label: 'H1', winLabel: 'H1 (+)', fanIndex: 0, fanTotal: 4 },
@@ -394,7 +394,7 @@
         { key: 'iv3', role: 'iv', label: 'IV 3' },
         { key: 'iv4', role: 'iv', label: 'IV 4' },
         { key: 'iv5', role: 'iv', label: 'IV 5' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' }
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' }
       ],
       edges: [
         { id: 'e1', from: 'iv1', to: 'dv', label: 'H1', winLabel: 'H1 (+)', fanIndex: 0, fanTotal: 5 },
@@ -435,7 +435,7 @@
         { key: 'iv1', role: 'iv', label: 'IV 1' },
         { key: 'iv2', role: 'iv', label: 'IV 2' },
         { key: 'med', role: 'med', label: 'Mediator: Trung gian' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' },
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' },
         { key: 'mod', role: 'mod', label: 'Moderator: Điều tiết' }
       ],
       edges: [
@@ -469,14 +469,14 @@
       diff: 'Khó nhất | 4 IV, Trung gian và 1 IV trực tiếp',
       layout: 'multi-iv-med-direct',
       contextHtml: 'Những yếu tố nào xây dựng <span class="kw">niềm tin vào sàn thương mại điện tử</span> để thúc đẩy <span class="kw">ý định đặt mua hàng</span>, và yếu tố rủi ro nào <span class="kw">tác động trực tiếp</span> làm giảm ý định mua?',
-      goalText: 'Cấu trúc: 4 Biến độc lập qua Biến trung gian đến Biến phụ thuộc, cùng 1 Biến độc lập tác động trực tiếp đến Kết quả (7 ô sơ đồ và 1 thẻ nhiễu).',
+      goalText: 'Cấu trúc: 4 Biến độc lập qua Biến trung gian đến Biến phụ thuộc, cùng 1 Biến độc lập tác động trực tiếp đến Biến phụ thuộc (7 ô sơ đồ và 1 thẻ nhiễu).',
       slots: [
         { key: 'iv1', role: 'iv', label: 'IV 1' },
         { key: 'iv2', role: 'iv', label: 'IV 2' },
         { key: 'iv3', role: 'iv', label: 'IV 3' },
         { key: 'iv4', role: 'iv', label: 'IV 4' },
         { key: 'med', role: 'med', label: 'Mediator: Trung gian' },
-        { key: 'dv', role: 'dv', label: 'DV: Kết quả' },
+        { key: 'dv', role: 'dv', label: 'DV: Biến phụ thuộc' },
         { key: 'direct', role: 'direct', label: 'IV 5: Tác động trực tiếp' }
       ],
       edges: [
@@ -803,8 +803,11 @@
   const btnPwHint = document.getElementById('btn-pw-hint');
 
   const winModal = document.getElementById('win-modal');
+  const winModalCard = winModal ? winModal.querySelector('.modal-card') : null;
   const winHeading = document.getElementById('win-heading');
   const winSubbonus = document.getElementById('win-subbonus');
+  const winDiagramBox = document.getElementById('win-diagram-box');
+  const winDiagram = document.getElementById('win-diagram');
   const winVerifiedStamp = document.getElementById('win-verified-stamp');
   const winSource = document.getElementById('win-source');
   const winFinding = document.getElementById('win-finding');
@@ -1462,6 +1465,184 @@
     diagramSvg.innerHTML = defs + pathsHtml + badgesHtml;
   }
 
+  function renderWinDiagram() {
+    if (!winDiagram || !diagramInner || !diagramNodes || !diagramSvg) {
+      if (winDiagramBox) winDiagramBox.hidden = true;
+      return;
+    }
+
+    if (svgRafId) {
+      cancelAnimationFrame(svgRafId);
+      svgRafId = null;
+    }
+    drawDiagramArrows();
+
+    if (winDiagramBox) winDiagramBox.hidden = false;
+    winDiagram.innerHTML = '';
+    winDiagram.style.height = '';
+
+    const innerRect = diagramInner.getBoundingClientRect();
+    const innerW = innerRect.width;
+    const innerH = innerRect.height;
+    const targetW = winDiagram.clientWidth;
+
+    if (innerW <= 0 || innerH <= 0 || targetW <= 0) {
+      if (winDiagramBox) winDiagramBox.hidden = true;
+      return;
+    }
+
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+
+    const slotEls = diagramNodes.querySelectorAll('[data-slot-id]');
+    slotEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 && r.height <= 0) return;
+      const left = r.left - innerRect.left;
+      const top = r.top - innerRect.top;
+      const right = r.right - innerRect.left;
+      const bottom = r.bottom - innerRect.top;
+      if (left < minX) minX = left;
+      if (top < minY) minY = top;
+      if (right > maxX) maxX = right;
+      if (bottom > maxY) maxY = bottom;
+    });
+
+    try {
+      const svgBox = diagramSvg.getBBox();
+      if (svgBox && (svgBox.width > 0 || svgBox.height > 0)) {
+        const strokePad = 3;
+        const sLeft = svgBox.x - strokePad;
+        const sTop = svgBox.y - strokePad;
+        const sRight = svgBox.x + svgBox.width + strokePad;
+        const sBottom = svgBox.y + svgBox.height + strokePad;
+        if (sLeft < minX) minX = sLeft;
+        if (sTop < minY) minY = sTop;
+        if (sRight > maxX) maxX = sRight;
+        if (sBottom > maxY) maxY = sBottom;
+      }
+    } catch (e) {}
+
+    if (!Number.isFinite(minX) || !Number.isFinite(minY) || !Number.isFinite(maxX) || !Number.isFinite(maxY)) {
+      if (winDiagramBox) winDiagramBox.hidden = true;
+      return;
+    }
+
+    const pad = 6;
+    const cropX = minX - pad;
+    const cropY = minY - pad;
+    const contentW = (maxX - minX) + pad * 2;
+    const contentH = (maxY - minY) + pad * 2;
+
+    if (contentW <= 0 || contentH <= 0) {
+      if (winDiagramBox) winDiagramBox.hidden = true;
+      return;
+    }
+
+    const scale = Math.min(1, targetW / contentW);
+    const scaledW = contentW * scale;
+    const scaledH = contentH * scale;
+    const offsetX = Math.max(0, (targetW - scaledW) / 2);
+
+    const nodesClone = diagramNodes.cloneNode(true);
+    nodesClone.removeAttribute('id');
+    nodesClone.setAttribute('aria-hidden', 'true');
+
+    const buttons = Array.from(nodesClone.querySelectorAll('button'));
+    buttons.forEach((btn) => {
+      const div = document.createElement('div');
+      div.className = btn.className;
+      while (btn.firstChild) {
+        div.appendChild(btn.firstChild);
+      }
+      btn.parentNode.replaceChild(div, btn);
+    });
+
+    const effectClasses = ['tutorial-highlight', 'slot-flash-err', 'drag-over', 'glow-gold', 'glow-fire', 'drop-slot'];
+    const cloneEls = nodesClone.querySelectorAll('*');
+    cloneEls.forEach((el) => {
+      el.removeAttribute('id');
+      el.removeAttribute('data-slot');
+      el.removeAttribute('data-slot-id');
+      el.removeAttribute('tabindex');
+      effectClasses.forEach((cls) => el.classList.remove(cls));
+    });
+
+    const svgClone = diagramSvg.cloneNode(true);
+    svgClone.removeAttribute('id');
+    svgClone.classList.add('win-diagram-svg');
+    svgClone.setAttribute('aria-hidden', 'true');
+
+    const markerIdMap = {};
+    svgClone.querySelectorAll('marker[id]').forEach((marker) => {
+      const oldId = marker.getAttribute('id');
+      if (!oldId) return;
+      const newId = oldId + '-win-view';
+      markerIdMap[oldId] = newId;
+      marker.setAttribute('id', newId);
+    });
+
+    svgClone.querySelectorAll('[id]').forEach((el) => {
+      if (el.tagName.toLowerCase() !== 'marker') {
+        el.removeAttribute('id');
+      }
+    });
+
+    svgClone.querySelectorAll('*').forEach((el) => {
+      const attrs = Array.from(el.attributes);
+      attrs.forEach((attr) => {
+        if (attr.value && attr.value.indexOf('url(#') !== -1) {
+          const updated = attr.value.replace(/url\(#([^)]+)\)/g, (_, refId) => (
+            'url(#' + (markerIdMap[refId] || (refId + '-win-view')) + ')'
+          ));
+          el.setAttribute(attr.name, updated);
+        }
+      });
+    });
+
+    const canvas = document.createElement('div');
+    canvas.className = 'win-diagram-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.width = innerW + 'px';
+    canvas.style.height = innerH + 'px';
+    canvas.style.left = (-cropX) + 'px';
+    canvas.style.top = (-cropY) + 'px';
+
+    const innerStyle = window.getComputedStyle(diagramInner);
+    canvas.style.paddingTop = innerStyle.paddingTop;
+    canvas.style.paddingRight = innerStyle.paddingRight;
+    canvas.style.paddingBottom = innerStyle.paddingBottom;
+    canvas.style.paddingLeft = innerStyle.paddingLeft;
+
+    canvas.appendChild(svgClone);
+    canvas.appendChild(nodesClone);
+
+    const scaler = document.createElement('div');
+    scaler.className = 'win-diagram-scaler';
+    scaler.setAttribute('aria-hidden', 'true');
+    scaler.style.width = contentW + 'px';
+    scaler.style.height = contentH + 'px';
+    scaler.style.left = offsetX + 'px';
+    scaler.style.transform = 'scale(' + scale + ')';
+    scaler.appendChild(canvas);
+
+    winDiagram.style.height = Math.ceil(scaledH) + 'px';
+    winDiagram.appendChild(scaler);
+
+    const finalW = winDiagram.clientWidth;
+    if (finalW > 0 && Math.abs(finalW - targetW) > 0.5) {
+      const nextScale = Math.min(1, finalW / contentW);
+      const nextScaledW = contentW * nextScale;
+      const nextScaledH = contentH * nextScale;
+      const nextOffsetX = Math.max(0, (finalW - nextScaledW) / 2);
+      scaler.style.left = nextOffsetX + 'px';
+      scaler.style.transform = 'scale(' + nextScale + ')';
+      winDiagram.style.height = Math.ceil(nextScaledH) + 'px';
+    }
+  }
+
   /* ---- Render Navigation, Diagram, Cards ---- */
   function renderLevelNav() {
     levelNav.innerHTML = '';
@@ -1810,6 +1991,10 @@
     pauseMainTimer();
     stopCardSpeedTimer();
     winModal.classList.remove('open');
+    if (winDiagram) {
+      winDiagram.innerHTML = '';
+      winDiagram.style.height = '';
+    }
     hudTimer.textContent = level.isTutorial ? CHU.dongHoKhongTinhGio : CHU.dongHoDocDe;
 
     levelTitle.textContent = level.title;
@@ -1999,7 +2184,9 @@
         winModalTimer = null;
         if (tokenAtComplete !== levelSessionToken) return;
         winModal.classList.add('open');
+        renderWinDiagram();
         focusSafely(btnNextLevel);
+        if (winModalCard) winModalCard.scrollTop = 0;
       }, 280);
       return;
     }
@@ -2049,7 +2236,9 @@
       winModalTimer = null;
       if (tokenAtComplete !== levelSessionToken) return;
       winModal.classList.add('open');
+      renderWinDiagram();
       focusSafely(btnNextLevel);
+      if (winModalCard) winModalCard.scrollTop = 0;
     }, 280);
   }
 
@@ -2575,14 +2764,24 @@
     });
 
     if (typeof ResizeObserver !== 'undefined' && diagramInner) {
-      const ro = new ResizeObserver(() => scheduleDrawArrows());
+      const ro = new ResizeObserver(() => {
+        if (winModal && winModal.classList.contains('open')) {
+          renderWinDiagram();
+        } else {
+          scheduleDrawArrows();
+        }
+      });
       ro.observe(diagramInner);
     }
 
     window.addEventListener('resize', () => {
       updateHeaderOffset();
       resizeConfetti();
-      scheduleDrawArrows();
+      if (winModal && winModal.classList.contains('open')) {
+        renderWinDiagram();
+      } else {
+        scheduleDrawArrows();
+      }
     });
   }
 
