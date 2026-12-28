@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lắp ráp mô hình — Nguyễn Thành Long</title>
+<meta name="description" content="Game được thiết kế để giúp sinh viên môn Phương pháp nghiên cứu khoa học hiểu cách xây dựng khung khái niệm bằng cách xếp đúng biến độc lập, trung gian, điều tiết, phụ thuộc và loại thẻ nhiễu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/lap-rap-mo-hinh.css">
+<script src="../js/lap-rap-mo-hinh.js" defer></script>
+<!-- CHIA-SE:BAT-DAU (tự sinh bằng _cong-cu/the-chia-se.py) -->
+<link rel="canonical" href="https://ga.edu.vn/cong-cu/lap-rap-mo-hinh.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nguyễn Thành Long">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://ga.edu.vn/cong-cu/lap-rap-mo-hinh.html">
+<meta property="og:title" content="Lắp ráp mô hình">
+<meta property="og:description" content="Game được thiết kế để giúp sinh viên môn Phương pháp nghiên cứu khoa học hiểu cách xây dựng khung khái niệm bằng cách xếp đúng biến độc lập, trung gian, điều tiết, phụ thuộc và loại thẻ nhiễu.">
+<meta property="og:image" content="https://ga.edu.vn/images/cong-cu/lap-rap-mo-hinh/tong-quan.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/bieu-tuong/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../images/bieu-tuong/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../images/bieu-tuong/apple-touch-icon.png">
+<!-- CHIA-SE:KET-THUC -->
+<link rel="alternate" hreflang="vi" href="https://ga.edu.vn/cong-cu/lap-rap-mo-hinh.html">
+<link rel="alternate" hreflang="en" href="https://ga.edu.vn/en/tools/build-the-model.html">
+<link rel="alternate" hreflang="x-default" href="https://ga.edu.vn/cong-cu/lap-rap-mo-hinh.html">
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a href="../cong-cu.html">Micro-Tools</a>
+    <a href="../vui-la-chinh.html" aria-current="page">Vui là chính</a>
+    <a href="../bai-viet.html">Bài viết</a>
+    <a href="../tai-lieu.html">Tài liệu</a>
+    <a href="../gioi-thieu.html">Giới thiệu</a>
+    <a href="../lien-he.html" class="nav-contact">Liên hệ</a>
+  </nav>
+  <a class="doi-ngon-ngu" href="../en/tools/build-the-model.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+</header>
+
+<main class="lr-page">
+  <a href="../vui-la-chinh.html" class="back-link">← Vui là chính</a>
+  <h1 class="lr-title">Lắp ráp mô hình</h1>
+  <p class="lr-intro">Game được thiết kế để giúp sinh viên môn Phương pháp nghiên cứu khoa học hiểu cách xây dựng khung khái niệm. Cách chơi: Ở mỗi màn, bạn đọc bối cảnh nghiên cứu rồi xếp từng thẻ vào đúng vị trí của biến độc lập, biến trung gian, biến điều tiết hoặc biến phụ thuộc trên sơ đồ, đồng thời đưa các thẻ nhiễu vào thùng rác.</p>
+
+  <div class="lr-game" id="lr-game">
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Màn hình 1: Mở đầu -->
+    <section id="screen-intro" class="screen screen-center active" aria-labelledby="intro-title">
+      <div class="panel-card">
+        <span class="intro-badge">KHUNG KHÁI NIỆM</span>
+        <h2 id="intro-title" class="panel-title">Lắp ráp mô hình</h2>
+        <div class="story-box">
+          <strong>Bối cảnh:</strong> 15 phút nữa nhóm bạn lên bảo vệ đề cương nghiên cứu thì file bài trình chiếu bị lỗi, toàn bộ tên biến số rơi khỏi sơ đồ. Các thẻ biến số chỉ <strong>lật từng thẻ một</strong>. Bạn hãy kéo thả thẻ vào đúng ô trên sơ đồ hoặc đưa thẻ nhiễu vào <strong>Thùng Rác</strong>.
+        </div>
+        <ul class="rules-list">
+          <li><span class="rule-num" aria-hidden="true">1</span> <span><strong>Đọc đề trước khi tính giờ:</strong> Đầu mỗi màn, đồng hồ tạm dừng để bạn đọc bối cảnh và xem sơ đồ. Khi chưa bấm <strong>Sẵn sàng</strong>, bạn có thể chuyển sang màn chưa chơi khác.</span></li>
+          <li><span class="rule-num" aria-hidden="true">2</span> <span><strong>Mỗi màn chỉ chơi một lần:</strong> Khi đã bấm Sẵn sàng, màn đó được tính là đã dùng trong lượt chơi. Xử lý đúng trong 15 giây nhận thêm tối đa <strong>25 điểm thưởng tốc độ</strong>.</span></li>
+          <li><span class="rule-num" aria-hidden="true">3</span> <span><strong>Combo và 3 tim:</strong> Xếp đúng liên tiếp được nhân điểm theo các mốc <strong>x1.2, x1.5 và x2.0</strong>. Đặt sai bị trừ 15 điểm và mất 1 tim; khi hết 3 tim, bạn vẫn xếp nốt để xem mô hình đúng nhưng các thẻ còn lại không được cộng điểm.</span></li>
+          <li><span class="rule-num" aria-hidden="true">4</span> <span><strong>Vật phẩm và rương quà:</strong> Bạn có sẵn <strong>1 Máy Quét Nhiễu</strong> và <strong>1 Gợi Ý Giảng Viên Hướng Dẫn</strong>. Hoàn thành Màn 3, Màn 6 và Màn 8 khi còn tim sẽ mở rương quà cột mốc.</span></li>
+          <li><span class="rule-num" aria-hidden="true">5</span> <span><strong>Rời khỏi game:</strong> Chuyển sang thẻ trình duyệt hoặc ứng dụng khác khi đang chơi sẽ tạm dừng đồng hồ, trừ <strong>20 điểm</strong>, đưa combo về 0 và ghi nhận số lần rời game trên thẻ tổng kết.</span></li>
+        </ul>
+        <button type="button" id="btn-start-tutorial" class="btn-primary btn-full">Chơi màn hướng dẫn (khuyên dùng)</button>
+        <button type="button" id="btn-start-game" class="btn-secondary-link">Bỏ qua hướng dẫn, vào thẳng Màn 1</button>
+      </div>
+    </section>
+
+    <!-- Màn hình 2: Khu vực chơi -->
+    <section id="screen-game" class="screen" aria-label="Khu vực chơi Lắp ráp mô hình">
+      <div class="app-shell">
+        <div class="hud">
+          <div class="hud-stats">
+            <div class="hud-pill" id="hud-level">Màn 1/10</div>
+            <div class="hud-pill score-pill" id="hud-score">🏆 0đ</div>
+            <div class="hud-pill combo-pill" id="hud-combo">🔥 x1.0</div>
+            <div class="hud-pill hearts-pill" id="hud-hearts" aria-label="Còn 3 trên 3 tim">❤️❤️❤️</div>
+            <div class="hud-pill" id="hud-timer">⏱️ Đang đọc đề</div>
+          </div>
+          <button type="button" class="icon-btn" id="btn-sound" title="Tắt âm thanh" aria-label="Tắt âm thanh" aria-pressed="false">🔊</button>
+        </div>
+
+        <nav class="level-nav" id="level-nav" aria-label="Chọn màn chơi"></nav>
+
+        <section class="scenario-box" id="level-brief" aria-labelledby="level-title">
+          <div class="scenario-header">
+            <h2 class="level-title" id="level-title">Màn 1</h2>
+            <span class="level-badge" id="level-diff">Rất dễ</span>
+          </div>
+          <p class="context-text" id="level-scenario"></p>
+          <div class="level-goal" id="level-goal"></div>
+        </section>
+
+        <section class="council-bar" id="council-bar" role="status" aria-live="polite" aria-atomic="true">
+          <div class="council-avatar" id="council-avatar" aria-hidden="true">🧐</div>
+          <div class="council-content">
+            <div class="council-speaker" id="council-speaker">HỘI ĐỒNG PHẢN BIỆN</div>
+            <p class="council-msg" id="council-msg"></p>
+          </div>
+        </section>
+
+        <section class="coach-banner" id="coach-banner" hidden></section>
+
+        <section class="diagram-stage" id="diagram-stage" aria-label="Sơ đồ khung khái niệm">
+          <div class="diagram-inner" id="diagram-inner">
+            <svg id="diagram-svg" aria-hidden="true"></svg>
+            <div id="diagram-nodes" class="diagram-nodes"></div>
+          </div>
+        </section>
+
+        <section class="deck-panel" id="deck-panel" aria-label="Thẻ biến số hiện tại">
+          <div class="ready-box" id="deck-ready-box">
+            <p class="ready-box-text">Đồng hồ và thẻ biến số đang tạm dừng để bạn đọc đề.</p>
+            <button type="button" id="btn-ready" class="btn-ready">Sẵn sàng rút thẻ đầu tiên</button>
+          </div>
+
+          <div id="deck-active-area" class="deck-active-area" hidden>
+            <div class="deck-top-row">
+              <span class="deck-counter" id="deck-counter">Thẻ 1 / 4</span>
+              <div class="speed-wrap">
+                <div class="speed-track" aria-hidden="true"><div class="speed-fill" id="speed-fill"></div></div>
+                <span class="speed-label" id="speed-label">+25đ</span>
+              </div>
+            </div>
+
+            <div class="deck-main-grid">
+              <div class="active-card-box active-card" id="active-card" tabindex="0" role="button" aria-describedby="active-card-text">
+                <div class="active-card-text" id="active-card-text" aria-live="polite" aria-atomic="true">Đang tải thẻ...</div>
+              </div>
+
+              <button type="button" class="trash-btn" id="trash-zone">
+                <span>THÙNG RÁC THẺ NHIỄU</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="powerups-row">
+            <div class="powerup-group">
+              <button type="button" class="pw-btn" id="btn-pw-scan" disabled>
+                <span>Máy Quét Nhiễu</span> <span class="pw-count" id="pw-scan-count">1</span>
+              </button>
+              <button type="button" class="pw-btn" id="btn-pw-hint" disabled>
+                <span>Gợi Ý GVHD</span> <span class="pw-count" id="pw-hint-count">1</span>
+              </button>
+            </div>
+            <span class="tap-hint">Kéo thả thẻ lên ô sơ đồ, hoặc chạm thẳng vào ô đích</span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Màn hình 3: Thẻ tổng kết -->
+    <section id="screen-end" class="screen screen-center" aria-labelledby="end-rank">
+      <div class="panel-card">
+        <div class="end-hero">
+          <div class="end-kicker">THẺ TỔNG KẾT BẢO VỆ ĐỀ CƯƠNG</div>
+          <h2 class="panel-title end-rank-title" id="end-rank" tabindex="-1">Chuyên Gia Khung Khái Niệm</h2>
+          <div id="end-integrity" class="integrity-stamp integrity-ok">Số lần rời game: 0</div>
+
+          <div class="end-stats-grid">
+            <div class="stat-tile"><strong id="end-score">0đ</strong><span>Tổng điểm</span></div>
+            <div class="stat-tile"><strong id="end-time">00:00</strong><span>Tổng thời gian</span></div>
+            <div class="stat-tile"><strong id="end-acc">100%</strong><span>Độ chính xác</span></div>
+            <div class="stat-tile"><strong id="end-max-combo">0 thẻ</strong><span>Chuỗi combo cao nhất</span></div>
+          </div>
+        </div>
+
+        <h3 class="end-section-label">Huy hiệu mở khóa</h3>
+        <div class="badges-wrap" id="end-badges"></div>
+
+        <h3 class="end-section-label">Các mô hình bạn đã lắp</h3>
+        <div class="models-summary-list" id="end-models-list"></div>
+
+        <div class="debrief-quote">
+          <strong>Ghi nhớ:</strong> Khung khái niệm không chỉ là các mũi tên nối giữa các hộp. Nó giải thích yếu tố nào tác động đến yếu tố nào và vì sao lại có tác động đó, dựa trên lý thuyết và bằng chứng nghiên cứu.
+        </div>
+
+        <button type="button" id="btn-restart" class="btn-primary btn-full">Chơi lại từ đầu</button>
+      </div>
+    </section>
+
+    <!-- Hộp thoại hoàn thành màn -->
+    <div class="modal-overlay" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-heading" aria-describedby="win-subbonus">
+      <div class="modal-card">
+        <h2 class="panel-title win-heading" id="win-heading">HOÀN THÀNH MÀN</h2>
+        <div id="win-subbonus" class="win-subbonus"></div>
+
+        <div class="verified-stamp" id="win-verified-stamp">
+          <div class="verified-badge">MÔ HÌNH THAM KHẢO TỪ</div>
+          <p class="verified-source" id="win-source"></p>
+          <p class="verified-desc" id="win-finding"></p>
+        </div>
+
+        <div class="hypo-list-box">
+          <div class="hypo-list-title">GIẢ THUYẾT NGHIÊN CỨU</div>
+          <ul class="hypo-list" id="win-hypotheses-list"></ul>
+        </div>
+
+        <div class="tutorial-rules-box" id="tutorial-rules-box" hidden>
+          <div class="tutorial-rules-title">CƠ CHẾ ĐIỂM THƯỞNG VÀ ĐIỂM TRỪ</div>
+          <div class="reward-grid">
+            <div class="reward-item rw-speed">
+              <span class="reward-dot" aria-hidden="true"></span>
+              <div><strong>Thưởng tốc độ:</strong> Mỗi thẻ có thanh 15 giây. Xếp đúng càng nhanh sẽ nhận thêm tối đa <strong>25 điểm mỗi thẻ</strong> <em>(hết 15 giây bạn vẫn chơi tiếp bình thường, chỉ không còn thưởng tốc độ)</em>.</div>
+            </div>
+            <div class="reward-item rw-combo">
+              <span class="reward-dot" aria-hidden="true"></span>
+              <div><strong>Chuỗi combo:</strong> Xếp đúng liên tiếp sẽ nhân hệ số điểm từ <strong>x1.2</strong> (thẻ thứ 3), <strong>x1.5</strong> (thẻ thứ 6) lên <strong>x2.0</strong> (thẻ thứ 10).</div>
+            </div>
+            <div class="reward-item rw-perfect">
+              <span class="reward-dot" aria-hidden="true"></span>
+              <div><strong>Thưởng hoàn hảo:</strong> Hoàn thành một màn mà không mất tim nào sẽ được thưởng thêm <strong>50 điểm</strong> cuối màn.</div>
+            </div>
+            <div class="reward-item rw-chest">
+              <span class="reward-dot" aria-hidden="true"></span>
+              <div><strong>Rương quà cột mốc:</strong> Hoàn thành Màn 3, Màn 6 và Màn 8 <em>(khi còn ít nhất 1 tim)</em> sẽ mở rương nhận thêm điểm hoặc vật phẩm.</div>
+            </div>
+            <div class="reward-item rw-penalty">
+              <span class="reward-dot" aria-hidden="true"></span>
+              <div><strong>Mất tim và rời game:</strong> Đặt sai bị trừ <strong>15 điểm</strong>, mất 1 tim và đưa combo về x1.0; khi hết cả 3 tim thì các thẻ còn lại không được cộng điểm và không bị trừ thêm điểm. Rời khỏi game khi đang chơi bị trừ <strong>20 điểm</strong> và tạm dừng đồng hồ.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chest-box" id="chest-box" hidden>
+          <div class="chest-heading">RƯƠNG QUÀ CỘT MỐC ĐÃ MỞ KHÓA</div>
+          <button type="button" class="chest-btn" id="btn-open-chest">Mở rương quà ngay</button>
+          <div class="chest-result" id="chest-result" hidden></div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-success" id="btn-next-level">Màn tiếp theo</button>
+          <button type="button" class="btn-secondary-link" id="btn-finish-early" hidden>Kết thúc và xem tổng kết</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="lr-ghi-chu">Các mô hình trong game đã được rút gọn từ các nghiên cứu đã công bố để sinh viên dễ luyện tập cách xây dựng khung khái niệm. Khi viết bài, sinh viên cần đọc bài nghiên cứu gốc và trích dẫn trực tiếp từ bài gốc. Trong sơ đồ và giả thuyết, dấu (+) chỉ mối quan hệ cùng chiều và dấu (-) chỉ mối quan hệ ngược chiều, không mang nghĩa tốt hay xấu.</p>
+
+  <section class="tren-lop" aria-labelledby="tren-lop">
+    <h2 id="tren-lop" class="tren-lop-tieu-de">Dùng trên lớp</h2>
+    <p class="tren-lop-dan">Phần này dành cho giảng viên muốn đưa game vào giờ học môn Phương pháp nghiên cứu khoa học.</p>
+    <dl class="tren-lop-thong-tin">
+      <div class="tren-lop-muc">
+        <dt class="tren-lop-nhan">Mục tiêu</dt>
+        <dd class="tren-lop-noi-dung">Sau khi chơi và thảo luận, sinh viên cần phân biệt được vai trò của biến độc lập, biến trung gian, biến điều tiết và biến phụ thuộc trong khung khái niệm. Sinh viên cũng cần nhận diện được các thẻ nhiễu lệch cấp độ phân tích hoặc sai trình tự thời gian để loại khỏi mô hình.</dd>
+      </div>
+      <div class="tren-lop-muc">
+        <dt class="tren-lop-nhan">Thời lượng</dt>
+        <dd class="tren-lop-noi-dung">Giảng viên có thể cho lớp chơi cả 10 màn hoặc chọn các màn phù hợp với nội dung buổi học, sau đó dành thời gian để cả lớp thảo luận.</dd>
+      </div>
+      <div class="tren-lop-muc">
+        <dt class="tren-lop-nhan">Khi nào nên dùng</dt>
+        <dd class="tren-lop-noi-dung">Giảng viên nên dùng game này trong buổi hướng dẫn xây dựng khung khái niệm và đặt giả thuyết, trước khi sinh viên vẽ mô hình nghiên cứu cho đề tài của nhóm.</dd>
+      </div>
+    </dl>
+    <h3 class="tren-lop-phu">Câu hỏi thảo luận sau khi chơi</h3>
+    <ol class="tren-lop-cau-hoi">
+      <li>Vì sao ở Màn 2 mức độ kiệt sức vào buổi sáng là biến trung gian, còn ở Màn 3 sự hỗ trợ từ bạn bè và gia đình lại là biến điều tiết?</li>
+      <li>Khi gặp thẻ tốc độ giao hàng của shipper ở Màn 1 hoặc thái độ của shipper ở Màn 10, các bạn dựa vào dấu hiệu nào để nhận ra đó là thẻ nhiễu?</li>
+      <li>Trong đề tài nghiên cứu của nhóm mình, yếu tố nào là nguyên nhân, yếu tố nào là kết quả và nhóm có cần bổ sung biến trung gian hoặc biến điều tiết hay không?</li>
+    </ol>
+  </section>
+
+  <section class="qr-game" aria-labelledby="qr-game">
+    <img class="qr-game-hinh" src="../images/cong-cu/lap-rap-mo-hinh/qr.png" width="600" height="600" loading="lazy" alt="Mã QR mở game Lắp ráp mô hình">
+    <div class="qr-game-noi-dung">
+      <h2 id="qr-game" class="qr-game-tieu-de">Mã QR</h2>
+      <p class="qr-game-mo-ta">Bạn quét mã bằng điện thoại để mở thẳng game, hoặc mở ảnh lớn để chiếu lên màn hình.</p>
+      <div class="qr-game-nut">
+        <a href="../images/cong-cu/lap-rap-mo-hinh/qr-lon.png" class="btn btn-dark" target="_blank" rel="noopener">Mở ảnh lớn để chiếu</a>
+        <a href="../images/cong-cu/lap-rap-mo-hinh/qr-lon.png" class="btn btn-light" download="ma-qr-lap-rap-mo-hinh.png">Tải ảnh về</a>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ban-quyen" aria-labelledby="ban-quyen">
+    <h2 class="ban-quyen-tieu-de" id="ban-quyen">Bản quyền</h2>
+    <p>© 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.</p>
+    <p>Bạn có thể chơi và chia sẻ đường link. Giảng viên và giáo viên được dùng game miễn phí trên lớp bằng cách mở trang này mà không cần xin phép. Khi chưa có đồng ý của tác giả, vui lòng không sao chép mã, câu chữ, hình ảnh để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại. Muốn dùng lại hay hợp tác, mời bạn liên hệ qua trang <a href="../lien-he.html">Liên hệ</a>.</p>
+  </aside>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Liên hệ</h2>
+      <p>Nhắn cho tôi vài dòng về nhu cầu của bạn và tổ chức, tôi sẽ liên hệ trong thời gian sớm nhất.</p>
+    </div>
+    <div class="actions">
+      <a href="../lien-he.html" class="btn btn-light">Gửi lời nhắn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Đà Nẵng</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

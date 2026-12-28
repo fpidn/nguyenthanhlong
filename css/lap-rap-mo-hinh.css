@@ -1,0 +1,2159 @@
+/*
+ * © 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.
+ * Vui lòng không sao chép, đăng lại hoặc bán khi chưa có đồng ý của tác giả.
+ * Liên hệ: https://ga.edu.vn/lien-he.html
+ */
+
+/* ================= BỐ CỤC TRANG ================= */
+.lr-page {
+  --lr-bg-shell: #f8fafc;
+  --lr-bg-card: #ffffff;
+  --lr-ink-main: #0f172a;
+  --lr-ink-muted: #334155;
+  --lr-ink-light: #475569;
+  --lr-border-soft: #cbd5e1;
+
+  --lr-blue: #2563eb;
+  --lr-blue-dark: #1d4ed8;
+  --lr-blue-bg: #eff6ff;
+  --lr-emerald: #059669;
+  --lr-emerald-bg: #ecfdf5;
+  --lr-purple: #7c3aed;
+  --lr-purple-bg: #f5f3ff;
+  --lr-amber: #d97706;
+  --lr-amber-bg: #fffbeb;
+  --lr-red: #dc2626;
+  --lr-red-bg: #fef2f2;
+
+  --lr-shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --lr-shadow-md: 0 6px 18px rgba(15, 23, 42, 0.09);
+  --lr-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --lr-radius-md: 12px;
+  --lr-radius-lg: 16px;
+  --lr-radius-xl: 20px;
+
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 0 8px;
+}
+
+.lr-page .back-link {
+  margin-bottom: 12px;
+}
+
+.lr-page .lr-title {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.8vw, 34px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.lr-page .lr-intro {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.lr-page .lr-ghi-chu {
+  margin: 16px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+/* ================= KHUNG GAME CHÍNH ================= */
+.lr-game,
+.lr-game *,
+.lr-game *::before,
+.lr-game *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lr-game {
+  position: relative;
+  border-radius: var(--lr-radius-xl);
+  background: var(--lr-bg-shell);
+  border: 1.5px solid var(--lr-border-soft);
+  color: var(--lr-ink-main);
+  font-family: inherit;
+  line-height: 1.5;
+  box-shadow: var(--lr-shadow-md);
+  scroll-margin-top: calc(var(--lr-dau-trang, 0px) + 8px);
+}
+
+.lr-game :where(h2, h3, p, button, span, div, li) {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+.lr-game button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.lr-game button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.lr-game :focus-visible {
+  outline: 3px solid var(--lr-blue);
+  outline-offset: 2px;
+}
+
+/* ================= QUẢN LÝ MÀN HÌNH ================= */
+.lr-game .screen {
+  display: none;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.lr-game .screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.lr-game .screen-center {
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+}
+
+/* ================= THẺ MỞ ĐẦU & TỔNG KẾT ================= */
+.lr-game .panel-card {
+  background: var(--lr-bg-card);
+  border: 2px solid var(--lr-border-soft);
+  border-radius: var(--lr-radius-xl);
+  max-width: 640px;
+  width: 100%;
+  padding: 22px 20px;
+  box-shadow: var(--lr-shadow-lg);
+  animation: lr-pop-in 0.25s ease;
+}
+
+.lr-game .intro-badge {
+  display: inline-block;
+  background: var(--lr-blue-bg);
+  color: var(--lr-blue-dark);
+  border: 1px solid #bfdbfe;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.lr-game .panel-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--lr-ink-main);
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.lr-game .story-box {
+  background: var(--lr-amber-bg);
+  border: 1.5px solid #fde68a;
+  border-left: 5px solid var(--lr-amber);
+  border-radius: var(--lr-radius-md);
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  color: var(--lr-ink-main);
+  margin-bottom: 14px;
+}
+
+.lr-game .rules-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lr-game .rules-list li {
+  background: #f8fafc;
+  border: 1.5px solid var(--lr-border-soft);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.92rem;
+  color: var(--lr-ink-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lr-game .rule-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--lr-blue-bg);
+  color: var(--lr-blue-dark);
+  border: 1.5px solid #bfdbfe;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.lr-game .btn-full {
+  width: 100%;
+}
+
+.lr-game .btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: var(--lr-radius-md);
+  box-shadow: 0 4px 0 #1e3a8a, var(--lr-shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lr-game .btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.lr-game .btn-success {
+  width: 100%;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: var(--lr-radius-md);
+  box-shadow: 0 4px 0 #047857, var(--lr-shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lr-game .btn-success:hover {
+  filter: brightness(1.06);
+}
+
+.lr-game .btn-secondary-link {
+  width: 100%;
+  background: #f1f5f9;
+  color: var(--lr-ink-muted);
+  border: 1.5px solid var(--lr-border-soft);
+  font-size: 0.92rem;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--lr-radius-md);
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lr-game .btn-secondary-link:hover {
+  background: #e2e8f0;
+  color: var(--lr-ink-main);
+}
+
+/* ================= KHUNG CHƠI, HUD & CHỌN MÀN ================= */
+.lr-game .app-shell {
+  display: flex;
+  flex-direction: column;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 14px 20px;
+}
+
+.lr-game .hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--lr-bg-card);
+  border: 1.5px solid var(--lr-border-soft);
+  border-radius: var(--lr-radius-lg);
+  padding: 8px 12px;
+  box-shadow: var(--lr-shadow-sm);
+  margin-bottom: 8px;
+}
+
+.lr-game .hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.lr-game .hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f8fafc;
+  border: 1.5px solid var(--lr-border-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--lr-ink-main);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lr-game .hud-pill.score-pill {
+  background: #fef9c3;
+  border-color: #facc15;
+  color: #854d0e;
+}
+
+.lr-game .hud-pill.combo-pill {
+  background: var(--lr-blue-bg);
+  border-color: #93c5fd;
+  color: var(--lr-blue-dark);
+}
+
+.lr-game .hud-pill.combo-gold {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #b45309;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+}
+
+.lr-game .hud-pill.combo-fire {
+  background: linear-gradient(135deg, #f97316, #dc2626);
+  border-color: #ea580c;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(234, 88, 12, 0.5);
+  animation: lr-pulse-fire 1s infinite alternate;
+}
+
+.lr-game .hud-pill.hearts-pill {
+  background: var(--lr-red-bg);
+  border-color: #fecaca;
+  letter-spacing: 1px;
+}
+
+.lr-game .icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1.5px solid var(--lr-border-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.lr-game .level-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  margin-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.lr-game .level-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.lr-game .lvl-chip {
+  flex: 1 0 auto;
+  min-width: 40px;
+  height: 36px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid var(--lr-border-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--lr-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 8px;
+}
+
+.lr-game .lvl-chip.active {
+  background: var(--lr-blue);
+  border-color: var(--lr-blue-dark);
+  color: #ffffff;
+}
+
+.lr-game .lvl-chip.done {
+  background: var(--lr-emerald-bg);
+  border-color: var(--lr-emerald);
+  color: #047857;
+}
+
+.lr-game .lvl-chip.done.active {
+  background: var(--lr-emerald);
+  color: #ffffff;
+}
+
+.lr-game .lvl-chip:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.lr-game .lvl-chip.done:disabled,
+.lr-game .lvl-chip.active:disabled {
+  opacity: 1;
+}
+
+/* ================= BỐI CẢNH & THANH HỘI ĐỒNG ================= */
+.lr-game .scenario-box {
+  background: #ffffff;
+  border: 1.5px solid var(--lr-border-soft);
+  border-left: 5px solid var(--lr-blue-dark);
+  border-radius: var(--lr-radius-lg);
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  box-shadow: var(--lr-shadow-sm);
+}
+
+.lr-game .scenario-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.lr-game .level-badge {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--lr-blue-bg);
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.lr-game .level-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--lr-ink-main);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.lr-game .context-text {
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--lr-ink-main);
+  line-height: 1.55;
+  margin: 0 0 6px;
+}
+
+.lr-game .context-text .kw {
+  background: #dbeafe;
+  color: var(--lr-blue-dark);
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.lr-game .level-goal {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--lr-ink-light);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.lr-game .council-bar {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  min-height: 64px;
+  background: #ffffff;
+  border: 1.5px solid var(--lr-border-soft);
+  border-radius: var(--lr-radius-md);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--lr-shadow-sm);
+}
+
+.lr-game .council-bar.visible {
+  display: flex;
+}
+
+.lr-game.is-playing .council-bar:not(.visible) {
+  display: flex;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lr-game .council-bar.mood-praise {
+  background: var(--lr-emerald-bg);
+  border-color: var(--lr-emerald);
+}
+
+.lr-game .council-bar.mood-roast {
+  background: var(--lr-red-bg);
+  border-color: var(--lr-red);
+  animation: lr-shake 0.4s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+.lr-game .council-bar.mood-warn {
+  background: var(--lr-amber-bg);
+  border-color: var(--lr-amber);
+}
+
+.lr-game .council-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 1.5px solid var(--lr-border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.lr-game .council-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.lr-game .council-speaker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lr-ink-muted);
+}
+
+.lr-game .council-bar.mood-roast .council-speaker {
+  color: #b91c1c;
+}
+
+.lr-game .council-bar.mood-praise .council-speaker {
+  color: #047857;
+}
+
+.lr-game .council-bar.mood-warn .council-speaker {
+  color: #92400e;
+}
+
+.lr-game .council-msg {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--lr-ink-main);
+  margin: 2px 0 0;
+  line-height: 1.45;
+}
+
+.lr-game .coach-banner {
+  background: linear-gradient(135deg, #fef9c3, #dcfce7);
+  border: 2px solid #10b981;
+  border-left: 6px solid var(--lr-amber);
+  border-radius: var(--lr-radius-md);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--lr-shadow-sm);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--lr-ink-main);
+  line-height: 1.45;
+}
+
+.lr-game .tutorial-highlight {
+  border: 3px solid #f59e0b !important;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35), 0 0 18px rgba(245, 158, 11, 0.45) !important;
+  animation: lr-pulse-guide 0.9s infinite alternate !important;
+}
+
+/* ================= SƠ ĐỒ KHUNG KHÁI NIỆM ================= */
+.lr-game .diagram-stage {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid var(--lr-border-soft);
+  border-radius: var(--lr-radius-lg);
+  padding: 14px 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--lr-shadow-sm);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.lr-game .diagram-stage.glow-gold {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+}
+
+.lr-game .diagram-stage.glow-fire {
+  border-color: #ea580c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.28);
+}
+
+.lr-game .diagram-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
+  width: max-content;
+  margin: 0 auto;
+  padding: 6px 4px;
+}
+
+.lr-game .diagram-nodes {
+  width: 100%;
+}
+
+.lr-game #diagram-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 3;
+}
+
+.lr-game .cf-grid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 82px;
+  width: 100%;
+}
+
+.lr-game .cf-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+/* Bố cục có biến điều tiết (máy tính): đặt dưới mũi tên mục tiêu */
+.lr-game .cf-grid.cf-grid-mod-iv {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 82px;
+  row-gap: 50px;
+  align-items: center;
+  justify-items: center;
+}
+
+.lr-game .cf-grid.cf-grid-mod-iv .cf-col-iv {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.lr-game .cf-grid.cf-grid-mod-iv .cf-col-dv {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.lr-game .cf-grid.cf-grid-mod-iv .cf-col-mod {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  justify-self: center;
+}
+
+.lr-game .cf-grid.cf-grid-mod-med {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 82px;
+  row-gap: 50px;
+  align-items: center;
+  justify-items: center;
+}
+
+.lr-game .cf-grid.cf-grid-mod-med .cf-col-iv {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.lr-game .cf-grid.cf-grid-mod-med .cf-col-med {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.lr-game .cf-grid.cf-grid-mod-med .cf-col-dv {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.lr-game .cf-grid.cf-grid-mod-med .cf-col-mod {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  justify-self: center;
+}
+
+/* Bố cục Màn 10 (máy tính): IV 5 nằm ngay dưới ô Kết quả (cột 3) */
+.lr-game .cf-direct-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.lr-game .cf-grid.cf-grid-direct {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 82px;
+  row-gap: 44px;
+  align-items: center;
+  justify-items: center;
+}
+
+.lr-game .cf-grid.cf-grid-direct .cf-col-iv {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.lr-game .cf-grid.cf-grid-direct .cf-col-med {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.lr-game .cf-grid.cf-grid-direct .cf-col-dv {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.lr-game .cf-grid.cf-grid-direct .cf-direct-col {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.lr-game .slot {
+  width: 196px;
+  min-height: 66px;
+  border-radius: 10px;
+  border: 2px dashed #94a3b8;
+  background: #f8fafc;
+  padding: 6px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  color: var(--lr-ink-main);
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.lr-game .slot.compact {
+  width: 200px;
+  min-height: 50px;
+  padding: 5px 8px;
+}
+
+.lr-game .slot.role-iv,
+.lr-game .slot.role-direct {
+  background: var(--lr-blue-bg);
+  border-color: #93c5fd;
+}
+
+.lr-game .slot.role-med {
+  background: var(--lr-purple-bg);
+  border-color: #c4b5fd;
+}
+
+.lr-game .slot.role-mod {
+  background: var(--lr-amber-bg);
+  border-color: #fcd34d;
+}
+
+.lr-game .slot.role-dv {
+  background: var(--lr-emerald-bg);
+  border-color: #6ee7b7;
+}
+
+.lr-game .slot:not(.filled):not(.locked):hover,
+.lr-game .slot.drag-over {
+  transform: scale(1.03);
+  border-style: solid;
+  border-width: 3px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+  background: #dbeafe;
+}
+
+.lr-game .slot.filled,
+.lr-game .slot.locked {
+  border-style: solid;
+  background: #ffffff;
+  cursor: default;
+  box-shadow: var(--lr-shadow-sm);
+}
+
+.lr-game .slot.filled.role-iv,
+.lr-game .slot.locked.role-iv,
+.lr-game .slot.filled.role-direct {
+  border-color: var(--lr-blue);
+}
+
+.lr-game .slot.filled.role-med {
+  border-color: var(--lr-purple);
+}
+
+.lr-game .slot.filled.role-mod {
+  border-color: var(--lr-amber);
+}
+
+.lr-game .slot.filled.role-dv {
+  border-color: var(--lr-emerald);
+}
+
+.lr-game .slot.slot-flash-err {
+  animation: lr-shake 0.36s ease;
+  border-color: var(--lr-red) !important;
+  background: var(--lr-red-bg) !important;
+}
+
+.lr-game .slot-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+
+.lr-game .role-iv .slot-label,
+.lr-game .role-direct .slot-label {
+  background: #dbeafe;
+  color: var(--lr-blue-dark);
+}
+
+.lr-game .role-med .slot-label {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.lr-game .role-mod .slot-label {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.lr-game .role-dv .slot-label {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.lr-game .slot-placeholder {
+  font-size: 0.78rem;
+  color: var(--lr-ink-muted);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.lr-game .slot-content {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--lr-ink-main);
+  line-height: 1.28;
+  word-break: break-word;
+}
+
+/* ================= BẢNG THẺ, THÙNG RÁC & VẬT PHẨM ================= */
+.lr-game .deck-panel {
+  background: #ffffff;
+  border: 2px solid var(--lr-border-soft);
+  border-radius: var(--lr-radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--lr-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lr-game .deck-active-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lr-game .ready-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  background: #f0f7ff;
+  border: 2px dashed #60a5fa;
+  border-radius: 14px;
+  padding: 16px 14px;
+}
+
+.lr-game .ready-box-text {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.lr-game .btn-ready {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  min-height: 50px;
+  padding: 12px 22px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 #1e3a8a, 0 10px 22px rgba(37, 99, 235, 0.3);
+  animation: lr-cta-pulse 2s ease-in-out infinite;
+}
+
+.lr-game .btn-ready:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1e3a8a, 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.lr-game .deck-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lr-game .deck-counter {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  background: var(--lr-blue-bg);
+  border: 1.5px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.lr-game .speed-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 240px;
+  min-width: 130px;
+}
+
+.lr-game .speed-track {
+  flex: 1;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lr-game .speed-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #10b981, #2563eb);
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}
+
+.lr-game .speed-fill.low {
+  background: linear-gradient(90deg, #ef4444, #f59e0b);
+}
+
+.lr-game .speed-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--lr-emerald);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lr-game .deck-main-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.lr-game .active-card-box {
+  background: #ffffff;
+  border: 2.5px solid var(--lr-blue);
+  border-radius: var(--lr-radius-md);
+  padding: 12px 14px;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.lr-game .active-card-box:active {
+  cursor: grabbing;
+}
+
+.lr-game .active-card-box.selected-card {
+  border-color: var(--lr-amber);
+  background: var(--lr-amber-bg);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
+}
+
+.lr-game .active-card-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--lr-ink-main);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.lr-game .drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.04);
+  background: #ffffff;
+  border: 3px solid var(--lr-blue);
+  border-radius: 12px;
+  padding: 10px 14px;
+  max-width: 260px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--lr-ink-main);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lr-game .trash-btn {
+  background: var(--lr-red-bg);
+  border: 2px dashed #f87171;
+  border-radius: var(--lr-radius-md);
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 800;
+  min-height: 54px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lr-game .trash-btn:hover,
+.lr-game .trash-btn.drag-over {
+  background: #fee2e2;
+  border-style: solid;
+  border-width: 3px;
+  border-color: var(--lr-red);
+  transform: scale(1.02);
+}
+
+.lr-game .powerups-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px dashed var(--lr-border-soft);
+}
+
+.lr-game .powerup-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lr-game .pw-btn {
+  background: #f8fafc;
+  border: 1.5px solid var(--lr-border-soft);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--lr-ink-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lr-game .pw-btn:hover:not(:disabled) {
+  background: var(--lr-blue-bg);
+  border-color: var(--lr-blue);
+  color: var(--lr-blue-dark);
+}
+
+.lr-game .pw-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.lr-game .pw-count {
+  background: var(--lr-blue);
+  color: #ffffff;
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.lr-game .tap-hint {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lr-ink-light);
+}
+
+/* ================= HỘP THOẠI HOÀN THÀNH MÀN ================= */
+.lr-game .modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 2000;
+}
+
+.lr-game .modal-overlay.open {
+  display: flex;
+}
+
+.lr-game .modal-card {
+  background: #ffffff;
+  border: 2px solid var(--lr-emerald);
+  border-radius: var(--lr-radius-xl);
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 20px 18px;
+  box-shadow: var(--lr-shadow-lg);
+  animation: lr-pop-in 0.22s ease;
+}
+
+.lr-game .win-heading {
+  color: #065f46;
+  margin-bottom: 4px;
+}
+
+.lr-game .win-subbonus {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #047857;
+  margin-bottom: 10px;
+}
+
+.lr-game .verified-stamp {
+  background: var(--lr-emerald-bg);
+  border: 2px solid #10b981;
+  border-radius: var(--lr-radius-md);
+  padding: 11px 12px;
+  margin: 10px 0 12px;
+}
+
+.lr-game .verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--lr-emerald);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.lr-game .verified-source {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #065f46;
+  margin: 0 0 4px;
+}
+
+.lr-game .verified-desc {
+  font-size: 0.88rem;
+  color: #064e3b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.lr-game .hypo-list-box {
+  background: var(--lr-blue-bg);
+  border: 1.5px solid #93c5fd;
+  border-radius: var(--lr-radius-md);
+  padding: 11px;
+  margin-bottom: 12px;
+}
+
+.lr-game .hypo-list-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.lr-game .hypo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lr-game .hypo-item {
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  color: var(--lr-ink-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lr-game .hypo-tag {
+  flex-shrink: 0;
+  background: #1e3a8a;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-top: 2px;
+}
+
+.lr-game .tutorial-rules-box {
+  background: #f8fafc;
+  border: 2px solid var(--lr-border-soft);
+  border-radius: var(--lr-radius-md);
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--lr-ink-main);
+}
+
+.lr-game .tutorial-rules-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 9px;
+}
+
+.lr-game .reward-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lr-game .reward-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--lr-ink-main);
+}
+
+.lr-game .reward-item.rw-speed { background: var(--lr-blue-bg); border-color: #bfdbfe; }
+.lr-game .reward-item.rw-combo { background: #fff7ed; border-color: #fed7aa; }
+.lr-game .reward-item.rw-perfect { background: var(--lr-emerald-bg); border-color: #a7f3d0; }
+.lr-game .reward-item.rw-chest { background: var(--lr-amber-bg); border-color: #fde68a; }
+.lr-game .reward-item.rw-penalty { background: var(--lr-red-bg); border-color: #fecaca; }
+
+.lr-game .reward-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.lr-game .rw-speed .reward-dot { background: var(--lr-blue); }
+.lr-game .rw-combo .reward-dot { background: #ea580c; }
+.lr-game .rw-perfect .reward-dot { background: var(--lr-emerald); }
+.lr-game .rw-chest .reward-dot { background: var(--lr-amber); }
+.lr-game .rw-penalty .reward-dot { background: var(--lr-red); }
+
+.lr-game .chest-box {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border: 2px solid #f59e0b;
+  border-radius: var(--lr-radius-md);
+  padding: 12px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.lr-game .chest-heading {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #92400e;
+}
+
+.lr-game .chest-btn {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 800;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 0 #b45309;
+  margin-top: 8px;
+  animation: lr-pulse-fire 1s infinite alternate;
+}
+
+.lr-game .chest-result {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #92400e;
+  margin-top: 8px;
+}
+
+.lr-game .modal-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= MÀN HÌNH TỔNG KẾT ================= */
+.lr-game .end-hero {
+  text-align: center;
+  background: var(--lr-amber-bg);
+  border: 2px solid #fde047;
+  border-radius: var(--lr-radius-lg);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.lr-game .end-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--lr-ink-light);
+  text-transform: uppercase;
+}
+
+.lr-game .end-rank-title {
+  margin: 4px 0;
+}
+
+.lr-game .end-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.lr-game .stat-tile {
+  background: #ffffff;
+  border: 1.5px solid var(--lr-border-soft);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+}
+
+.lr-game .stat-tile strong {
+  display: block;
+  font-size: 1.08rem;
+  color: var(--lr-blue-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.lr-game .stat-tile span {
+  font-size: 0.76rem;
+  color: var(--lr-ink-muted);
+  font-weight: 600;
+}
+
+.lr-game .integrity-stamp {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.lr-game .integrity-ok {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1.5px solid #10b981;
+}
+
+.lr-game .integrity-warn {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1.5px solid #ef4444;
+}
+
+.lr-game .end-section-label {
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: var(--lr-ink-main);
+}
+
+.lr-game .badges-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.lr-game .badge-chip {
+  background: var(--lr-blue-bg);
+  border: 1.5px solid #93c5fd;
+  color: #1e40af;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.lr-game .models-summary-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.lr-game .model-chip {
+  background: #f8fafc;
+  border: 1px solid var(--lr-border-soft);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.lr-game .model-chip strong {
+  color: #1e3a8a;
+  display: block;
+}
+
+.lr-game .models-empty {
+  grid-column: 1 / -1;
+  font-size: 0.84rem;
+  color: var(--lr-ink-light);
+  padding: 6px 0;
+}
+
+.lr-game .debrief-quote {
+  background: var(--lr-blue-bg);
+  border-left: 4px solid var(--lr-blue);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #1e3a8a;
+  margin-bottom: 14px;
+}
+
+/* ================= ĐIỂM NỔI & PHÁO GIẤY ================= */
+.lr-game .float-score {
+  position: fixed;
+  font-size: 1.08rem;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 9998;
+  animation: lr-float-up 0.9s ease-out forwards;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.95);
+}
+
+.lr-game .float-pos {
+  color: var(--lr-emerald);
+}
+
+.lr-game .float-neg {
+  color: var(--lr-red);
+}
+
+.lr-game .confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes lr-float-up {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(1.15); }
+}
+
+@keyframes lr-shake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+  40%, 60% { transform: translate3d(6px, 0, 0); }
+}
+
+@keyframes lr-pop-in {
+  from { opacity: 0; transform: scale(0.95) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes lr-pulse-fire {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+@keyframes lr-pulse-guide {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
+
+@keyframes lr-cta-pulse {
+  0%, 100% {
+    box-shadow: 0 5px 0 #1e3a8a, 0 10px 22px rgba(37, 99, 235, 0.35), 0 0 0 0 rgba(37, 99, 235, 0.35);
+  }
+  50% {
+    box-shadow: 0 5px 0 #1e3a8a, 0 12px 26px rgba(37, 99, 235, 0.45), 0 0 0 6px rgba(37, 99, 235, 0.14);
+  }
+}
+
+/* ================= MÁY TÍNH (TỪ 700px) ================= */
+@media (min-width: 700px) {
+  .lr-game.is-playing .scenario-box {
+    padding: 9px 14px;
+    margin-bottom: 8px;
+  }
+
+  .lr-game.is-playing .scenario-header {
+    margin-bottom: 4px;
+  }
+
+  .lr-game.is-playing .context-text {
+    margin-bottom: 0;
+  }
+
+  .lr-game.is-playing .level-goal {
+    display: none;
+  }
+
+  .lr-game.is-playing .deck-panel {
+    position: sticky;
+    bottom: 8px;
+    z-index: 30;
+    padding: 9px 12px;
+    gap: 6px;
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.14);
+  }
+
+  .lr-game.is-playing .deck-active-area {
+    gap: 6px;
+  }
+
+  .lr-game.is-playing .active-card-box,
+  .lr-game.is-playing .trash-btn {
+    min-height: 46px;
+    padding: 8px 12px;
+  }
+
+  .lr-game.is-playing .powerups-row {
+    padding-top: 5px;
+  }
+
+  .lr-game.is-playing .pw-btn {
+    min-height: 38px;
+    padding: 5px 12px;
+  }
+
+  /* Giảm khoảng trống sơ đồ máy tính ở màn có 4 IV trở lên */
+  .lr-game .diagram-stage.stage-compact {
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+
+  .lr-game .diagram-stage.stage-compact .diagram-inner {
+    padding: 2px 4px;
+  }
+
+  .lr-game .cf-grid.has-iv-4plus .cf-col-iv {
+    gap: 5px;
+  }
+
+  .lr-game .cf-grid.has-iv-4plus .slot.compact {
+    min-height: 40px;
+    padding: 3px 8px;
+  }
+
+  .lr-game .cf-grid.has-iv-4plus .slot.compact .slot-label {
+    font-size: 0.64rem;
+    padding: 1px 6px;
+    margin-bottom: 2px;
+  }
+
+  .lr-game .cf-grid.has-iv-4plus .slot.compact .slot-content {
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+
+  .lr-game .cf-grid.has-iv-4plus .slot.compact .slot-placeholder {
+    font-size: 0.74rem;
+  }
+
+  .lr-game .cf-grid.has-iv-4plus .slot:not(.compact) {
+    min-height: 54px;
+    padding: 5px 8px;
+  }
+}
+
+/* ================= ĐIỆN THOẠI (DƯỚI 700px) ================= */
+@media (max-width: 699.98px) {
+  .lr-page {
+    padding-top: 16px;
+  }
+
+  .lr-page .lr-title {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .lr-page .lr-intro {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .lr-game {
+    border-radius: 16px;
+  }
+
+  .lr-game .screen-center {
+    padding: 12px 10px;
+  }
+
+  .lr-game .panel-card {
+    padding: 16px 14px;
+  }
+
+  .lr-game .app-shell {
+    padding: 8px 8px 12px;
+  }
+
+  /* Thanh trên tối đa 2 hàng ở 375px, nút âm thanh cùng hàng */
+  .lr-game .hud {
+    padding: 6px 8px;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .lr-game .hud-stats {
+    gap: 4px;
+  }
+
+  .lr-game .hud-pill {
+    padding: 3px 7px;
+    font-size: 0.76rem;
+    gap: 3px;
+  }
+
+  .lr-game .lvl-chip {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 7px;
+    font-size: 0.78rem;
+  }
+
+  /* Tiêu đề màn riêng một dòng, nhãn độ khó xuống dòng dưới */
+  .lr-game .scenario-box {
+    padding: 10px 11px;
+    margin-bottom: 8px;
+  }
+
+  .lr-game .scenario-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .lr-game .level-title {
+    font-size: 1.06rem;
+    width: 100%;
+  }
+
+  .lr-game .level-badge {
+    white-space: normal;
+    max-width: 100%;
+    margin-top: 0;
+    line-height: 1.3;
+  }
+
+  .lr-game .context-text {
+    font-size: 0.96rem;
+    line-height: 1.45;
+  }
+
+  .lr-game .level-goal {
+    font-size: 0.84rem;
+  }
+
+  /* Thu gọn đề bài khi đã bấm Sẵn sàng */
+  .lr-game.is-playing .scenario-box {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+  }
+
+  .lr-game.is-playing .scenario-header {
+    margin-bottom: 4px;
+  }
+
+  .lr-game.is-playing .level-badge,
+  .lr-game.is-playing .level-goal {
+    display: none;
+  }
+
+  .lr-game.is-playing .level-title {
+    font-size: 0.98rem;
+  }
+
+  .lr-game.is-playing .context-text {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+  }
+
+  .lr-game .council-bar {
+    min-height: 78px;
+    padding: 7px 9px;
+    margin-bottom: 8px;
+  }
+
+  .lr-game .council-msg {
+    font-size: 0.86rem;
+  }
+
+  .lr-game .coach-banner {
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+  }
+
+  /* Sơ đồ xếp DỌC, không cuộn ngang ở 320px */
+  .lr-game .diagram-stage {
+    padding: 10px 6px;
+    overflow-x: hidden;
+    margin-bottom: 8px;
+  }
+
+  .lr-game .diagram-inner {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 0;
+  }
+
+  .lr-game .cf-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 54px;
+    width: 100%;
+  }
+
+  .lr-game .cf-col {
+    width: 100%;
+    gap: 8px;
+  }
+
+  /* Các ô IV từ 2 trở lên xếp 2 cột */
+  .lr-game .cf-col.cf-iv-multi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .lr-game .cf-col.cf-iv-3plus {
+    padding: 0 20px;
+  }
+
+  .lr-game .cf-col.cf-iv-5plus {
+    padding: 0 24px;
+  }
+
+  .lr-game .cf-col.cf-iv-multi .slot {
+    width: 100%;
+    min-height: 52px;
+    padding: 5px 6px;
+  }
+
+  .lr-game .cf-col.cf-iv-odd .slot:last-child {
+    grid-column: 1 / -1;
+    width: 60%;
+    justify-self: center;
+  }
+
+  .lr-game .cf-grid.has-iv-3plus {
+    gap: 68px;
+  }
+
+  .lr-game .cf-grid.has-iv-5plus {
+    gap: 72px;
+  }
+
+  /* Bố cục có biến điều tiết trên điện thoại: luồng dọc tự nhiên, ô điều tiết nằm bên phải giữa hai ô mục tiêu */
+  .lr-game .cf-grid.cf-grid-mod-iv,
+  .lr-game .cf-grid.cf-grid-mod-med {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+  }
+
+  .lr-game .cf-grid.cf-grid-mod-iv .cf-col-iv,
+  .lr-game .cf-grid.cf-grid-mod-iv .cf-col-dv,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-med,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-dv {
+    align-items: flex-start;
+  }
+
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-iv:not(.cf-iv-multi) {
+    align-items: flex-start;
+  }
+
+  .lr-game .cf-grid.cf-grid-mod-iv .cf-col-iv .slot,
+  .lr-game .cf-grid.cf-grid-mod-iv .cf-col-dv .slot,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-iv:not(.cf-iv-multi) .slot,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-med .slot,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-dv .slot {
+    width: 51%;
+    min-width: 112px;
+  }
+
+  .lr-game .cf-grid.cf-grid-mod-iv .cf-col-iv {
+    margin-bottom: 30px;
+  }
+
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-iv {
+    margin-bottom: 52px;
+  }
+
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-med {
+    margin-bottom: 30px;
+  }
+
+  .lr-game .cf-grid.cf-grid-mod-iv .cf-col-mod,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-mod {
+    align-items: flex-end;
+    margin-bottom: 30px;
+  }
+
+  .lr-game .cf-grid.cf-grid-mod-iv .cf-col-mod .slot,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-mod .slot {
+    width: 45%;
+    min-width: 100px;
+    max-width: 185px;
+  }
+
+  /* Màn 10 trên điện thoại: 4 IV (2x2) ở trên, Trung gian (trái) và IV 5 (phải) ở giữa, Kết quả ở dưới */
+  .lr-game .cf-direct-stage {
+    gap: 0;
+  }
+
+  .lr-game .cf-grid.cf-grid-direct {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    row-gap: 56px;
+    column-gap: 10px;
+    align-items: start;
+    justify-items: stretch;
+    width: 100%;
+  }
+
+  .lr-game .cf-grid.cf-grid-direct .cf-col-iv {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 56px;
+  }
+
+  .lr-game .cf-grid.cf-grid-direct .cf-col-med {
+    grid-column: 1;
+    grid-row: 2;
+    align-items: stretch;
+  }
+
+  .lr-game .cf-grid.cf-grid-direct .cf-col-dv {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-items: center;
+  }
+
+  .lr-game .cf-grid.cf-grid-direct .cf-col-med .slot {
+    width: 100%;
+  }
+
+  .lr-game .cf-grid.cf-grid-direct .cf-col-dv .slot {
+    width: min(210px, 76%);
+  }
+
+  .lr-game .cf-grid.cf-grid-direct .cf-direct-col {
+    grid-column: 2;
+    grid-row: 2;
+    align-items: stretch;
+  }
+
+  .lr-game .cf-grid.cf-grid-direct .cf-direct-col .slot {
+    width: 100%;
+  }
+
+  .lr-game .slot {
+    width: min(210px, 84%);
+    min-height: 54px;
+    padding: 5px 7px;
+  }
+
+  .lr-game .slot-label {
+    font-size: 0.62rem;
+    padding: 2px 5px;
+  }
+
+  .lr-game .slot-placeholder {
+    font-size: 0.72rem;
+  }
+
+  .lr-game .slot-content {
+    font-size: 0.78rem;
+    line-height: 1.24;
+  }
+
+  /* Bảng thẻ ghim cạnh dưới khung game, gọn <= 170px, nằm trên sơ đồ */
+  .lr-game .deck-panel {
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
+    padding: 8px 9px;
+    gap: 6px;
+    max-height: 170px;
+    border-radius: 14px;
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.14);
+  }
+
+  .lr-game .ready-box {
+    padding: 10px 10px;
+    gap: 2px;
+  }
+
+  .lr-game .ready-box-text {
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+
+  .lr-game .btn-ready {
+    min-height: 44px;
+    padding: 10px 14px;
+    margin-top: 6px;
+    font-size: 0.92rem;
+  }
+
+  .lr-game .deck-active-area {
+    gap: 6px;
+  }
+
+  .lr-game .deck-top-row {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .lr-game .deck-counter {
+    font-size: 0.76rem;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+
+  .lr-game .speed-wrap {
+    min-width: 90px;
+    gap: 5px;
+  }
+
+  .lr-game .speed-track {
+    height: 8px;
+  }
+
+  .lr-game .speed-label {
+    font-size: 0.76rem;
+  }
+
+  /* Thẻ và thùng rác nằm cạnh nhau khi ghim */
+  .lr-game .deck-main-grid {
+    grid-template-columns: 1.65fr 1fr;
+    gap: 7px;
+  }
+
+  .lr-game .active-card-box {
+    padding: 8px 10px;
+    min-height: 48px;
+  }
+
+  .lr-game .active-card-text {
+    font-size: 0.86rem;
+    line-height: 1.28;
+  }
+
+  .lr-game .trash-btn {
+    padding: 6px 6px;
+    min-height: 48px;
+    font-size: 0.74rem;
+    line-height: 1.25;
+  }
+
+  /* Hai nút vật phẩm gọn trên một hàng, ẩn dòng gợi ý thao tác */
+  .lr-game .powerups-row {
+    padding-top: 5px;
+    gap: 0;
+  }
+
+  .lr-game .powerup-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .lr-game .pw-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 8px;
+    font-size: 0.76rem;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .lr-game .tap-hint {
+    display: none;
+  }
+
+  .lr-game .models-summary-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= MÀN HÌNH RẤT HẸP (320px - 360px) ================= */
+@media (max-width: 360px) {
+  .lr-game .hud-pill {
+    padding: 2px 6px;
+    font-size: 0.72rem;
+  }
+
+  .lr-game .cf-col.cf-iv-3plus {
+    padding: 0 16px;
+  }
+
+  .lr-game .cf-col.cf-iv-5plus {
+    padding: 0 20px;
+  }
+
+  .lr-game .cf-grid.cf-grid-mod-iv .cf-col-iv .slot,
+  .lr-game .cf-grid.cf-grid-mod-iv .cf-col-dv .slot,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-iv:not(.cf-iv-multi) .slot,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-med .slot,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-dv .slot {
+    width: 50%;
+    min-width: 108px;
+  }
+
+  .lr-game .cf-grid.cf-grid-mod-iv .cf-col-mod .slot,
+  .lr-game .cf-grid.cf-grid-mod-med .cf-col-mod .slot {
+    width: 44%;
+    min-width: 96px;
+  }
+
+  .lr-game .pw-btn {
+    font-size: 0.72rem;
+    padding: 4px 5px;
+  }
+}
+
+/* ================= GIẢM CHUYỂN ĐỘNG ================= */
+@media (prefers-reduced-motion: reduce) {
+  .lr-game .panel-card,
+  .lr-game .modal-card,
+  .lr-game .hud-pill.combo-fire,
+  .lr-game .council-bar.mood-roast,
+  .lr-game .slot.slot-flash-err,
+  .lr-game .tutorial-highlight,
+  .lr-game .btn-ready,
+  .lr-game .chest-btn,
+  .lr-game .float-score,
+  .lr-game .active-card-box {
+    animation: none !important;
+  }
+
+  .lr-game button,
+  .lr-game .slot,
+  .lr-game .active-card-box,
+  .lr-game .speed-fill {
+    transition-duration: 0.01ms !important;
+  }
+}

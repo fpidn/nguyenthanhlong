@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="ban-viet" content="cong-cu/lap-rap-mo-hinh.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the Model — Nguyễn Thành Long</title>
+<meta name="description" content="This game is designed to help students on the Research Methods course understand how to build a conceptual framework by sorting independent, mediator, moderator, and dependent variables while discarding distractor cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/lap-rap-mo-hinh.css">
+<script src="../../js/en/lap-rap-mo-hinh.js" defer></script>
+<!-- CHIA-SE:BAT-DAU (tự sinh bằng _cong-cu/the-chia-se.py) -->
+<link rel="canonical" href="https://ga.edu.vn/en/tools/build-the-model.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nguyễn Thành Long">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://ga.edu.vn/en/tools/build-the-model.html">
+<meta property="og:title" content="Build the Model">
+<meta property="og:description" content="This game is designed to help students on the Research Methods course understand how to build a conceptual framework by sorting independent, mediator, moderator, and dependent variables while discarding distractor cards.">
+<meta property="og:image" content="https://ga.edu.vn/images/cong-cu/en/lap-rap-mo-hinh/tong-quan.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../images/bieu-tuong/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../images/bieu-tuong/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../images/bieu-tuong/apple-touch-icon.png">
+<!-- CHIA-SE:KET-THUC -->
+<link rel="alternate" hreflang="vi" href="https://ga.edu.vn/cong-cu/lap-rap-mo-hinh.html">
+<link rel="alternate" hreflang="en" href="https://ga.edu.vn/en/tools/build-the-model.html">
+<link rel="alternate" hreflang="x-default" href="https://ga.edu.vn/cong-cu/lap-rap-mo-hinh.html">
+</head>
+<body>
+<div class="container">
+
+<header class="site-header bleed">
+  <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="../micro-tools.html">Micro-Tools</a>
+    <a href="../just-for-fun.html" aria-current="page">Just for Fun</a>
+    <a href="../articles.html">Articles</a>
+    <a href="../papers.html">Papers</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="nav-contact">Contact</a>
+  </nav>
+  <a class="doi-ngon-ngu" href="../../cong-cu/lap-rap-mo-hinh.html" hreflang="vi" lang="vi" aria-label="Bản tiếng Việt">VI</a>
+</header>
+
+<main class="lr-page">
+  <a href="../just-for-fun.html" class="back-link">← Just for Fun</a>
+  <h1 class="lr-title">Build the Model</h1>
+  <p class="lr-intro">This game is designed to help students on the Research Methods course understand how to build a conceptual framework. How to play: in each level, read the research brief and place each card into the right independent variable, mediator, moderator, or dependent variable slot on the diagram while discarding distractor cards into the bin.</p>
+
+  <div class="lr-game" id="lr-game">
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Screen 1: Intro -->
+    <section id="screen-intro" class="screen screen-center active" aria-labelledby="intro-title">
+      <div class="panel-card">
+        <span class="intro-badge">CONCEPTUAL FRAMEWORK</span>
+        <h2 id="intro-title" class="panel-title">Build the Model</h2>
+        <div class="story-box">
+          <strong>Scenario:</strong> Your group is due to defend its research proposal in 15 minutes, and the slide deck has just glitched. Every variable name has fallen off the diagram. The cards flip <strong>one at a time</strong>. Drag each card into the right slot on the diagram, or drop distractor cards into the <strong>Distractor Bin</strong>.
+        </div>
+        <ul class="rules-list">
+          <li><span class="rule-num" aria-hidden="true">1</span> <span><strong>Read before the clock starts:</strong> At the start of each level, the timer pauses so you can read the brief and inspect the diagram. Before pressing <strong>Ready</strong>, you can switch to any other unplayed level.</span></li>
+          <li><span class="rule-num" aria-hidden="true">2</span> <span><strong>One attempt per level:</strong> Once you press Ready, that level counts as used for this run. Placing a card correctly within 15 seconds earns up to <strong>25 speed bonus points</strong>.</span></li>
+          <li><span class="rule-num" aria-hidden="true">3</span> <span><strong>Combos and 3 lives:</strong> Correct placements in a row raise your score multiplier to <strong>x1.2, x1.5, and x2.0</strong>. A wrong placement deducts 15 points and costs 1 life; once all 3 lives are gone, you still finish the diagram to see the right model, but the remaining cards score 0 points.</span></li>
+          <li><span class="rule-num" aria-hidden="true">4</span> <span><strong>Tools and milestone chests:</strong> You start with <strong>1 Noise Scanner</strong> and <strong>1 Supervisor Hint</strong>. Completing Levels 3, 6, and 8 with at least 1 life left unlocks a milestone reward chest.</span></li>
+          <li><span class="rule-num" aria-hidden="true">5</span> <span><strong>Leaving the game:</strong> Switching to another browser tab or app while playing pauses the clock, deducts <strong>20 points</strong>, resets your combo to 0, and records the count on your summary card.</span></li>
+        </ul>
+        <button type="button" id="btn-start-tutorial" class="btn-primary btn-full">Play the tutorial (recommended)</button>
+        <button type="button" id="btn-start-game" class="btn-secondary-link">Skip tutorial, go straight to Level 1</button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Gameplay -->
+    <section id="screen-game" class="screen" aria-label="Build the Model gameplay area">
+      <div class="app-shell">
+        <div class="hud">
+          <div class="hud-stats">
+            <div class="hud-pill" id="hud-level">Level 1/10</div>
+            <div class="hud-pill score-pill" id="hud-score">🏆 0 pts</div>
+            <div class="hud-pill combo-pill" id="hud-combo">🔥 x1.0</div>
+            <div class="hud-pill hearts-pill" id="hud-hearts" aria-label="3 of 3 lives left">❤️❤️❤️</div>
+            <div class="hud-pill" id="hud-timer">⏱️ Reading brief</div>
+          </div>
+          <button type="button" class="icon-btn" id="btn-sound" title="Mute sound" aria-label="Mute sound" aria-pressed="false">🔊</button>
+        </div>
+
+        <nav class="level-nav" id="level-nav" aria-label="Choose a level"></nav>
+
+        <section class="scenario-box" id="level-brief" aria-labelledby="level-title">
+          <div class="scenario-header">
+            <h2 class="level-title" id="level-title">Level 1</h2>
+            <span class="level-badge" id="level-diff">Very easy</span>
+          </div>
+          <p class="context-text" id="level-scenario"></p>
+          <div class="level-goal" id="level-goal"></div>
+        </section>
+
+        <section class="council-bar" id="council-bar" role="status" aria-live="polite" aria-atomic="true">
+          <div class="council-avatar" id="council-avatar" aria-hidden="true">🧐</div>
+          <div class="council-content">
+            <div class="council-speaker" id="council-speaker">REVIEW PANEL</div>
+            <p class="council-msg" id="council-msg"></p>
+          </div>
+        </section>
+
+        <section class="coach-banner" id="coach-banner" hidden></section>
+
+        <section class="diagram-stage" id="diagram-stage" aria-label="Conceptual framework diagram">
+          <div class="diagram-inner" id="diagram-inner">
+            <svg id="diagram-svg" aria-hidden="true"></svg>
+            <div id="diagram-nodes" class="diagram-nodes"></div>
+          </div>
+        </section>
+
+        <section class="deck-panel" id="deck-panel" aria-label="Current variable card">
+          <div class="ready-box" id="deck-ready-box">
+            <p class="ready-box-text">The timer and variable cards are paused while you read the brief.</p>
+            <button type="button" id="btn-ready" class="btn-ready">Ready to draw the first card</button>
+          </div>
+
+          <div id="deck-active-area" class="deck-active-area" hidden>
+            <div class="deck-top-row">
+              <span class="deck-counter" id="deck-counter">Card 1 / 4</span>
+              <div class="speed-wrap">
+                <div class="speed-track" aria-hidden="true"><div class="speed-fill" id="speed-fill"></div></div>
+                <span class="speed-label" id="speed-label">+25 pts</span>
+              </div>
+            </div>
+
+            <div class="deck-main-grid">
+              <div class="active-card-box active-card" id="active-card" tabindex="0" role="button" aria-describedby="active-card-text">
+                <div class="active-card-text" id="active-card-text" aria-live="polite" aria-atomic="true">Loading card...</div>
+              </div>
+
+              <button type="button" class="trash-btn" id="trash-zone">
+                <span>DISTRACTOR BIN</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="powerups-row">
+            <div class="powerup-group">
+              <button type="button" class="pw-btn" id="btn-pw-scan" disabled>
+                <span>Noise Scanner</span> <span class="pw-count" id="pw-scan-count">1</span>
+              </button>
+              <button type="button" class="pw-btn" id="btn-pw-hint" disabled>
+                <span>Supervisor Hint</span> <span class="pw-count" id="pw-hint-count">1</span>
+              </button>
+            </div>
+            <span class="tap-hint">Drag the card onto a slot, or tap the target slot directly</span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Screen 3: Summary -->
+    <section id="screen-end" class="screen screen-center" aria-labelledby="end-rank">
+      <div class="panel-card">
+        <div class="end-hero">
+          <div class="end-kicker">PROPOSAL DEFENCE SUMMARY</div>
+          <h2 class="panel-title end-rank-title" id="end-rank" tabindex="-1">Conceptual Framework Specialist</h2>
+          <div id="end-integrity" class="integrity-stamp integrity-ok">Times left the game: 0</div>
+
+          <div class="end-stats-grid">
+            <div class="stat-tile"><strong id="end-score">0 pts</strong><span>Total score</span></div>
+            <div class="stat-tile"><strong id="end-time">00:00</strong><span>Total time</span></div>
+            <div class="stat-tile"><strong id="end-acc">100%</strong><span>Accuracy</span></div>
+            <div class="stat-tile"><strong id="end-max-combo">0 cards</strong><span>Best streak</span></div>
+          </div>
+        </div>
+
+        <h3 class="end-section-label">Unlocked badges</h3>
+        <div class="badges-wrap" id="end-badges"></div>
+
+        <h3 class="end-section-label">Models you built</h3>
+        <div class="models-summary-list" id="end-models-list"></div>
+
+        <div class="debrief-quote">
+          <strong>Remember:</strong> A conceptual framework is more than boxes and arrows. It explains which factor affects which outcome and why, grounded in theory and empirical evidence.
+        </div>
+
+        <button type="button" id="btn-restart" class="btn-primary btn-full">Play again from the start</button>
+      </div>
+    </section>
+
+    <!-- Level complete modal -->
+    <div class="modal-overlay" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-heading" aria-describedby="win-subbonus">
+      <div class="modal-card">
+        <h2 class="panel-title win-heading" id="win-heading">LEVEL COMPLETE</h2>
+        <div id="win-subbonus" class="win-subbonus"></div>
+
+        <div class="verified-stamp" id="win-verified-stamp">
+          <div class="verified-badge">MODEL ADAPTED FROM</div>
+          <p class="verified-source" id="win-source"></p>
+          <p class="verified-desc" id="win-finding"></p>
+        </div>
+
+        <div class="hypo-list-box">
+          <div class="hypo-list-title">RESEARCH HYPOTHESES</div>
+          <ul class="hypo-list" id="win-hypotheses-list"></ul>
+        </div>
+
+        <div class="tutorial-rules-box" id="tutorial-rules-box" hidden>
+          <div class="tutorial-rules-title">HOW SCORING AND PENALTIES WORK</div>
+          <div class="reward-grid">
+            <div class="reward-item rw-speed">
+              <span class="reward-dot" aria-hidden="true"></span>
+              <div><strong>Speed bonus:</strong> Each card has a 15-second bar. The faster you place it correctly, the more you earn—up to <strong>25 bonus points per card</strong> <em>(if the bar runs out, you keep playing as normal, just without the speed bonus)</em>.</div>
+            </div>
+            <div class="reward-item rw-combo">
+              <span class="reward-dot" aria-hidden="true"></span>
+              <div><strong>Combo streak:</strong> Consecutive right answers raise your multiplier to <strong>x1.2</strong> (from the 3rd card), <strong>x1.5</strong> (from the 6th), and <strong>x2.0</strong> (from the 10th).</div>
+            </div>
+            <div class="reward-item rw-perfect">
+              <span class="reward-dot" aria-hidden="true"></span>
+              <div><strong>Perfect level bonus:</strong> Finishing a level without losing a life earns an extra <strong>50 points</strong>.</div>
+            </div>
+            <div class="reward-item rw-chest">
+              <span class="reward-dot" aria-hidden="true"></span>
+              <div><strong>Milestone chests:</strong> Finishing Levels 3, 6, and 8 <em>(with at least 1 life left)</em> opens a reward chest with bonus points or an extra tool.</div>
+            </div>
+            <div class="reward-item rw-penalty">
+              <span class="reward-dot" aria-hidden="true"></span>
+              <div><strong>Losing lives and leaving the game:</strong> A wrong placement deducts <strong>15 points</strong>, costs 1 life, and resets your combo to x1.0; once all 3 lives are gone, the remaining cards in that level score 0 points and deduct no further points. Leaving the game mid-level deducts <strong>20 points</strong> and pauses the timer.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chest-box" id="chest-box" hidden>
+          <div class="chest-heading">MILESTONE CHEST UNLOCKED</div>
+          <button type="button" class="chest-btn" id="btn-open-chest">Open reward chest</button>
+          <div class="chest-result" id="chest-result" hidden></div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-success" id="btn-next-level">Next level</button>
+          <button type="button" class="btn-secondary-link" id="btn-finish-early" hidden>Finish and view summary</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="lr-ghi-chu">The models in this game are simplified versions of published studies so students can practise building conceptual frameworks. When writing your own paper, read and cite the original studies directly. In the diagrams and hypotheses, (+) means same direction and (−) means opposite direction; neither means good or bad.</p>
+
+  <section class="tren-lop" aria-labelledby="tren-lop">
+    <h2 id="tren-lop" class="tren-lop-tieu-de">Using this game in class</h2>
+    <p class="tren-lop-dan">This section is for lecturers who want to use the game in a Research Methods class.</p>
+    <dl class="tren-lop-thong-tin">
+      <div class="tren-lop-muc">
+        <dt class="tren-lop-nhan">Learning goal</dt>
+        <dd class="tren-lop-noi-dung">After playing and discussing the game, students should be able to distinguish the roles of independent variables, mediators, moderators, and dependent variables in a conceptual framework. They should also be able to spot distractor cards that are at the wrong level of analysis or out of time order and leave them out of the model.</dd>
+      </div>
+      <div class="tren-lop-muc">
+        <dt class="tren-lop-nhan">Time</dt>
+        <dd class="tren-lop-noi-dung">Lecturers can have the class play all 10 levels or pick a few levels that fit the session, then set aside time for class discussion.</dd>
+      </div>
+      <div class="tren-lop-muc">
+        <dt class="tren-lop-nhan">When to use it</dt>
+        <dd class="tren-lop-noi-dung">Lecturers can use this game during the session on building a conceptual framework and formulating hypotheses, before students draw the research model for their own group project.</dd>
+      </div>
+    </dl>
+    <h3 class="tren-lop-phu">Discussion questions after the game</h3>
+    <ol class="tren-lop-cau-hoi">
+      <li>Why is morning exhaustion a mediator in Level 2, whereas support from friends and family is a moderator in Level 3?</li>
+      <li>When you saw courier delivery speed in Level 1 or courier attitude in Level 10, what clues told you they were distractor cards?</li>
+      <li>In your own group’s research topic, which factor is the cause, which is the outcome, and does your model need a mediator or a moderator?</li>
+    </ol>
+  </section>
+
+  <section class="qr-game" aria-labelledby="qr-game">
+    <img class="qr-game-hinh" src="../../images/cong-cu/en/lap-rap-mo-hinh/qr.png" width="600" height="600" loading="lazy" alt="QR code to open the Build the Model game">
+    <div class="qr-game-noi-dung">
+      <h2 id="qr-game" class="qr-game-tieu-de">QR code</h2>
+      <p class="qr-game-mo-ta">You can scan it with your phone to open the game directly, or show the large image on screen.</p>
+      <div class="qr-game-nut">
+        <a href="../../images/cong-cu/en/lap-rap-mo-hinh/qr-lon.png" class="btn btn-dark" target="_blank" rel="noopener">Open full-size image</a>
+        <a href="../../images/cong-cu/en/lap-rap-mo-hinh/qr-lon.png" class="btn btn-light" download="qr-code-build-the-model.png">Download image</a>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ban-quyen" aria-labelledby="ban-quyen">
+    <h2 class="ban-quyen-tieu-de" id="ban-quyen">Copyright</h2>
+    <p>© 2026 Nguyễn Thành Long (ga.edu.vn). All rights reserved.</p>
+    <p>You are welcome to play and share the link. Lecturers and teachers may use this game free of charge in class by opening this page, without asking for permission. Without the author’s permission, please do not copy the code, text, or images to republish, rebrand as your own, sell, or use commercially. For reuse or collaboration, please get in touch via the <a href="../contact.html">Contact</a> page.</p>
+  </aside>
+</main>
+
+<footer class="site-footer bleed spaced">
+  <div class="footer-cta">
+    <div>
+      <h2>Contact</h2>
+      <p>Send me a few lines about what you and your organisation need, and I will get back to you as soon as I can.</p>
+    </div>
+    <div class="actions">
+      <a href="../contact.html" class="btn btn-light">Send a message</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nguyễn Thành Long · Da Nang</span>
+    <div class="links"><a href="mailto:longntswin@gmail.com">longntswin@gmail.com</a><a href="https://www.linkedin.com/in/longntswin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/longntswin" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/0905112095" target="_blank" rel="noopener">Zalo</a></div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
