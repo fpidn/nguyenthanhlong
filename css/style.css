@@ -4056,3 +4056,136 @@ main[class] .gv-wrap section.qr-game .qr-game-nut .btn {
     transform: none;
   }
 }
+
+/* ---------- Mục Sản phẩm mẫu trên trang Micro-Tools ---------- */
+.san-pham-mau-khung {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+  min-width: 0;
+}
+
+.san-pham-mau-noi-dung {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.san-pham-mau-noi-dung h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.san-pham-mau-mo-ta {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.san-pham-mau-diem {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.san-pham-mau-diem li::marker {
+  color: var(--accent);
+}
+
+.san-pham-mau-noi-dung .actions {
+  margin-top: 4px;
+  gap: 10px;
+}
+
+.san-pham-mau-hinh {
+  min-width: 0;
+}
+
+/* Giữ đủ tỉ lệ 3:2 cho ảnh bảng tổng quan SRMH, không bị cắt theo quy tắc 16:10 của .tool-figure */
+.san-pham-mau-hinh img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+/* Từ 861px trở lên: xếp hai cột gần bằng nhau, chữ bên trái và ảnh bên phải, căn giữa theo chiều dọc */
+@media (min-width: 861px) {
+  .san-pham-mau-khung {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+}
+
+/* Màn hình nhỏ hơn 861px: xếp một cột, đưa ảnh lên ngay dưới tiêu đề mục */
+@media (max-width: 860px) {
+  .san-pham-mau-hinh {
+    order: -1;
+  }
+}
+
+/* Điện thoại: các nút hành động rộng hết hàng như các nút khác trên trang */
+@media (max-width: 640px) {
+  .san-pham-mau-khung {
+    gap: 16px;
+  }
+  .san-pham-mau-noi-dung h3 {
+    font-size: 18.5px;
+  }
+  .san-pham-mau-noi-dung .actions {
+    flex-direction: column;
+  }
+  .san-pham-mau-noi-dung .actions .btn {
+    width: 100%;
+  }
+}
+
+/* Lưới 4 ảnh chi tiết sản phẩm mẫu SRMH trên trang Micro-Tools */
+.san-pham-mau-anh {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 22px;
+  min-width: 0;
+}
+
+.san-pham-mau-anh .tool-figure {
+  min-width: 0;
+}
+
+.san-pham-mau-anh .tool-figure a {
+  background: var(--surface);
+}
+
+/* Giữ đủ tỉ lệ 3:2 cho 4 ảnh SRMH, ghi đè tỉ lệ 16:10 của .tool-figure img */
+.san-pham-mau-anh .tool-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: var(--surface);
+}
+
+/* Từ 641px trở lên: xếp 4 ảnh thành 2 cột bằng nhau */
+@media (min-width: 641px) {
+  .san-pham-mau-anh {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
