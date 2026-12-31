@@ -51,8 +51,9 @@
 
 <main class="sb-page">
   <a href="../vui-la-chinh.html" class="back-link">← Học tập tương tác</a>
+  <p class="hoc-lieu">Bài thực hành miễn phí, dùng kèm môn Phương pháp nghiên cứu khoa học.</p>
   <h1 class="sb-title">Bí ẩn dòng sông bạc</h1>
-  <p class="sb-intro">Bài học tương tác dành cho sinh viên môn Phương pháp nghiên cứu khoa học, giúp bạn hiểu cách dùng bằng chứng để rút ra kết luận. Cách làm: Bạn xem manh mối ở mỗi màn, lưu vào Sổ Tay và chọn câu trả lời phù hợp với bằng chứng.</p>
+  <p class="sb-intro">Bài học tương tác được thiết kế để giúp sinh viên môn Phương pháp nghiên cứu khoa học hiểu cách dùng bằng chứng để rút ra kết luận. Cách làm: Bạn xem dữ liệu ở mỗi bước, lưu vào Sổ Tay và chọn câu trả lời phù hợp với bằng chứng.</p>
 
   <div class="sb-game" id="sb-game">
     <canvas id="game-canvas" aria-label="Bản đồ bài học Bí ẩn dòng sông bạc"></canvas>
@@ -63,23 +64,102 @@
         <div class="sb-panel-body sb-scroll">
           <div class="sb-badge">
             <span aria-hidden="true">🧭</span>
-            <span>Điều tra khoa học · 5 màn</span>
+            <span>Khảo sát thực địa · 5 bước</span>
           </div>
           <h2 id="sb-title-heading" class="sb-panel-title">Bí ẩn dòng sông bạc</h2>
 
           <div class="sb-story">
-            <p>Một tháng nay, nước sông từ <strong>Rừng Lam</strong> chảy về làng có màu bạc đục và cá chết nhiều. Dân làng cho rằng <strong>Rêu Phát Sáng</strong> gây độc và định đốt rêu.</p>
-            <p><strong>Tiến sĩ Minh</strong>, thầy của bạn, đã vào rừng tìm nguyên nhân và mất liên lạc 5 ngày nay. Bạn mang theo <strong>100 Lương thực</strong> để tìm thầy và tìm ra nguyên nhân bằng bằng chứng thực địa.</p>
+            <p>Bạn là thành viên của nhóm sinh viên vào <strong>Rừng Lam</strong> khảo sát vì sao nước sông chảy về làng đổi sang màu bạc đục và vì sao cá chết nhiều trong một tháng qua. Dân làng cho rằng <strong>Rêu Phát Sáng</strong> gây độc và định đốt rêu.</p>
+            <p><strong>Tiến sĩ Minh</strong>, giảng viên hướng dẫn của nhóm, đã lên thượng nguồn trước để đặt trạm đo, để lại ghi chú ở trại và đợi nhóm tại Hang Đá Đỏ để hướng dẫn lấy mẫu. Nhóm bạn mang theo <strong>100 Lương thực</strong> để thu thập bằng chứng thực địa và trả lời câu hỏi khảo sát.</p>
           </div>
 
           <p class="sb-controls">Cách điều khiển: Bạn bấm vào bản đồ để đi và xem đồ vật. Trên máy tính, bạn có thể dùng thêm phím mũi tên hoặc phím WASD để di chuyển, phím E để xem đồ vật và phím N để mở Sổ Tay. Bạn bấm nút mũi tên xoay hoặc phím R để đổi góc nhìn.</p>
 
           <p class="sb-disclaimer">Câu chuyện, địa danh và loài Rêu Phát Sáng trong bài học là hư cấu.</p>
         </div>
-        <div class="sb-panel-footer">
-          <button id="btn-start-game" type="button" class="sb-btn">
+        <div class="sb-panel-footer sb-footer-actions">
+          <button id="btn-open-theory" type="button" class="sb-btn">
+            <span aria-hidden="true">📖</span>
+            <span>Đọc lý thuyết rồi bắt đầu</span>
+          </button>
+          <button id="btn-start-game" type="button" class="sb-btn-secondary">
             <span aria-hidden="true">🏮</span>
-            <span>Bắt đầu điều tra</span>
+            <span>Vào khảo sát ngay</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1b. Màn hình lý thuyết -->
+    <div id="theory-overlay" class="sb-overlay sb-overlay--top sb-an" role="dialog" aria-modal="true" aria-labelledby="sb-theory-heading">
+      <div class="sb-panel sb-panel--split sb-panel--theory sb-animate">
+        <div id="theory-body" class="sb-panel-body sb-scroll" tabindex="-1">
+          <div class="sb-theory-head">
+            <div class="sb-badge">
+              <span aria-hidden="true">📖</span>
+              <span>Kiến thức nền · 5 bước khảo sát</span>
+            </div>
+            <h2 id="sb-theory-heading" class="sb-panel-title" tabindex="-1">Lý thuyết cần biết trước khi khảo sát</h2>
+            <p class="sb-panel-desc">Phần này giúp bạn nắm năm nguyên tắc cốt lõi của môn Phương pháp nghiên cứu khoa học trước khi bắt đầu buổi khảo sát thực địa.</p>
+          </div>
+
+          <div class="sb-theory-grid">
+            <article class="sb-theory-card">
+              <div class="sb-theory-card-head">
+                <h3>1. Tổng quan tài liệu và phạm vi nghiên cứu</h3>
+                <span class="sb-theory-step">Dùng ở Bước 1</span>
+              </div>
+              <p>Tổng quan tài liệu là việc đọc và đối chiếu các ghi chép, báo cáo có trước để biết vấn đề nào đã được làm rõ và câu hỏi nào còn bỏ ngỏ. Xác định phạm vi nghiên cứu giúp bạn chọn hướng đi phù hợp với mục tiêu, thời gian và nguồn lực hiện có. Làm tốt bước này giúp nhóm tránh lặp lại việc đã có kết luận và không đi chệch hướng.</p>
+              <p class="sb-theory-example"><strong>Ví dụ:</strong> Trước khi khảo sát nhu cầu đọc sách của sinh viên trong trường, một nhóm đọc lại báo cáo khảo sát của thư viện năm trước để tránh hỏi lại thông tin đã rõ và giới hạn khảo sát trong một khoa cho vừa thời gian của học kỳ.</p>
+            </article>
+
+            <article class="sb-theory-card">
+              <div class="sb-theory-card-head">
+                <h3>2. Tương quan và quan hệ nhân quả</h3>
+                <span class="sb-theory-step">Dùng ở Bước 2</span>
+              </div>
+              <p>Tương quan cho thấy hai hiện tượng hoặc hai biến cùng thay đổi theo nhau, nhưng điều đó chưa chứng minh biến này gây ra biến kia. Để khẳng định quan hệ nhân quả giữa biến độc lập và biến phụ thuộc, bạn phải kiểm tra thêm bằng chứng và loại trừ các yếu tố thứ ba có thể cùng tác động lên cả hai.</p>
+              <p class="sb-theory-example"><strong>Ví dụ:</strong> Vào mùa nắng nóng, lượng kem bán ra ở căng tin trường và số ca say nắng đều tăng cùng lúc. Kem không làm sinh viên bị say nắng, mà thời tiết nắng nóng là yếu tố thứ ba giải thích vì sao cả hai hiện tượng cùng xuất hiện.</p>
+            </article>
+
+            <article class="sb-theory-card">
+              <div class="sb-theory-card-head">
+                <h3>3. Phương pháp định lượng và định tính</h3>
+                <span class="sb-theory-step">Dùng ở Bước 3</span>
+              </div>
+              <p>Phương pháp định lượng thu thập dữ liệu đo đạc có hệ thống bằng công cụ chuẩn hóa để trả lời câu hỏi ở đâu, bao nhiêu và mức độ ra sao. Phương pháp định tính dùng trò chuyện mở hoặc quan sát sâu để hiểu lý do, suy nghĩ và hoàn cảnh phía sau hành động của con người. Bạn chọn phương pháp dựa vào câu hỏi cần trả lời, và nhiều khi cần kết hợp cả hai.</p>
+              <p class="sb-theory-example"><strong>Ví dụ:</strong> Nhà trường dùng bảng thống kê điểm danh để biết những buổi học nào có nhiều sinh viên vắng mặt, rồi trò chuyện trực tiếp với sinh viên để hiểu vì sao các bạn đi học muộn hoặc nghỉ học.</p>
+            </article>
+
+            <article class="sb-theory-card">
+              <div class="sb-theory-card-head">
+                <h3>4. Mẫu đối chứng và thiên kiến xác nhận</h3>
+                <span class="sb-theory-step">Dùng ở Bước 4</span>
+              </div>
+              <p>Mẫu đối chứng là nhóm hoặc điều kiện giữ nguyên như bình thường để so sánh với nhóm có thay đổi biến độc lập, nhờ đó bạn đánh giá chính xác hơn tác động lên biến phụ thuộc. Thiên kiến xác nhận là xu hướng chỉ tin vào dữ liệu khớp với dự đoán ban đầu và dễ bỏ qua kết quả trái ngược. Khi gặp số liệu bất ngờ, nhà nghiên cứu cần kiểm tra lại quy trình đo và đối chiếu với mẫu đối chứng thay vì vội bỏ qua hoặc vội kết luận.</p>
+              <p class="sb-theory-example"><strong>Ví dụ:</strong> Một lớp học muốn thử cách ghi chép mới nên chia hai nhóm có trình độ tương đương: một nhóm dùng cách mới và một nhóm đối chứng giữ cách cũ. Khi kết quả bài kiểm tra của nhóm dùng cách mới thấp hơn dự đoán, giảng viên kiểm tra lại cách hướng dẫn và đề bài thay vì bỏ kết quả đó đi.</p>
+            </article>
+
+            <article class="sb-theory-card">
+              <div class="sb-theory-card-head">
+                <h3>5. Kết luận trong phạm vi bằng chứng</h3>
+                <span class="sb-theory-step">Dùng ở Bước 5</span>
+              </div>
+              <p>Kết luận khoa học phải dựa trực tiếp vào dữ liệu đã thu thập và chỉ khẳng định trong đúng không gian, thời gian và điều kiện đã khảo sát. Khái quát hóa vượt quá phạm vi dữ liệu làm kết luận thiếu chính xác, còn né tránh mọi nhận định lại bỏ phí bằng chứng đã có. Một báo cáo trung thực luôn nêu rõ giới hạn của đợt khảo sát và đề xuất hướng kiểm tra tiếp theo.</p>
+              <p class="sb-theory-example"><strong>Ví dụ:</strong> Một nhóm sinh viên khảo sát chất lượng bữa trưa tại căng tin cơ sở A trong một tuần lễ bình thường. Trong báo cáo, nhóm chỉ nhận xét về bữa trưa tại cơ sở A trong tuần đó, nêu rõ chưa khảo sát các cơ sở khác hay tuần thi, và đề nghị khảo sát bổ sung ở đợt sau.</p>
+            </article>
+          </div>
+        </div>
+        <div class="sb-panel-footer sb-footer-actions">
+          <button id="btn-start-from-theory" type="button" class="sb-btn">
+            <span aria-hidden="true">🏮</span>
+            <span>Bắt đầu khảo sát</span>
+          </button>
+          <button id="btn-theory-back" type="button" class="sb-btn-secondary">
+            <span>Quay lại</span>
+          </button>
+          <button id="btn-theory-close" type="button" class="sb-btn sb-an">
+            <span>Đóng</span>
           </button>
         </div>
       </div>
@@ -89,7 +169,7 @@
     <div id="hud-overlay" class="sb-hud-overlay sb-an">
       <div class="sb-hud-box sb-hud-status">
         <div class="sb-hud-top">
-          <div id="hud-stage-title" class="sb-hud-stage">Màn 1/5: Trại cũ bìa rừng</div>
+          <div id="hud-stage-title" class="sb-hud-stage">Bước 1/5: Trại cũ bìa rừng</div>
           <div class="sb-hud-stamina" title="Lương thực hiện có">
             <span aria-hidden="true">🎒</span>
             <span id="hud-stamina-text" class="sb-mono">100/100</span>
@@ -106,7 +186,7 @@
           <span aria-hidden="true">🔥</span>
           <span>Cắm trại (+25)</span>
         </button>
-        <div id="hud-timer" class="sb-hud-box sb-hud-timer" title="Thời gian điều tra">
+        <div id="hud-timer" class="sb-hud-box sb-hud-timer" title="Thời gian khảo sát">
           <span aria-hidden="true">⏱️</span>
           <span id="hud-timer-text" class="sb-mono">00:00</span>
         </div>
@@ -155,8 +235,8 @@
     <div id="pause-overlay" class="sb-overlay sb-overlay--mid sb-an" role="dialog" aria-modal="true" aria-labelledby="sb-pause-heading">
       <div class="sb-panel sb-panel--narrow sb-scroll sb-animate">
         <div class="sb-pause-icon" aria-hidden="true">⏸️</div>
-        <h2 id="sb-pause-heading" class="sb-panel-title">Tạm dừng điều tra</h2>
-        <p class="sb-panel-desc">Đồng hồ đã tạm dừng. Bạn có thể nghỉ một lát trước khi tiếp tục hành trình trong Rừng Lam.</p>
+        <h2 id="sb-pause-heading" class="sb-panel-title">Tạm dừng khảo sát</h2>
+        <p class="sb-panel-desc">Đồng hồ đã tạm dừng. Bạn có thể nghỉ một lát trước khi tiếp tục buổi khảo sát trong Rừng Lam.</p>
         <div class="sb-pause-time">
           <span><span aria-hidden="true">⏱️</span> Thời gian hiện tại:</span>
           <span id="pause-time-text" class="sb-mono sb-pause-time-val">00:00</span>
@@ -164,7 +244,11 @@
         <div class="sb-pause-actions">
           <button id="btn-resume" type="button" class="sb-btn">
             <span aria-hidden="true">▶️</span>
-            <span>Tiếp tục điều tra</span>
+            <span>Tiếp tục khảo sát</span>
+          </button>
+          <button id="btn-pause-theory" type="button" class="sb-btn-secondary">
+            <span aria-hidden="true">📖</span>
+            <span>Xem lại lý thuyết</span>
           </button>
           <button id="btn-restart-pause" type="button" class="sb-btn-secondary">
             <span aria-hidden="true">🔄</span>
@@ -197,14 +281,14 @@
         <div class="sb-panel-body sb-scroll">
           <div class="sb-badge sb-badge--green">
             <span aria-hidden="true">🗺️</span>
-            <span>Tiến độ điều tra</span>
+            <span>Tiến độ khảo sát</span>
           </div>
           <h2 id="sc-title" class="sb-panel-title"></h2>
           <p id="sc-desc" class="sb-panel-desc"></p>
 
           <div class="sb-stats-grid">
             <div class="sb-stat-card">
-              <span class="sb-stat-label"><span aria-hidden="true">⏱️</span> Màn này</span>
+              <span class="sb-stat-label"><span aria-hidden="true">⏱️</span> Bước này</span>
               <span id="sc-stage-time" class="sb-stat-val sb-stat-val--green sb-mono">00:00</span>
             </div>
             <div class="sb-stat-card">
@@ -231,7 +315,7 @@
           </div>
         </div>
         <div class="sb-panel-footer">
-          <button id="sc-next-btn" type="button" class="sb-btn">Tiếp tục hành trình</button>
+          <button id="sc-next-btn" type="button" class="sb-btn">Tiếp tục khảo sát</button>
         </div>
       </div>
     </div>
@@ -242,10 +326,10 @@
         <div class="sb-panel-body sb-scroll">
           <div class="sb-end-head">
             <div class="sb-badge sb-badge--green">
-              <span aria-hidden="true">🏆</span>
-              <span>Hoàn thành điều tra · Bí ẩn dòng sông bạc</span>
+              <span aria-hidden="true">📋</span>
+              <span>Hoàn thành khảo sát · Bí ẩn dòng sông bạc</span>
             </div>
-            <h2 id="end-rank" class="sb-panel-title sb-panel-title--gold"></h2>
+            <h2 id="end-rank" class="sb-panel-title sb-panel-title--gold">Bản tóm tắt kết quả khảo sát</h2>
             <p id="end-stats" class="sb-panel-desc"></p>
             <div class="sb-end-time-wrap">
               <span class="sb-time-chip">
@@ -257,7 +341,7 @@
           </div>
 
           <div class="sb-map-box">
-            <svg viewBox="0 0 540 110" class="sb-journey-svg" role="img" aria-label="Bản đồ hành trình năm chặng: Trại cũ, Ghềnh Đá, Đầm lầy, Hang Đá Đỏ và Hội đồng">
+            <svg viewBox="0 0 540 110" class="sb-journey-svg" role="img" aria-label="Sơ đồ năm bước khảo sát: Trại cũ, Ghềnh Đá, Đầm lầy, Hang Đá Đỏ và Hội đồng">
               <path d="M48 64 Q125 26, 162 58 T270 54 T378 62 T490 44" fill="none" stroke="#c9a45c" stroke-width="3" stroke-dasharray="6 5"/>
               <g font-family="inherit" font-size="11" fill="#fdf4dc" text-anchor="middle" font-weight="600">
                 <circle cx="48" cy="64" r="10" fill="#2e7d32" stroke="#f0c975" stroke-width="2"/>
@@ -274,14 +358,68 @@
             </svg>
           </div>
 
-          <div class="sb-outcome">
-            <p><strong>Kết cục:</strong> Dân làng dừng việc đốt Rêu Phát Sáng. Đội kỹ thuật tiến vào Hang Đá Đỏ để xử lý hầm thải bị rò rỉ. Tiến sĩ Minh hồi phục sức khỏe và tiếp tục khảo sát các nhánh suối còn lại.</p>
+          <div class="sb-summary-report">
+            <div class="sb-summary-list">
+              <div class="sb-summary-item">
+                <h4>1. Câu hỏi khảo sát</h4>
+                <p>Đợt khảo sát nhằm giải thích vì sao nước sông chảy từ Rừng Lam về làng đổi sang màu bạc đục và vì sao cá chết nhiều. Nhóm đồng thời kiểm tra nhận định của dân làng cho rằng Rêu Phát Sáng gây độc.</p>
+              </div>
+              <div class="sb-summary-item">
+                <h4>2. Cách khảo sát</h4>
+                <p>Nhóm đọc 3 hồ sơ cũ tại trại bìa rừng, đo pH các nhánh sông và quan sát dòng chảy tại Ngã ba Ghềnh Đá. Sau đó, nhóm đo theo lưới tọa độ ở đầm lầy, trò chuyện với già làng và lấy mẫu nước có đối chứng quanh Hang Đá Đỏ.</p>
+              </div>
+              <div class="sb-summary-item">
+                <h4>3. Kết quả chính</h4>
+                <p>Các mẫu nước đo quanh Hang Đá Đỏ cho thấy sự khác biệt rõ rệt về độ pH giữa thượng nguồn, cửa hang và hai nhánh suối phía dưới.</p>
+                <div class="sb-table-wrap">
+                  <table class="sb-result-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Vị trí lấy mẫu</th>
+                        <th scope="col">Độ pH</th>
+                        <th scope="col">Ghi nhận</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Thượng nguồn</td>
+                        <td>pH 7.1</td>
+                        <td>Nước trung tính, không bị nhiễm axit (mẫu đối chứng trước hang)</td>
+                      </tr>
+                      <tr>
+                        <td>Cửa Hang Đá Đỏ</td>
+                        <td>pH 3.9</td>
+                        <td>Nước màu bạc đục, tính axit mạnh</td>
+                      </tr>
+                      <tr>
+                        <td>Nhánh có rêu</td>
+                        <td>pH 5.8</td>
+                        <td>Độ axit giảm rõ rệt so với nước ở cửa hang</td>
+                      </tr>
+                      <tr>
+                        <td>Nhánh không có rêu</td>
+                        <td>pH 4.0</td>
+                        <td>Cùng nguồn và lượng nước, tính axit vẫn mạnh gần bằng cửa hang</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="sb-summary-item">
+                <h4>4. Kết luận trong phạm vi bằng chứng</h4>
+                <p>Hầm thải bị rò rỉ tại Hang Đá Đỏ là nguồn gây axit chính ở khu vực đã khảo sát. So sánh hai nhánh suối cùng nguồn cho thấy bằng chứng hiện có ủng hộ việc Rêu Phát Sáng giúp giảm axit.</p>
+              </div>
+              <div class="sb-summary-item">
+                <h4>5. Giới hạn và đề nghị</h4>
+                <p>Nhóm mới khảo sát khu vực quanh Hang Đá Đỏ trong vài ngày nên chưa thể kết luận cho toàn bộ Rừng Lam. Nhóm đề nghị xử lý hầm thải, giữ lại Rêu Phát Sáng, đo thêm nhiều lần ở nhiều nơi và khảo sát tiếp vào mùa mưa.</p>
+              </div>
+            </div>
           </div>
 
           <div class="sb-section-box">
             <h3 class="sb-box-heading sb-box-heading--green">
               <span aria-hidden="true">⏱️</span>
-              <span>Thời gian từng màn</span>
+              <span>Thời gian từng bước</span>
             </h3>
             <div id="end-time-breakdown" class="sb-time-breakdown"></div>
           </div>
@@ -314,7 +452,7 @@
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Thời lượng</dt>
-        <dd class="tren-lop-noi-dung">Bài học có 5 màn và không giới hạn thời gian, vì vậy giảng viên nên làm thử trước để ước lượng thời lượng cho lớp. Giảng viên cũng nên dành thêm thời gian sau khi làm bài để cả lớp thảo luận.</dd>
+        <dd class="tren-lop-noi-dung">Bài học có 5 bước và không giới hạn thời gian, vì vậy giảng viên nên làm thử trước để ước lượng thời lượng cho lớp. Giảng viên cũng nên dành thêm thời gian sau khi làm bài để cả lớp thảo luận.</dd>
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Khi nào nên dùng</dt>

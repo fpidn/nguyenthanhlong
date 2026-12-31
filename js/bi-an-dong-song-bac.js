@@ -218,12 +218,12 @@
                 {
                     loai: 'giai',
                     tag: 'Giải thích',
-                    text: 'Chặng 3A tại đầm lầy 50 hecta: Phao cảm biến theo lưới tọa độ cung cấp bản đồ nồng độ khách quan, trả lời câu hỏi ở đâu và bao nhiêu.'
+                    text: 'Bước 3A tại đầm lầy 50 hecta: Phao cảm biến theo lưới tọa độ cung cấp bản đồ nồng độ khách quan, trả lời câu hỏi ở đâu và bao nhiêu.'
                 },
                 {
                     loai: 'giai',
                     tag: 'Giải thích',
-                    text: 'Chặng 3B tại bản làng trong rừng: Trò chuyện mở cùng già làng giúp xóa bỏ sự đề phòng, hiểu vì sao người dân đập hỏng trạm đo và chỉ ra hầm xả thải ở Hang Đá Đỏ.'
+                    text: 'Bước 3B tại bản làng trong rừng: Trò chuyện mở cùng già làng giúp xóa bỏ sự đề phòng, hiểu vì sao người dân đập hỏng trạm đo và chỉ ra hầm xả thải ở Hang Đá Đỏ.'
                 },
                 {
                     loai: 'xac',
@@ -279,8 +279,11 @@
         totalElapsedMs: 0,
         stageTimesMs: [0, 0, 0, 0, 0],
         isPaused: false,
-        isNotebookOpen: false
+        isNotebookOpen: false,
+        isTheoryOpen: false
     };
+
+    let theoryReturnTo = null; // 'title' | 'pause' | null
 
     function formatTime(ms) {
         const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -424,6 +427,72 @@
         handlePointer(e.clientX, e.clientY);
     }
 
+    function openTheory(source) {
+        if (gameState.isTheoryOpen) return;
+        if (source === 'title' && gameState.mode !== 'title') return;
+        if (source === 'pause' && !gameState.isPaused) return;
+
+        gameState.isTheoryOpen = true;
+        theoryReturnTo = source;
+        SFX.book();
+        clearKeys();
+
+        const titleOverlay = document.getElementById('title-overlay');
+        const pauseOverlay = document.getElementById('pause-overlay');
+        const theoryOverlay = document.getElementById('theory-overlay');
+        const startBtn = document.getElementById('btn-start-from-theory');
+        const backBtn = document.getElementById('btn-theory-back');
+        const closeBtn = document.getElementById('btn-theory-close');
+
+        if (source === 'title') {
+            if (titleOverlay) titleOverlay.classList.add('sb-an');
+            if (startBtn) startBtn.classList.remove('sb-an');
+            if (backBtn) backBtn.classList.remove('sb-an');
+            if (closeBtn) closeBtn.classList.add('sb-an');
+        } else {
+            if (pauseOverlay) pauseOverlay.classList.add('sb-an');
+            if (startBtn) startBtn.classList.add('sb-an');
+            if (backBtn) backBtn.classList.add('sb-an');
+            if (closeBtn) closeBtn.classList.remove('sb-an');
+        }
+
+        if (theoryOverlay) theoryOverlay.classList.remove('sb-an');
+
+        const body = document.getElementById('theory-body');
+        if (body) body.scrollTop = 0;
+
+        const heading = document.getElementById('sb-theory-heading');
+        if (heading) {
+            heading.focus({ preventScroll: true });
+        } else if (body) {
+            body.focus({ preventScroll: true });
+        }
+    }
+
+    function closeTheory() {
+        if (!gameState.isTheoryOpen || choBatDau) return;
+        const returnTo = theoryReturnTo;
+        gameState.isTheoryOpen = false;
+        theoryReturnTo = null;
+        SFX.book();
+
+        const theoryOverlay = document.getElementById('theory-overlay');
+        if (theoryOverlay) theoryOverlay.classList.add('sb-an');
+
+        if (returnTo === 'title') {
+            const titleOverlay = document.getElementById('title-overlay');
+            if (titleOverlay) titleOverlay.classList.remove('sb-an');
+            canVeLai = true;
+            const openBtn = document.getElementById('btn-open-theory');
+            if (openBtn) openBtn.focus({ preventScroll: true });
+        } else if (returnTo === 'pause') {
+            const pauseOverlay = document.getElementById('pause-overlay');
+            if (pauseOverlay) pauseOverlay.classList.remove('sb-an');
+            const pauseTheoryBtn = document.getElementById('btn-pause-theory');
+            if (pauseTheoryBtn) pauseTheoryBtn.focus({ preventScroll: true });
+        }
+    }
+
     // Bấm bắt đầu khi cảnh 3D chưa tải xong thì chờ tối đa 8 giây
     function batDauKhiSanSang() {
         if (choBatDau) return;
@@ -431,16 +500,24 @@
             startGame();
             return;
         }
-        const nut = document.getElementById('btn-start-game');
-        const chu = nut ? nut.querySelector('span:last-child') : null;
-        const chuCu = chu ? chu.textContent : '';
-        if (nut) nut.disabled = true;
-        if (chu) chu.textContent = CHU_TAI_3D;
+        const dsNut = ['btn-start-game', 'btn-start-from-theory']
+            .map(id => document.getElementById(id))
+            .filter(Boolean)
+            .map(nut => {
+                const chu = nut.querySelector('span:last-child');
+                return { nut, chu, chuCu: chu ? chu.textContent : '' };
+            });
+        dsNut.forEach(({ nut, chu }) => {
+            nut.disabled = true;
+            if (chu) chu.textContent = CHU_TAI_3D;
+        });
         const xong = () => {
             clearTimeout(hen);
             choBatDau = null;
-            if (nut) nut.disabled = false;
-            if (chu) chu.textContent = chuCu;
+            dsNut.forEach(({ nut, chu, chuCu }) => {
+                nut.disabled = false;
+                if (chu) chu.textContent = chuCu;
+            });
             startGame();
         };
         const hen = setTimeout(xong, 8000);
@@ -638,7 +715,7 @@
                 ], 44, avoidPoints),
                 interactables
             };
-            updateHUD('Màn 1/5: Trại cũ bìa rừng', 'Đọc đủ 3 hồ sơ quanh trại để chọn đúng lối vào thượng nguồn.');
+            updateHUD('Bước 1/5: Trại cũ bìa rừng', 'Đọc đủ 3 hồ sơ quanh trại để chọn đúng lối vào thượng nguồn.');
         } else if (stageNum === 2) {
             player.x = 600;
             player.y = 690;
@@ -670,15 +747,15 @@
                 ], 36, avoidPoints),
                 interactables
             };
-            updateHUD('Màn 2/5: Ngã ba Ghềnh Đá', 'Xem đủ 4 manh mối tại ngã ba để chọn đúng nhánh sông.');
+            updateHUD('Bước 2/5: Ngã ba Ghềnh Đá', 'Xem đủ 4 bằng chứng tại ngã ba để chọn đúng nhánh sông.');
         } else if (stageNum === 3) {
             player.x = 600;
             player.y = 680;
             gameState.flags.s3aDone = false;
             gameState.flags.s3bDone = false;
             const interactables = [
-                { id: 's3_swamp', x: 340, y: 490, icon: '🛰️', label: 'Đầm lầy 50 hecta (Chặng 3A)', type: 'task', visited: false },
-                { id: 's3_village', x: 860, y: 490, icon: '🛖', label: 'Bản làng trong rừng (Chặng 3B)', type: 'task', visited: false }
+                { id: 's3_swamp', x: 340, y: 490, icon: '🛰️', label: 'Đầm lầy 50 hecta (Bước 3A)', type: 'task', visited: false },
+                { id: 's3_village', x: 860, y: 490, icon: '🛖', label: 'Bản làng trong rừng (Bước 3B)', type: 'task', visited: false }
             ];
             const avoidPoints = [{ x: player.x, y: player.y }, ...interactables];
             currentMap = {
@@ -696,7 +773,7 @@
                 ], 34, avoidPoints),
                 interactables
             };
-            updateHUD('Màn 3/5: Đầm lầy và bản làng trong rừng', 'Bạn hãy khảo sát đầm lầy và tìm hiểu vì sao trạm đo bị đập hỏng.');
+            updateHUD('Bước 3/5: Đầm lầy và bản làng trong rừng', 'Bạn hãy khảo sát đầm lầy và tìm hiểu vì sao trạm đo bị đập hỏng.');
         } else if (stageNum === 4) {
             player.x = 600;
             player.y = 730;
@@ -733,7 +810,7 @@
                 ], 24, avoidPoints),
                 interactables
             };
-            updateHUD('Màn 4/5: Hang Đá Đỏ', 'Bạn hãy gặp Tiến sĩ Minh rồi lấy mẫu nước quanh hang.');
+            updateHUD('Bước 4/5: Hang Đá Đỏ', 'Bạn hãy gặp Tiến sĩ Minh rồi lấy mẫu nước quanh hang.');
         } else if (stageNum === 5) {
             player.x = 600;
             player.y = 650;
@@ -753,7 +830,7 @@
                 ], 26, avoidPoints),
                 interactables
             };
-            updateHUD('Màn 5/5: Phiên họp Hội đồng làng', 'Tiến lên bục Hội đồng làng để trình bày bằng chứng và bảo vệ kết luận.');
+            updateHUD('Bước 5/5: Phiên họp Hội đồng làng', 'Tiến lên bục Hội đồng làng để trình bày bằng chứng và bảo vệ kết luận.');
         }
 
         camera.x = player.x;
@@ -808,11 +885,11 @@
             } else if (obj.id === 's1_note') {
                 obj.visited = true;
                 const d = cfg.s1ByRole.correct;
-                addClue('s1_note', 1, `Mảnh giấy Tiến sĩ Minh (${d.name})`, `Tiến sĩ Minh ghi nước bắt đầu chuyển màu bạc đục từ sau Ghềnh Đá Trắng nằm sâu trong ${d.name}.`);
+                addClue('s1_note', 1, `Mảnh giấy Tiến sĩ Minh (${d.name})`, `Tiến sĩ Minh để lại ghi chú rằng nước bắt đầu chuyển màu bạc đục từ sau Ghềnh Đá Trắng nằm sâu trong ${d.name}. Thầy đã đi trước để đặt trạm đo và đợi nhóm ở Hang Đá Đỏ.`);
                 openDialogue(
                     '📄',
                     'Mảnh giấy của Tiến sĩ Minh',
-                    `"Nước sông bắt đầu chuyển màu bạc đục từ sau Ghềnh Đá Trắng ở phía ${d.name}. Tôi sẽ đi theo ${d.name} để kiểm tra thượng nguồn."`,
+                    `"Nước sông bắt đầu chuyển màu bạc đục từ sau Ghềnh Đá Trắng ở phía ${d.name}. Thầy đi trước để đặt trạm đo và đợi nhóm ở Hang Đá Đỏ để hướng dẫn lấy mẫu. Các em đối chiếu đủ hồ sơ ở trại rồi hãy chọn lối đi nhé."`,
                     [],
                     { saved: true, quickClose: true }
                 );
@@ -844,7 +921,7 @@
                             action: () => {
                                 if (dirObj.role === 'correct') {
                                     closeDialogue();
-                                    completeStage(1, `Đối chiếu đủ 3 hồ sơ quanh trại, bạn loại trừ hai lối đi không phù hợp và chọn đúng ${dirObj.name} theo dấu vết của Tiến sĩ Minh.`);
+                                    completeStage(1, `Đối chiếu đủ 3 hồ sơ quanh trại, bạn loại trừ hai lối đi không phù hợp và chọn đúng ${dirObj.name} theo ghi chú của Tiến sĩ Minh để tiến lên thượng nguồn.`);
                                 } else if (dirObj.role === 'closed_mine') {
                                     changeStamina(-15);
                                     gameState.mistakes++;
@@ -936,8 +1013,8 @@
                 if (missing.length > 0) {
                     openDialogue(
                         '📋',
-                        'Chưa đủ manh mối để chọn nhánh',
-                        `Bạn cần xem đủ 4 manh mối tại ngã ba trước khi chọn nhánh sông. Bạn còn thiếu: ${missing.join(', ')}. Hãy kiểm tra đủ rồi quay lại chọn nhánh.`,
+                        'Chưa đủ bằng chứng để chọn nhánh',
+                        `Bạn cần xem đủ 4 bằng chứng tại ngã ba trước khi chọn nhánh sông. Bạn còn thiếu: ${missing.join(', ')}. Hãy kiểm tra đủ rồi quay lại chọn nhánh.`,
                         [],
                         { quickClose: true }
                     );
@@ -948,14 +1025,14 @@
                 openDialogue(
                     '🚣',
                     br.name,
-                    `Bạn đang đứng trước cửa ${br.name}. Bạn đã đối chiếu đủ 4 manh mối trong Sổ Tay và muốn đi ngược dòng theo ${br.name} chứ?`,
+                    `Bạn đang đứng trước cửa ${br.name}. Bạn đã đối chiếu đủ 4 bằng chứng trong Sổ Tay và muốn đi ngược dòng theo ${br.name} chứ?`,
                     [
                         {
                             text: `Chọn ${br.name}`,
                             action: () => {
                                 if (br.role === 'acid') {
                                     closeDialogue();
-                                    completeStage(2, `Bạn đã đối chiếu đủ 4 manh mối, tránh nhầm lẫn giữa tương quan và nhân quả, và chọn đúng ${br.name} có nguồn nước nhiễm axit.`);
+                                    completeStage(2, `Bạn đã đối chiếu đủ 4 bằng chứng, tránh nhầm lẫn giữa tương quan và nhân quả, và chọn đúng ${br.name} có nguồn nước nhiễm axit.`);
                                 } else if (br.role === 'trap_fish') {
                                     changeStamina(-15);
                                     gameState.mistakes++;
@@ -991,7 +1068,7 @@
         else if (gameState.stage === 3) {
             if (obj.id === 's3_swamp') {
                 if (gameState.flags.s3aDone) {
-                    showToast('Bạn đã hoàn thành khảo sát đầm lầy ở Chặng 3A.');
+                    showToast('Bạn đã hoàn thành khảo sát đầm lầy ở Bước 3A.');
                     return;
                 }
                 const choiceMap = {
@@ -1003,7 +1080,7 @@
                             SFX.success();
                             addClue('s3a', 3, 'Bản đồ nồng độ đầm lầy', 'Phao cảm biến theo lưới tọa độ cho thấy nồng độ chất độc tăng mạnh ở rìa phía Hang Đá Đỏ.');
                             closeDialogue();
-                            showToast('Chặng 3A đã hoàn thành. Bạn đã xác định được vùng có nồng độ độc cao nhất.');
+                            showToast('Bước 3A đã hoàn thành. Bạn đã xác định được vùng có nồng độ độc cao nhất.');
                             checkStage3Complete();
                         }
                     },
@@ -1025,13 +1102,13 @@
                 const choices = cfg.s3aOrder.map(k => choiceMap[k]);
                 openDialogue(
                     '🛰️',
-                    'Chặng 3A: Đầm lầy rộng 50 hecta',
+                    'Bước 3A: Đầm lầy rộng 50 hecta',
                     'Trước mặt bạn là vùng đầm lầy rộng lớn. Bạn cần biết chính xác nơi nào có nồng độ chất độc cao và mức độ ra sao để lần ra nguồn thải. Bạn chọn phương pháp nào?',
                     choices
                 );
             } else if (obj.id === 's3_village') {
                 if (gameState.flags.s3bDone) {
-                    showToast('Bạn đã trò chuyện cùng già làng ở Chặng 3B.');
+                    showToast('Bạn đã trò chuyện cùng già làng ở Bước 3B.');
                     return;
                 }
                 const choiceMap = {
@@ -1045,7 +1122,7 @@
                             openDialogue(
                                 '🛖',
                                 'Già làng chia sẻ sự thật',
-                                '"Hóa ra các cháu không phải người của nhóm khai khoáng. Năm ngoái họ đã đào hầm xả nước thải trong Hang Đá Đỏ. Bản làng ta đập hỏng trạm đo vì tưởng họ quay lại. Thầy của cháu vừa đi về hướng hang đó."',
+                                '"Hóa ra các cháu không phải người của nhóm khai khoáng. Năm ngoái họ đã đào hầm xả nước thải trong Hang Đá Đỏ. Bản làng ta đập hỏng trạm đo vì tưởng họ quay lại. Các cháu cứ lên khu vực Hang Đá Đỏ để lấy mẫu kiểm tra."',
                                 [{ text: 'Cảm ơn già làng', action: () => { closeDialogue(); checkStage3Complete(); } }]
                             );
                         }
@@ -1059,7 +1136,7 @@
                             openDialogue(
                                 '⚠️',
                                 'Chưa đúng phương pháp (-12 Lương thực)',
-                                'Người dân trong bản đang đề phòng người lạ nên họ không muốn hợp tác với phiếu điều tra. Bảng câu hỏi đóng không giúp bạn hiểu lý do vì sao họ đập hỏng trạm đo.',
+                                'Người dân trong bản đang đề phòng người lạ nên họ không muốn hợp tác với phiếu khảo sát. Bảng câu hỏi đóng không giúp bạn hiểu lý do vì sao họ đập hỏng trạm đo.',
                                 [{ text: 'Chọn lại cách tiếp cận', action: () => { closeDialogue(); handleInteract(obj); } }]
                             );
                         }
@@ -1068,7 +1145,7 @@
                 const choices = cfg.s3bOrder.map(k => choiceMap[k]);
                 openDialogue(
                     '🛖',
-                    'Chặng 3B: Bản làng trong rừng',
+                    'Bước 3B: Bản làng trong rừng',
                     'Bạn thấy trạm đo của Tiến sĩ Minh bị đập hỏng gần bản làng trong rừng. Bạn chọn cách nào để hiểu vì sao người dân lại làm như vậy?',
                     choices
                 );
@@ -1098,7 +1175,7 @@
 
                     let msg = '';
                     if (samples.length === 0) {
-                        msg = '"May quá, em tới rồi. Thầy bị trật chân gần Hang Đá Đỏ nên không tự đi được. Em giúp thầy lấy mẫu nước quanh đây nhé. Một là mẫu cửa hang (ít nhất một bờ) để đo nước chảy ra từ hang. Hai là mẫu thượng nguồn làm đối chứng trước hang. Ba là mẫu ở nhánh có rêu để kiểm tra lời đồn về Rêu Phát Sáng."';
+                        msg = '"Nhóm em đã lên tới Hang Đá Đỏ rồi. Thầy đã chuẩn bị sẵn dụng cụ đo tại đây để hướng dẫn em tự lấy mẫu nước quanh hang. Một là mẫu cửa hang (ít nhất một bờ) để đo nước chảy ra từ hang. Hai là mẫu thượng nguồn làm đối chứng trước hang. Ba là mẫu ở nhánh có rêu để kiểm tra lời đồn về Rêu Phát Sáng."';
                     } else if (missingParts.length === 1) {
                         msg = `"Em vẫn còn thiếu ${missingParts[0]}. Em hãy lấy thêm mẫu này rồi quay lại gặp thầy nhé."`;
                     } else {
@@ -1155,7 +1232,7 @@
                                 openDialogue(
                                     '⚠️',
                                     'Chưa đủ cơ sở để kết luận (-10 Lương thực)',
-                                    'Độ axit giảm ở nhánh có rêu có thể do nước bị pha loãng hoặc do đoạn suối dài. Giống bài học ở Màn 2, hai điều cùng xuất hiện chưa đủ để kết luận nguyên nhân nếu bạn chưa so sánh với nhánh không có rêu.',
+                                    'Độ axit giảm ở nhánh có rêu có thể do nước bị pha loãng hoặc do đoạn suối dài. Giống bài học ở Bước 2, hai điều cùng xuất hiện chưa đủ để kết luận nguyên nhân nếu bạn chưa so sánh với nhánh không có rêu.',
                                     [{ text: 'Chọn lại cách xử lý', action: () => { closeDialogue(); handleInteract(obj); } }]
                                 );
                             }
@@ -1434,7 +1511,7 @@
             section.className = 'sb-so-nhom';
 
             const heading = document.createElement('h3');
-            heading.textContent = `Màn ${s}: ${LESSONS[s - 1].title}`;
+            heading.textContent = `Bước ${s}: ${LESSONS[s - 1].title}`;
             section.appendChild(heading);
 
             stageClues.forEach(c => {
@@ -1584,7 +1661,7 @@
         const lesson = LESSONS[stageNum - 1];
         const titleEl = document.getElementById('sc-title');
         const descEl = document.getElementById('sc-desc');
-        if (titleEl) titleEl.textContent = `Hoàn thành Màn ${stageNum}: ${lesson.title}`;
+        if (titleEl) titleEl.textContent = `Hoàn thành Bước ${stageNum}: ${lesson.title}`;
         if (descEl) descEl.textContent = summaryText;
 
         const stageTimeEl = document.getElementById('sc-stage-time');
@@ -1623,8 +1700,8 @@
         const nextBtn = document.getElementById('sc-next-btn');
         if (nextBtn) {
             nextBtn.textContent = stageNum < 5
-                ? `Tiến sang Màn ${stageNum + 1}: ${LESSONS[stageNum].title}`
-                : 'Xem kết quả tổng kết';
+                ? `Tiến sang Bước ${stageNum + 1}: ${LESSONS[stageNum].title}`
+                : 'Xem bản tóm tắt kết quả khảo sát';
         }
 
         const overlay = document.getElementById('stage-complete-overlay');
@@ -1655,17 +1732,10 @@
         if (notebookOverlay) notebookOverlay.classList.add('sb-an');
         if (dialogueOverlay) dialogueOverlay.classList.add('sb-an');
 
-        let rank = 'Nhà điều tra kiên trì';
-        if (gameState.mistakes === 0) {
-            rank = 'Bậc thầy tư duy khoa học';
-        } else if (gameState.mistakes <= 3) {
-            rank = 'Nhà nghiên cứu sắc bén';
-        }
-
         const rankEl = document.getElementById('end-rank');
         const statsEl = document.getElementById('end-stats');
         const totalTimeEl = document.getElementById('end-total-time');
-        if (rankEl) rankEl.textContent = rank;
+        if (rankEl) rankEl.textContent = 'Bản tóm tắt kết quả khảo sát';
         if (statsEl) {
             statsEl.textContent = `Lương thực còn lại: ${gameState.stamina}/100. Ghi chép đã lưu: ${gameState.clues.length}. Số lần chọn sai: ${gameState.mistakes}.`;
         }
@@ -1684,7 +1754,7 @@
 
                 const nameSpan = document.createElement('span');
                 nameSpan.className = 'sb-tg-ten';
-                nameSpan.textContent = `Màn ${l.stage}: ${l.title}`;
+                nameSpan.textContent = `Bước ${l.stage}: ${l.title}`;
                 row.appendChild(nameSpan);
 
                 const barOuter = document.createElement('span');
@@ -1730,6 +1800,7 @@
         clearKeys();
 
         const titleOverlay = document.getElementById('title-overlay');
+        const theoryOverlay = document.getElementById('theory-overlay');
         const endingOverlay = document.getElementById('ending-overlay');
         const pauseOverlay = document.getElementById('pause-overlay');
         const notebookOverlay = document.getElementById('notebook-overlay');
@@ -1737,6 +1808,7 @@
         const hudOverlay = document.getElementById('hud-overlay');
 
         if (titleOverlay) titleOverlay.classList.add('sb-an');
+        if (theoryOverlay) theoryOverlay.classList.add('sb-an');
         if (endingOverlay) endingOverlay.classList.add('sb-an');
         if (pauseOverlay) pauseOverlay.classList.add('sb-an');
         if (notebookOverlay) notebookOverlay.classList.add('sb-an');
@@ -1746,6 +1818,7 @@
         const pauseIcon = document.getElementById('pause-icon');
         if (pauseIcon) pauseIcon.textContent = '⏸️';
 
+        theoryReturnTo = null;
         gameState = {
             mode: 'playing',
             stage: 1,
@@ -1757,7 +1830,8 @@
             totalElapsedMs: 0,
             stageTimesMs: [0, 0, 0, 0, 0],
             isPaused: false,
-            isNotebookOpen: false
+            isNotebookOpen: false,
+            isTheoryOpen: false
         };
         lastPerfNow = performance.now();
         updateTimerHUD();
@@ -1771,7 +1845,7 @@
     let nearestInteractable = null;
 
     function handlePointer(clientX, clientY) {
-        if (gameState.isPaused || gameState.isNotebookOpen) return;
+        if (gameState.isPaused || gameState.isNotebookOpen || gameState.isTheoryOpen) return;
         if (gameState.mode === 'dialogue') {
             if (dialogueQuickClose) closeDialogue();
             return;
@@ -1821,6 +1895,15 @@
     function handleKeyDown(e) {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (isTypingTarget(e.target) || isTypingTarget(document.activeElement)) return;
+
+        if (gameState.isTheoryOpen) {
+            if (e.code === 'Escape') {
+                if (e.repeat) return;
+                e.preventDefault();
+                closeTheory();
+            }
+            return;
+        }
 
         const isArrow = e.code === 'ArrowUp' || e.code === 'ArrowDown' || e.code === 'ArrowLeft' || e.code === 'ArrowRight';
         const isActionKey = e.code === 'Space' || e.code === 'KeyE' || e.code === 'Enter';
@@ -2185,7 +2268,7 @@
     function ve3D(dt) {
         const mode = gameState.mode;
         const dangDong = (mode === 'title' || mode === 'playing' || mode === 'dialogue') &&
-            !gameState.isPaused && !gameState.isNotebookOpen;
+            !gameState.isPaused && !gameState.isNotebookOpen && !gameState.isTheoryOpen;
         may3D.lopNhan.classList.toggle('sb-an', mode === 'title' || mode === 'ending');
         if (!trongManHinh || (!dangDong && !canVeLai)) return;
         canVeLai = dangDong;
@@ -2207,7 +2290,8 @@
         if (
             (gameState.mode === 'playing' || gameState.mode === 'dialogue') &&
             !gameState.isPaused &&
-            !gameState.isNotebookOpen
+            !gameState.isNotebookOpen &&
+            !gameState.isTheoryOpen
         ) {
             gameState.totalElapsedMs += rawDeltaMs;
             const idx = gameState.stage - 1;
@@ -2285,10 +2369,15 @@
             }
         });
 
+        bindButton('btn-open-theory', () => openTheory('title'), true);
         bindButton('btn-start-game', batDauKhiSanSang, true);
+        bindButton('btn-start-from-theory', batDauKhiSanSang, true);
+        bindButton('btn-theory-back', closeTheory, true);
+        bindButton('btn-theory-close', closeTheory, true);
         bindButton('btn-camp', doCamp, true);
         bindButton('btn-xoay', () => xoayGocNhin(1), true);
         bindButton('btn-pause', togglePause, true);
+        bindButton('btn-pause-theory', () => openTheory('pause'), true);
         bindButton('btn-notebook', () => {
             if (gameState.isNotebookOpen) closeNotebook();
             else openNotebook();

@@ -219,12 +219,12 @@
                 {
                     loai: 'giai',
                     tag: 'Explained',
-                    text: 'Part 3A in the 50-hectare marsh: Grid-placed sensor buoys produce an objective concentration map, answering where and how much.'
+                    text: 'Step 3A in the 50-hectare marsh: Grid-placed sensor buoys produce an objective concentration map, answering where and how much.'
                 },
                 {
                     loai: 'giai',
                     tag: 'Explained',
-                    text: 'Part 3B in the forest village: An open conversation with the village elder eases suspicion, explains why villagers smashed the monitoring station, and points to the waste tunnel in Red Rock Cave.'
+                    text: 'Step 3B in the forest village: An open conversation with the village elder eases suspicion, explains why villagers smashed the monitoring station, and points to the waste tunnel in Red Rock Cave.'
                 },
                 {
                     loai: 'xac',
@@ -280,8 +280,11 @@
         totalElapsedMs: 0,
         stageTimesMs: [0, 0, 0, 0, 0],
         isPaused: false,
-        isNotebookOpen: false
+        isNotebookOpen: false,
+        isTheoryOpen: false
     };
+
+    let theoryReturnTo = null; // 'title' | 'pause' | null
 
     function formatTime(ms) {
         const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -425,6 +428,72 @@
         handlePointer(e.clientX, e.clientY);
     }
 
+    function openTheory(source) {
+        if (gameState.isTheoryOpen) return;
+        if (source === 'title' && gameState.mode !== 'title') return;
+        if (source === 'pause' && !gameState.isPaused) return;
+
+        gameState.isTheoryOpen = true;
+        theoryReturnTo = source;
+        SFX.book();
+        clearKeys();
+
+        const titleOverlay = document.getElementById('title-overlay');
+        const pauseOverlay = document.getElementById('pause-overlay');
+        const theoryOverlay = document.getElementById('theory-overlay');
+        const startBtn = document.getElementById('btn-start-from-theory');
+        const backBtn = document.getElementById('btn-theory-back');
+        const closeBtn = document.getElementById('btn-theory-close');
+
+        if (source === 'title') {
+            if (titleOverlay) titleOverlay.classList.add('sb-an');
+            if (startBtn) startBtn.classList.remove('sb-an');
+            if (backBtn) backBtn.classList.remove('sb-an');
+            if (closeBtn) closeBtn.classList.add('sb-an');
+        } else {
+            if (pauseOverlay) pauseOverlay.classList.add('sb-an');
+            if (startBtn) startBtn.classList.add('sb-an');
+            if (backBtn) backBtn.classList.add('sb-an');
+            if (closeBtn) closeBtn.classList.remove('sb-an');
+        }
+
+        if (theoryOverlay) theoryOverlay.classList.remove('sb-an');
+
+        const body = document.getElementById('theory-body');
+        if (body) body.scrollTop = 0;
+
+        const heading = document.getElementById('sb-theory-heading');
+        if (heading) {
+            heading.focus({ preventScroll: true });
+        } else if (body) {
+            body.focus({ preventScroll: true });
+        }
+    }
+
+    function closeTheory() {
+        if (!gameState.isTheoryOpen || choBatDau) return;
+        const returnTo = theoryReturnTo;
+        gameState.isTheoryOpen = false;
+        theoryReturnTo = null;
+        SFX.book();
+
+        const theoryOverlay = document.getElementById('theory-overlay');
+        if (theoryOverlay) theoryOverlay.classList.add('sb-an');
+
+        if (returnTo === 'title') {
+            const titleOverlay = document.getElementById('title-overlay');
+            if (titleOverlay) titleOverlay.classList.remove('sb-an');
+            canVeLai = true;
+            const openBtn = document.getElementById('btn-open-theory');
+            if (openBtn) openBtn.focus({ preventScroll: true });
+        } else if (returnTo === 'pause') {
+            const pauseOverlay = document.getElementById('pause-overlay');
+            if (pauseOverlay) pauseOverlay.classList.remove('sb-an');
+            const pauseTheoryBtn = document.getElementById('btn-pause-theory');
+            if (pauseTheoryBtn) pauseTheoryBtn.focus({ preventScroll: true });
+        }
+    }
+
     // Bấm bắt đầu khi cảnh 3D chưa tải xong thì chờ tối đa 8 giây
     function batDauKhiSanSang() {
         if (choBatDau) return;
@@ -432,16 +501,24 @@
             startGame();
             return;
         }
-        const nut = document.getElementById('btn-start-game');
-        const chu = nut ? nut.querySelector('span:last-child') : null;
-        const chuCu = chu ? chu.textContent : '';
-        if (nut) nut.disabled = true;
-        if (chu) chu.textContent = CHU_TAI_3D;
+        const dsNut = ['btn-start-game', 'btn-start-from-theory']
+            .map(id => document.getElementById(id))
+            .filter(Boolean)
+            .map(nut => {
+                const chu = nut.querySelector('span:last-child');
+                return { nut, chu, chuCu: chu ? chu.textContent : '' };
+            });
+        dsNut.forEach(({ nut, chu }) => {
+            nut.disabled = true;
+            if (chu) chu.textContent = CHU_TAI_3D;
+        });
         const xong = () => {
             clearTimeout(hen);
             choBatDau = null;
-            if (nut) nut.disabled = false;
-            if (chu) chu.textContent = chuCu;
+            dsNut.forEach(({ nut, chu, chuCu }) => {
+                nut.disabled = false;
+                if (chu) chu.textContent = chuCu;
+            });
             startGame();
         };
         const hen = setTimeout(xong, 8000);
@@ -639,7 +716,7 @@
                 ], 44, avoidPoints),
                 interactables
             };
-            updateHUD('Stage 1/5: Old Camp at the Forest Edge', 'Read all 3 records around camp to choose the right path upstream.');
+            updateHUD('Step 1/5: Old Camp at the Forest Edge', 'Read all 3 records around camp to choose the right path upstream.');
         } else if (stageNum === 2) {
             player.x = 600;
             player.y = 690;
@@ -671,15 +748,15 @@
                 ], 36, avoidPoints),
                 interactables
             };
-            updateHUD('Stage 2/5: White Rapids Fork', 'Inspect all 4 clues at the fork to choose the right river branch.');
+            updateHUD('Step 2/5: White Rapids Fork', 'Inspect all 4 pieces of evidence at the fork to choose the right river branch.');
         } else if (stageNum === 3) {
             player.x = 600;
             player.y = 680;
             gameState.flags.s3aDone = false;
             gameState.flags.s3bDone = false;
             const interactables = [
-                { id: 's3_swamp', x: 340, y: 490, icon: '🛰️', label: '50-Hectare Marsh (Part 3A)', type: 'task', visited: false },
-                { id: 's3_village', x: 860, y: 490, icon: '🛖', label: 'Forest Village (Part 3B)', type: 'task', visited: false }
+                { id: 's3_swamp', x: 340, y: 490, icon: '🛰️', label: '50-Hectare Marsh (Step 3A)', type: 'task', visited: false },
+                { id: 's3_village', x: 860, y: 490, icon: '🛖', label: 'Forest Village (Step 3B)', type: 'task', visited: false }
             ];
             const avoidPoints = [{ x: player.x, y: player.y }, ...interactables];
             currentMap = {
@@ -697,7 +774,7 @@
                 ], 34, avoidPoints),
                 interactables
             };
-            updateHUD('Stage 3/5: Marsh and Forest Village', 'Survey the marsh and find out why the monitoring station was smashed.');
+            updateHUD('Step 3/5: Marsh and Forest Village', 'Survey the marsh and find out why the monitoring station was smashed.');
         } else if (stageNum === 4) {
             player.x = 600;
             player.y = 730;
@@ -734,7 +811,7 @@
                 ], 24, avoidPoints),
                 interactables
             };
-            updateHUD('Stage 4/5: Red Rock Cave', 'Meet Dr Minh, then collect water samples around the cave.');
+            updateHUD('Step 4/5: Red Rock Cave', 'Meet Dr Minh, then collect water samples around the cave.');
         } else if (stageNum === 5) {
             player.x = 600;
             player.y = 650;
@@ -754,7 +831,7 @@
                 ], 26, avoidPoints),
                 interactables
             };
-            updateHUD('Stage 5/5: Village Council Meeting', 'Step up to the Village Council platform to present your evidence and defend your conclusions.');
+            updateHUD('Step 5/5: Village Council Meeting', 'Step up to the Village Council platform to present your evidence and defend your conclusions.');
         }
 
         camera.x = player.x;
@@ -809,11 +886,11 @@
             } else if (obj.id === 's1_note') {
                 obj.visited = true;
                 const d = cfg.s1ByRole.correct;
-                addClue('s1_note', 1, `Dr Minh’s Note (${d.name})`, `Dr Minh wrote that the water starts turning cloudy silver beyond White Rapids further up the ${d.name}.`);
+                addClue('s1_note', 1, `Dr Minh’s Note (${d.name})`, `Dr Minh wrote that the water starts turning cloudy silver beyond White Rapids further up the ${d.name}. Dr Minh went ahead to set up monitoring stations and is waiting for the group at Red Rock Cave.`);
                 openDialogue(
                     '📄',
                     'Dr Minh’s Note',
-                    `“The river begins turning cloudy silver beyond White Rapids along the ${d.name}. I am heading up the ${d.name} to check upstream.”`,
+                    `“The river begins turning cloudy silver beyond White Rapids along the ${d.name}. I have gone ahead to set up the monitoring stations and will meet you at Red Rock Cave to guide the sampling. Compare all the records at camp before you choose a path.”`,
                     [],
                     { saved: true, quickClose: true }
                 );
@@ -845,7 +922,7 @@
                             action: () => {
                                 if (dirObj.role === 'correct') {
                                     closeDialogue();
-                                    completeStage(1, `After checking all 3 records around camp, you ruled out two unsuitable routes and chose the ${dirObj.name}, following Dr Minh’s trail.`);
+                                    completeStage(1, `After checking all 3 records around camp, you ruled out two unsuitable routes and chose the ${dirObj.name}, which matches Dr Minh’s note, to head upstream.`);
                                 } else if (dirObj.role === 'closed_mine') {
                                     changeStamina(-15);
                                     gameState.mistakes++;
@@ -937,8 +1014,8 @@
                 if (missing.length > 0) {
                     openDialogue(
                         '📋',
-                        'Not Enough Clues Yet',
-                        `Inspect all 4 clues at the fork before choosing a river branch. You are still missing: ${missing.join(', ')}. Check them all first.`,
+                        'Not Enough Evidence Yet',
+                        `Inspect all 4 pieces of evidence at the fork before choosing a river branch. You are still missing: ${missing.join(', ')}. Check them all first.`,
                         [],
                         { quickClose: true }
                     );
@@ -949,14 +1026,14 @@
                 openDialogue(
                     '🚣',
                     br.name,
-                    `You are at the mouth of the ${br.name}. Have you checked all 4 clues in your Notebook and do you want to head up the ${br.name}?`,
+                    `You are at the mouth of the ${br.name}. Have you checked all 4 pieces of evidence in your Notebook and do you want to head up the ${br.name}?`,
                     [
                         {
                             text: `Choose ${br.name}`,
                             action: () => {
                                 if (br.role === 'acid') {
                                     closeDialogue();
-                                    completeStage(2, `You reviewed all 4 clues, avoided confusing correlation with causation, and rightly chose the ${br.name}, where the water is acidic.`);
+                                    completeStage(2, `You reviewed all 4 pieces of evidence, avoided confusing correlation with causation, and rightly chose the ${br.name}, where the water is acidic.`);
                                 } else if (br.role === 'trap_fish') {
                                     changeStamina(-15);
                                     gameState.mistakes++;
@@ -992,7 +1069,7 @@
         else if (gameState.stage === 3) {
             if (obj.id === 's3_swamp') {
                 if (gameState.flags.s3aDone) {
-                    showToast('You have already completed the marsh survey in Part 3A.');
+                    showToast('You have already completed the marsh survey in Step 3A.');
                     return;
                 }
                 const choiceMap = {
@@ -1004,7 +1081,7 @@
                             SFX.success();
                             addClue('s3a', 3, 'Marsh Concentration Map', 'The grid sensor buoys show toxin levels rising sharply along the edge near Red Rock Cave.');
                             closeDialogue();
-                            showToast('Part 3A complete. You have located the area with the highest toxin concentration.');
+                            showToast('Step 3A complete. You have located the area with the highest toxin concentration.');
                             checkStage3Complete();
                         }
                     },
@@ -1026,13 +1103,13 @@
                 const choices = cfg.s3aOrder.map(k => choiceMap[k]);
                 openDialogue(
                     '🛰️',
-                    'Part 3A: The 50-Hectare Marsh',
+                    'Step 3A: The 50-Hectare Marsh',
                     'A vast marsh stretches ahead of you. You need to know precisely where toxin levels are highest and how concentrated they are to trace the discharge. Which method do you choose?',
                     choices
                 );
             } else if (obj.id === 's3_village') {
                 if (gameState.flags.s3bDone) {
-                    showToast('You have already spoken with the village elder in Part 3B.');
+                    showToast('You have already spoken with the village elder in Step 3B.');
                     return;
                 }
                 const choiceMap = {
@@ -1046,7 +1123,7 @@
                             openDialogue(
                                 '🛖',
                                 'The Village Elder Explains',
-                                '“So you are not with the mining crew after all. Last year they dug a wastewater tunnel inside Red Rock Cave. Our village smashed the monitoring station thinking they had come back. Your supervisor headed towards that cave.”',
+                                '“So you are not with the mining crew after all. Last year they dug a wastewater tunnel inside Red Rock Cave. Our village smashed the monitoring station thinking they had come back. Go on up to Red Rock Cave and take samples to check for yourselves.”',
                                 [{ text: 'Thank the Elder', action: () => { closeDialogue(); checkStage3Complete(); } }]
                             );
                         }
@@ -1069,7 +1146,7 @@
                 const choices = cfg.s3bOrder.map(k => choiceMap[k]);
                 openDialogue(
                     '🛖',
-                    'Part 3B: The Forest Village',
+                    'Step 3B: The Forest Village',
                     'You find Dr Minh’s monitoring station smashed near the forest village. How will you find out why the villagers did this?',
                     choices
                 );
@@ -1099,7 +1176,7 @@
 
                     let msg = '';
                     if (samples.length === 0) {
-                        msg = '“Thank goodness you made it. I sprained my ankle near Red Rock Cave and cannot walk around. Could you collect water samples for me? First, a cave mouth sample from at least one bank to test water leaving the cave. Second, an upstream sample as a control above the cave. Third, a sample from the mossy branch to test the rumour about Glowing Moss.”';
+                        msg = '“Good, your group has reached Red Rock Cave. I have the sampling kit ready here and will guide you as you collect the water samples yourselves. First, a cave mouth sample from at least one bank to test water leaving the cave. Second, an upstream sample as a control above the cave. Third, a sample from the mossy branch to test the rumour about Glowing Moss.”';
                     } else if (missingParts.length === 1) {
                         msg = `“You are still missing ${missingParts[0]}. Please collect that sample and come back to me.”`;
                     } else {
@@ -1156,7 +1233,7 @@
                                 openDialogue(
                                     '⚠️',
                                     'Not Enough Evidence Yet (-10 Food)',
-                                    'Lower acidity in the mossy branch could be due to dilution or stream length. As in Stage 2, two things occurring together cannot establish a cause without comparing against the moss-free branch.',
+                                    'Lower acidity in the mossy branch could be due to dilution or stream length. As in Step 2, two things occurring together cannot establish a cause without comparing against the moss-free branch.',
                                     [{ text: 'Choose Again', action: () => { closeDialogue(); handleInteract(obj); } }]
                                 );
                             }
@@ -1435,7 +1512,7 @@
             section.className = 'sb-so-nhom';
 
             const heading = document.createElement('h3');
-            heading.textContent = `Stage ${s}: ${LESSONS[s - 1].title}`;
+            heading.textContent = `Step ${s}: ${LESSONS[s - 1].title}`;
             section.appendChild(heading);
 
             stageClues.forEach(c => {
@@ -1585,7 +1662,7 @@
         const lesson = LESSONS[stageNum - 1];
         const titleEl = document.getElementById('sc-title');
         const descEl = document.getElementById('sc-desc');
-        if (titleEl) titleEl.textContent = `Stage ${stageNum} Complete: ${lesson.title}`;
+        if (titleEl) titleEl.textContent = `Step ${stageNum} Complete: ${lesson.title}`;
         if (descEl) descEl.textContent = summaryText;
 
         const stageTimeEl = document.getElementById('sc-stage-time');
@@ -1624,8 +1701,8 @@
         const nextBtn = document.getElementById('sc-next-btn');
         if (nextBtn) {
             nextBtn.textContent = stageNum < 5
-                ? `Proceed to Stage ${stageNum + 1}: ${LESSONS[stageNum].title}`
-                : 'View Final Summary';
+                ? `Proceed to Step ${stageNum + 1}: ${LESSONS[stageNum].title}`
+                : 'View the Survey Findings Summary';
         }
 
         const overlay = document.getElementById('stage-complete-overlay');
@@ -1656,17 +1733,10 @@
         if (notebookOverlay) notebookOverlay.classList.add('sb-an');
         if (dialogueOverlay) dialogueOverlay.classList.add('sb-an');
 
-        let rank = 'Persistent Investigator';
-        if (gameState.mistakes === 0) {
-            rank = 'Master of Scientific Reasoning';
-        } else if (gameState.mistakes <= 3) {
-            rank = 'Sharp Researcher';
-        }
-
         const rankEl = document.getElementById('end-rank');
         const statsEl = document.getElementById('end-stats');
         const totalTimeEl = document.getElementById('end-total-time');
-        if (rankEl) rankEl.textContent = rank;
+        if (rankEl) rankEl.textContent = 'Survey Findings Summary';
         if (statsEl) {
             statsEl.textContent = `Food remaining: ${gameState.stamina}/100. Notes saved: ${gameState.clues.length}. Wrong choices: ${gameState.mistakes}.`;
         }
@@ -1685,7 +1755,7 @@
 
                 const nameSpan = document.createElement('span');
                 nameSpan.className = 'sb-tg-ten';
-                nameSpan.textContent = `Stage ${l.stage}: ${l.title}`;
+                nameSpan.textContent = `Step ${l.stage}: ${l.title}`;
                 row.appendChild(nameSpan);
 
                 const barOuter = document.createElement('span');
@@ -1731,6 +1801,7 @@
         clearKeys();
 
         const titleOverlay = document.getElementById('title-overlay');
+        const theoryOverlay = document.getElementById('theory-overlay');
         const endingOverlay = document.getElementById('ending-overlay');
         const pauseOverlay = document.getElementById('pause-overlay');
         const notebookOverlay = document.getElementById('notebook-overlay');
@@ -1738,6 +1809,7 @@
         const hudOverlay = document.getElementById('hud-overlay');
 
         if (titleOverlay) titleOverlay.classList.add('sb-an');
+        if (theoryOverlay) theoryOverlay.classList.add('sb-an');
         if (endingOverlay) endingOverlay.classList.add('sb-an');
         if (pauseOverlay) pauseOverlay.classList.add('sb-an');
         if (notebookOverlay) notebookOverlay.classList.add('sb-an');
@@ -1747,6 +1819,7 @@
         const pauseIcon = document.getElementById('pause-icon');
         if (pauseIcon) pauseIcon.textContent = '⏸️';
 
+        theoryReturnTo = null;
         gameState = {
             mode: 'playing',
             stage: 1,
@@ -1758,7 +1831,8 @@
             totalElapsedMs: 0,
             stageTimesMs: [0, 0, 0, 0, 0],
             isPaused: false,
-            isNotebookOpen: false
+            isNotebookOpen: false,
+            isTheoryOpen: false
         };
         lastPerfNow = performance.now();
         updateTimerHUD();
@@ -1772,7 +1846,7 @@
     let nearestInteractable = null;
 
     function handlePointer(clientX, clientY) {
-        if (gameState.isPaused || gameState.isNotebookOpen) return;
+        if (gameState.isPaused || gameState.isNotebookOpen || gameState.isTheoryOpen) return;
         if (gameState.mode === 'dialogue') {
             if (dialogueQuickClose) closeDialogue();
             return;
@@ -1822,6 +1896,15 @@
     function handleKeyDown(e) {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (isTypingTarget(e.target) || isTypingTarget(document.activeElement)) return;
+
+        if (gameState.isTheoryOpen) {
+            if (e.code === 'Escape') {
+                if (e.repeat) return;
+                e.preventDefault();
+                closeTheory();
+            }
+            return;
+        }
 
         const isArrow = e.code === 'ArrowUp' || e.code === 'ArrowDown' || e.code === 'ArrowLeft' || e.code === 'ArrowRight';
         const isActionKey = e.code === 'Space' || e.code === 'KeyE' || e.code === 'Enter';
@@ -2186,7 +2269,7 @@
     function ve3D(dt) {
         const mode = gameState.mode;
         const dangDong = (mode === 'title' || mode === 'playing' || mode === 'dialogue') &&
-            !gameState.isPaused && !gameState.isNotebookOpen;
+            !gameState.isPaused && !gameState.isNotebookOpen && !gameState.isTheoryOpen;
         may3D.lopNhan.classList.toggle('sb-an', mode === 'title' || mode === 'ending');
         if (!trongManHinh || (!dangDong && !canVeLai)) return;
         canVeLai = dangDong;
@@ -2208,7 +2291,8 @@
         if (
             (gameState.mode === 'playing' || gameState.mode === 'dialogue') &&
             !gameState.isPaused &&
-            !gameState.isNotebookOpen
+            !gameState.isNotebookOpen &&
+            !gameState.isTheoryOpen
         ) {
             gameState.totalElapsedMs += rawDeltaMs;
             const idx = gameState.stage - 1;
@@ -2286,10 +2370,15 @@
             }
         });
 
+        bindButton('btn-open-theory', () => openTheory('title'), true);
         bindButton('btn-start-game', batDauKhiSanSang, true);
+        bindButton('btn-start-from-theory', batDauKhiSanSang, true);
+        bindButton('btn-theory-back', closeTheory, true);
+        bindButton('btn-theory-close', closeTheory, true);
         bindButton('btn-camp', doCamp, true);
         bindButton('btn-xoay', () => xoayGocNhin(1), true);
         bindButton('btn-pause', togglePause, true);
+        bindButton('btn-pause-theory', () => openTheory('pause'), true);
         bindButton('btn-notebook', () => {
             if (gameState.isNotebookOpen) closeNotebook();
             else openNotebook();

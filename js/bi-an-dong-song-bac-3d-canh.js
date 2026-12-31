@@ -740,27 +740,27 @@ function addSteppingStones(parent, x1, z1, x2, z2, count = 6) {
 // 4. CÁC NPC ĐẶC TRƯNG CHI TIẾT (Thợ Săn, Già Làng, TS. Minh, Trưởng Làng, Dân Làng)
 function createDetailedNPC(parent, x, z, role = 'villager', rotY = 0) {
     const g = new THREE.Group();
-    g.add(createContactShadow(role === 'minh' ? 0.95 : 0.82));
+    g.add(createContactShadow(0.82));
     const matSkin = vl({ color: 0xf2c9a0, roughness: 0.75, flatShading: true });
     const matWood = vl({ color: 0x6b4423, roughness: 0.9, flatShading: true });
 
-    let coatColor = 0x7a5533, sitting = false;
+    let coatColor = 0x7a5533;
     if (role === 'hunter') coatColor = 0x4d5d2b;
     else if (role === 'elder') coatColor = 0x8a3b2a;
-    else if (role === 'minh') { coatColor = 0xe2e8f0; sitting = true; }
+    else if (role === 'minh') coatColor = 0xe2e8f0;
     else if (role === 'chief') coatColor = 0x7f1d1d;
 
     const torso = new THREE.Mesh(
         hh('BoxGeometry', 0.74, 0.96, 0.44),
         vl({ color: coatColor, roughness: 0.85, flatShading: true })
     );
-    torso.position.y = sitting ? 0.78 : 1.24;
+    torso.position.y = 1.24;
     torso.castShadow = true;
     torso.receiveShadow = true;
     g.add(torso);
 
     const head = new THREE.Mesh(hh('BoxGeometry', 0.48, 0.48, 0.48), matSkin);
-    head.position.y = sitting ? 1.52 : 1.98;
+    head.position.y = 1.98;
     head.castShadow = true;
     head.receiveShadow = true;
     g.add(head);
@@ -792,42 +792,41 @@ function createDetailedNPC(parent, x, z, role = 'villager', rotY = 0) {
 
     // Chân chạm mặt đất y = 0
     const legMat = vl({ color: 0x1e293b, flatShading: true });
-    if (!sitting) {
-        [-0.18, 0.18].forEach(lx => {
-            const leg = new THREE.Mesh(hh('BoxGeometry', 0.22, 0.76, 0.24), legMat);
-            leg.position.set(lx, 0.38, 0);
-            leg.castShadow = true;
-            leg.receiveShadow = true;
-            g.add(leg);
-        });
-    } else {
-        // TS. Minh ngồi duỗi chân chạm đất có băng bó trắng + hộp dụng cụ y tế/khoa học bên cạnh
-        const legL = new THREE.Mesh(hh('BoxGeometry', 0.22, 0.22, 0.72), legMat);
-        legL.position.set(-0.18, 0.11, 0.42);
-        legL.castShadow = true;
-        legL.receiveShadow = true;
-        g.add(legL);
-        const legR = new THREE.Mesh(hh('BoxGeometry', 0.24, 0.24, 0.74), vl({ color: 0xf8fafc }));
-        legR.position.set(0.18, 0.12, 0.42);
-        legR.castShadow = true;
-        legR.receiveShadow = true;
-        g.add(legR);
-        // Kính cận
-        const glasses = new THREE.Mesh(hh('BoxGeometry', 0.44, 0.12, 0.08), vlb({ color: 0x0f172a }));
-        glasses.position.set(0, 1.54, 0.24);
-        g.add(glasses);
-        // Hộp y tế/khoa học
-        const medBox = new THREE.Mesh(hh('BoxGeometry', 0.65, 0.42, 0.45), vl({ color: 0xf1f5f9, flatShading: true }));
-        medBox.position.set(-0.85, 0.21, 0.2);
-        medBox.castShadow = true;
-        g.add(medBox);
-        const cross = new THREE.Mesh(hh('BoxGeometry', 0.24, 0.08, 0.05), vlb({ color: 0xdc2626 }));
-        cross.position.set(-0.85, 0.24, 0.43);
-        g.add(cross);
-    }
+    [-0.18, 0.18].forEach(lx => {
+        const leg = new THREE.Mesh(hh('BoxGeometry', 0.22, 0.76, 0.24), legMat);
+        leg.position.set(lx, 0.38, 0);
+        leg.castShadow = true;
+        leg.receiveShadow = true;
+        g.add(leg);
+    });
 
     // Phụ kiện riêng từng NPC
-    if (role === 'hunter') {
+    if (role === 'minh') {
+        // Kính cận đúng cao độ mắt khi đứng
+        const glasses = new THREE.Mesh(hh('BoxGeometry', 0.44, 0.12, 0.08), vlb({ color: 0x0f172a }));
+        glasses.position.set(0, yDau + 0.03, 0.24);
+        g.add(glasses);
+        // Hộp dụng cụ lấy mẫu nước và vài ống mẫu nhỏ bên cạnh
+        const kitBox = new THREE.Mesh(hh('BoxGeometry', 0.65, 0.42, 0.45), vl({ color: 0x475569, roughness: 0.75, flatShading: true }));
+        kitBox.position.set(-0.85, 0.21, 0.2);
+        kitBox.castShadow = true;
+        kitBox.receiveShadow = true;
+        g.add(kitBox);
+        const kitClasp = new THREE.Mesh(hh('BoxGeometry', 0.18, 0.08, 0.04), vl({ color: 0xc9a45c, roughness: 0.6, flatShading: true }));
+        kitClasp.position.set(-0.85, 0.32, 0.435);
+        g.add(kitClasp);
+        const tubeRack = new THREE.Mesh(hh('BoxGeometry', 0.48, 0.06, 0.16), vl({ color: 0x334155, roughness: 0.8, flatShading: true }));
+        tubeRack.position.set(-0.85, 0.45, 0.2);
+        g.add(tubeRack);
+        [0x38bdf8, 0xa3e635, 0xfbbf24].forEach((c, i) => {
+            const tube = new THREE.Mesh(
+                hh('CylinderGeometry', 0.04, 0.04, 0.26, 6),
+                vl({ color: c, emissive: c, emissiveIntensity: 0.55, flatShading: true })
+            );
+            tube.position.set(-1.0 + i * 0.15, 0.58, 0.2);
+            g.add(tube);
+        });
+    } else if (role === 'hunter') {
         // Mũ lông + cung tên sau lưng
         const furHat = new THREE.Mesh(hh('CylinderGeometry', 0.32, 0.36, 0.34, 7), vl({ color: 0x713f12, flatShading: true }));
         furHat.position.y = 2.34;
@@ -1921,7 +1920,7 @@ function taoDiemTuongTac(T, obj) {
         const n = createDetailedNPC(g, 0, 0, NGUOI[obj.id][0], 0);
         gop(n);
         n.rotation.y = NGUOI[obj.id][1];
-        labelY = obj.id === 's4_minh' ? 2.35 : 2.85;
+        labelY = 2.85;
     } else if (cua && obj.dirKey) {
         gop(createDetailedSignpost(g, 0, 0, 0));
         labelY = 2.85;

@@ -52,8 +52,9 @@
 
 <main class="sb-page">
   <a href="../just-for-fun.html" class="back-link">← Interactive Learning</a>
+  <p class="hoc-lieu">Free practice exercise to accompany the Research Methods course.</p>
   <h1 class="sb-title">Mystery of the Silver River</h1>
-  <p class="sb-intro">An interactive lesson for students on the Research Methods course on how evidence supports conclusions. How it works: inspect the clues in each stage, record them in your Notebook, and choose the answer that fits the evidence.</p>
+  <p class="sb-intro">An interactive lesson for students on the Research Methods course on how evidence supports conclusions. How it works: examine the data in each step, save them in your Notebook, and choose the answer that fits the evidence.</p>
 
   <div class="sb-game" id="sb-game">
     <canvas id="game-canvas" aria-label="Interactive map for Mystery of the Silver River"></canvas>
@@ -64,23 +65,102 @@
         <div class="sb-panel-body sb-scroll">
           <div class="sb-badge">
             <span aria-hidden="true">🧭</span>
-            <span>Scientific Investigation · 5 Stages</span>
+            <span>Field Survey · 5 Steps</span>
           </div>
           <h2 id="sb-title-heading" class="sb-panel-title">Mystery of the Silver River</h2>
 
           <div class="sb-story">
-            <p>For the past month, the river flowing from <strong>Lam Forest</strong> into the village has turned cloudy silver, and many fish have died. The villagers blame <strong>Glowing Moss</strong> for poisoning the water and plan to burn it.</p>
-            <p>Your supervisor, <strong>Dr Minh</strong>, went into the forest to find the cause and has been out of contact for 5 days. You set off with <strong>100 Food</strong> to find Dr Minh and uncover the cause using field evidence.</p>
+            <p>You are part of a group of students surveying <strong>Lam Forest</strong> to find out why the river flowing to the village has turned cloudy silver and why many fish have died over the past month. The villagers believe that <strong>Glowing Moss</strong> is poisoning the water and plan to burn it.</p>
+            <p><strong>Dr Minh</strong>, the group’s supervisor, has gone upstream ahead of you to set up monitoring stations, has left a note at the camp, and is waiting at Red Rock Cave to guide the sampling. Your group carries <strong>100 Food</strong> to collect field evidence and answer the survey question.</p>
           </div>
 
           <p class="sb-controls">Controls: click or tap the map to move and inspect objects. On a computer, you can also use the arrow keys or WASD to move, E to inspect objects, and N to open your Notebook. Click the rotating arrow button or press R to change the view.</p>
 
           <p class="sb-disclaimer">The story, places, and Glowing Moss in this lesson are fictional.</p>
         </div>
-        <div class="sb-panel-footer">
-          <button id="btn-start-game" type="button" class="sb-btn">
+        <div class="sb-panel-footer sb-footer-actions">
+          <button id="btn-open-theory" type="button" class="sb-btn">
+            <span aria-hidden="true">📖</span>
+            <span>Read the Theory First</span>
+          </button>
+          <button id="btn-start-game" type="button" class="sb-btn-secondary">
             <span aria-hidden="true">🏮</span>
-            <span>Start Investigation</span>
+            <span>Go Straight to the Survey</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1b. Màn hình lý thuyết -->
+    <div id="theory-overlay" class="sb-overlay sb-overlay--top sb-an" role="dialog" aria-modal="true" aria-labelledby="sb-theory-heading">
+      <div class="sb-panel sb-panel--split sb-panel--theory sb-animate">
+        <div id="theory-body" class="sb-panel-body sb-scroll" tabindex="-1">
+          <div class="sb-theory-head">
+            <div class="sb-badge">
+              <span aria-hidden="true">📖</span>
+              <span>Background Theory · 5 Survey Steps</span>
+            </div>
+            <h2 id="sb-theory-heading" class="sb-panel-title" tabindex="-1">Theory to Know Before the Survey</h2>
+            <p class="sb-panel-desc">This section covers five core principles from the Research Methods course that you will use in the field survey.</p>
+          </div>
+
+          <div class="sb-theory-grid">
+            <article class="sb-theory-card">
+              <div class="sb-theory-card-head">
+                <h3>1. Literature review and research scope</h3>
+                <span class="sb-theory-step">Used in Step 1</span>
+              </div>
+              <p>A literature review means reading and comparing earlier records and reports to see what has already been settled and which questions are still open. Setting a research scope helps you choose a direction that suits your aims, time and resources. Done well, this step keeps the group from repeating settled work or heading the wrong way.</p>
+              <p class="sb-theory-example"><strong>Example:</strong> Before surveying students’ reading needs, a group reads last year’s library survey so that it does not ask for information already known, and limits the survey to one faculty so that it fits into the semester.</p>
+            </article>
+
+            <article class="sb-theory-card">
+              <div class="sb-theory-card-head">
+                <h3>2. Correlation and causation</h3>
+                <span class="sb-theory-step">Used in Step 2</span>
+              </div>
+              <p>Correlation shows that two things, or two variables, change together, but it does not prove that one causes the other. To claim that an independent variable causes a change in a dependent variable, you need further evidence and must rule out a third factor that could affect both.</p>
+              <p class="sb-theory-example"><strong>Example:</strong> In hot weather, ice cream sales at the campus canteen and cases of heatstroke rise at the same time. Ice cream does not give students heatstroke. The hot weather is the third factor that explains why both rise together.</p>
+            </article>
+
+            <article class="sb-theory-card">
+              <div class="sb-theory-card-head">
+                <h3>3. Quantitative and qualitative methods</h3>
+                <span class="sb-theory-step">Used in Step 3</span>
+              </div>
+              <p>Quantitative methods collect measurements systematically with standardised tools to answer where, how many and how much. Qualitative methods use open conversation or close observation to understand the reasons, thoughts and circumstances behind what people do. Choose the method that suits your question; often you will need both.</p>
+              <p class="sb-theory-example"><strong>Example:</strong> A college uses attendance records to find out which classes have the most absences, then talks to students to understand why they arrive late or miss class.</p>
+            </article>
+
+            <article class="sb-theory-card">
+              <div class="sb-theory-card-head">
+                <h3>4. Control samples and confirmation bias</h3>
+                <span class="sb-theory-step">Used in Step 4</span>
+              </div>
+              <p>A control sample is a group or condition kept as normal, so that you can compare it with the group where the independent variable has changed and judge the effect on the dependent variable more accurately. Confirmation bias is the tendency to trust only the data that fit your first guess and to overlook results that contradict it. When a reading surprises you, check how it was measured and compare it with the control sample before drawing a conclusion.</p>
+              <p class="sb-theory-example"><strong>Example:</strong> To try a new way of taking notes, a class is split into two groups of similar ability: one uses the new method, and a control group keeps the old one. When the new-method group scores lower than expected, the lecturer checks the instructions and the test paper instead of discarding the result.</p>
+            </article>
+
+            <article class="sb-theory-card">
+              <div class="sb-theory-card-head">
+                <h3>5. Conclusions within the evidence</h3>
+                <span class="sb-theory-step">Used in Step 5</span>
+              </div>
+              <p>A scientific conclusion must rest directly on the data collected and claim only what holds for the place, time and conditions surveyed. Generalising beyond the data makes a conclusion inaccurate, while avoiding any conclusion wastes the evidence you have. An honest report always states the limits of the survey and suggests what to check next.</p>
+              <p class="sb-theory-example"><strong>Example:</strong> A group of students surveys lunch quality at the Campus A canteen during one ordinary week. Their report comments only on lunches at Campus A that week, states that other campuses and exam weeks were not covered, and suggests a further survey later.</p>
+            </article>
+          </div>
+        </div>
+        <div class="sb-panel-footer sb-footer-actions">
+          <button id="btn-start-from-theory" type="button" class="sb-btn">
+            <span aria-hidden="true">🏮</span>
+            <span>Start the Survey</span>
+          </button>
+          <button id="btn-theory-back" type="button" class="sb-btn-secondary">
+            <span>Back</span>
+          </button>
+          <button id="btn-theory-close" type="button" class="sb-btn sb-an">
+            <span>Close</span>
           </button>
         </div>
       </div>
@@ -90,7 +170,7 @@
     <div id="hud-overlay" class="sb-hud-overlay sb-an">
       <div class="sb-hud-box sb-hud-status">
         <div class="sb-hud-top">
-          <div id="hud-stage-title" class="sb-hud-stage">Stage 1/5: Old Camp at the Forest Edge</div>
+          <div id="hud-stage-title" class="sb-hud-stage">Step 1/5: Old Camp at the Forest Edge</div>
           <div class="sb-hud-stamina" title="Current Food">
             <span aria-hidden="true">🎒</span>
             <span id="hud-stamina-text" class="sb-mono">100/100</span>
@@ -107,7 +187,7 @@
           <span aria-hidden="true">🔥</span>
           <span>Camp (+25)</span>
         </button>
-        <div id="hud-timer" class="sb-hud-box sb-hud-timer" title="Investigation time">
+        <div id="hud-timer" class="sb-hud-box sb-hud-timer" title="Survey time">
           <span aria-hidden="true">⏱️</span>
           <span id="hud-timer-text" class="sb-mono">00:00</span>
         </div>
@@ -156,8 +236,8 @@
     <div id="pause-overlay" class="sb-overlay sb-overlay--mid sb-an" role="dialog" aria-modal="true" aria-labelledby="sb-pause-heading">
       <div class="sb-panel sb-panel--narrow sb-scroll sb-animate">
         <div class="sb-pause-icon" aria-hidden="true">⏸️</div>
-        <h2 id="sb-pause-heading" class="sb-panel-title">Investigation Paused</h2>
-        <p class="sb-panel-desc">The timer is paused. Take a short break before continuing your journey through Lam Forest.</p>
+        <h2 id="sb-pause-heading" class="sb-panel-title">Survey Paused</h2>
+        <p class="sb-panel-desc">The timer is paused. Take a short break before continuing your survey of Lam Forest.</p>
         <div class="sb-pause-time">
           <span><span aria-hidden="true">⏱️</span> Elapsed time:</span>
           <span id="pause-time-text" class="sb-mono sb-pause-time-val">00:00</span>
@@ -165,7 +245,11 @@
         <div class="sb-pause-actions">
           <button id="btn-resume" type="button" class="sb-btn">
             <span aria-hidden="true">▶️</span>
-            <span>Resume Investigation</span>
+            <span>Resume Survey</span>
+          </button>
+          <button id="btn-pause-theory" type="button" class="sb-btn-secondary">
+            <span aria-hidden="true">📖</span>
+            <span>Review the Theory</span>
           </button>
           <button id="btn-restart-pause" type="button" class="sb-btn-secondary">
             <span aria-hidden="true">🔄</span>
@@ -198,14 +282,14 @@
         <div class="sb-panel-body sb-scroll">
           <div class="sb-badge sb-badge--green">
             <span aria-hidden="true">🗺️</span>
-            <span>Investigation Progress</span>
+            <span>Survey Progress</span>
           </div>
           <h2 id="sc-title" class="sb-panel-title"></h2>
           <p id="sc-desc" class="sb-panel-desc"></p>
 
           <div class="sb-stats-grid">
             <div class="sb-stat-card">
-              <span class="sb-stat-label"><span aria-hidden="true">⏱️</span> This stage</span>
+              <span class="sb-stat-label"><span aria-hidden="true">⏱️</span> This step</span>
               <span id="sc-stage-time" class="sb-stat-val sb-stat-val--green sb-mono">00:00</span>
             </div>
             <div class="sb-stat-card">
@@ -232,7 +316,7 @@
           </div>
         </div>
         <div class="sb-panel-footer">
-          <button id="sc-next-btn" type="button" class="sb-btn">Continue Journey</button>
+          <button id="sc-next-btn" type="button" class="sb-btn">Continue Survey</button>
         </div>
       </div>
     </div>
@@ -243,10 +327,10 @@
         <div class="sb-panel-body sb-scroll">
           <div class="sb-end-head">
             <div class="sb-badge sb-badge--green">
-              <span aria-hidden="true">🏆</span>
-              <span>Investigation Complete · Mystery of the Silver River</span>
+              <span aria-hidden="true">📋</span>
+              <span>Survey Complete · Mystery of the Silver River</span>
             </div>
-            <h2 id="end-rank" class="sb-panel-title sb-panel-title--gold"></h2>
+            <h2 id="end-rank" class="sb-panel-title sb-panel-title--gold">Survey Findings Summary</h2>
             <p id="end-stats" class="sb-panel-desc"></p>
             <div class="sb-end-time-wrap">
               <span class="sb-time-chip">
@@ -258,7 +342,7 @@
           </div>
 
           <div class="sb-map-box">
-            <svg viewBox="0 0 540 110" class="sb-journey-svg" role="img" aria-label="Five-stage journey map: Old Camp, White Rapids, Marsh, Red Rock Cave, and Village Council">
+            <svg viewBox="0 0 540 110" class="sb-journey-svg" role="img" aria-label="Diagram of the five survey steps: Old Camp, White Rapids, Marsh, Red Rock Cave, and Village Council">
               <path d="M48 64 Q125 26, 162 58 T270 54 T378 62 T490 44" fill="none" stroke="#c9a45c" stroke-width="3" stroke-dasharray="6 5"/>
               <g font-family="inherit" font-size="11" fill="#fdf4dc" text-anchor="middle" font-weight="600">
                 <circle cx="48" cy="64" r="10" fill="#2e7d32" stroke="#f0c975" stroke-width="2"/>
@@ -275,14 +359,68 @@
             </svg>
           </div>
 
-          <div class="sb-outcome">
-            <p><strong>Outcome:</strong> The villagers call off the burning of Glowing Moss. A technical team enters Red Rock Cave to deal with the leaking waste tunnel. Dr Minh recovers and continues surveying the remaining tributaries.</p>
+          <div class="sb-summary-report">
+            <div class="sb-summary-list">
+              <div class="sb-summary-item">
+                <h4>1. Survey question</h4>
+                <p>The survey set out to explain why the river flowing from Lam Forest to the village turned cloudy silver and why many fish died. The group also tested the villagers’ belief that Glowing Moss was poisoning the water.</p>
+              </div>
+              <div class="sb-summary-item">
+                <h4>2. How the survey was done</h4>
+                <p>The group read 3 earlier records at the camp on the forest edge, then measured the pH of each river branch and observed the current at White Rapids Fork. The group then took grid-based measurements in the marsh, talked with the village elder, and collected water samples with controls around Red Rock Cave.</p>
+              </div>
+              <div class="sb-summary-item">
+                <h4>3. Main findings</h4>
+                <p>The water samples taken around Red Rock Cave show clear differences in pH between the upstream water, the cave mouth and the two branches below.</p>
+                <div class="sb-table-wrap">
+                  <table class="sb-result-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Sampling site</th>
+                        <th scope="col">pH</th>
+                        <th scope="col">Observation</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Upstream</td>
+                        <td>pH 7.1</td>
+                        <td>Neutral water, not acidic (control sample above the cave)</td>
+                      </tr>
+                      <tr>
+                        <td>Red Rock Cave mouth</td>
+                        <td>pH 3.9</td>
+                        <td>Cloudy silver water, strongly acidic</td>
+                      </tr>
+                      <tr>
+                        <td>Mossy branch</td>
+                        <td>pH 5.8</td>
+                        <td>Clearly less acidic than at the cave mouth</td>
+                      </tr>
+                      <tr>
+                        <td>Moss-free branch</td>
+                        <td>pH 4.0</td>
+                        <td>Same source and flow, still nearly as acidic as at the cave mouth</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="sb-summary-item">
+                <h4>4. Conclusion within the evidence</h4>
+                <p>The leaking waste tunnel in Red Rock Cave is the main source of acid in the area surveyed. Comparing two branches fed by the same source, the available evidence suggests that Glowing Moss helps reduce acidity.</p>
+              </div>
+              <div class="sb-summary-item">
+                <h4>5. Limits and recommendations</h4>
+                <p>The group surveyed only the area around Red Rock Cave over a few days, so it cannot draw conclusions about the whole of Lam Forest. The group recommends dealing with the waste tunnel, keeping the Glowing Moss, taking repeated measurements at more sites, and surveying again in the rainy season.</p>
+              </div>
+            </div>
           </div>
 
           <div class="sb-section-box">
             <h3 class="sb-box-heading sb-box-heading--green">
               <span aria-hidden="true">⏱️</span>
-              <span>Time by Stage</span>
+              <span>Time by Step</span>
             </h3>
             <div id="end-time-breakdown" class="sb-time-breakdown"></div>
           </div>
@@ -315,7 +453,7 @@
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Time</dt>
-        <dd class="tren-lop-noi-dung">The lesson has 5 stages with no time limit, so lecturers should try it beforehand to estimate how long their class will need. Lecturers should also set aside extra time afterwards for class discussion.</dd>
+        <dd class="tren-lop-noi-dung">The lesson has 5 steps with no time limit, so lecturers should try it beforehand to estimate how long their class will need. Lecturers should also set aside extra time afterwards for class discussion.</dd>
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">When to use it</dt>

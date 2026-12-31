@@ -97,6 +97,12 @@
   outline-offset: 2px;
 }
 
+/* Tiêu đề và phần thân lý thuyết chỉ nhận tiêu điểm để máy đọc màn hình đọc, không cần viền */
+.sb-game #sb-theory-heading:focus,
+.sb-game #theory-body:focus {
+  outline: none;
+}
+
 .sb-game .sb-an {
   display: none !important;
 }
@@ -237,9 +243,19 @@
   justify-content: center;
 }
 
+.sb-game .sb-footer-actions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .sb-game .sb-panel--title {
   max-width: 560px;
   text-align: center;
+}
+
+.sb-game .sb-panel--theory {
+  max-width: 760px;
 }
 
 .sb-game .sb-panel--narrow {
@@ -423,6 +439,79 @@
   line-height: 1.5;
   color: var(--sb-text-muted);
   text-align: left;
+}
+
+/* ================= MÀN HÌNH LÝ THUYẾT (z-index: 50) ================= */
+.sb-game .sb-theory-head {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.sb-game .sb-theory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: left;
+  user-select: text;
+}
+
+.sb-game .sb-theory-card {
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-bronze-soft);
+  border-left: 3px solid var(--sb-gold);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sb-game .sb-theory-card:last-child {
+  grid-column: 1 / -1;
+}
+
+.sb-game .sb-theory-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sb-game .sb-theory-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--sb-gold);
+}
+
+.sb-game .sb-theory-step {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #183624;
+  border: 1px solid rgba(169, 235, 66, 0.55);
+  color: var(--sb-lime);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sb-game .sb-theory-card p {
+  font-size: 14px;
+  line-height: 1.56;
+  color: #e4efe7;
+}
+
+.sb-game .sb-theory-example {
+  padding-top: 7px;
+  border-top: 1px dashed rgba(201, 164, 92, 0.28);
+  color: #cfe4d6;
+}
+
+.sb-game .sb-theory-example strong {
+  color: var(--sb-text-bright);
+  font-weight: 600;
 }
 
 /* ================= THANH HUD (z-index: 10) ================= */
@@ -1083,6 +1172,92 @@
   color: var(--sb-text-bright);
 }
 
+.sb-game .sb-summary-report {
+  background: #12261b;
+  border: 1px solid rgba(169, 235, 66, 0.42);
+  border-radius: 12px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+  text-align: left;
+  user-select: text;
+}
+
+.sb-game .sb-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sb-game .sb-summary-item {
+  background: var(--sb-surface);
+  border: 1px solid rgba(201, 164, 92, 0.32);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.sb-game .sb-summary-item h4 {
+  margin: 0 0 4px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sb-gold);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.sb-game .sb-summary-item p {
+  font-size: 14px;
+  line-height: 1.58;
+  color: #e6f4eb;
+}
+
+.sb-game .sb-table-wrap {
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.sb-game .sb-result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #e6f4eb;
+  background: #08130d;
+  border: 1px solid rgba(201, 164, 92, 0.38);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sb-game .sb-result-table th,
+.sb-game .sb-result-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(201, 164, 92, 0.22);
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.sb-game .sb-result-table th {
+  background: #142c1e;
+  color: var(--sb-gold);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sb-game .sb-result-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sb-game .sb-result-table td:nth-child(2) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--sb-lime);
+  white-space: nowrap;
+}
+
 .sb-game .sb-time-breakdown {
   display: flex;
   flex-direction: column;
@@ -1341,6 +1516,64 @@
   }
 
   .sb-game .sb-tg-thanh {
+    grid-column: 1 / -1;
+  }
+
+  .sb-game .sb-theory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-game .sb-theory-card:last-child {
+    grid-column: auto;
+  }
+
+  .sb-game .sb-footer-actions {
+    flex-direction: column;
+  }
+
+  .sb-game .sb-footer-actions button {
+    width: 100%;
+  }
+
+  .sb-game .sb-summary-report {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  /* Bảng kết quả: mỗi vị trí lấy mẫu thành một khối, ghi nhận nằm ở dòng dưới */
+  .sb-game .sb-result-table,
+  .sb-game .sb-result-table tbody {
+    display: block;
+  }
+
+  .sb-game .sb-result-table thead {
+    display: none;
+  }
+
+  .sb-game .sb-result-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(201, 164, 92, 0.22);
+  }
+
+  .sb-game .sb-result-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .sb-game .sb-result-table td {
+    padding: 0;
+    border-bottom: 0;
+    font-size: 13.5px;
+  }
+
+  .sb-game .sb-result-table td:first-child {
+    font-weight: 700;
+  }
+
+  .sb-game .sb-result-table td:nth-child(3) {
     grid-column: 1 / -1;
   }
 }
