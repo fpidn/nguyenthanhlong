@@ -4189,3 +4189,19 @@ main[class] .gv-wrap section.qr-game .qr-game-nut .btn {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Dòng giới thiệu ngắn đặt phía trên phần bản quyền ở chân trang */
+.footer-ghi-chu {
+  margin: 0;
+  padding: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #9CC3B3;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Thu gọn khoảng cách giữa dòng giới thiệu và hàng bản quyền bên dưới */
+.footer-ghi-chu + .footer-bottom {
+  padding-top: 8px;
+}
