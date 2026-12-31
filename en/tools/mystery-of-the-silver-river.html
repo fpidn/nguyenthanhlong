@@ -5,7 +5,7 @@
 <meta name="ban-viet" content="cong-cu/bi-an-dong-song-bac.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mystery of the Silver River — Nguyễn Thành Long</title>
-<meta name="description" content="A game for the Research Methods course: gather field evidence in Lam Forest to explain why the river turned silver and fish are dying.">
+<meta name="description" content="An interactive lesson for the Research Methods course: gather field evidence in Lam Forest to explain why the river turned silver and fish are dying.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://ga.edu.vn/en/tools/mystery-of-the-silver-river.html">
 <meta property="og:title" content="Mystery of the Silver River">
-<meta property="og:description" content="A game for the Research Methods course: gather field evidence in Lam Forest to explain why the river turned silver and fish are dying.">
+<meta property="og:description" content="An interactive lesson for the Research Methods course: gather field evidence in Lam Forest to explain why the river turned silver and fish are dying.">
 <meta property="og:image" content="https://ga.edu.vn/images/cong-cu/en/bi-an-dong-song-bac/tong-quan.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="800">
@@ -41,7 +41,7 @@
   <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
   <nav class="nav" aria-label="Main navigation">
     <a href="../micro-tools.html">Micro-Tools</a>
-    <a href="../just-for-fun.html" aria-current="page">Just for Fun</a>
+    <a href="../just-for-fun.html" aria-current="page">Interactive</a>
     <a href="../articles.html">Articles</a>
     <a href="../papers.html">Papers</a>
     <a href="../about.html">About</a>
@@ -51,12 +51,12 @@
 </header>
 
 <main class="sb-page">
-  <a href="../just-for-fun.html" class="back-link">← Just for Fun</a>
+  <a href="../just-for-fun.html" class="back-link">← Interactive Learning</a>
   <h1 class="sb-title">Mystery of the Silver River</h1>
-  <p class="sb-intro">This game is designed to help students on the Research Methods course see how evidence supports conclusions. How to play: inspect the clues in each stage, record them in your Notebook, and choose the answer that fits the evidence.</p>
+  <p class="sb-intro">An interactive lesson for students on the Research Methods course on how evidence supports conclusions. How it works: inspect the clues in each stage, record them in your Notebook, and choose the answer that fits the evidence.</p>
 
   <div class="sb-game" id="sb-game">
-    <canvas id="game-canvas" aria-label="Game map for Mystery of the Silver River"></canvas>
+    <canvas id="game-canvas" aria-label="Interactive map for Mystery of the Silver River"></canvas>
 
     <!-- 1. Màn hình mở đầu -->
     <div id="title-overlay" class="sb-overlay sb-overlay--top" role="dialog" aria-modal="true" aria-labelledby="sb-title-heading">
@@ -75,7 +75,7 @@
 
           <p class="sb-controls">Controls: click or tap the map to move and inspect objects. On a computer, you can also use the arrow keys or WASD to move, E to inspect objects, and N to open your Notebook. Click the rotating arrow button or press R to change the view.</p>
 
-          <p class="sb-disclaimer">The story, places, and Glowing Moss in this game are fictional.</p>
+          <p class="sb-disclaimer">The story, places, and Glowing Moss in this lesson are fictional.</p>
         </div>
         <div class="sb-panel-footer">
           <button id="btn-start-game" type="button" class="sb-btn">
@@ -169,7 +169,7 @@
           </button>
           <button id="btn-restart-pause" type="button" class="sb-btn-secondary">
             <span aria-hidden="true">🔄</span>
-            <span>Restart Game</span>
+            <span>Start again</span>
           </button>
         </div>
       </div>
@@ -298,7 +298,7 @@
         <div class="sb-panel-footer">
           <button id="btn-restart-end" type="button" class="sb-btn">
             <span aria-hidden="true">🔄</span>
-            <span>Restart Game</span>
+            <span>Start again</span>
           </button>
         </div>
       </div>
@@ -306,23 +306,23 @@
   </div>
 
   <section class="tren-lop" aria-labelledby="tren-lop">
-    <h2 id="tren-lop" class="tren-lop-tieu-de">Using this game in class</h2>
-    <p class="tren-lop-dan">This section is for lecturers who want to use the game in a Research Methods class.</p>
+    <h2 id="tren-lop" class="tren-lop-tieu-de">Using this lesson in class</h2>
+    <p class="tren-lop-dan">This section is for lecturers who want to use this interactive lesson in a Research Methods class.</p>
     <dl class="tren-lop-thong-tin">
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Learning goal</dt>
-        <dd class="tren-lop-noi-dung">After playing and discussing the game, students should be able to review prior records, separate correlation from causation, and match quantitative or qualitative methods to the question. They should also be able to use control samples, recheck unexpected readings, and state only what the available evidence shows.</dd>
+        <dd class="tren-lop-noi-dung">After completing and discussing the lesson, students should be able to review prior records, separate correlation from causation, and match quantitative or qualitative methods to the question. They should also be able to use control samples, recheck unexpected readings, and state only what the available evidence shows.</dd>
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Time</dt>
-        <dd class="tren-lop-noi-dung">The game has 5 stages with no time limit, so lecturers should play through it beforehand to estimate how long their class will need. Lecturers should also set aside extra time afterwards for class discussion.</dd>
+        <dd class="tren-lop-noi-dung">The lesson has 5 stages with no time limit, so lecturers should try it beforehand to estimate how long their class will need. Lecturers should also set aside extra time afterwards for class discussion.</dd>
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">When to use it</dt>
-        <dd class="tren-lop-noi-dung">Lecturers can use this game when teaching about evidence, controlled comparisons, and writing research conclusions. It also fits sessions reviewing when to choose quantitative or qualitative methods.</dd>
+        <dd class="tren-lop-noi-dung">Lecturers can use this lesson when teaching about evidence, controlled comparisons, and writing research conclusions. It also fits sessions reviewing when to choose quantitative or qualitative methods.</dd>
       </div>
     </dl>
-    <h3 class="tren-lop-phu">Discussion questions after the game</h3>
+    <h3 class="tren-lop-phu">Discussion questions after the lesson</h3>
     <ol class="tren-lop-cau-hoi">
       <li>At White Rapids Fork, why does a neutral pH not mean the water is clean, and what other evidence would you still need?</li>
       <li>When presenting to the Village Council, why should you use the phrase "the available evidence shows" and state the limits of the Red Rock Cave survey?</li>
@@ -331,10 +331,10 @@
   </section>
 
   <section class="qr-game" aria-labelledby="qr-game">
-    <img class="qr-game-hinh" src="../../images/cong-cu/en/bi-an-dong-song-bac/qr.png" width="600" height="600" loading="lazy" alt="QR code to open the Mystery of the Silver River game">
+    <img class="qr-game-hinh" src="../../images/cong-cu/en/bi-an-dong-song-bac/qr.png" width="600" height="600" loading="lazy" alt="QR code to open the Mystery of the Silver River interactive lesson">
     <div class="qr-game-noi-dung">
       <h2 id="qr-game" class="qr-game-tieu-de">QR code</h2>
-      <p class="qr-game-mo-ta">You can scan it with your phone to open the game directly, or show the large image on screen.</p>
+      <p class="qr-game-mo-ta">You can scan it with your phone to open the lesson directly, or show the large image on screen.</p>
       <div class="qr-game-nut">
         <a href="../../images/cong-cu/en/bi-an-dong-song-bac/qr-lon.png" class="btn btn-dark" target="_blank" rel="noopener">Open full-size image</a>
         <a href="../../images/cong-cu/en/bi-an-dong-song-bac/qr-lon.png" class="btn btn-light" download="qr-code-mystery-of-the-silver-river.png">Download image</a>
@@ -345,7 +345,7 @@
   <aside class="ban-quyen" aria-labelledby="ban-quyen">
     <h2 class="ban-quyen-tieu-de" id="ban-quyen">Copyright</h2>
     <p>© 2026 Nguyễn Thành Long (ga.edu.vn). All rights reserved.</p>
-    <p>You are welcome to play and share the link. Lecturers and teachers may use this game free of charge in class by opening this page, without asking for permission. Without the author’s permission, please do not copy the code, text, or images to republish, rebrand as your own, sell, or use commercially. For reuse or collaboration, please get in touch via the <a href="../contact.html">Contact</a> page.</p>
+    <p>You are welcome to use and share the link. Lecturers and teachers may use this lesson free of charge in class by opening this page, without asking for permission. Without the author’s permission, please do not copy the code, text, or images to republish, rebrand as your own, sell, or use commercially. For reuse or collaboration, please get in touch via the <a href="../contact.html">Contact</a> page.</p>
   </aside>
 </main>
 

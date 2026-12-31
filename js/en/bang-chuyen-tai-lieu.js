@@ -81,7 +81,7 @@
       C_hetMang: {
         hang: 'C',
         tieuDe: 'Sunk with Minh "the Ghost"',
-        phuDe: 'The submission portal has closed — hit Play again for a comeback!'
+        phuDe: 'The submission portal has closed — hit Start again for a comeback!'
       }
     }
   };
@@ -241,7 +241,7 @@
           name: 'Journal_of_Marketing_2025.pdf',
           desc: 'Published article in a top journal',
           answer: 'secondary',
-          explain: 'Under the classification used in this game, published journal articles count as Secondary, even in a top journal.'
+          explain: 'Under the classification used in this lesson, published journal articles count as Secondary, even in a top journal.'
         },
         {
           name: 'Anonymous_blog_Business_tips.link',

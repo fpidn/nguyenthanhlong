@@ -76,12 +76,12 @@
       C_conMang: {
         hang: 'C',
         tieuDe: 'Toang Cùng Minh "Lặn"',
-        phuDe: 'Bạn đã nộp kịp giờ nhưng còn nhầm nhiều file. Bạn xem lại các file bên dưới rồi chơi lại nhé!'
+        phuDe: 'Bạn đã nộp kịp giờ nhưng còn nhầm nhiều file. Bạn xem lại các file bên dưới rồi làm lại nhé!'
       },
       C_hetMang: {
         hang: 'C',
         tieuDe: 'Toang Cùng Minh "Lặn"',
-        phuDe: 'Cổng nộp bài đã đóng mất rồi — bạn bấm Chơi lại để lội ngược dòng nhé!'
+        phuDe: 'Cổng nộp bài đã đóng mất rồi — bạn bấm Làm lại để lội ngược dòng nhé!'
       }
     }
   };
@@ -241,7 +241,7 @@
           name: 'Journal_of_Marketing_2025.pdf',
           desc: 'Bài báo đã xuất bản trên tạp chí uy tín',
           answer: 'secondary',
-          explain: 'Theo cách phân loại dùng trong game, bài báo đã xuất bản trên tạp chí thuộc Secondary, dù tạp chí rất uy tín.'
+          explain: 'Theo cách phân loại dùng trong bài học, bài báo đã xuất bản trên tạp chí thuộc Secondary, dù tạp chí rất uy tín.'
         },
         {
           name: 'Blog_an_danh_Kinh_nghiem_kinh_doanh.link',

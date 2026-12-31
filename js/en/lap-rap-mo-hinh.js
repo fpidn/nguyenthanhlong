@@ -62,7 +62,7 @@
     tieuDeSaiKhongTru: 'ILLOGICAL HYPOTHESIS',
     hetTimThongBao: 'You have run out of lives, so the remaining cards in this level score 0 points. Finish placing them to see the complete model.',
     tieuDeRoiGame: 'NOTICE',
-    loiRoiGame: 'You left the game, so 20 points were deducted.',
+    loiRoiGame: 'You left the lesson, so 20 points were deducted.',
     diemNoiCong: '+{diem}{donVi}',
     diemNoiTru: '−{tru}{donVi}',
     khenThungRac: 'Sharp eye! You discarded the distractor card “{card}”.',
@@ -80,7 +80,7 @@
     goiYThungRac: 'Your supervisor helped you move this distractor card into the bin.',
     goiYDatO: 'Your supervisor placed this card into {slot}.',
     hoanThanhTapHuan: 'TUTORIAL COMPLETE',
-    phuDeTapHuan: 'You know how the game works and are ready for the scored levels.',
+    phuDeTapHuan: 'You know how the lesson works and are ready for the scored levels.',
     nutBatDauMan1: 'Start Level 1',
     nutQuayLaiManChinhThuc: 'Continue to Level {id}',
     hoanThanhMan: 'LEVEL {id} COMPLETE',
@@ -95,7 +95,7 @@
     xepHangCao: 'Conceptual Framework Master',
     xepHangKha: 'Conceptual Framework Specialist',
     xepHangCoBan: 'Apprentice Model Builder',
-    soLanRoiGame: 'Times left the game: {so}',
+    soLanRoiGame: 'Times left the lesson: {so}',
     chuoiComboKetQua: '{so} cards',
     chuaHoanThanhManNao: 'No scored levels have been completed yet.',
     huyHieu: {
@@ -371,7 +371,7 @@
         { id: 'd1', role: 'trash', text: 'Share price of the AI provider', roast: 'A company’s share price is a financial market metric, not part of the UTAUT2 model.' }
       ],
       source: 'Venkatesh, Thong & Xu (2012), MIS Quarterly',
-      finding: 'UTAUT2 includes seven predictors of behavioural intention; this game uses the four core predictors carried over from UTAUT for practice. In the 2003 UTAUT model, facilitating conditions predicted use behaviour rather than intention.',
+      finding: 'UTAUT2 includes seven predictors of behavioural intention; this lesson uses the four core predictors carried over from UTAUT for practice. In the 2003 UTAUT model, facilitating conditions predicted use behaviour rather than intention.',
       buildHypotheses: function (get) {
         return [
           { tag: 'H1 (+)', text: get('iv1') + ' affects ' + get('dv') + ' in the same direction (+).' },

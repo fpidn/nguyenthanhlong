@@ -62,7 +62,7 @@
     tieuDeSaiKhongTru: 'GIẢ THUYẾT NGƯỢC LOGIC',
     hetTimThongBao: 'Bạn đã hết tim nên các thẻ còn lại của màn này không được cộng điểm. Bạn hãy xếp nốt để xem mô hình đúng.',
     tieuDeRoiGame: 'THÔNG BÁO',
-    loiRoiGame: 'Bạn vừa rời khỏi game nên bị trừ 20 điểm.',
+    loiRoiGame: 'Bạn vừa rời bài học nên bị trừ 20 điểm.',
     diemNoiCong: '+{diem}{donVi}',
     diemNoiTru: '-{tru}{donVi}',
     khenThungRac: 'Quá tỉnh! Bạn đã loại bỏ đúng thẻ nhiễu “{card}”.',
@@ -80,7 +80,7 @@
     goiYThungRac: 'Giảng viên hướng dẫn đã giúp bạn đưa thẻ nhiễu vào Thùng Rác.',
     goiYDatO: 'Giảng viên hướng dẫn đã đặt thẻ vào ô {slot}.',
     hoanThanhTapHuan: 'HOÀN THÀNH TẬP HUẤN',
-    phuDeTapHuan: 'Bạn đã nắm vững cách chơi và sẵn sàng vào các màn chính thức.',
+    phuDeTapHuan: 'Bạn đã nắm vững cách làm và sẵn sàng vào các màn chính thức.',
     nutBatDauMan1: 'Bắt đầu Màn 1 chính thức',
     nutQuayLaiManChinhThuc: 'Tiếp tục Màn {id}',
     hoanThanhMan: 'HOÀN THÀNH MÀN {id}',
@@ -95,7 +95,7 @@
     xepHangCao: 'Bậc Thầy Khung Khái Niệm',
     xepHangKha: 'Chuyên Gia Khung Khái Niệm',
     xepHangCoBan: 'Người Học Việc Cứu Bản Vẽ',
-    soLanRoiGame: 'Số lần rời game: {so}',
+    soLanRoiGame: 'Số lần rời bài học: {so}',
     chuoiComboKetQua: '{so} thẻ',
     chuaHoanThanhManNao: 'Chưa có màn chính thức nào được hoàn thành.',
     huyHieu: {
@@ -371,7 +371,7 @@
         { id: 'd1', role: 'trash', text: 'Giá cổ phiếu của hãng tạo ra AI', roast: 'Đây là biến tài chính thị trường của hãng công nghệ, không nằm trong mô hình UTAUT2.' }
       ],
       source: 'Venkatesh, Thong và Xu (2012), MIS Quarterly',
-      finding: 'Mô hình UTAUT2 có bảy yếu tố tác động đến ý định, và game dùng bốn yếu tố kế thừa từ UTAUT để luyện tập. Ở bản UTAUT năm 2003, điều kiện hỗ trợ tác động đến hành vi sử dụng chứ không phải ý định.',
+      finding: 'Mô hình UTAUT2 có bảy yếu tố tác động đến ý định, và bài học dùng bốn yếu tố kế thừa từ UTAUT để luyện tập. Ở bản UTAUT năm 2003, điều kiện hỗ trợ tác động đến hành vi sử dụng chứ không phải ý định.',
       buildHypotheses: function (get) {
         return [
           { tag: 'H1 (+)', text: get('iv1') + ' tác động cùng chiều (+) đến ' + get('dv') + '.' },
@@ -413,7 +413,7 @@
         { id: 'd1', role: 'trash', text: 'Năm thành lập của doanh nghiệp', roast: 'Thông tin lý lịch doanh nghiệp không phải một trong 5 thành phần SERVQUAL.' }
       ],
       source: 'Parasuraman, Zeithaml và Berry (1988), Journal of Retailing (SERVQUAL)',
-      finding: 'SERVQUAL đo chất lượng dịch vụ qua 5 thành phần (Tin cậy, Đáp ứng, Đảm bảo, Đồng cảm, Hữu hình). Game vẽ thành 5 biến độc lập để luyện tập.',
+      finding: 'SERVQUAL đo chất lượng dịch vụ qua 5 thành phần (Tin cậy, Đáp ứng, Đảm bảo, Đồng cảm, Hữu hình). Bài học vẽ thành 5 biến độc lập để luyện tập.',
       buildHypotheses: function (get) {
         return [
           { tag: 'H1 (+)', text: get('iv1') + ' tác động cùng chiều (+) đến ' + get('dv') + '.' },

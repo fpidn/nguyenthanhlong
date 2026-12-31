@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lắp ráp mô hình — Nguyễn Thành Long</title>
-<meta name="description" content="Game được thiết kế để giúp sinh viên môn Phương pháp nghiên cứu khoa học hiểu cách xây dựng khung khái niệm bằng cách xếp đúng biến độc lập, trung gian, điều tiết, phụ thuộc và loại thẻ nhiễu.">
+<meta name="description" content="Bài học tương tác dành cho sinh viên môn Phương pháp nghiên cứu khoa học, giúp hiểu cách xây dựng khung khái niệm bằng cách xếp đúng biến độc lập, trung gian, điều tiết, phụ thuộc và loại thẻ nhiễu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://ga.edu.vn/cong-cu/lap-rap-mo-hinh.html">
 <meta property="og:title" content="Lắp ráp mô hình">
-<meta property="og:description" content="Game được thiết kế để giúp sinh viên môn Phương pháp nghiên cứu khoa học hiểu cách xây dựng khung khái niệm bằng cách xếp đúng biến độc lập, trung gian, điều tiết, phụ thuộc và loại thẻ nhiễu.">
+<meta property="og:description" content="Bài học tương tác dành cho sinh viên môn Phương pháp nghiên cứu khoa học, giúp hiểu cách xây dựng khung khái niệm bằng cách xếp đúng biến độc lập, trung gian, điều tiết, phụ thuộc và loại thẻ nhiễu.">
 <meta property="og:image" content="https://ga.edu.vn/images/cong-cu/lap-rap-mo-hinh/tong-quan.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="800">
@@ -38,7 +38,7 @@
   <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
   <nav class="nav" aria-label="Điều hướng chính">
     <a href="../cong-cu.html">Micro-Tools</a>
-    <a href="../vui-la-chinh.html" aria-current="page">Vui là chính</a>
+    <a href="../vui-la-chinh.html" aria-current="page">Học tương tác</a>
     <a href="../bai-viet.html">Bài viết</a>
     <a href="../tai-lieu.html">Tài liệu</a>
     <a href="../gioi-thieu.html">Giới thiệu</a>
@@ -48,9 +48,9 @@
 </header>
 
 <main class="lr-page">
-  <a href="../vui-la-chinh.html" class="back-link">← Vui là chính</a>
+  <a href="../vui-la-chinh.html" class="back-link">← Học tập tương tác</a>
   <h1 class="lr-title">Lắp ráp mô hình</h1>
-  <p class="lr-intro">Game được thiết kế để giúp sinh viên môn Phương pháp nghiên cứu khoa học hiểu cách xây dựng khung khái niệm. Cách chơi: Ở mỗi màn, bạn đọc bối cảnh nghiên cứu rồi xếp từng thẻ vào đúng vị trí của biến độc lập, biến trung gian, biến điều tiết hoặc biến phụ thuộc trên sơ đồ, đồng thời đưa các thẻ nhiễu vào thùng rác.</p>
+  <p class="lr-intro">Bài học tương tác dành cho sinh viên môn Phương pháp nghiên cứu khoa học, giúp bạn hiểu cách xây dựng khung khái niệm. Cách làm: Ở mỗi màn, bạn đọc bối cảnh nghiên cứu rồi xếp từng thẻ vào đúng vị trí của biến độc lập, biến trung gian, biến điều tiết hoặc biến phụ thuộc trên sơ đồ, đồng thời đưa các thẻ nhiễu vào thùng rác.</p>
 
   <div class="lr-game" id="lr-game">
     <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
@@ -64,19 +64,19 @@
           <strong>Bối cảnh:</strong> 15 phút nữa nhóm bạn lên bảo vệ đề cương nghiên cứu thì file bài trình chiếu bị lỗi, toàn bộ tên biến số rơi khỏi sơ đồ. Các thẻ biến số chỉ <strong>lật từng thẻ một</strong>. Bạn hãy kéo thả thẻ vào đúng ô trên sơ đồ hoặc đưa thẻ nhiễu vào <strong>Thùng Rác</strong>.
         </div>
         <ul class="rules-list">
-          <li><span class="rule-num" aria-hidden="true">1</span> <span><strong>Đọc đề trước khi tính giờ:</strong> Đầu mỗi màn, đồng hồ tạm dừng để bạn đọc bối cảnh và xem sơ đồ. Khi chưa bấm <strong>Sẵn sàng</strong>, bạn có thể chuyển sang màn chưa chơi khác.</span></li>
-          <li><span class="rule-num" aria-hidden="true">2</span> <span><strong>Mỗi màn chỉ chơi một lần:</strong> Khi đã bấm Sẵn sàng, màn đó được tính là đã dùng trong lượt chơi. Xử lý đúng trong 15 giây nhận thêm tối đa <strong>25 điểm thưởng tốc độ</strong>.</span></li>
+          <li><span class="rule-num" aria-hidden="true">1</span> <span><strong>Đọc đề trước khi tính giờ:</strong> Đầu mỗi màn, đồng hồ tạm dừng để bạn đọc bối cảnh và xem sơ đồ. Khi chưa bấm <strong>Sẵn sàng</strong>, bạn có thể chuyển sang màn chưa làm khác.</span></li>
+          <li><span class="rule-num" aria-hidden="true">2</span> <span><strong>Mỗi màn chỉ làm một lần:</strong> Khi đã bấm Sẵn sàng, màn đó được tính là đã dùng trong lượt học. Xử lý đúng trong 15 giây nhận thêm tối đa <strong>25 điểm thưởng tốc độ</strong>.</span></li>
           <li><span class="rule-num" aria-hidden="true">3</span> <span><strong>Combo và 3 tim:</strong> Xếp đúng liên tiếp được nhân điểm theo các mốc <strong>x1.2, x1.5 và x2.0</strong>. Đặt sai bị trừ 15 điểm và mất 1 tim; khi hết 3 tim, bạn vẫn xếp nốt để xem mô hình đúng nhưng các thẻ còn lại không được cộng điểm.</span></li>
           <li><span class="rule-num" aria-hidden="true">4</span> <span><strong>Vật phẩm và rương quà:</strong> Bạn có sẵn <strong>1 Máy Quét Nhiễu</strong> và <strong>1 Gợi Ý Giảng Viên Hướng Dẫn</strong>. Hoàn thành Màn 3, Màn 6 và Màn 8 khi còn tim sẽ mở rương quà cột mốc.</span></li>
-          <li><span class="rule-num" aria-hidden="true">5</span> <span><strong>Rời khỏi game:</strong> Chuyển sang thẻ trình duyệt hoặc ứng dụng khác khi đang chơi sẽ tạm dừng đồng hồ, trừ <strong>20 điểm</strong>, đưa combo về 0 và ghi nhận số lần rời game trên thẻ tổng kết.</span></li>
+          <li><span class="rule-num" aria-hidden="true">5</span> <span><strong>Rời bài học:</strong> Chuyển sang thẻ trình duyệt hoặc ứng dụng khác khi đang làm bài sẽ tạm dừng đồng hồ, trừ <strong>20 điểm</strong>, đưa combo về 0 và ghi nhận số lần rời bài học trên thẻ tổng kết.</span></li>
         </ul>
-        <button type="button" id="btn-start-tutorial" class="btn-primary btn-full">Chơi màn hướng dẫn (khuyên dùng)</button>
+        <button type="button" id="btn-start-tutorial" class="btn-primary btn-full">Làm màn hướng dẫn (khuyên dùng)</button>
         <button type="button" id="btn-start-game" class="btn-secondary-link">Bỏ qua hướng dẫn, vào thẳng Màn 1</button>
       </div>
     </section>
 
     <!-- Màn hình 2: Khu vực chơi -->
-    <section id="screen-game" class="screen" aria-label="Khu vực chơi Lắp ráp mô hình">
+    <section id="screen-game" class="screen" aria-label="Khu vực làm bài Lắp ráp mô hình">
       <div class="app-shell">
         <div class="hud">
           <div class="hud-stats">
@@ -89,7 +89,7 @@
           <button type="button" class="icon-btn" id="btn-sound" title="Tắt âm thanh" aria-label="Tắt âm thanh" aria-pressed="false">🔊</button>
         </div>
 
-        <nav class="level-nav" id="level-nav" aria-label="Chọn màn chơi"></nav>
+        <nav class="level-nav" id="level-nav" aria-label="Chọn màn"></nav>
 
         <section class="scenario-box" id="level-brief" aria-labelledby="level-title">
           <div class="scenario-header">
@@ -164,7 +164,7 @@
         <div class="end-hero">
           <div class="end-kicker">THẺ TỔNG KẾT BẢO VỆ ĐỀ CƯƠNG</div>
           <h2 class="panel-title end-rank-title" id="end-rank" tabindex="-1">Chuyên Gia Khung Khái Niệm</h2>
-          <div id="end-integrity" class="integrity-stamp integrity-ok">Số lần rời game: 0</div>
+          <div id="end-integrity" class="integrity-stamp integrity-ok">Số lần rời bài học: 0</div>
 
           <div class="end-stats-grid">
             <div class="stat-tile"><strong id="end-score">0đ</strong><span>Tổng điểm</span></div>
@@ -184,7 +184,7 @@
           <strong>Ghi nhớ:</strong> Khung khái niệm không chỉ là các mũi tên nối giữa các hộp. Nó giải thích yếu tố nào tác động đến yếu tố nào và vì sao lại có tác động đó, dựa trên lý thuyết và bằng chứng nghiên cứu.
         </div>
 
-        <button type="button" id="btn-restart" class="btn-primary btn-full">Chơi lại từ đầu</button>
+        <button type="button" id="btn-restart" class="btn-primary btn-full">Làm lại từ đầu</button>
       </div>
     </section>
 
@@ -215,7 +215,7 @@
           <div class="reward-grid">
             <div class="reward-item rw-speed">
               <span class="reward-dot" aria-hidden="true"></span>
-              <div><strong>Thưởng tốc độ:</strong> Mỗi thẻ có thanh 15 giây. Xếp đúng càng nhanh sẽ nhận thêm tối đa <strong>25 điểm mỗi thẻ</strong> <em>(hết 15 giây bạn vẫn chơi tiếp bình thường, chỉ không còn thưởng tốc độ)</em>.</div>
+              <div><strong>Thưởng tốc độ:</strong> Mỗi thẻ có thanh 15 giây. Xếp đúng càng nhanh sẽ nhận thêm tối đa <strong>25 điểm mỗi thẻ</strong> <em>(hết 15 giây bạn vẫn làm tiếp bình thường, chỉ không còn thưởng tốc độ)</em>.</div>
             </div>
             <div class="reward-item rw-combo">
               <span class="reward-dot" aria-hidden="true"></span>
@@ -231,7 +231,7 @@
             </div>
             <div class="reward-item rw-penalty">
               <span class="reward-dot" aria-hidden="true"></span>
-              <div><strong>Mất tim và rời game:</strong> Đặt sai bị trừ <strong>15 điểm</strong>, mất 1 tim và đưa combo về x1.0; khi hết cả 3 tim thì các thẻ còn lại không được cộng điểm và không bị trừ thêm điểm. Rời khỏi game khi đang chơi bị trừ <strong>20 điểm</strong> và tạm dừng đồng hồ.</div>
+              <div><strong>Mất tim và rời bài học:</strong> Đặt sai bị trừ <strong>15 điểm</strong>, mất 1 tim và đưa combo về x1.0; khi hết cả 3 tim thì các thẻ còn lại không được cộng điểm và không bị trừ thêm điểm. Rời bài học khi đang làm bài bị trừ <strong>20 điểm</strong> và tạm dừng đồng hồ.</div>
             </div>
           </div>
         </div>
@@ -250,26 +250,26 @@
     </div>
   </div>
 
-  <p class="lr-ghi-chu">Các mô hình trong game đã được rút gọn từ các nghiên cứu đã công bố để sinh viên dễ luyện tập cách xây dựng khung khái niệm. Khi viết bài, sinh viên cần đọc bài nghiên cứu gốc và trích dẫn trực tiếp từ bài gốc. Trong sơ đồ và giả thuyết, dấu (+) chỉ mối quan hệ cùng chiều và dấu (-) chỉ mối quan hệ ngược chiều, không mang nghĩa tốt hay xấu.</p>
+  <p class="lr-ghi-chu">Các mô hình trong bài học đã được rút gọn từ các nghiên cứu đã công bố để sinh viên dễ luyện tập cách xây dựng khung khái niệm. Khi viết bài, sinh viên cần đọc bài nghiên cứu gốc và trích dẫn trực tiếp từ bài gốc. Trong sơ đồ và giả thuyết, dấu (+) chỉ mối quan hệ cùng chiều và dấu (-) chỉ mối quan hệ ngược chiều, không mang nghĩa tốt hay xấu.</p>
 
   <section class="tren-lop" aria-labelledby="tren-lop">
     <h2 id="tren-lop" class="tren-lop-tieu-de">Dùng trên lớp</h2>
-    <p class="tren-lop-dan">Phần này dành cho giảng viên muốn đưa game vào giờ học môn Phương pháp nghiên cứu khoa học.</p>
+    <p class="tren-lop-dan">Phần này dành cho giảng viên muốn đưa bài học tương tác vào giờ học môn Phương pháp nghiên cứu khoa học.</p>
     <dl class="tren-lop-thong-tin">
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Mục tiêu</dt>
-        <dd class="tren-lop-noi-dung">Sau khi chơi và thảo luận, sinh viên cần phân biệt được vai trò của biến độc lập, biến trung gian, biến điều tiết và biến phụ thuộc trong khung khái niệm. Sinh viên cũng cần nhận diện được các thẻ nhiễu lệch cấp độ phân tích hoặc sai trình tự thời gian để loại khỏi mô hình.</dd>
+        <dd class="tren-lop-noi-dung">Sau khi làm bài và thảo luận, sinh viên cần phân biệt được vai trò của biến độc lập, biến trung gian, biến điều tiết và biến phụ thuộc trong khung khái niệm. Sinh viên cũng cần nhận diện được các thẻ nhiễu lệch cấp độ phân tích hoặc sai trình tự thời gian để loại khỏi mô hình.</dd>
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Thời lượng</dt>
-        <dd class="tren-lop-noi-dung">Giảng viên có thể cho lớp chơi cả 10 màn hoặc chọn các màn phù hợp với nội dung buổi học, sau đó dành thời gian để cả lớp thảo luận.</dd>
+        <dd class="tren-lop-noi-dung">Giảng viên có thể cho lớp làm cả 10 màn hoặc chọn các màn phù hợp với nội dung buổi học, sau đó dành thời gian để cả lớp thảo luận.</dd>
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Khi nào nên dùng</dt>
-        <dd class="tren-lop-noi-dung">Giảng viên nên dùng game này trong buổi hướng dẫn xây dựng khung khái niệm và đặt giả thuyết, trước khi sinh viên vẽ mô hình nghiên cứu cho đề tài của nhóm.</dd>
+        <dd class="tren-lop-noi-dung">Giảng viên nên dùng bài học này trong buổi hướng dẫn xây dựng khung khái niệm và đặt giả thuyết, trước khi sinh viên vẽ mô hình nghiên cứu cho đề tài của nhóm.</dd>
       </div>
     </dl>
-    <h3 class="tren-lop-phu">Câu hỏi thảo luận sau khi chơi</h3>
+    <h3 class="tren-lop-phu">Câu hỏi thảo luận sau khi làm bài</h3>
     <ol class="tren-lop-cau-hoi">
       <li>Vì sao ở Màn 2 mức độ kiệt sức vào buổi sáng là biến trung gian, còn ở Màn 3 sự hỗ trợ từ bạn bè và gia đình lại là biến điều tiết?</li>
       <li>Khi gặp thẻ tốc độ giao hàng của shipper ở Màn 1 hoặc thái độ của shipper ở Màn 10, các bạn dựa vào dấu hiệu nào để nhận ra đó là thẻ nhiễu?</li>
@@ -278,10 +278,10 @@
   </section>
 
   <section class="qr-game" aria-labelledby="qr-game">
-    <img class="qr-game-hinh" src="../images/cong-cu/lap-rap-mo-hinh/qr.png" width="600" height="600" loading="lazy" alt="Mã QR mở game Lắp ráp mô hình">
+    <img class="qr-game-hinh" src="../images/cong-cu/lap-rap-mo-hinh/qr.png" width="600" height="600" loading="lazy" alt="Mã QR mở bài học Lắp ráp mô hình">
     <div class="qr-game-noi-dung">
       <h2 id="qr-game" class="qr-game-tieu-de">Mã QR</h2>
-      <p class="qr-game-mo-ta">Bạn quét mã bằng điện thoại để mở thẳng game, hoặc mở ảnh lớn để chiếu lên màn hình.</p>
+      <p class="qr-game-mo-ta">Bạn quét mã bằng điện thoại để mở thẳng bài học, hoặc mở ảnh lớn để chiếu lên màn hình.</p>
       <div class="qr-game-nut">
         <a href="../images/cong-cu/lap-rap-mo-hinh/qr-lon.png" class="btn btn-dark" target="_blank" rel="noopener">Mở ảnh lớn để chiếu</a>
         <a href="../images/cong-cu/lap-rap-mo-hinh/qr-lon.png" class="btn btn-light" download="ma-qr-lap-rap-mo-hinh.png">Tải ảnh về</a>
@@ -292,7 +292,7 @@
   <aside class="ban-quyen" aria-labelledby="ban-quyen">
     <h2 class="ban-quyen-tieu-de" id="ban-quyen">Bản quyền</h2>
     <p>© 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.</p>
-    <p>Bạn có thể chơi và chia sẻ đường link. Giảng viên và giáo viên được dùng game miễn phí trên lớp bằng cách mở trang này mà không cần xin phép. Khi chưa có đồng ý của tác giả, vui lòng không sao chép mã, câu chữ, hình ảnh để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại. Muốn dùng lại hay hợp tác, mời bạn liên hệ qua trang <a href="../lien-he.html">Liên hệ</a>.</p>
+    <p>Bạn có thể sử dụng và chia sẻ đường link. Giảng viên và giáo viên được dùng bài học này miễn phí trên lớp bằng cách mở trang này mà không cần xin phép. Khi chưa có đồng ý của tác giả, vui lòng không sao chép mã, câu chữ, hình ảnh để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại. Muốn dùng lại hay hợp tác, mời bạn liên hệ qua trang <a href="../lien-he.html">Liên hệ</a>.</p>
   </aside>
 </main>
 

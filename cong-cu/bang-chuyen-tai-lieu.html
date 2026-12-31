@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Băng chuyền tài liệu — Nguyễn Thành Long</title>
-<meta name="description" content="Game giúp sinh viên môn Phương pháp nghiên cứu khoa học luyện phân loại tài liệu Primary, Secondary và Tertiary trước khi băng chuyền chạy hết giờ.">
+<meta name="description" content="Bài học tương tác giúp sinh viên môn Phương pháp nghiên cứu khoa học luyện phân loại tài liệu Primary, Secondary và Tertiary trước khi băng chuyền chạy hết giờ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://ga.edu.vn/cong-cu/bang-chuyen-tai-lieu.html">
 <meta property="og:title" content="Băng chuyền tài liệu">
-<meta property="og:description" content="Game giúp sinh viên môn Phương pháp nghiên cứu khoa học luyện phân loại tài liệu Primary, Secondary và Tertiary trước khi băng chuyền chạy hết giờ.">
+<meta property="og:description" content="Bài học tương tác giúp sinh viên môn Phương pháp nghiên cứu khoa học luyện phân loại tài liệu Primary, Secondary và Tertiary trước khi băng chuyền chạy hết giờ.">
 <meta property="og:image" content="https://ga.edu.vn/images/cong-cu/bang-chuyen-tai-lieu/tong-quan.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="800">
@@ -38,7 +38,7 @@
   <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
   <nav class="nav" aria-label="Điều hướng chính">
     <a href="../cong-cu.html">Micro-Tools</a>
-    <a href="../vui-la-chinh.html" aria-current="page">Vui là chính</a>
+    <a href="../vui-la-chinh.html" aria-current="page">Học tương tác</a>
     <a href="../bai-viet.html">Bài viết</a>
     <a href="../tai-lieu.html">Tài liệu</a>
     <a href="../gioi-thieu.html">Giới thiệu</a>
@@ -48,9 +48,9 @@
 </header>
 
 <main class="bc-page">
-  <a href="../vui-la-chinh.html" class="back-link">← Vui là chính</a>
+  <a href="../vui-la-chinh.html" class="back-link">← Học tập tương tác</a>
   <h1 class="bc-title">Băng chuyền tài liệu</h1>
-  <p class="bc-intro">Game được thiết kế để giúp sinh viên môn Phương pháp nghiên cứu khoa học hiểu cách phân loại tài liệu tham khảo. Cách chơi: Bạn đọc tên và mô tả của từng file trên băng chuyền, sau đó kéo file vào đúng giỏ Primary, Secondary hoặc Tertiary trước khi file trôi mất. Bạn cũng có thể bấm vào giỏ hoặc dùng phím số.</p>
+  <p class="bc-intro">Bài học tương tác dành cho sinh viên môn Phương pháp nghiên cứu khoa học, giúp bạn hiểu cách phân loại tài liệu tham khảo. Cách làm: Bạn đọc tên và mô tả của từng file trên băng chuyền, sau đó kéo file vào đúng giỏ Primary, Secondary hoặc Tertiary trước khi file trôi mất. Bạn cũng có thể bấm vào giỏ hoặc dùng phím số.</p>
 
   <div class="bc-game" id="bc-game">
 
@@ -103,7 +103,7 @@
     </section>
 
     <!-- Màn hình 2: Màn chơi -->
-    <section id="screen-game" class="screen screen-game" aria-label="Khu vực chơi băng chuyền tài liệu">
+    <section id="screen-game" class="screen screen-game" aria-label="Khu vực làm bài băng chuyền tài liệu">
       <div class="hud-bar">
         <div class="hud-group">
           <div id="hud-clock" class="clock-box"><span class="bc-ico" aria-hidden="true">⏰</span><span>23:55</span></div>
@@ -215,7 +215,7 @@
         </div>
 
         <button id="btn-replay" type="button" class="btn-primary-cta">
-          <span class="bc-ico" aria-hidden="true">🔄</span><span>Chơi lại</span>
+          <span class="bc-ico" aria-hidden="true">🔄</span><span>Làm lại</span>
         </button>
       </div>
     </section>
@@ -242,34 +242,34 @@
         <h2 id="pause-title" class="modal-title"><span class="bc-ico-inline" aria-hidden="true">⏸</span> Đang tạm dừng</h2>
         <p id="pause-desc" class="modal-desc">Băng chuyền đang tạm nghỉ. Hít thở sâu rồi cứu team tiếp nhé!</p>
         <div class="pause-actions">
-          <button id="btn-resume" type="button" class="btn-primary-cta"><span class="bc-ico" aria-hidden="true">▶️</span><span>Tiếp tục chơi</span></button>
-          <button id="btn-restart-pause" type="button" class="btn-secondary-cta"><span class="bc-ico" aria-hidden="true">🔄</span><span>Chơi lại từ đầu</span></button>
+          <button id="btn-resume" type="button" class="btn-primary-cta"><span class="bc-ico" aria-hidden="true">▶️</span><span>Tiếp tục</span></button>
+          <button id="btn-restart-pause" type="button" class="btn-secondary-cta"><span class="bc-ico" aria-hidden="true">🔄</span><span>Làm lại từ đầu</span></button>
         </div>
       </div>
     </div>
 
   </div>
 
-  <p class="bc-ghi-chu">Game dùng cách phân loại tài liệu trong giáo trình <em>Research Methods for Business Students</em> của Saunders, Lewis và Thornhill. Một số ngành và thư viện có cách xếp khác. Ví dụ, bài báo công bố kết quả nghiên cứu gốc thường được xếp vào Primary. Khi làm bài, bạn hãy theo cách phân loại mà giảng viên yêu cầu. Nhân vật và tên file trong game là hư cấu, trừ tên các tạp chí, trang web có thật được dùng làm ví dụ.</p>
+  <p class="bc-ghi-chu">Bài học tương tác này dùng cách phân loại tài liệu trong giáo trình <em>Research Methods for Business Students</em> của Saunders, Lewis và Thornhill. Một số ngành và thư viện có cách xếp khác. Ví dụ, bài báo công bố kết quả nghiên cứu gốc thường được xếp vào Primary. Khi làm bài, bạn hãy theo cách phân loại mà giảng viên yêu cầu. Nhân vật và tên file trong bài học là hư cấu, trừ tên các tạp chí, trang web có thật được dùng làm ví dụ.</p>
 
   <section class="tren-lop" aria-labelledby="tren-lop">
     <h2 id="tren-lop" class="tren-lop-tieu-de">Dùng trên lớp</h2>
-    <p class="tren-lop-dan">Phần này dành cho giảng viên muốn đưa game vào giờ học môn Phương pháp nghiên cứu khoa học.</p>
+    <p class="tren-lop-dan">Phần này dành cho giảng viên muốn đưa bài học tương tác vào giờ học môn Phương pháp nghiên cứu khoa học.</p>
     <dl class="tren-lop-thong-tin">
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Mục tiêu</dt>
-        <dd class="tren-lop-noi-dung">Sau khi chơi và thảo luận, sinh viên cần phân biệt được tài liệu Primary, Secondary và Tertiary theo cách xếp của Saunders, Lewis và Thornhill. Sinh viên cũng cần loại ra các nguồn chưa kiểm chứng như mạng xã hội hay bài viết ẩn danh khi tìm tài liệu cho phần tổng quan.</dd>
+        <dd class="tren-lop-noi-dung">Sau khi làm bài và thảo luận, sinh viên cần phân biệt được tài liệu Primary, Secondary và Tertiary theo cách xếp của Saunders, Lewis và Thornhill. Sinh viên cũng cần loại ra các nguồn chưa kiểm chứng như mạng xã hội hay bài viết ẩn danh khi tìm tài liệu cho phần tổng quan.</dd>
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Thời lượng</dt>
-        <dd class="tren-lop-noi-dung">Một lượt chơi mất khoảng 3 phút. Giảng viên nên dành thêm thời gian sau khi chơi để cả lớp thảo luận.</dd>
+        <dd class="tren-lop-noi-dung">Một lượt học mất khoảng 3 phút. Giảng viên nên dành thêm thời gian sau khi làm bài để cả lớp thảo luận.</dd>
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Khi nào nên dùng</dt>
-        <dd class="tren-lop-noi-dung">Giảng viên nên dùng game này trước khi sinh viên bắt đầu tìm tài liệu cho phần tổng quan. Đây là lúc lớp cần thống nhất cách phân loại nguồn sẽ dùng trong môn học.</dd>
+        <dd class="tren-lop-noi-dung">Giảng viên nên dùng bài học này trước khi sinh viên bắt đầu tìm tài liệu cho phần tổng quan. Đây là lúc lớp cần thống nhất cách phân loại nguồn sẽ dùng trong môn học.</dd>
       </div>
     </dl>
-    <h3 class="tren-lop-phu">Câu hỏi thảo luận sau khi chơi</h3>
+    <h3 class="tren-lop-phu">Câu hỏi thảo luận sau khi làm bài</h3>
     <ol class="tren-lop-cau-hoi">
       <li>Vì sao một bài báo trên tạp chí Journal of Marketing được giáo trình của Saunders, Lewis và Thornhill xếp một kiểu, còn một số thư viện lại xếp kiểu khác?</li>
       <li>Khi gặp Google Scholar, Wikipedia hay bài đăng mạng xã hội của Minh, các bạn dựa vào tiêu chí nào để xếp chúng vào từng giỏ?</li>
@@ -278,10 +278,10 @@
   </section>
 
   <section class="qr-game" aria-labelledby="qr-game">
-    <img class="qr-game-hinh" src="../images/cong-cu/bang-chuyen-tai-lieu/qr.png" width="600" height="600" loading="lazy" alt="Mã QR mở game Băng chuyền tài liệu">
+    <img class="qr-game-hinh" src="../images/cong-cu/bang-chuyen-tai-lieu/qr.png" width="600" height="600" loading="lazy" alt="Mã QR mở bài học Băng chuyền tài liệu">
     <div class="qr-game-noi-dung">
       <h2 id="qr-game" class="qr-game-tieu-de">Mã QR</h2>
-      <p class="qr-game-mo-ta">Bạn quét mã bằng điện thoại để mở thẳng game, hoặc mở ảnh lớn để chiếu lên màn hình.</p>
+      <p class="qr-game-mo-ta">Bạn quét mã bằng điện thoại để mở thẳng bài học, hoặc mở ảnh lớn để chiếu lên màn hình.</p>
       <div class="qr-game-nut">
         <a href="../images/cong-cu/bang-chuyen-tai-lieu/qr-lon.png" class="btn btn-dark" target="_blank" rel="noopener">Mở ảnh lớn để chiếu</a>
         <a href="../images/cong-cu/bang-chuyen-tai-lieu/qr-lon.png" class="btn btn-light" download="ma-qr-bang-chuyen-tai-lieu.png">Tải ảnh về</a>
@@ -292,7 +292,7 @@
   <aside class="ban-quyen" aria-labelledby="ban-quyen">
     <h2 class="ban-quyen-tieu-de" id="ban-quyen">Bản quyền</h2>
     <p>© 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.</p>
-    <p>Bạn có thể chơi và chia sẻ đường link. Giảng viên và giáo viên được dùng game miễn phí trên lớp bằng cách mở trang này mà không cần xin phép. Khi chưa có đồng ý của tác giả, vui lòng không sao chép mã, câu chữ, hình ảnh để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại. Muốn dùng lại hay hợp tác, mời bạn liên hệ qua trang <a href="../lien-he.html">Liên hệ</a>.</p>
+    <p>Bạn có thể sử dụng và chia sẻ đường link. Giảng viên và giáo viên được dùng bài học này miễn phí trên lớp bằng cách mở trang này mà không cần xin phép. Khi chưa có đồng ý của tác giả, vui lòng không sao chép mã, câu chữ, hình ảnh để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại. Muốn dùng lại hay hợp tác, mời bạn liên hệ qua trang <a href="../lien-he.html">Liên hệ</a>.</p>
   </aside>
 </main>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bí ẩn dòng sông bạc — Nguyễn Thành Long</title>
-<meta name="description" content="Game cho môn Phương pháp nghiên cứu khoa học: thu thập bằng chứng thực địa trong Rừng Lam để giải thích vì sao nước sông chuyển màu bạc và cá chết.">
+<meta name="description" content="Bài học tương tác cho môn Phương pháp nghiên cứu khoa học: thu thập bằng chứng thực địa trong Rừng Lam để giải thích vì sao nước sông chuyển màu bạc và cá chết.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://ga.edu.vn/cong-cu/bi-an-dong-song-bac.html">
 <meta property="og:title" content="Bí ẩn dòng sông bạc">
-<meta property="og:description" content="Game cho môn Phương pháp nghiên cứu khoa học: thu thập bằng chứng thực địa trong Rừng Lam để giải thích vì sao nước sông chuyển màu bạc và cá chết.">
+<meta property="og:description" content="Bài học tương tác cho môn Phương pháp nghiên cứu khoa học: thu thập bằng chứng thực địa trong Rừng Lam để giải thích vì sao nước sông chuyển màu bạc và cá chết.">
 <meta property="og:image" content="https://ga.edu.vn/images/cong-cu/bi-an-dong-song-bac/tong-quan.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="800">
@@ -40,7 +40,7 @@
   <a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">NTL</span>Nguyễn Thành Long</a>
   <nav class="nav" aria-label="Điều hướng chính">
     <a href="../cong-cu.html">Micro-Tools</a>
-    <a href="../vui-la-chinh.html" aria-current="page">Vui là chính</a>
+    <a href="../vui-la-chinh.html" aria-current="page">Học tương tác</a>
     <a href="../bai-viet.html">Bài viết</a>
     <a href="../tai-lieu.html">Tài liệu</a>
     <a href="../gioi-thieu.html">Giới thiệu</a>
@@ -50,12 +50,12 @@
 </header>
 
 <main class="sb-page">
-  <a href="../vui-la-chinh.html" class="back-link">← Vui là chính</a>
+  <a href="../vui-la-chinh.html" class="back-link">← Học tập tương tác</a>
   <h1 class="sb-title">Bí ẩn dòng sông bạc</h1>
-  <p class="sb-intro">Game được thiết kế để giúp sinh viên môn Phương pháp nghiên cứu khoa học hiểu cách dùng bằng chứng để rút ra kết luận. Cách chơi: Bạn xem manh mối ở mỗi màn, lưu vào Sổ Tay và chọn câu trả lời phù hợp với bằng chứng.</p>
+  <p class="sb-intro">Bài học tương tác dành cho sinh viên môn Phương pháp nghiên cứu khoa học, giúp bạn hiểu cách dùng bằng chứng để rút ra kết luận. Cách làm: Bạn xem manh mối ở mỗi màn, lưu vào Sổ Tay và chọn câu trả lời phù hợp với bằng chứng.</p>
 
   <div class="sb-game" id="sb-game">
-    <canvas id="game-canvas" aria-label="Bản đồ trò chơi Bí ẩn dòng sông bạc"></canvas>
+    <canvas id="game-canvas" aria-label="Bản đồ bài học Bí ẩn dòng sông bạc"></canvas>
 
     <!-- 1. Màn hình mở đầu -->
     <div id="title-overlay" class="sb-overlay sb-overlay--top" role="dialog" aria-modal="true" aria-labelledby="sb-title-heading">
@@ -63,7 +63,7 @@
         <div class="sb-panel-body sb-scroll">
           <div class="sb-badge">
             <span aria-hidden="true">🧭</span>
-            <span>Điều tra khoa học · 5 màn chơi</span>
+            <span>Điều tra khoa học · 5 màn</span>
           </div>
           <h2 id="sb-title-heading" class="sb-panel-title">Bí ẩn dòng sông bạc</h2>
 
@@ -74,7 +74,7 @@
 
           <p class="sb-controls">Cách điều khiển: Bạn bấm vào bản đồ để đi và xem đồ vật. Trên máy tính, bạn có thể dùng thêm phím mũi tên hoặc phím WASD để di chuyển, phím E để xem đồ vật và phím N để mở Sổ Tay. Bạn bấm nút mũi tên xoay hoặc phím R để đổi góc nhìn.</p>
 
-          <p class="sb-disclaimer">Câu chuyện, địa danh và loài Rêu Phát Sáng trong game là hư cấu.</p>
+          <p class="sb-disclaimer">Câu chuyện, địa danh và loài Rêu Phát Sáng trong bài học là hư cấu.</p>
         </div>
         <div class="sb-panel-footer">
           <button id="btn-start-game" type="button" class="sb-btn">
@@ -168,7 +168,7 @@
           </button>
           <button id="btn-restart-pause" type="button" class="sb-btn-secondary">
             <span aria-hidden="true">🔄</span>
-            <span>Chơi lại từ đầu</span>
+            <span>Làm lại từ đầu</span>
           </button>
         </div>
       </div>
@@ -297,7 +297,7 @@
         <div class="sb-panel-footer">
           <button id="btn-restart-end" type="button" class="sb-btn">
             <span aria-hidden="true">🔄</span>
-            <span>Chơi lại từ đầu</span>
+            <span>Làm lại từ đầu</span>
           </button>
         </div>
       </div>
@@ -306,22 +306,22 @@
 
   <section class="tren-lop" aria-labelledby="tren-lop">
     <h2 id="tren-lop" class="tren-lop-tieu-de">Dùng trên lớp</h2>
-    <p class="tren-lop-dan">Phần này dành cho giảng viên muốn đưa game vào giờ học môn Phương pháp nghiên cứu khoa học.</p>
+    <p class="tren-lop-dan">Phần này dành cho giảng viên muốn đưa bài học tương tác vào giờ học môn Phương pháp nghiên cứu khoa học.</p>
     <dl class="tren-lop-thong-tin">
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Mục tiêu</dt>
-        <dd class="tren-lop-noi-dung">Sau khi chơi và thảo luận, sinh viên cần biết đối chiếu hồ sơ cũ, phân biệt tương quan với nhân quả và chọn phương pháp định lượng hay định tính phù hợp với câu hỏi. Sinh viên cũng cần biết dùng mẫu đối chứng, kiểm tra lại số liệu bất ngờ và chỉ nêu điều bằng chứng hiện có cho thấy.</dd>
+        <dd class="tren-lop-noi-dung">Sau khi làm bài và thảo luận, sinh viên cần biết đối chiếu hồ sơ cũ, phân biệt tương quan với nhân quả và chọn phương pháp định lượng hay định tính phù hợp với câu hỏi. Sinh viên cũng cần biết dùng mẫu đối chứng, kiểm tra lại số liệu bất ngờ và chỉ nêu điều bằng chứng hiện có cho thấy.</dd>
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Thời lượng</dt>
-        <dd class="tren-lop-noi-dung">Game có 5 màn và không giới hạn thời gian chơi, vì vậy giảng viên nên chơi thử trước để ước lượng thời lượng cho lớp. Giảng viên cũng nên dành thêm thời gian sau khi chơi để cả lớp thảo luận.</dd>
+        <dd class="tren-lop-noi-dung">Bài học có 5 màn và không giới hạn thời gian, vì vậy giảng viên nên làm thử trước để ước lượng thời lượng cho lớp. Giảng viên cũng nên dành thêm thời gian sau khi làm bài để cả lớp thảo luận.</dd>
       </div>
       <div class="tren-lop-muc">
         <dt class="tren-lop-nhan">Khi nào nên dùng</dt>
-        <dd class="tren-lop-noi-dung">Giảng viên nên dùng game này khi dạy về bằng chứng, so sánh có đối chứng và cách viết kết luận nghiên cứu. Game cũng phù hợp khi lớp ôn lại cách chọn phương pháp định lượng và định tính.</dd>
+        <dd class="tren-lop-noi-dung">Giảng viên nên dùng bài học này khi dạy về bằng chứng, so sánh có đối chứng và cách viết kết luận nghiên cứu. Bài học cũng phù hợp khi lớp ôn lại cách chọn phương pháp định lượng và định tính.</dd>
       </div>
     </dl>
-    <h3 class="tren-lop-phu">Câu hỏi thảo luận sau khi chơi</h3>
+    <h3 class="tren-lop-phu">Câu hỏi thảo luận sau khi làm bài</h3>
     <ol class="tren-lop-cau-hoi">
       <li>Ở Ngã ba Ghềnh Đá, vì sao pH trung tính không đồng nghĩa với nước sạch, và lớp mình cần thêm bằng chứng gì?</li>
       <li>Khi trình bày trước Hội đồng làng, vì sao nên dùng cụm "bằng chứng hiện có cho thấy" và nêu giới hạn của đợt khảo sát ở Hang Đá Đỏ?</li>
@@ -330,10 +330,10 @@
   </section>
 
   <section class="qr-game" aria-labelledby="qr-game">
-    <img class="qr-game-hinh" src="../images/cong-cu/bi-an-dong-song-bac/qr.png" width="600" height="600" loading="lazy" alt="Mã QR mở game Bí ẩn dòng sông bạc">
+    <img class="qr-game-hinh" src="../images/cong-cu/bi-an-dong-song-bac/qr.png" width="600" height="600" loading="lazy" alt="Mã QR mở bài học Bí ẩn dòng sông bạc">
     <div class="qr-game-noi-dung">
       <h2 id="qr-game" class="qr-game-tieu-de">Mã QR</h2>
-      <p class="qr-game-mo-ta">Bạn quét mã bằng điện thoại để mở thẳng game, hoặc mở ảnh lớn để chiếu lên màn hình.</p>
+      <p class="qr-game-mo-ta">Bạn quét mã bằng điện thoại để mở thẳng bài học, hoặc mở ảnh lớn để chiếu lên màn hình.</p>
       <div class="qr-game-nut">
         <a href="../images/cong-cu/bi-an-dong-song-bac/qr-lon.png" class="btn btn-dark" target="_blank" rel="noopener">Mở ảnh lớn để chiếu</a>
         <a href="../images/cong-cu/bi-an-dong-song-bac/qr-lon.png" class="btn btn-light" download="ma-qr-bi-an-dong-song-bac.png">Tải ảnh về</a>
@@ -344,7 +344,7 @@
   <aside class="ban-quyen" aria-labelledby="ban-quyen">
     <h2 class="ban-quyen-tieu-de" id="ban-quyen">Bản quyền</h2>
     <p>© 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.</p>
-    <p>Bạn có thể chơi và chia sẻ đường link. Giảng viên và giáo viên được dùng game miễn phí trên lớp bằng cách mở trang này mà không cần xin phép. Khi chưa có đồng ý của tác giả, vui lòng không sao chép mã, câu chữ, hình ảnh để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại. Muốn dùng lại hay hợp tác, mời bạn liên hệ qua trang <a href="../lien-he.html">Liên hệ</a>.</p>
+    <p>Bạn có thể sử dụng và chia sẻ đường link. Giảng viên và giáo viên được dùng bài học này miễn phí trên lớp bằng cách mở trang này mà không cần xin phép. Khi chưa có đồng ý của tác giả, vui lòng không sao chép mã, câu chữ, hình ảnh để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại. Muốn dùng lại hay hợp tác, mời bạn liên hệ qua trang <a href="../lien-he.html">Liên hệ</a>.</p>
   </aside>
 </main>
 
