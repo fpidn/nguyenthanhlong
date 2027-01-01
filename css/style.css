@@ -4228,3 +4228,218 @@ main[class] p.hoc-lieu {
     margin-bottom: 10px;
   }
 }
+
+/* ---------- Mục Sản phẩm trên Trang chủ ---------- */
+.sp-trang-chu {
+  scroll-margin-top: 84px;
+  padding-bottom: 32px;
+}
+
+.sp-trang-chu .section-head {
+  margin-bottom: 14px;
+}
+
+.sp-trang-chu .section-head > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+/* Dưới 861px: xếp một cột, mỗi thẻ ảnh thu nhỏ 96px bên trái, chữ bên phải */
+.sp-luoi {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sp-the {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+  transition: border-color .15s;
+}
+
+.sp-the:hover {
+  border-color: var(--line-2);
+}
+
+.sp-the-anh {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--placeholder);
+  min-width: 0;
+}
+
+.sp-the-anh img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.sp-the-noi-dung {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.sp-the-ten {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.sp-the-mo-ta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.46;
+  color: var(--muted);
+}
+
+.sp-the-lien-ket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  margin-top: 2px;
+  min-width: 0;
+}
+
+.sp-the-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  max-width: 100%;
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sp-the-link:hover {
+  color: var(--accent-hover);
+}
+
+/* Dòng lưu ý nhỏ cuối mục Sản phẩm */
+.sp-luu-y {
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.sp-luu-y-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sp-luu-y-link:hover {
+  color: var(--accent-hover);
+}
+
+/* Từ 861px trở lên: ba cột bằng nhau, ảnh 16/9 ở trên cắt từ trên xuống, hàng liên kết thẳng đáy */
+@media (min-width: 861px) {
+  .sp-luoi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .sp-the {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px 6px;
+    height: 100%;
+  }
+
+  .sp-the-anh img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .sp-the-noi-dung {
+    flex: 1 1 auto;
+  }
+
+  .sp-the-lien-ket {
+    margin-top: auto;
+    padding-top: 2px;
+  }
+}
+
+/* Điện thoại từ 640px trở xuống: thu nhẹ đệm thẻ, vẫn giữ ảnh 96px và vùng bấm tối thiểu 40px */
+@media (max-width: 640px) {
+  .sp-the {
+    gap: 10px;
+    padding: 10px 12px 4px;
+  }
+
+  .sp-the-lien-ket {
+    gap: 0 12px;
+  }
+
+  .sp-the-link {
+    font-size: 13px;
+  }
+
+  .sp-luu-y {
+    margin-top: 6px;
+    gap: 0 6px;
+    line-height: 1.45;
+  }
+}
+
+/* Màn hình dưới 360px (gồm 320px): thu ảnh còn 78px để chữ thoáng và không tràn ngang */
+@media (max-width: 359px) {
+  .sp-the {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 10px 4px;
+  }
+
+  .sp-the-ten {
+    font-size: 15px;
+  }
+
+  .sp-the-lien-ket {
+    gap: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-the {
+    transition: none;
+  }
+}
