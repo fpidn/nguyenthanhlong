@@ -1,8 +1,8 @@
 /*
- * © 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.
+ * © 2026 Nguyễn Thành Long (ga.on.vn). Bảo lưu mọi quyền.
  * Chỉ dùng cho việc cá nhân và chia sẻ đường link.
  * Khi chưa có đồng ý của tác giả, không sao chép mã hay câu chữ để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại.
- * Muốn dùng lại hoặc hợp tác, vui lòng liên hệ: https://ga.edu.vn/lien-he.html
+ * Muốn dùng lại hoặc hợp tác, vui lòng liên hệ: https://ga.on.vn/lien-he.html
  */
 
 (() => {
@@ -11,7 +11,7 @@
   const shellEl = document.getElementById('gv-shell');
   if (!shellEl) return;
 
-  const SHARE_URL = 'https://ga.edu.vn/cong-cu/goi-von-60-giay.html';
+  const SHARE_URL = 'https://ga.on.vn/cong-cu/goi-von-60-giay.html';
 
   /* =====================================================================
      1. WEB AUDIO API SOUND SYNTHESIZER

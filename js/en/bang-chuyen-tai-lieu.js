@@ -1,7 +1,7 @@
 /*
- * © 2026 Nguyễn Thành Long (ga.edu.vn). All rights reserved.
+ * © 2026 Nguyễn Thành Long (ga.on.vn). All rights reserved.
  * Please do not copy, republish, or sell without the author’s permission.
- * Contact: https://ga.edu.vn/en/contact.html
+ * Contact: https://ga.on.vn/en/contact.html
  */
 
 (() => {

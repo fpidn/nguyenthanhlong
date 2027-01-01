@@ -1,9 +1,9 @@
 /* English version of js/kieu-lam-viec.js. The code is identical; only the text differs. */
 /*
- * © 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.
+ * © 2026 Nguyễn Thành Long (ga.on.vn). Bảo lưu mọi quyền.
  * Chỉ dùng cho việc cá nhân và chia sẻ đường link.
  * Khi chưa có đồng ý của tác giả, không sao chép mã hay câu chữ để đăng lại, đổi tên nhận là của mình, bán hoặc dùng thương mại.
- * Muốn dùng lại hoặc hợp tác, vui lòng liên hệ: https://ga.edu.vn/lien-he.html
+ * Muốn dùng lại hoặc hợp tác, vui lòng liên hệ: https://ga.on.vn/lien-he.html
  */
 
 (function () {

@@ -1,8 +1,8 @@
 /* English version of js/bi-an-dong-song-bac.js. The code is identical; only the text differs. */
 /*
- * © 2026 Nguyễn Thành Long (ga.edu.vn). Bảo lưu mọi quyền.
+ * © 2026 Nguyễn Thành Long (ga.on.vn). Bảo lưu mọi quyền.
  * Vui lòng không sao chép, đăng lại hoặc bán khi chưa có đồng ý của tác giả.
- * Liên hệ: https://ga.edu.vn/lien-he.html
+ * Liên hệ: https://ga.on.vn/lien-he.html
  */
 
 (() => {

@@ -13,4 +13,4 @@ User-agent: Claude-SearchBot
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://ga.edu.vn/sitemap.xml
+Sitemap: https://ga.on.vn/sitemap.xml
